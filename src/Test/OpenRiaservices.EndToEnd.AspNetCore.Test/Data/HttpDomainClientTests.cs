@@ -83,6 +83,7 @@ namespace OpenRiaServices.Client.Test
                 writer.Write("Result");
                 writer.WriteNil();
             }
+            writer.Flush();
 
             var result = await InvokeWithMessagePackResponseAsync(bytes.WrittenMemory, typeof(void), HttpStatusCode.OK);
 

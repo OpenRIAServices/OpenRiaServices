@@ -209,10 +209,9 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                     return ResponseType.Fault;
                 }
             }
-            if (read.Buffer.Length == 0
-                || (read.Buffer.Length == 1 && read.Buffer.First.Span[0] == MessagePackCode.MinFixMap))
+            else if (read.Buffer.Length == 1 && read.Buffer.First.Span[0] == MessagePackCode.MinFixMap)
             {
-                // This is a valid response for a void method with no result.
+                // This is a valid response for a method with no result or null.
                 pipe.AdvanceTo(buffer.GetPosition(read.Buffer.Length));
                 return ResponseType.Empty;
             }
