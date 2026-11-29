@@ -37,7 +37,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
                         result.HasMemberChanges = reader.ReadBoolean();
                         break;
                     case nameof(ChangeSetEntry.Operation):
-                        result.Operation = ReadValue<EntityOperationType>(ref reader, context)!;
+                        result.Operation = ReadValue<EntityOperationType>(ref reader, context);
                         break;
                     case nameof(ChangeSetEntry.EntityActions):
                         reader.Skip(context);
@@ -55,7 +55,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
                         result.ConflictMembers = ReadValue<IEnumerable<string>>(ref reader, context);
                         break;
                     case nameof(ChangeSetEntry.IsDeleteConflict):
-                        result.IsDeleteConflict = ReadValue<bool>(ref reader, context)!;
+                        result.IsDeleteConflict = ReadValue<bool>(ref reader, context);
                         break;
                     case nameof(ChangeSetEntry.Associations):
                         result.Associations = ReadValue<IDictionary<string, int[]>?>(ref reader, context);

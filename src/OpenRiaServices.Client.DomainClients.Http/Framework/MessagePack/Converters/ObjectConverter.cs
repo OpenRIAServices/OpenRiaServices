@@ -66,7 +66,6 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
                 return null;
             }
 
-            Type type;
             // READ array of 2 items
             // 1'st is type name (string)
             // then lookup converter for surrogate type based on type name and deserialize surrogate

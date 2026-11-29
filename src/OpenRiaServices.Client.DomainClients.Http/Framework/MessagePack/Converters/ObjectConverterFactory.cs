@@ -22,7 +22,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
     /// </summary>
     sealed class ObjectConverterFactory : IMessagePackConverterFactory
     {
-        private FrozenDictionary<Type, MessagePackConverter> _converters;
+        private readonly FrozenDictionary<Type, MessagePackConverter> _converters;
 
         public ObjectConverterFactory(IEnumerable<Type> types, ITypeShapeProvider entityShapeProvider, MessagePackSerializer objectSerializer)
         {
