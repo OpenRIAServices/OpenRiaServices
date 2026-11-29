@@ -71,19 +71,24 @@ namespace OpenRiaServices.Client.Test
         }
 
         [TestMethod]
-        public async Task MessagePackReadsVoidResult()
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MessagePackReadsVoidResult(bool omitResult)
         {
             var bytes = new ArrayBufferWriter<byte>();
             var writer = new MessagePackWriter(bytes);
-            writer.WriteMapHeader(1);
-            writer.Write("Result");
-            writer.WriteNil();
-            writer.Flush();
+            writer.WriteMapHeader(omitResult ? 0 : 1);
+            if (!omitResult)
+            {
+                writer.Write("Result");
+                writer.WriteNil();
+            }
 
             var result = await InvokeWithMessagePackResponseAsync(bytes.WrittenMemory, typeof(void), HttpStatusCode.OK);
 
             Assert.IsNull(result.ReturnValue);
         }
+
 
         [TestMethod]
         public async Task MessagePackReadsFragmentedFaultOnHttpError()
@@ -189,7 +194,7 @@ namespace OpenRiaServices.Client.Test
             }
         }
 
-    [GenerateShapeFor<string>]
-    partial class MessagePackResponseTestShapes;
+        [GenerateShapeFor<string>]
+        partial class MessagePackResponseTestShapes;
     }
 }

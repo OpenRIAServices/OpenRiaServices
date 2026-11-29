@@ -121,9 +121,10 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
 
                 try
                 {
-                    switch (await ReadV1ResponseTypeAsync(pipeReader, cancellationToken).ConfigureAwait(false))
+                    switch (await ReadResponseTypeAsync(pipeReader, cancellationToken).ConfigureAwait(false))
                     {
                         case ResponseType.Fault:
+                        {
                             DomainServiceFault fault = await Serializer.DeserializeAsync<DomainServiceFault, ProtocolTypeShapes>(pipeReader, cancellationToken)
                                 .ConfigureAwait(false);
 
@@ -131,21 +132,20 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                                 new FaultReason(new[] { new FaultReasonText(fault.ErrorMessage, CultureInfo.CurrentCulture.Name) }),
                                 new FaultCode("Sender"),
                                 operationName);
-
+                        }
                         case ResponseType.Result when returnType != typeof(void):
+                        {
                             var resultShape = _factory.TypeShapeProvider.GetTypeShapeOrThrow(returnType);
                             return await Serializer.DeserializeObjectAsync(pipeReader, resultShape, cancellationToken).ConfigureAwait(false);
+                        }
                         case ResponseType.Result when returnType == typeof(void):
                         {
-                            // Read a single null
-                            var readResult = await pipeReader.ReadAsync(cancellationToken);
-                            if (readResult.IsCanceled)
-                                throw new OperationCanceledException(cancellationToken);
-                            if (readResult.Buffer.Length != 1 || readResult.Buffer.First.Span[0] != MessagePackCode.Nil)
-                                throw new MessagePackSerializationException("Invalid MessagePack response envelope: expected a single nil value for void return type.");
-
+                            // Drain result stream to ensure the request is fully read ignore result if any
+                            await DrainPipeAsync(pipeReader, cancellationToken).ConfigureAwait(false);
                             return null;
                         }
+                        case ResponseType.Empty:
+                            return null;
                         default:
                             throw new NotImplementedException();
                     }
@@ -154,6 +154,19 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                 {
                     await pipeReader.CompleteAsync().ConfigureAwait(false);
                 }
+            }
+        }
+
+        private static async Task DrainPipeAsync(PipeReader pipeReader, CancellationToken cancellationToken)
+        {
+            while (true)
+            {
+                ReadResult readResult = await pipeReader.ReadAsync(cancellationToken).ConfigureAwait(false);
+                if (readResult.IsCanceled)
+                    throw new OperationCanceledException(cancellationToken);
+                if (readResult.IsCompleted || readResult.Buffer.Length == 0)
+                    break;
+                pipeReader.AdvanceTo(readResult.Buffer.End);
             }
         }
 
@@ -168,7 +181,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         /// <exception cref="OperationCanceledException"></exception>
-        private static async ValueTask<ResponseType> ReadV1ResponseTypeAsync(PipeReader pipe, CancellationToken cancellationToken)
+        private static async ValueTask<ResponseType> ReadResponseTypeAsync(PipeReader pipe, CancellationToken cancellationToken)
         {
             int minimumResponseSize = ResultResponse.Length + 1; // A nil result adds one byte.
             ReadResult read = await pipe.ReadAtLeastAsync(minimumResponseSize, cancellationToken).ConfigureAwait(false);
@@ -176,36 +189,42 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
             if (read.IsCanceled)
                 throw new OperationCanceledException(cancellationToken);
 
-            if (buffer.Length < minimumResponseSize)
+            if (buffer.Length >= minimumResponseSize)
             {
-                throw new MessagePackSerializationException("Invalid MessagePack response envelope: response to small.");
+                ReadOnlySpan<byte> firstSpan = buffer.First.Span;
+                if (firstSpan.Length < minimumResponseSize)
+                {
+                    firstSpan = buffer.ToArray();
+                }
+
+                if (firstSpan.StartsWith(ResultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(ResultResponse.Length));
+                    return ResponseType.Result;
+                }
+
+                if (firstSpan.StartsWith(FaultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(FaultResponse.Length));
+                    return ResponseType.Fault;
+                }
+            }
+            if (read.Buffer.Length == 0
+                || (read.Buffer.Length == 1 && read.Buffer.First.Span[0] == MessagePackCode.MinFixMap))
+            {
+                // This is a valid response for a void method with no result.
+                pipe.AdvanceTo(buffer.GetPosition(read.Buffer.Length));
+                return ResponseType.Empty;
             }
 
-            ReadOnlySpan<byte> firstSpan = buffer.First.Span;
-            if (firstSpan.Length < minimumResponseSize)
-            {
-                firstSpan = buffer.ToArray();
-            }
-
-            if (firstSpan.StartsWith(ResultResponse))
-            {
-                pipe.AdvanceTo(buffer.GetPosition(ResultResponse.Length));
-                return ResponseType.Result;
-            }
-
-            if (firstSpan.StartsWith(FaultResponse))
-            {
-                pipe.AdvanceTo(buffer.GetPosition(FaultResponse.Length));
-                return ResponseType.Fault;
-            }
-
-            throw new MessagePackSerializationException("Invalid MessagePack response envelope: response to small.");
+            throw new MessagePackSerializationException("Invalid MessagePack response envelope.");
         }
 
         private enum ResponseType
         {
             Result,
             Fault,
+            Empty,
         }
     }
 
