@@ -6,8 +6,7 @@ using System.Collections.Generic;
 using System.Buffers;
 using System.Linq;
 using Nerdbank.MessagePack;
-using PolyType;
-using PolyType.ReflectionProvider;
+using System.Diagnostics.CodeAnalysis;
 
 #pragma warning disable NBMsgPack030 // Converters should not call top-level `MessagePackSerializer` methods
 #nullable enable
@@ -123,22 +122,43 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
                 writer.WriteNil();
                 converter = _baseConverter!;
             }
-            else
+            else if (!_convertersByType.TryGetValue(type, out var result))
             {
-                (byte[] discriminator, MessagePackConverter converter) result;
-                while (!_convertersByType.TryGetValue(type, out result))
-                {
-                    if (type.BaseType == null)
-                        throw new MessagePackSerializationException($"SurrogateConverter failed to find converter for type {value.GetType()}");
-                    type = type.BaseType;
-                }
-
                 writer.WriteString(result.discriminator);
                 converter = result.converter;
             }
+            else // Slow path, walk up the type hierarchy to find a known type
+            {
+                do
+                {
+                    if (type.BaseType == null)
+                    {
+                        ThrowNotValidType(value);
+                    }
+                    type = type.BaseType;
+                } while (!_convertersByType.TryGetValue(type, out result));
+
+                if (type == _baseType)
+                {
+                    writer.WriteNil();
+                    converter = _baseConverter!;
+                }
+                else
+                {
+                    writer.WriteString(result.discriminator);
+                    converter = result.converter;
+                }
+            }
 
             converter.WriteObject(ref writer, value, context);
+
+            [DoesNotReturn]
+            static void ThrowNotValidType(T value)
+            {
+                throw new MessagePackSerializationException($"SurrogateConverter failed to find converter for type {value.GetType()}");
+            }
         }
+
         // TODO: Handle async serialization if the surrogate converter supports it
     }
 }
