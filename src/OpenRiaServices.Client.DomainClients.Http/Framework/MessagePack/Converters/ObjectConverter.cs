@@ -122,7 +122,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
                 writer.WriteNil();
                 converter = _baseConverter!;
             }
-            else if (!_convertersByType.TryGetValue(type, out var result))
+            else if (_convertersByType.TryGetValue(type, out var result))
             {
                 writer.WriteString(result.discriminator);
                 converter = result.converter;
