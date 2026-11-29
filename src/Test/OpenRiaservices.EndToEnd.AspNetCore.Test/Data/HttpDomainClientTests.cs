@@ -71,46 +71,13 @@ namespace OpenRiaServices.Client.Test
         }
 
         [TestMethod]
-        [DataRow("Metadata")]
-        [DataRow("v")]
-        public async Task MessagePackReadsResultWithUnknownMember(string member)
+        public async Task MessagePackReadsVoidResult()
         {
             var bytes = new ArrayBufferWriter<byte>();
             var writer = new MessagePackWriter(bytes);
-            writer.WriteMapHeader(2);
-            writer.Write(member);
-            if (member == "Metadata")
-            {
-                writer.WriteArrayHeader(2);
-                writer.Write(42);
-                writer.Write("ignored");
-            }
-            else
-            {
-                writer.Write(2);
-            }
+            writer.WriteMapHeader(1);
             writer.Write("Result");
-            writer.Write("echoed");
-            writer.Flush();
-
-            var result = await InvokeWithMessagePackResponseAsync(bytes.WrittenMemory, typeof(string), HttpStatusCode.OK);
-
-            Assert.AreEqual("echoed", result.ReturnValue);
-        }
-
-        [TestMethod]
-        [DataRow(false)]
-        [DataRow(true)]
-        public async Task MessagePackReadsVoidResult(bool omitResult)
-        {
-            var bytes = new ArrayBufferWriter<byte>();
-            var writer = new MessagePackWriter(bytes);
-            writer.WriteMapHeader(omitResult ? 0 : 1);
-            if (!omitResult)
-            {
-                writer.Write("Result");
-                writer.WriteNil();
-            }
+            writer.WriteNil();
             writer.Flush();
 
             var result = await InvokeWithMessagePackResponseAsync(bytes.WrittenMemory, typeof(void), HttpStatusCode.OK);
