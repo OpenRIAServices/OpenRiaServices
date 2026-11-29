@@ -289,6 +289,5 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
     [GenerateShapeFor<MessagePackQueryRequestEnvelope>]
     [GenerateShapeFor<MessagePackInvokeRequestEnvelope>]
     [GenerateShapeFor<MessagePackSubmitRequestEnvelope>]
-    [GenerateShapeFor<IEnumerable<ChangeSetEntry>>]
     partial class ProtocolTypeShapes;
 }
