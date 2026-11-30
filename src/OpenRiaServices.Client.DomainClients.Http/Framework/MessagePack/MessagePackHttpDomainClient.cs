@@ -1,9 +1,9 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Pipelines;
-using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.ServiceModel;
@@ -23,7 +23,6 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
         internal const string MediaType = "application/vnd.msgpack";
         private static readonly HttpMethod s_queryMethod = new("QUERY");
         private MessagePackSerializer _serializerCache;
-        private readonly ITypeShapeProvider _typeShapeProvider;
         private readonly MessagePackHttpDomainClientFactory _factory;
 
         private MessagePackSerializer Serializer => (_serializerCache ??= _factory.GetSerializer(ServiceInterface, base.EntityTypes));
@@ -31,7 +30,6 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
         public MessagePackHttpDomainClient(HttpClient httpClient, Type serviceInterface, MessagePackHttpDomainClientFactory factory)
             : base(httpClient, serviceInterface, factory)
         {
-            _typeShapeProvider = factory.TypeShapeProvider;
             _factory = factory;
             base.DefaultHttpCompletionOption = HttpCompletionOption.ResponseHeadersRead;
         }
@@ -51,7 +49,9 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
             using var stream = new MemoryStream();
             // TODO: If possible, replace this buffering with a custom HttpContent override of SerializeToStream
             // so the request payload can be serialized asynchronously directly to the outgoing request stream.
-            Serializer.SerializeObject(stream, envelope, _typeShapeProvider.GetTypeShapeOrThrow(envelope.GetType()), cancellationToken);
+            var envelopeType = envelope.GetType();
+            var envelopeShape = _factory.TypeShapeProvider.GetTypeShape(envelopeType) ?? ProtocolTypeShapes.GeneratedTypeShapeProvider.GetTypeShape(envelopeType);
+            Serializer.SerializeObject(stream, envelope, envelopeShape, cancellationToken);
 
             if (!stream.TryGetBuffer(out ArraySegment<byte> buffer))
                 buffer = new ArraySegment<byte>(stream.ToArray());
@@ -112,56 +112,124 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                         throw new DomainOperationException(message, OperationErrorStatus.ServerError, (int)response.StatusCode, null);
                 }
 
-
-                Type envelopeType = GetResponseEnvelopeType(operationName, returnType);
-                var typeShape = _typeShapeProvider.GetTypeShapeOrThrow(envelopeType);
-
-                MessagePackResponseEnvelopeBase envelope;
 #if NET
                 using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 #else
                 using var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
 #endif
                 PipeReader pipeReader = PipeReader.Create(stream, _factory.ResponsePipeReaderOptions);
+
                 try
                 {
-                    envelope = ((MessagePackResponseEnvelopeBase)await Serializer.DeserializeObjectAsync(pipeReader, typeShape, cancellationToken).ConfigureAwait(false))
-                        ?? (MessagePackResponseEnvelopeBase)Activator.CreateInstance(envelopeType);
+                    switch (await ReadResponseTypeAsync(pipeReader, cancellationToken).ConfigureAwait(false))
+                    {
+                        case ResponseType.Fault:
+                        {
+                            DomainServiceFault fault = await Serializer.DeserializeAsync<DomainServiceFault, ProtocolTypeShapes>(pipeReader, cancellationToken)
+                                .ConfigureAwait(false);
+
+                            throw new FaultException<DomainServiceFault>(fault,
+                                new FaultReason(new[] { new FaultReasonText(fault.ErrorMessage, CultureInfo.CurrentCulture.Name) }),
+                                new FaultCode("Sender"),
+                                operationName);
+                        }
+                        case ResponseType.Result when returnType != typeof(void):
+                        {
+                            var resultShape = _factory.TypeShapeProvider.GetTypeShapeOrThrow(returnType);
+                            return await Serializer.DeserializeObjectAsync(pipeReader, resultShape, cancellationToken).ConfigureAwait(false);
+                        }
+                        case ResponseType.Result when returnType == typeof(void):
+                        {
+                            // Drain result stream to ensure the request is fully read ignore result if any
+                            await DrainPipeAsync(pipeReader, cancellationToken).ConfigureAwait(false);
+                            return null;
+                        }
+                        case ResponseType.Empty:
+                            return null;
+                        default:
+                            throw new NotImplementedException();
+                    }
                 }
                 finally
                 {
                     await pipeReader.CompleteAsync().ConfigureAwait(false);
                 }
+            }
+        }
 
-                if (envelope.Fault is not null)
+        private static async Task DrainPipeAsync(PipeReader pipeReader, CancellationToken cancellationToken)
+        {
+            while (true)
+            {
+                ReadResult readResult = await pipeReader.ReadAsync(cancellationToken).ConfigureAwait(false);
+                if (readResult.IsCanceled)
+                    throw new OperationCanceledException(cancellationToken);
+                if (readResult.IsCompleted || readResult.Buffer.Length == 0)
+                    break;
+                pipeReader.AdvanceTo(readResult.Buffer.End);
+            }
+        }
+
+        // fixmap(1), followed by the fixstr header and key.
+        private static ReadOnlySpan<byte> ResultResponse => [0x81, 0xa6, (byte)'R', (byte)'e', (byte)'s', (byte)'u', (byte)'l', (byte)'t'];
+        private static ReadOnlySpan<byte> FaultResponse => [0x81, 0xa5, (byte)'F', (byte)'a', (byte)'u', (byte)'l', (byte)'t'];
+
+        /// <summary>
+        /// Read response envelope (v1) which is a map with only a Result or a Fault
+        /// </summary>
+        /// <param name="pipe"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="OperationCanceledException"></exception>
+        private static async ValueTask<ResponseType> ReadResponseTypeAsync(PipeReader pipe, CancellationToken cancellationToken)
+        {
+            int minimumResponseSize = ResultResponse.Length + 1; // A nil result adds one byte.
+            ReadResult read = await pipe.ReadAtLeastAsync(minimumResponseSize, cancellationToken).ConfigureAwait(false);
+            ReadOnlySequence<byte> buffer = read.Buffer;
+            if (read.IsCanceled)
+                throw new OperationCanceledException(cancellationToken);
+
+            if (buffer.Length >= minimumResponseSize)
+            {
+                ReadOnlySpan<byte> firstSpan = buffer.First.Span;
+                if (firstSpan.Length < minimumResponseSize)
                 {
-                    throw new FaultException<DomainServiceFault>(
-                        envelope.Fault,
-                        new FaultReason(new[] { new FaultReasonText(envelope.Fault.ErrorMessage, CultureInfo.CurrentCulture.Name) }),
-                        new FaultCode("Sender"),
-                        operationName);
+                    firstSpan = buffer.ToArray();
                 }
 
-                object result = envelope.GetResult();
-                if (returnType == typeof(void) || result is null)
-                    return null;
+                if (firstSpan.StartsWith(ResultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(ResultResponse.Length));
+                    return ResponseType.Result;
+                }
 
-                return result;
+                if (firstSpan.StartsWith(FaultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(FaultResponse.Length));
+                    return ResponseType.Fault;
+                }
             }
-        }
-
-        private static Type GetResponseEnvelopeType(string operationName, Type returnType)
-        {
-            if (returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(QueryResult<>))
+            else if (read.Buffer.Length == 1 && read.Buffer.First.Span[0] == MessagePackCode.MinFixMap)
             {
-                return typeof(MessagePackQueryResponseEnvelope<>).MakeGenericType(returnType);
+                // This is a valid response for a method with no result or null.
+                pipe.AdvanceTo(buffer.GetPosition(read.Buffer.Length));
+                return ResponseType.Empty;
             }
-            if (string.Equals(operationName, "SubmitChanges", StringComparison.Ordinal))
-                return typeof(MessagePackSubmitResponseEnvelope);
 
-            return (returnType == typeof(void)) ? typeof(MessagePackInvokeResponseEnvelope<object>)
-                : typeof(MessagePackInvokeResponseEnvelope<>).MakeGenericType(returnType);
+            throw new MessagePackSerializationException("Invalid MessagePack response envelope.");
         }
 
+        private enum ResponseType
+        {
+            Result,
+            Fault,
+            Empty,
+        }
     }
+
+    [GenerateShapeFor<DomainServiceFault>]
+    [GenerateShapeFor<MessagePackQueryRequestEnvelope>]
+    [GenerateShapeFor<MessagePackInvokeRequestEnvelope>]
+    [GenerateShapeFor<MessagePackSubmitRequestEnvelope>]
+    partial class ProtocolTypeShapes;
 }

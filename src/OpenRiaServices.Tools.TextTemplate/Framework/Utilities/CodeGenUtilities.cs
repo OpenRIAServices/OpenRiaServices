@@ -112,7 +112,7 @@ namespace OpenRiaServices.Tools.TextTemplate
         internal static string MakeCompliantFieldName(string fieldName)
         {
             // If the fieldName starts with an "@", strip it out.
-            fieldName = fieldName.StartsWith("@", StringComparison.Ordinal) ? fieldName.Substring(1) : fieldName;
+            fieldName = fieldName.StartsWith('@') ? fieldName.Substring(1) : fieldName;
 
             const string Prefix = "_";
             int fieldLen = fieldName.Length;

@@ -259,6 +259,7 @@ namespace OpenRiaServices.Server.UnitTesting
         /// </remarks>
         /// <typeparam name="TEntity">The type of entity to return</typeparam>
         /// <param name="queryOperation">The <see cref="Expression"/> identifying the query operation to invoke</param>
+        /// <param name="ct">The <see cref="CancellationToken"/></param>
         /// <returns>The entity returned from the specified operation</returns>
         /// <exception cref="DomainServiceTestHostException">is thrown if there are any validation errors</exception>
         public async Task<TEntity> QuerySingleAsync<TEntity>(Expression<Func<TDomainService, TEntity>> queryOperation, CancellationToken ct = default) where TEntity : class
@@ -274,6 +275,7 @@ namespace OpenRiaServices.Server.UnitTesting
         /// </remarks>
         /// <typeparam name="TEntity">The type of entity to return</typeparam>
         /// <param name="queryOperation">The <see cref="Expression"/> identifying the query operation to invoke</param>
+        /// <param name="ct">The <see cref="CancellationToken"/></param>
         /// <returns>The entity returned from the specified operation</returns>
         /// <exception cref="DomainServiceTestHostException">is thrown if there are any validation errors</exception>
         public async Task<TEntity> QuerySingleAsync<TEntity>(Expression<Func<TDomainService, Task<TEntity>>> queryOperation, CancellationToken ct = default) where TEntity : class
@@ -1125,7 +1127,7 @@ namespace OpenRiaServices.Server.UnitTesting
         /// </summary>
         /// <param name="changeSet">The <see cref="ChangeSet"/> to get the results from</param>
         /// <returns>A list of <see cref="ValidationResult"/>s or <c>null</c></returns>
-        private static IList<ValidationResult> GetValidationResults(ChangeSet changeSet)
+        private static List<ValidationResult> GetValidationResults(ChangeSet changeSet)
         {
             if (changeSet.HasError)
             {
