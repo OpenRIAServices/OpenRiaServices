@@ -91,7 +91,7 @@ namespace OpenRiaServices.Client.DomainClients
                 httpClient.DefaultRequestHeaders.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue(contentType));
 
             // Ensure Uri always end with "/" so that we can call Get and Post with just the method name
-            if (!httpClient.BaseAddress.AbsoluteUri.EndsWith("/", StringComparison.Ordinal))
+            if (!httpClient.BaseAddress.AbsoluteUri.EndsWith('/'))
             {
                 httpClient.BaseAddress = new Uri(httpClient.BaseAddress.AbsoluteUri + '/');
             }
