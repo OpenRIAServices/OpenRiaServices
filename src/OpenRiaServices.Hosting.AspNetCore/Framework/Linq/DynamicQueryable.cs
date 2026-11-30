@@ -1244,7 +1244,7 @@ namespace System.Linq.Dynamic
         private static readonly ConcurrentDictionary<Type, Type?> s_enumerableTypeLookup = new();
 
         /// <summary>
-        /// See if <<paramref name="type"/> is <see cref="IEnumerable{T}"/> for any T and if so returns the actual <see cref="IEnumerable{T}"/> type.
+        /// See if <paramref name="type"/> is <see cref="IEnumerable{T}"/> for any T and if so returns the actual <see cref="IEnumerable{T}"/> type.
         /// </summary>
         /// <returns>The matching constructed <see cref="IEnumerable{T}"/> type, or <see langword="null"/> if the type is not an <see cref="IEnumerable{T}"/> .</returns>
         private static Type? FindEnumerableType(Type type)
