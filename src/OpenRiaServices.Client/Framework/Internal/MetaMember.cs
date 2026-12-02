@@ -220,8 +220,17 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_typedGetter == null)
             {
-                var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
-                _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                if (MetaType.TypeShapeProvider is not null)
+                {
+                    InitializeGetterAndSetter();
+                }
+
+                // Fallback to non-AOT safe code
+                if (_typedGetter == null)
+                {
+                    var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
+                    _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                }
             }
 
             return _typedGetter;
