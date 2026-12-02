@@ -22,8 +22,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
     /// </summary>
     sealed class ObjectConverterFactory : IMessagePackConverterFactory
     {
-        private FrozenDictionary<Type, MessagePackConverter> _converters;
-        private readonly ITypeShapeProvider _entityShapeProvider;
+        private readonly FrozenDictionary<Type, MessagePackConverter> _converters;
 
         public ObjectConverterFactory(IEnumerable<Type> types, ITypeShapeProvider entityShapeProvider, MessagePackSerializer objectSerializer)
         {
@@ -32,17 +31,13 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             foreach (Type knownType in types)
                 allTypes.UnionWith(Server.KnownTypeUtilities.ImportDerivedTypes(knownType, true));
 
-            CustomMessagePackSerializer converterProvider = new(objectSerializer, entityShapeProvider);
+            ConverterProvider converterProvider = new(objectSerializer, entityShapeProvider);
             Dictionary<Type, MessagePackConverter> converters = new(capacity: allTypes.Count);
             foreach (var item in ComputeKnownTypeSet(allTypes))
             {
                 var knownTypes = item.Value;
 
                 System.Diagnostics.Debug.Assert(knownTypes.IsSubsetOf(allTypes), "Known types should always contain at least the type itself.");
-
-                if (!knownTypes.IsSubsetOf(allTypes))
-                    throw new InvalidOperationException();
-                //allTypes.UnionWith(knownTypes);
 
                 // Skip mapping with no derived types
                 knownTypes.Add(item.Key);
@@ -54,7 +49,6 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             converters.Add(typeof(object), new ObjectConverter<object>(allTypes, converterProvider));
 
             _converters = converters.ToFrozenDictionary();
-            _entityShapeProvider = entityShapeProvider;
         }
 
         public IEnumerable<DerivedTypeUnion> GetDerivedTypeUnions()

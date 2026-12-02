@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nerdbank.MessagePack;
 using OpenRiaServices.Client.DomainClients;
+using OpenRiaServices.Client.DomainClients.Http;
 using PolyType;
 
 namespace OpenRiaServices.Client.Test
@@ -70,34 +71,6 @@ namespace OpenRiaServices.Client.Test
         }
 
         [TestMethod]
-        [DataRow("Metadata")]
-        [DataRow("v")]
-        public async Task MessagePackReadsResultWithUnknownMember(string member)
-        {
-            var bytes = new ArrayBufferWriter<byte>();
-            var writer = new MessagePackWriter(bytes);
-            writer.WriteMapHeader(2);
-            writer.Write(member);
-            if (member == "Metadata")
-            {
-                writer.WriteArrayHeader(2);
-                writer.Write(42);
-                writer.Write("ignored");
-            }
-            else
-            {
-                writer.Write(2);
-            }
-            writer.Write("Result");
-            writer.Write("echoed");
-            writer.Flush();
-
-            var result = await InvokeWithMessagePackResponseAsync(bytes.WrittenMemory, typeof(string), HttpStatusCode.OK);
-
-            Assert.AreEqual("echoed", result.ReturnValue);
-        }
-
-        [TestMethod]
         [DataRow(false)]
         [DataRow(true)]
         public async Task MessagePackReadsVoidResult(bool omitResult)
@@ -116,6 +89,7 @@ namespace OpenRiaServices.Client.Test
 
             Assert.IsNull(result.ReturnValue);
         }
+
 
         [TestMethod]
         public async Task MessagePackReadsFragmentedFaultOnHttpError()
@@ -176,8 +150,30 @@ namespace OpenRiaServices.Client.Test
 
         public interface ITestServiceContract
         {
+            Task<string> Echo(string value);
+            Task WithParameters(string callback, int asyncState);
+            Task NoParameters();
+        }
+
+        public interface ILegacyServiceContract
+        {
             IAsyncResult BeginEcho(string value, AsyncCallback callback, object asyncState);
             string EndEcho(IAsyncResult result);
+        }
+
+        [TestMethod]
+        public void MethodParametersSupportsTaskAndLegacyContracts()
+        {
+            var taskParameters = new MethodParameters(typeof(ITestServiceContract), "WithParameters");
+            Assert.AreEqual(typeof(string), taskParameters.GetTypeForMethodParameter("callback"));
+            Assert.AreEqual(typeof(int), taskParameters.GetTypeForMethodParameter("asyncState"));
+            var emptyParameters = new MethodParameters(typeof(ITestServiceContract), "NoParameters");
+            Assert.Throws<MissingMethodException>(() => emptyParameters.GetTypeForMethodParameter("callback"));
+
+            var legacyParameters = new MethodParameters(typeof(ILegacyServiceContract), "Echo");
+            Assert.AreEqual(typeof(string), legacyParameters.GetTypeForMethodParameter("value"));
+            Assert.Throws<MissingMethodException>(() => legacyParameters.GetTypeForMethodParameter("callback"));
+            Assert.Throws<MissingMethodException>(() => new MethodParameters(typeof(ITestServiceContract), "Missing"));
         }
 
         private sealed class RequestCheckingHandler(HttpMethod method) : HttpMessageHandler
@@ -199,7 +195,7 @@ namespace OpenRiaServices.Client.Test
             }
         }
 
-    [GenerateShapeFor<string>]
-    partial class MessagePackResponseTestShapes;
+        [GenerateShapeFor<string>]
+        partial class MessagePackResponseTestShapes;
     }
 }

@@ -45,6 +45,15 @@ namespace System
             }
         }
 
+        extension(String str)
+        {
+            public bool EndsWith(char value)
+            {
+                return str.Length > 0 && str[str.Length - 1] == value;
+            }
+        }
+
+
         [DoesNotReturn]
         private static void ThrowArgumentNullException(string? paramName)
         {

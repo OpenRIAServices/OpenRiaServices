@@ -112,7 +112,6 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                         throw new DomainOperationException(message, OperationErrorStatus.ServerError, (int)response.StatusCode, null);
                 }
 
-
 #if NET
                 using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 #else
@@ -120,48 +119,54 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
 #endif
                 PipeReader pipeReader = PipeReader.Create(stream, _factory.ResponsePipeReaderOptions);
 
-                object result = null;
-                DomainServiceFault fault = null;
                 try
                 {
-                    ResponseMember v1Member = await TryReadV1ResponseMemberAsync(pipeReader, cancellationToken).ConfigureAwait(false);
-                    uint count = v1Member != ResponseMember.Unknown ? 1u
-                        : await ReadResponseMapHeaderAsync(pipeReader, cancellationToken).ConfigureAwait(false);
-                    for (uint i = 0; i < count; i++)
+                    switch (await ReadResponseTypeAsync(pipeReader, cancellationToken).ConfigureAwait(false))
                     {
-                        switch (v1Member != ResponseMember.Unknown ? v1Member
-                            : await ReadResponseMemberAsync(pipeReader, cancellationToken).ConfigureAwait(false))
+                        case ResponseType.Fault:
                         {
-                            case ResponseMember.Fault:
-                                fault = await Serializer.DeserializeAsync<DomainServiceFault, ProtocolTypeShapes>(pipeReader, cancellationToken)
-                                    .ConfigureAwait(false);
-                                break;
-                            case ResponseMember.Result when returnType != typeof(void):
-                                var resultShape = _factory.TypeShapeProvider.GetTypeShape(returnType)
-                                    ?? ProtocolTypeShapes.GeneratedTypeShapeProvider.GetTypeShapeOrThrow(returnType);
-                                result = await Serializer.DeserializeObjectAsync(pipeReader, resultShape, cancellationToken).ConfigureAwait(false);
-                                break;
-                            default:
-                                await SkipResponseValueAsync(pipeReader, Serializer.StartingContext, cancellationToken).ConfigureAwait(false);
-                                break;
+                            DomainServiceFault fault = await Serializer.DeserializeAsync<DomainServiceFault, ProtocolTypeShapes>(pipeReader, cancellationToken)
+                                .ConfigureAwait(false);
+
+                            throw new FaultException<DomainServiceFault>(fault,
+                                new FaultReason(new[] { new FaultReasonText(fault.ErrorMessage, CultureInfo.CurrentCulture.Name) }),
+                                new FaultCode("Sender"),
+                                operationName);
                         }
+                        case ResponseType.Result when returnType != typeof(void):
+                        {
+                            var resultShape = _factory.TypeShapeProvider.GetTypeShapeOrThrow(returnType);
+                            return await Serializer.DeserializeObjectAsync(pipeReader, resultShape, cancellationToken).ConfigureAwait(false);
+                        }
+                        case ResponseType.Result when returnType == typeof(void):
+                        {
+                            // Drain result stream to ensure the request is fully read ignore result if any
+                            await DrainPipeAsync(pipeReader, cancellationToken).ConfigureAwait(false);
+                            return null;
+                        }
+                        case ResponseType.Empty:
+                            return null;
+                        default:
+                            throw new NotImplementedException();
                     }
                 }
                 finally
                 {
                     await pipeReader.CompleteAsync().ConfigureAwait(false);
                 }
+            }
+        }
 
-                if (fault is not null)
-                {
-                    throw new FaultException<DomainServiceFault>(
-                        fault,
-                        new FaultReason(new[] { new FaultReasonText(fault.ErrorMessage, CultureInfo.CurrentCulture.Name) }),
-                        new FaultCode("Sender"),
-                        operationName);
-                }
-
-                return result;
+        private static async Task DrainPipeAsync(PipeReader pipeReader, CancellationToken cancellationToken)
+        {
+            while (true)
+            {
+                ReadResult readResult = await pipeReader.ReadAsync(cancellationToken).ConfigureAwait(false);
+                if (readResult.IsCanceled)
+                    throw new OperationCanceledException(cancellationToken);
+                if (readResult.IsCompleted || readResult.Buffer.Length == 0)
+                    break;
+                pipeReader.AdvanceTo(readResult.Buffer.End);
             }
         }
 
@@ -176,7 +181,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
         /// <exception cref="OperationCanceledException"></exception>
-        private static async ValueTask<ResponseMember> TryReadV1ResponseMemberAsync(PipeReader pipe, CancellationToken cancellationToken)
+        private static async ValueTask<ResponseType> ReadResponseTypeAsync(PipeReader pipe, CancellationToken cancellationToken)
         {
             int minimumResponseSize = ResultResponse.Length + 1; // A nil result adds one byte.
             ReadResult read = await pipe.ReadAtLeastAsync(minimumResponseSize, cancellationToken).ConfigureAwait(false);
@@ -184,104 +189,41 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
             if (read.IsCanceled)
                 throw new OperationCanceledException(cancellationToken);
 
-            if (buffer.Length < minimumResponseSize)
-                return ResponseMember.Unknown;
-
-            ReadOnlySpan<byte> firstSpan = buffer.First.Span;
-            if (firstSpan.StartsWith(ResultResponse))
+            if (buffer.Length >= minimumResponseSize)
             {
-                pipe.AdvanceTo(buffer.GetPosition(ResultResponse.Length));
-                return ResponseMember.Result;
-            }
-
-            if (firstSpan.StartsWith(FaultResponse))
-            {
-                pipe.AdvanceTo(buffer.GetPosition(FaultResponse.Length));
-                return ResponseMember.Fault;
-            }
-
-            return ResponseMember.Unknown;
-        }
-
-        // The caller completes the pipe on failure. On success, return the streaming reader
-        // and dispose its owner to hand the pipe off at the next token, not the end of the buffer.
-        private static async ValueTask<uint> ReadResponseMapHeaderAsync(PipeReader pipe, CancellationToken cancellationToken)
-        {
-            var reader = new MessagePackAsyncReader(pipe) { CancellationToken = cancellationToken };
-            await reader.ReadAsync().ConfigureAwait(false);
-            var streaming = reader.CreateStreamingReader() with { CancellationToken = cancellationToken };
-            bool isNil;
-            while (NeedsMoreResponseBytes(streaming.TryReadNil(out isNil)))
-                streaming = new(await streaming.FetchMoreBytesAsync().ConfigureAwait(false));
-
-            uint count = 0;
-            if (!isNil)
-            {
-                while (NeedsMoreResponseBytes(streaming.TryReadMapHeader(out count)))
-                    streaming = new(await streaming.FetchMoreBytesAsync().ConfigureAwait(false));
-            }
-
-            reader.ReturnReader(ref streaming);
-            reader.Dispose();
-            return count;
-        }
-
-        private static async ValueTask<ResponseMember> ReadResponseMemberAsync(PipeReader pipe, CancellationToken cancellationToken)
-        {
-            var reader = new MessagePackAsyncReader(pipe) { CancellationToken = cancellationToken };
-            await reader.ReadAsync().ConfigureAwait(false);
-            var streaming = reader.CreateStreamingReader() with { CancellationToken = cancellationToken };
-            ReadOnlySequence<byte> name;
-            while (NeedsMoreResponseBytes(streaming.TryReadStringSequence(out name)))
-                streaming = new(await streaming.FetchMoreBytesAsync().ConfigureAwait(false));
-
-            var result = Matches(name, "Result"u8) ? ResponseMember.Result
-                : Matches(name, "Fault"u8) ? ResponseMember.Fault : ResponseMember.Unknown;
-            reader.ReturnReader(ref streaming);
-            reader.Dispose();
-            return result;
-
-            static bool Matches(ReadOnlySequence<byte> name, ReadOnlySpan<byte> expected)
-            {
-                if (name.Length != expected.Length)
-                    return false;
-
-                foreach (var segment in name)
+                ReadOnlySpan<byte> firstSpan = buffer.First.Span;
+                if (firstSpan.Length < minimumResponseSize)
                 {
-                    if (!expected.StartsWith(segment.Span))
-                        return false;
-
-                    expected = expected.Slice(segment.Length);
+                    firstSpan = buffer.ToArray();
                 }
 
-                return true;
+                if (firstSpan.StartsWith(ResultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(ResultResponse.Length));
+                    return ResponseType.Result;
+                }
+
+                if (firstSpan.StartsWith(FaultResponse))
+                {
+                    pipe.AdvanceTo(buffer.GetPosition(FaultResponse.Length));
+                    return ResponseType.Fault;
+                }
             }
+            else if (read.Buffer.Length == 1 && read.Buffer.First.Span[0] == MessagePackCode.MinFixMap)
+            {
+                // This is a valid response for a method with no result or null.
+                pipe.AdvanceTo(buffer.GetPosition(read.Buffer.Length));
+                return ResponseType.Empty;
+            }
+
+            throw new MessagePackSerializationException("Invalid MessagePack response envelope.");
         }
 
-        private static async ValueTask SkipResponseValueAsync(PipeReader pipe, SerializationContext context, CancellationToken cancellationToken)
+        private enum ResponseType
         {
-            var reader = new MessagePackAsyncReader(pipe) { CancellationToken = cancellationToken };
-            await reader.ReadAsync().ConfigureAwait(false);
-            var streaming = reader.CreateStreamingReader() with { CancellationToken = cancellationToken };
-            while (NeedsMoreResponseBytes(streaming.TrySkip(ref context)))
-                streaming = new(await streaming.FetchMoreBytesAsync().ConfigureAwait(false));
-
-            reader.ReturnReader(ref streaming);
-            reader.Dispose();
-        }
-
-        private static bool NeedsMoreResponseBytes(MessagePackPrimitives.DecodeResult result) => result switch
-        {
-            MessagePackPrimitives.DecodeResult.Success => false,
-            MessagePackPrimitives.DecodeResult.EmptyBuffer or MessagePackPrimitives.DecodeResult.InsufficientBuffer => true,
-            _ => throw new MessagePackSerializationException("Invalid MessagePack response envelope."),
-        };
-
-        private enum ResponseMember
-        {
-            Unknown,
             Result,
             Fault,
+            Empty,
         }
     }
 
@@ -289,6 +231,5 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
     [GenerateShapeFor<MessagePackQueryRequestEnvelope>]
     [GenerateShapeFor<MessagePackInvokeRequestEnvelope>]
     [GenerateShapeFor<MessagePackSubmitRequestEnvelope>]
-    [GenerateShapeFor<IEnumerable<ChangeSetEntry>>]
     partial class ProtocolTypeShapes;
 }

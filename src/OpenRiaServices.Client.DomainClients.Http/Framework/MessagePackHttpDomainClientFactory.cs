@@ -40,7 +40,7 @@ namespace OpenRiaServices.Client.DomainClients
             TypeShapeProvider = typeShapeProvider ?? PolyType.ReflectionProvider.ReflectionTypeShapeProvider.Default;
 
             BaseSerializerSerializer = MessagePackUtility.ConfigureSerializer(serializer ?? new MessagePackSerializer(),
-                [new MessagePackMethodParametersConverter(TypeShapeProvider), new ChangeSetEntryConverter()]);
+                [new MessagePackMethodParametersConverter(TypeShapeProvider), new ChangeSetEntryConverter(TypeShapeProvider)]);
         }
 
         /// <inheritdoc />
@@ -57,7 +57,6 @@ namespace OpenRiaServices.Client.DomainClients
         {
             return _serializerCache.GetOrAdd(service, static (_, args) =>
             {
-                MessagePackHttpDomainClientFactory This = args.Item1;
                 // Create a final serializer which use ObjectConverterFactory to do custom union converter
                 // while delegating actual serialization to objectSerialiser
                 var converterFactory = new ObjectConverterFactory(args.knownTypes, args.Item1.TypeShapeProvider, args.Item1.BaseSerializerSerializer);
