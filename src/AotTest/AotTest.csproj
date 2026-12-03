@@ -13,6 +13,7 @@
     <!--<OptimizationPreference>Speed</OptimizationPreference>-->
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <RestoreSources>https://api.nuget.org/v3/index.json</RestoreSources>
+    <NoWarn>CS1591;$(NoWarn)</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">

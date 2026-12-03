@@ -91,9 +91,10 @@ static void Setup()
 
     OpenRiaServices.Client.Internal.MetaType.TypeShapeProvider = RPC.GeneratedTypeShapeProvider;
 
-    DomainContext.DomainClientFactory = new MessagePackHttpDomainClientFactory(new Uri("http://localhost:5247/"), httpClientFactory, msgPackSerializer,
+    DomainContext.DomainClientFactory = new MessagePackHttpDomainClientFactory(new Uri("http://localhost:5247/"), httpClientFactory, 
         //Witness.GeneratedTypeShapeProvider
-        RPC.GeneratedTypeShapeProvider
+        RPC.GeneratedTypeShapeProvider,
+        msgPackSerializer
         )
     {
         UseQueryHttpMethod = true,
