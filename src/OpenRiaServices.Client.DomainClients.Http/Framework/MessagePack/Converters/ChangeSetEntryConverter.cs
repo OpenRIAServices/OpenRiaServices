@@ -1,4 +1,5 @@
 using Nerdbank.MessagePack;
+using PolyType;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -72,12 +73,13 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             return result;
         }
 
-        private static T? ReadValue<T>(ref MessagePackReader reader, SerializationContext context)
+        private T? ReadValue<T>(ref MessagePackReader reader, SerializationContext context)
         {
             if (reader.TryReadNil())
                 return default(T);
 
-            return context.GetConverter<T>(context.TypeShapeProvider).Read(ref reader, context);
+            ITypeShape<T> type = context.TypeShapeProvider?.GetTypeShape<T>() ?? typeShapeProvider.GetTypeShapeOrThrow<T>();
+            return context.GetConverter<T>(type).Read(ref reader, context);
         }
 
         public override void Write(ref MessagePackWriter writer, in ChangeSetEntry? value, SerializationContext context)
@@ -219,12 +221,15 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             throw new InvalidOperationException($"This DomainService does not support operation '{methodName}' for entity '{entityType.Name}'.");
         }
 
-        private static void WriteValue<T>(ref MessagePackWriter writer, T value, SerializationContext context)
+        private void WriteValue<T>(ref MessagePackWriter writer, T value, SerializationContext context)
         {
             if (value is null)
                 writer.WriteNil();
             else
-                context.GetConverter<T>(context.TypeShapeProvider).Write(ref writer, value, context);
+            {
+                ITypeShape<T> type = context.TypeShapeProvider?.GetTypeShape<T>() ?? typeShapeProvider.GetTypeShapeOrThrow<T>();
+                context.GetConverter<T>(type).Write(ref writer, value, context);
+            }
         }
 
         private Entity? ReadEntity(ref MessagePackReader reader, SerializationContext context)

@@ -33,14 +33,34 @@ namespace OpenRiaServices.Client.DomainClients
             init => field = value ?? throw new ArgumentNullException(nameof(value));
         } = new StreamPipeReaderOptions(bufferSize: 256 * 1024, leaveOpen: true);
 
-        /// <inheritdoc />
-        public MessagePackHttpDomainClientFactory(Uri serverBaseUri, Func<Uri, HttpClient> httpClientFactory, MessagePackSerializer? serializer = null, ITypeShapeProvider? typeShapeProvider = null)
+        /// <summary>
+        /// Creates a new instance of the <see cref="MessagePackHttpDomainClientFactory"/> class.
+        /// </summary>
+        /// <param name="serverBaseUri">The value base all service Uris on (see <see cref="DomainClientFactory.ServerBaseUri"/>)</param>
+        /// <param name="httpClientFactory">method creating a new HttpClient given the <see cref="Uri"/> of the server endpoint, should never return <see langword="null" /></param>
+        /// <param name="typeShapeProvider">Type shape provider</param>
+        /// <param name="serializer">Serializer settings used for serialization. If <see langword="null" />, a default serializer will be created.</param>
+        public MessagePackHttpDomainClientFactory(Uri serverBaseUri, Func<Uri, HttpClient> httpClientFactory, ITypeShapeProvider typeShapeProvider, MessagePackSerializer? serializer = null)
             : base(serverBaseUri, httpClientFactory)
         {
-            TypeShapeProvider = typeShapeProvider ?? PolyType.ReflectionProvider.ReflectionTypeShapeProvider.Default;
+            ArgumentNullException.ThrowIfNull(typeShapeProvider);
+            TypeShapeProvider = typeShapeProvider;
+
+            Internal.MetaType.TypeShapeProvider ??= typeShapeProvider;
 
             BaseSerializerSerializer = MessagePackUtility.ConfigureSerializer(serializer ?? new MessagePackSerializer(),
                 [new MessagePackMethodParametersConverter(TypeShapeProvider), new ChangeSetEntryConverter(TypeShapeProvider)]);
+        }
+
+        /// <summary>
+        /// Creates a new instance of the <see cref="MessagePackHttpDomainClientFactory"/> class.
+        /// </summary>
+        /// <param name="serverBaseUri">The value base all service Uris on (see <see cref="DomainClientFactory.ServerBaseUri"/>)</param>
+        /// <param name="httpClientFactory">method creating a new HttpClient given the <see cref="Uri"/> of the server endpoint, should never return <see langword="null" /></param>
+        /// <param name="serializer">Serializer settings used for serialization. If <see langword="null" />, a default serializer will be created.</param>
+        public MessagePackHttpDomainClientFactory(Uri serverBaseUri, Func<Uri, HttpClient> httpClientFactory, MessagePackSerializer? serializer = null)
+            : this(serverBaseUri, httpClientFactory, PolyType.ReflectionProvider.ReflectionTypeShapeProvider.Default, serializer)
+        {
         }
 
         /// <inheritdoc />
