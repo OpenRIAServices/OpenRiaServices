@@ -305,6 +305,13 @@ WARNING:  DO NOT MODIFY this file unless you are knowledgeable about MSBuild and
     -->
   <Target Name="CreateOpenRiaClientFiles">
 
+    <PropertyGroup>
+      <!-- IsTrimmable is also set by the SDK for projects with IsAotCompatible=true -->
+      <OpenRiaClientGenerateTypeShapes Condition="'$(OpenRiaClientGenerateTypeShapes)' == '' and '$(IsTrimmable)' == 'true'">true</OpenRiaClientGenerateTypeShapes>
+      <!-- Default for projects without trimming/AOT support -->
+      <OpenRiaClientGenerateTypeShapes Condition="'$(OpenRiaClientGenerateTypeShapes)' == ''">true</OpenRiaClientGenerateTypeShapes>
+    </PropertyGroup>
+
     <!--
     ================================================================
     CreateOpenRiaClientFilesTask
@@ -325,6 +332,7 @@ WARNING:  DO NOT MODIFY this file unless you are knowledgeable about MSBuild and
       Language:                   [required] the language to use to generate the client proxies
       IsClientApplication:        [optional] (string) boolean, where "true" means the client project is an application
       UseFullTypeNames:           [optional] (string) boolean where "true" means fully qualified type names should be generated
+      GenerateTypeShapes:         [optional] (string) boolean where "false" disables PolyType [GenerateShape] on C# service contracts
       CodeGeneratorName:          [optional] the name of the code generator to use
       SharedFilesMode             [optional] "Link" (default) or "Copy"
       
@@ -353,6 +361,7 @@ WARNING:  DO NOT MODIFY this file unless you are knowledgeable about MSBuild and
        ContinueOnError="false"
        IsClientApplication="$(OpenRiaGenerateApplicationContext)"
        UseFullTypeNames="$(OpenRiaClientUseFullTypeNames)"
+       GenerateTypeShapes="$(OpenRiaClientGenerateTypeShapes)"
        ClientAssemblySearchPaths="@(OpenRiaClientCodeGenClientAssemblySearchPath)"
        CodeGeneratorName="$(OpenRiaClientCodeGeneratorName)"
        SharedFilesMode="$(OpenRiaSharedFilesMode)">

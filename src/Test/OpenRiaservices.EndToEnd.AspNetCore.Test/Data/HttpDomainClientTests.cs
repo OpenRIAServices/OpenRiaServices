@@ -18,6 +18,53 @@ namespace OpenRiaServices.Client.Test
     public partial class HttpDomainClientTests
     {
         [TestMethod]
+        [DataRow("http://localhost/TestService", "https://localhost/TestService/")]
+        [DataRow("HTTP://localhost:5000/TestService", "https://localhost:5000/TestService/")]
+        [DataRow("https://localhost/TestService", "https://localhost/TestService/")]
+        [DataRow("TestService", "https://localhost/root/TestService/")]
+        public void FactoryUsesSecureEndpointsByDefault(string serviceUri, string expectedUri)
+        {
+            using var httpClient = new HttpClient();
+            IDomainClientFactory factory = new BinaryHttpDomainClientFactory(new Uri("http://localhost/root/"), _ => httpClient);
+
+            var client = factory.CreateDomainClient<ITestServiceContract>(new Uri(serviceUri, UriKind.RelativeOrAbsolute));
+
+            Assert.IsNotNull(client);
+            Assert.AreEqual(new Uri(expectedUri), httpClient.BaseAddress);
+        }
+
+        [TestMethod]
+        [DataRow(DomainClientType.Binary)]
+        [DataRow(DomainClientType.Xml)]
+        [DataRow(DomainClientType.MessagePack)]
+        public void FactoryCanOptOutOfSecureEndpoints(DomainClientType clientType)
+        {
+            using var httpClient = new HttpClient();
+            var baseUri = new Uri("http://localhost/root/");
+            IDomainClientFactory factory = clientType switch
+            {
+                DomainClientType.Binary => new BinaryHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                DomainClientType.Xml => new XmlHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                DomainClientType.MessagePack => new MessagePackHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                _ => throw new ArgumentOutOfRangeException(nameof(clientType))
+            };
+
+            var client = factory.CreateDomainClient<ITestServiceContract>(new Uri("TestService", UriKind.Relative));
+
+            Assert.IsNotNull(client);
+            Assert.AreEqual(new Uri("http://localhost/root/TestService/"), httpClient.BaseAddress);
+        }
+
+        [TestMethod]
+        public void FactoryValidatesContractAndServiceUri()
+        {
+            var factory = new BinaryHttpDomainClientFactory(new Uri("https://localhost/"), _ => throw new AssertFailedException("HTTP client creation was not expected."));
+
+            Assert.Throws<ArgumentNullException>(() => factory.CreateDomainClient<ITestServiceContract>(null));
+            Assert.Throws<ArgumentException>(() => factory.CreateDomainClient<string>(new Uri("TestService", UriKind.Relative)));
+        }
+
+        [TestMethod]
         [DataRow(DomainClientType.Binary, false)]
         [DataRow(DomainClientType.Binary, true)]
         [DataRow(DomainClientType.Xml, false)]
@@ -44,7 +91,7 @@ namespace OpenRiaServices.Client.Test
             factory.UseQueryHttpMethod = useQuery;
             factory.MaxQueryStringLength = 0;
 
-            var domainClient = factory.CreateDomainClient(typeof(ITestServiceContract), serviceUri, false);
+            var domainClient = factory.CreateDomainClient<ISynchronousServiceContract>(serviceUri);
             domainClient.EntityTypes = Array.Empty<Type>();
             var args = new InvokeArgs("Echo", typeof(string),
                 new Dictionary<string, object> { { "value", "test" } }, hasSideEffects: !useQuery);
@@ -120,7 +167,7 @@ namespace OpenRiaServices.Client.Test
             var serviceUri = new Uri("https://localhost/TestService/");
             var factory = new MessagePackHttpDomainClientFactory(serviceUri, _ => httpClient,
                 typeShapeProvider: MessagePackResponseTestShapes.GeneratedTypeShapeProvider);
-            var client = factory.CreateDomainClient(typeof(ITestServiceContract), serviceUri, false);
+            var client = factory.CreateDomainClient<ITestServiceContract>(serviceUri);
             client.EntityTypes = Array.Empty<Type>();
             return await client.InvokeAsync(new InvokeArgs("Echo", returnType, new Dictionary<string, object>(), hasSideEffects: false), CancellationToken.None);
         }
@@ -161,13 +208,22 @@ namespace OpenRiaServices.Client.Test
             string EndEcho(IAsyncResult result);
         }
 
-        [TestMethod]
-        public void MethodParametersSupportsTaskAndLegacyContracts()
+        public interface ISynchronousServiceContract
         {
-            var taskParameters = new MethodParameters(typeof(ITestServiceContract), "WithParameters");
-            Assert.AreEqual(typeof(string), taskParameters.GetTypeForMethodParameter("callback"));
-            Assert.AreEqual(typeof(int), taskParameters.GetTypeForMethodParameter("asyncState"));
-            var emptyParameters = new MethodParameters(typeof(ITestServiceContract), "NoParameters");
+            string Echo(string value);
+            void WithParameters(string callback, int asyncState);
+            void NoParameters();
+        }
+
+        [TestMethod]
+        [DataRow(typeof(ITestServiceContract))]
+        [DataRow(typeof(ISynchronousServiceContract))]
+        public void MethodParametersSupportsSynchronousTaskAndLegacyContracts(Type serviceContract)
+        {
+            var parameters = new MethodParameters(serviceContract, "WithParameters");
+            Assert.AreEqual(typeof(string), parameters.GetTypeForMethodParameter("callback"));
+            Assert.AreEqual(typeof(int), parameters.GetTypeForMethodParameter("asyncState"));
+            var emptyParameters = new MethodParameters(serviceContract, "NoParameters");
             Assert.Throws<MissingMethodException>(() => emptyParameters.GetTypeForMethodParameter("callback"));
 
             var legacyParameters = new MethodParameters(typeof(ILegacyServiceContract), "Echo");

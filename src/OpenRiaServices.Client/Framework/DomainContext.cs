@@ -58,18 +58,12 @@ namespace OpenRiaServices.Client
         /// <summary>
         /// Creates a DomainClient for the specified service contract and uri
         /// </summary>
-        /// <param name="serviceContract">The service contract.</param>
+        /// <typeparam name="TService">The service contract interface.</typeparam>
         /// <param name="serviceUri">The service URI.</param>
-        /// <param name="usesHttps"><c>true</c> to use https instead of http</param>
-        /// <remarks>
-        ///  This implementation should be replaced with a call to an IDomainClientFactory interface so 
-        ///  the logic can be replaced. If no specific IDomainClientFactory is choosen by user then we can 
-        ///  fall back to a "DefaultDomainClientFactory" with the same behaviour as in this function.
-        /// </remarks>
-        /// <returns>A domain client which can be used to access the service which the serviceContract reference</returns>
-        protected static DomainClient CreateDomainClient([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type serviceContract, Uri serviceUri, bool usesHttps)
+        /// <returns>A domain client which can be used to access the service.</returns>
+        protected static DomainClient CreateDomainClient<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri) where TService : class
         {
-            return DomainClientFactory.CreateDomainClient(serviceContract, serviceUri, usesHttps);
+            return DomainClientFactory.CreateDomainClient<TService>(serviceUri);
         }
 
         /// <summary>

@@ -90,7 +90,6 @@ this.Write("\r\n");
     /// </summary>	
 	protected virtual void GenerateConstructors()
 	{
-		bool requiresSecureEndpoint = this.GetRequiresSecureEndpoint();
 		string relativeServiceUri = GetDomainServiceUri();
 
 this.Write("public ");
@@ -106,15 +105,11 @@ this.Write("\", UriKind.Relative))\r\n{\r\n}\r\n\r\npublic ");
 this.Write(this.ToStringHelper.ToStringWithCulture(this.DomainContextTypeName));
 
 this.Write("(Uri serviceUri) : \r\n\tthis(OpenRiaServices.Client.DomainContext.CreateDomainClien" +
-        "t(typeof(");
+        "t<");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(this.ContractInterfaceName));
 
-this.Write("), serviceUri, ");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(requiresSecureEndpoint.ToString().ToLower()));
-
-this.Write("))\r\n{\r\n\t\r\n}\r\n\r\npublic ");
+this.Write(">(serviceUri))\r\n{\r\n\t\r\n}\r\n\r\npublic ");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(this.DomainContextTypeName));
 
@@ -681,7 +676,16 @@ this.Write(");\r\n");
         }
 
 
-this.Write("public interface ");
+
+		if (this.ClientCodeGenerator.Options.GenerateTypeShapes)
+		{
+
+this.Write("[PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]\r\n");
+
+
+		}
+
+this.Write("public partial interface ");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(this.ContractInterfaceName));
 

@@ -4,6 +4,7 @@ using System.Linq;
 using EFCoreModels.AdventureWorks;
 using System.Threading;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using TestDomainServices;
 
 namespace OpenRiaServices.Client.Test
@@ -14,9 +15,9 @@ namespace OpenRiaServices.Client.Test
         public static DomainClient CreateCitiesDomainClient(Type[] entityTypes)
             => CreateDomainClient<Cities.CityDomainContext.ICityDomainServiceContract>(TestURIs.Cities, entityTypes);
 
-        public static DomainClient CreateDomainClient<TInterface>(Uri uri, Type[] entityTypes) where TInterface : class
+        public static DomainClient CreateDomainClient<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TInterface>(Uri uri, Type[] entityTypes) where TInterface : class
         {
-            var client = DomainContext.DomainClientFactory.CreateDomainClient(typeof(TInterface), uri, requiresSecureEndpoint: false);
+            var client = DomainContext.DomainClientFactory.CreateDomainClient<TInterface>(uri);
             client.EntityTypes = entityTypes;
             return client;
         }

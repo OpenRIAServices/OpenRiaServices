@@ -155,12 +155,6 @@ namespace OpenRiaServices.Tools.TextTemplate
             return domainContextTypeName;
         }
 
-        internal bool GetRequiresSecureEndpoint()
-        {
-            EnableClientAccessAttribute enableClientAccessAttribute = this.Attributes.OfType<EnableClientAccessAttribute>().Single();
-            return enableClientAccessAttribute.RequiresSecureEndpoint;
-        }
-
         internal bool RegisterEnumTypeIfNecessary(Type type, DomainOperationEntry domainOperationEntry)
         {
             Type enumType = TypeUtility.GetNonNullableType(type);

@@ -49,8 +49,8 @@ namespace OpenRiaServices.Client.Test
         public async Task TestNullableDateOnlyParameter()
         {
             using var httpHandler = new RecordingHttpHandler(new HttpClientHandler());
-            var dc = new BinaryHttpDomainClientFactory(TestURIs.RootURI, httpHandler)
-                .CreateDomainClient(typeof(IPeopleDomainServiceContract), new Uri("People-PeopleDomainService", UriKind.Relative), false);
+            var dc = new BinaryHttpDomainClientFactory(TestURIs.RootURI, httpHandler) { RequiresSecureEndpoint = false }
+                .CreateDomainClient<IPeopleDomainServiceContract>(new Uri("People-PeopleDomainService", UriKind.Relative));
 
             PeopleDomainContext domainContext = new PeopleDomainContext(dc);
 
@@ -153,8 +153,8 @@ namespace OpenRiaServices.Client.Test
         public async Task TestNullableTimeOnlyParameter()
         {
             using var httpHandler = new RecordingHttpHandler(new HttpClientHandler());
-            var dc = new BinaryHttpDomainClientFactory(TestURIs.RootURI, httpHandler)
-                .CreateDomainClient(typeof(IPeopleDomainServiceContract), new Uri("People-PeopleDomainService", UriKind.Relative), false);
+            var dc = new BinaryHttpDomainClientFactory(TestURIs.RootURI, httpHandler) { RequiresSecureEndpoint = false }
+                .CreateDomainClient<IPeopleDomainServiceContract>(new Uri("People-PeopleDomainService", UriKind.Relative));
 
             PeopleDomainContext domainContext = new PeopleDomainContext(dc);
 

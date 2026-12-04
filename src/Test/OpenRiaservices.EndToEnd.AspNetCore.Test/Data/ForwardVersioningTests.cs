@@ -25,10 +25,8 @@ namespace OpenRiaServices.Client.Test
                 {
                     httpClient.BaseAddress = uri;
                     return httpClient;
-                });
-            var domainClient = factory.CreateDomainClient(
-                typeof(ForwardVersioningDomainContext.IServiceContract),
-                new Uri("ForwardVersioning-ForwardVersioningDomainService", UriKind.Relative), false);
+                }) { RequiresSecureEndpoint = false };
+            var domainClient = factory.CreateDomainClient<ForwardVersioningDomainContext.IServiceContract>(new Uri("ForwardVersioning-ForwardVersioningDomainService", UriKind.Relative));
             var context = new ForwardVersioningDomainContext(domainClient);
 
             var entity = (await context.LoadAsync(context.GetEntitiesQuery(1))).Single();

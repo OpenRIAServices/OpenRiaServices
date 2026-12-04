@@ -53,7 +53,6 @@ public sealed partial class <#= this.DomainContextTypeName #> : <#= baseType #>
     /// </summary>	
 	protected virtual void GenerateConstructors()
 	{
-		bool requiresSecureEndpoint = this.GetRequiresSecureEndpoint();
 		string relativeServiceUri = GetDomainServiceUri();
 #>
 public <#= this.DomainContextTypeName #>() : 
@@ -62,7 +61,7 @@ public <#= this.DomainContextTypeName #>() :
 }
 
 public <#= this.DomainContextTypeName #>(Uri serviceUri) : 
-	this(OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(<#= this.ContractInterfaceName #>), serviceUri, <#= requiresSecureEndpoint.ToString().ToLower() #>))
+	this(OpenRiaServices.Client.DomainContext.CreateDomainClient<<#= this.ContractInterfaceName #>>(serviceUri))
 {
 	
 }

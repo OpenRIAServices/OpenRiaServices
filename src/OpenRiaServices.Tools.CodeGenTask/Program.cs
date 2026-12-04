@@ -26,6 +26,7 @@ static class Program
         var serverRootNamespaceOption = new Option<string>("--serverRootNamespace");
         var isApplicationContextGenerationEnabledOption = new Option<bool>("--isApplicationContextGenerationEnabled");
         var useFullTypeNamesOption = new Option<bool>("--useFullTypeNames");
+        var generateTypeShapesOption = new Option<bool>("--generateTypeShapes") { DefaultValueFactory = _ => true };
 
         var sharedSourceFilesOption = new Option<IEnumerable<string>>("--sharedSourceFiles") { AllowMultipleArgumentsPerToken = true };
         var symbolSearchPathsOption = new Option<IEnumerable<string>>("--symbolSearchPaths") { AllowMultipleArgumentsPerToken = true };
@@ -49,6 +50,7 @@ static class Program
             serverRootNamespaceOption,
             isApplicationContextGenerationEnabledOption,
             useFullTypeNamesOption,
+            generateTypeShapesOption,
             sharedSourceFilesOption,
             symbolSearchPathsOption,
             serverAssembliesOption,
@@ -71,6 +73,7 @@ static class Program
                 ServerRootNamespace = parseResult.GetRequiredValue(serverRootNamespaceOption),
                 IsApplicationContextGenerationEnabled = parseResult.GetValue(isApplicationContextGenerationEnabledOption),
                 UseFullTypeNames = parseResult.GetValue(useFullTypeNamesOption),
+                GenerateTypeShapes = parseResult.GetValue(generateTypeShapesOption),
             };
 
             var sharedCodeServiceParametersValue = new SharedCodeServiceParameters

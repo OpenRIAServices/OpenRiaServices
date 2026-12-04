@@ -17,16 +17,5 @@ namespace OpenRiaServices.Server
         public EnableClientAccessAttribute() { }
 
         #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the <see cref="DomainService"/>
-        /// may only be accessed using a secure endpoint.
-        /// </summary>
-        [Obsolete("RequiresSecureEndpoint is not enforced by AspNetCore Hosting, please enforce it using standard AspNetCore practices instead https://learn.microsoft.com/en-us/aspnet/core/security/enforcing-ssl?")]
-        public bool RequiresSecureEndpoint { get; set; }
-
-        #endregion
     }
 }

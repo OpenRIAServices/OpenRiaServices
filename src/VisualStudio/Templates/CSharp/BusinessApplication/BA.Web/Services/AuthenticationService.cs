@@ -8,11 +8,7 @@
 
     // TODO: Switch to a secure endpoint when deploying the application.
     //       The user's name and password should only be passed using https.
-    //       To do this, set the RequiresSecureEndpoint property on EnableClientAccessAttribute to true.
-    //   
-    //       [EnableClientAccess(RequiresSecureEndpoint = true)]
-    //
-    //       More information on using https with a Domain Service can be found on MSDN.
+    //       Configure the web host to enforce HTTPS.
 
     /// <summary>
     /// Domain Service responsible for authenticating users when they log on to the application.

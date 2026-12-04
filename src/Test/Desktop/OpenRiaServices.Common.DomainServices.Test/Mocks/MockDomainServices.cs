@@ -4511,7 +4511,7 @@ namespace TestDomainServices
         public int Key { get; set; }
     }
 
-    [EnableClientAccess(RequiresSecureEndpoint = true)]
+    [EnableClientAccess]
     public class TestService_RequiresSecureEndpoint : DomainService
     {
         [Query]

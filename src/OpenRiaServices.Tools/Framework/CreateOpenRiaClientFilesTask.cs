@@ -120,6 +120,16 @@ namespace OpenRiaServices.Tools
         public string UseFullTypeNames { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether PolyType <c>GenerateShape</c> attributes
+        /// should be generated for C# service contract interfaces.
+        /// </summary>
+        /// <value>
+        /// A string value of "false" disables generation. Any other value,
+        /// including an empty value, enables generation.
+        /// </value>
+        public string GenerateTypeShapes { get; set; }
+
+        /// <summary>
         /// Gets or sets the name of the code generator to use.
         /// </summary>
         /// <value>
@@ -383,6 +393,13 @@ namespace OpenRiaServices.Tools
                 return false;
             }
         }
+
+        /// <summary>
+        /// Gets the boolean equivalent of <see cref="GenerateTypeShapes"/>
+        /// </summary>
+        /// <value><c>false</c> only when <see cref="GenerateTypeShapes"/> is "false".</value>
+        internal bool GenerateTypeShapesAsBool
+            => !bool.TryParse(this.GenerateTypeShapes, out bool result) || result;
 
         /// <summary>
         /// Gets a value indicating whether the server project file has been specified
@@ -685,7 +702,8 @@ namespace OpenRiaServices.Tools
                     ClientProjectPath = this.ClientProjectPath,
                     ServerProjectPath = this.ServerProjectPath,
                     IsApplicationContextGenerationEnabled = this.IsClientApplicationAsBool,
-                    UseFullTypeNames = this.UseFullTypeNamesAsBool
+                    UseFullTypeNames = this.UseFullTypeNamesAsBool,
+                    GenerateTypeShapes = this.GenerateTypeShapesAsBool,
                 };
 
                 // Compose the parameters we will pass to the other AppDomain to create the SharedCodeService
@@ -1521,6 +1539,7 @@ namespace OpenRiaServices.Tools
             AddParameter(arguments, "--serverRootNamespace", options.ServerRootNamespace);
             AddParameter(arguments, "--isApplicationContextGenerationEnabled", options.IsApplicationContextGenerationEnabled.ToString());
             AddParameter(arguments, "--useFullTypeNames", options.UseFullTypeNames.ToString());
+            AddParameter(arguments, "--generateTypeShapes", options.GenerateTypeShapes.ToString());
 
             //Arguments for SharedCodeServiceParameters
             AddParameters(arguments, "--sharedSourceFiles", parameters.SharedSourceFiles);

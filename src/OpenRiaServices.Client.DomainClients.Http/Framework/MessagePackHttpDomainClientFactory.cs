@@ -4,6 +4,7 @@ using OpenRiaServices.Client.DomainClients.MessagePack.Converters;
 using PolyType;
 using PolyType.Abstractions;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO.Pipelines;
@@ -44,10 +45,15 @@ namespace OpenRiaServices.Client.DomainClients
         }
 
         /// <inheritdoc />
-        protected override DomainClient CreateDomainClientCore(Type serviceContract, Uri serviceUri, bool requiresSecureEndpoint)
+        protected override DomainClient CreateDomainClientCore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri)
+            where TService : class
         {
             HttpClient httpClient = CreateHttpClient(serviceUri, MessagePackHttpDomainClient.MediaType);
-            return new MessagePackHttpDomainClient(httpClient, serviceContract, this);
+
+            // TODO: if type shape is not set explicitly,
+            // then try to get it using PolyType.Abstractions.TypeShapeResolver.ResolveDynamic<TService>()?.Provider
+            // and update it for MetaType as well (clear cache if necessary)
+            return new MessagePackHttpDomainClient(httpClient, typeof(TService), this);
         }
 
         internal MessagePackSerializer BaseSerializerSerializer { get; }

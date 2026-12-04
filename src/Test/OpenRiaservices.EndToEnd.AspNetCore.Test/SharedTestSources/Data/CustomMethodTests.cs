@@ -429,7 +429,7 @@ namespace OpenRiaServices.Client.Test
         public void DomainClient_SubmitWithInvalidInvocation()
         {
             TestEntityContainer container = new TestEntityContainer();
-            DomainClient client = DomainContext.DomainClientFactory.CreateDomainClient(typeof(CityDomainContext.ICityDomainServiceContract), TestURIs.Cities, false);
+            DomainClient client = DomainContext.DomainClientFactory.CreateDomainClient<CityDomainContext.ICityDomainServiceContract>(TestURIs.Cities);
             client.EntityTypes = new Type[] { typeof(City) };
 
             // verify exception is thrown when trying to invoke invalid action

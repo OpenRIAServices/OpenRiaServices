@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Threading.Tasks;
 
 namespace OpenRiaServices.Client.DomainClients.Http
 {
@@ -22,7 +21,7 @@ namespace OpenRiaServices.Client.DomainClients.Http
         {
             _operationName = operationName;
             var method = serviceInterface.GetMethod(operationName);
-            var legacyMethod = method is null || !typeof(Task).IsAssignableFrom(method.ReturnType);
+            var legacyMethod = method is null;
             if (legacyMethod)
                 method = serviceInterface.GetMethod($"Begin{operationName}");
 

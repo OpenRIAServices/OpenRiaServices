@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Xml;
 using OpenRiaServices.Client.DomainClients.Http;
@@ -27,11 +28,11 @@ namespace OpenRiaServices.Client.DomainClients
         }
 
         /// <inheritdoc />
-        protected override DomainClient CreateDomainClientCore(Type serviceContract, Uri serviceUri, bool requiresSecureEndpoint)
+        protected override DomainClient CreateDomainClientCore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri)
         {
             HttpClient httpClient = CreateHttpClient(serviceUri, XmlHttpDomainClient.MediaType);
 
-            return new XmlHttpDomainClient(httpClient, serviceContract, this);
+            return new XmlHttpDomainClient(httpClient, typeof(TService), this);
         }
 
         private static XmlDictionaryReaderQuotas CreateMaxQuotas()

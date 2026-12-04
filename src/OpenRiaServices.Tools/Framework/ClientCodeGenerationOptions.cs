@@ -89,6 +89,15 @@ namespace OpenRiaServices.Tools
         /// </remarks>
         public bool UseFullTypeNames { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether PolyType <c>GenerateShape</c> attributes
+        /// should be generated for C# service contract interfaces.
+        /// </summary>
+        /// <remarks>
+        /// Generated shapes allow trimming and native AOT compatible serialization
+        /// (such as MessagePack).
+        /// </remarks>
+        public bool GenerateTypeShapes { get; set; } = true;
 
         /// <summary>
         /// See "Server.EndpointRoutePattern" determining how default Uri's for accessing DomainServices are generated.

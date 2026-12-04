@@ -46,7 +46,10 @@ namespace OpenRiaServices.Tools.Test
             };
 
             TestHelper.CodeGenValidationOptions options = new TestHelper.CodeGenValidationOptions(@"Default\Mocks", "CG_Scenarios_Complex", "ComplexTypeScenarios.g",
-                types, "C#", sharedFiles, false);
+                types, "C#", sharedFiles, false)
+            {
+                GenerateTypeShapes = true,
+            };
 
             TestHelper.ValidateCodeGen(options);
 
@@ -89,7 +92,10 @@ namespace OpenRiaServices.Tools.Test
             };
 
             TestHelper.CodeGenValidationOptions options = new TestHelper.CodeGenValidationOptions(@"Default\Scenarios", "CG_Scenarios_Comp", "CompositionScenarios.g",
-                types, string.Empty, Enumerable.Empty<string>(), false);
+                types, string.Empty, Enumerable.Empty<string>(), false)
+            {
+                GenerateTypeShapes = false,
+            };
 
             TestHelper.ValidateCodeGen(options);
         }

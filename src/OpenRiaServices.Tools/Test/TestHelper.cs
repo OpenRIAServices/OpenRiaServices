@@ -842,6 +842,10 @@ namespace OpenRiaServices.Tools.Test
                 DefaultEndpointRoutePattern = EndpointRoutePattern.WCF,
                 UseFullTypeNames = codeGenOptions.UseFullTypeNames,
             };
+            if (codeGenOptions.GenerateTypeShapes is bool generateTypeShapes)
+            {
+                options.GenerateTypeShapes = generateTypeShapes;
+            }
 
             MockCodeGenerationHost host = TestHelper.CreateMockCodeGenerationHost(codeGenOptions.Logger, codeGenOptions.SharedCodeService);
             ILogger logger = host as ILogger;
@@ -922,6 +926,10 @@ namespace OpenRiaServices.Tools.Test
             public ILoggingService Logger { get; set; }
             public bool GenerateApplicationContexts { get; set; }
             public bool UseFullTypeNames { get; private set; }
+            /// <summary>
+            /// Value for <see cref="ClientCodeGenerationOptions.GenerateTypeShapes"/>, <c>null</c> uses the default.
+            /// </summary>
+            public bool? GenerateTypeShapes { get; set; }
 
             public CodeGenValidationOptions(string relativeTestDir, string relativeDeployDir, string baseReferenceFileName,
                 Type domainServiceType, IEnumerable<string> sharedFiles, bool useFullTypeNames)

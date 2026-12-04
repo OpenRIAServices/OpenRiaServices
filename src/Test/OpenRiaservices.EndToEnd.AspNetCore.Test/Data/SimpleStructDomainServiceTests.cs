@@ -63,10 +63,7 @@ namespace OpenRiaServices.Client.Test
         {
             using var httpHandler = new SimpleStructRecordingHttpHandler(new HttpClientHandler());
             var domainClient = DomainContext.DomainClientFactory
-                .CreateDomainClient(
-                    typeof(SimpleStructDomainContext.ISimpleStructDomainServiceContract),
-                    new Uri("SimpleStructs-SimpleStructDomainService", UriKind.Relative),
-                    false);
+                .CreateDomainClient<SimpleStructDomainContext.ISimpleStructDomainServiceContract>(new Uri("SimpleStructs-SimpleStructDomainService", UriKind.Relative));
             SimpleStruct simple = new(42);
             CompositeSimpleStruct composite = new(7, Guid.NewGuid());
 
