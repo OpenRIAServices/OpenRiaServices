@@ -10,6 +10,10 @@ namespace OpenRiaServices.Client.DomainClients
     ///  A <see cref="DomainClientFactory"/> which uses <see cref="System.Runtime.Serialization.DataContractSerializer"/> to 
     ///  communicates with the server by sending plain (text based) Xml over <see cref="HttpClient"/> using <c>application/xml</c> media type.
     /// </summary>
+#if NET
+    [RequiresDynamicCode("Use MessagePackHttpDomainClient instead. Data Contract Serialization and Deserialization might require types that cannot be statically analyzed.")]
+    [RequiresUnreferencedCode("Use MessagePackHttpDomainClient instead. Data Contract Serialization and Deserialization might require types that cannot be statically analyzed. Make sure all of the required types are preserved.")]
+#endif
     public class XmlHttpDomainClientFactory : HttpDomainClientFactory
     {
         /// <summary>

@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
+using System.Runtime.Serialization;
 using System.Xml;
 using OpenRiaServices.Client.DomainClients.Http;
 
@@ -10,6 +11,10 @@ namespace OpenRiaServices.Client.DomainClients
     ///  A new <see cref="HttpClient"/> based approach for connecting to services using the default REST with binary encoding protocol.
     ///  It is easier to extend than the original WCF based WebDomainClient
     /// </summary>
+#if NET
+        [RequiresDynamicCode("Use MessagePackHttpDomainClient instead. Data Contract Serialization and Deserialization might require types that cannot be statically analyzed.")]
+        [RequiresUnreferencedCode("Use MessagePackHttpDomainClient instead. Data Contract Serialization and Deserialization might require types that cannot be statically analyzed. Make sure all of the required types are preserved.")]
+#endif
     public class BinaryHttpDomainClientFactory
         : HttpDomainClientFactory
     {
