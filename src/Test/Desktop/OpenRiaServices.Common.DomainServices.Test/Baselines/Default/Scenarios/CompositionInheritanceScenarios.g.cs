@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -769,6 +770,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'AssociationInheritanceScenarios' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IAssociationInheritanceScenariosContract
         {
             
@@ -1461,6 +1463,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'CompositionInheritanceScenarios' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(CI_Child), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ICompositionInheritanceScenariosContract
         {
             

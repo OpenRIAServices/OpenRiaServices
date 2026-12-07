@@ -683,6 +683,17 @@ this.Write(");\r\n");
 this.Write("[PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]\r\n");
 
 
+			foreach (Type entityType in OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(this.DomainServiceDescription))
+			{
+
+this.Write("[PolyType.AssociatedTypeShape(typeof(");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetTypeName(entityType)));
+
+this.Write("), Requirements = PolyType.TypeShapeRequirements.Full)]\r\n");
+
+
+			}
 		}
 
 this.Write("public partial interface ");

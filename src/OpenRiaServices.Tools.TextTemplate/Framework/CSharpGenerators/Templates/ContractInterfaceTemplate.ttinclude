@@ -28,6 +28,12 @@
 #>
 [PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]
 <#+
+			foreach (Type entityType in OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(this.DomainServiceDescription))
+			{
+#>
+[PolyType.AssociatedTypeShape(typeof(<#= CodeGenUtilities.GetTypeName(entityType) #>), Requirements = PolyType.TypeShapeRequirements.Full)]
+<#+
+			}
 		}
 #>
 public partial interface <#= this.ContractInterfaceName #>

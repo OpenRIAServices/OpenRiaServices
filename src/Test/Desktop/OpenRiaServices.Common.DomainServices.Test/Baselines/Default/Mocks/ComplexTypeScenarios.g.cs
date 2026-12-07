@@ -806,8 +806,6 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_DomainService' DomainService.
         /// </summary>
-        [AssociatedTypeShape(typeof(ComplexInheritance_Child), Requirements=TypeShapeRequirements.Full)]
-        [AssociatedTypeShape(typeof(ComplexInheritance_Child[]), Requirements=TypeShapeRequirements.Full)]
         [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IComplexTypes_DomainServiceContract
         {
@@ -1247,7 +1245,6 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_TestService' DomainService.
         /// </summary>
-        [AssociatedTypeShape(typeof(Phone), Requirements=TypeShapeRequirements.Full)]
         [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IComplexTypes_TestServiceContract
         {

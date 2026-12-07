@@ -473,6 +473,16 @@ namespace OpenRiaServices.Tools
                         new CodeAttributeArgument("IncludeMethods", new CodeFieldReferenceExpression(
                             new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.MethodShapeFlags), this.ClientProxyGenerator, contractInterface)),
                             nameof(PolyType.MethodShapeFlags.AllPublic)))));
+
+                    foreach(Type t in SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(_domainServiceDescription))
+                    {
+                        contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
+                        CodeGenUtilities.GetTypeReference(typeof(PolyType.AssociatedTypeShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
+                        new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, contractInterface))),
+                        new CodeAttributeArgument(nameof(PolyType.AssociatedTypeShapeAttribute.Requirements), new CodeFieldReferenceExpression(
+                            new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.TypeShapeRequirements), this.ClientProxyGenerator, contractInterface)),
+                            nameof(PolyType.TypeShapeRequirements.Full)))));
+                    }
                 }
             }
 
@@ -551,15 +561,6 @@ namespace OpenRiaServices.Tools
                     t = new VirtualType(t.Name, CodeGenUtilities.TranslateNamespace(t, this.ClientProxyGenerator), t.Assembly, t.BaseType);
                 }
 
-                if (this.ClientProxyGenerator.ClientProxyCodeGenerationOptions.GenerateTypeShapes)
-                {
-                    contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
-                    CodeGenUtilities.GetTypeReference(typeof(PolyType.AssociatedTypeShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
-                    new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, contractInterface))),
-                    new CodeAttributeArgument(nameof(PolyType.AssociatedTypeShapeAttribute.Requirements), new CodeFieldReferenceExpression(
-                        new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.TypeShapeRequirements), this.ClientProxyGenerator, contractInterface)),
-                        nameof(PolyType.TypeShapeRequirements.Full)))));
-                }
             }
 
             if (knownTypeAttributes.Count > 0)

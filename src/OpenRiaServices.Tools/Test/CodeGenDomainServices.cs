@@ -113,6 +113,8 @@ namespace OpenRiaServices.Tools.Test
             TestHelper.CodeGenValidationOptions options = new TestHelper.CodeGenValidationOptions(@"Default\Scenarios", "CG_Scenarios_CI", "CompositionInheritanceScenarios.g",
                 types, string.Empty, Enumerable.Empty<string>(), false);
 
+            options.GenerateTypeShapes = true;
+
             TestHelper.ValidateCodeGen(options);
         }
 
