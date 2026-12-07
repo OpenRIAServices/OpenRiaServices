@@ -685,6 +685,7 @@ namespace OpenRiaServices.Tools.Test
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -764,6 +765,9 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'EFCoreComplexTypesService' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(OwnedEntityWithExplicitId), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(OwnedEntityWithExplicitIdAndBackNavigation), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IEFCoreComplexTypesServiceContract
         {
             

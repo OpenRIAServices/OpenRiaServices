@@ -311,6 +311,7 @@ namespace OpenRiaServices.Tools.Test
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -390,6 +391,7 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'EFComplexTypesService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IEFComplexTypesServiceContract
         {
             
