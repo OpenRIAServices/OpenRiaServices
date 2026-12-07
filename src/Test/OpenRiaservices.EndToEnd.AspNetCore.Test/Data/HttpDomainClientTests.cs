@@ -76,7 +76,7 @@ namespace OpenRiaServices.Client.Test
             var factory = new BinaryHttpDomainClientFactory(new Uri("https://localhost/"), _ => throw new AssertFailedException("HTTP client creation was not expected."));
 
             Assert.Throws<ArgumentNullException>(() => factory.CreateDomainClient<ITestServiceContract>(null));
-            Assert.Throws<ArgumentException>(() => factory.CreateDomainClient<string>(new Uri("TestService", UriKind.Relative)));
+            Assert.Throws<InvalidOperationException>(() => factory.CreateDomainClient<string>(new Uri("TestService", UriKind.Relative)));
         }
 
         [TestMethod]

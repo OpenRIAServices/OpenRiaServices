@@ -57,7 +57,7 @@ namespace OpenRiaServices.Client
         /// <typeparam name="TService">The service contract interface.</typeparam>
         /// <param name="serviceUri">The service URI (not null).</param>
         /// <exception cref="ArgumentNullException"><paramref name="serviceUri"/> is null.</exception>
-        /// <exception cref="ArgumentException"><typeparamref name="TService"/> is not an interface.</exception>
+        /// <exception cref="InvalidOperationException"><typeparamref name="TService"/> is not an interface.</exception>
         /// <returns>A <see cref="DomainClient"/> to use when communicating with the service</returns>
         public DomainClient CreateDomainClient<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri) where TService : class
         {
