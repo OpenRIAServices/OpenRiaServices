@@ -63,7 +63,7 @@ namespace OpenRiaServices.Client
         {
             ArgumentNullException.ThrowIfNull(serviceUri);
             if (!typeof(TService).IsInterface)
-                throw new ArgumentException(Resource.DomainClientFactory_ServiceContractMustBeAnInterface, nameof(TService));
+                throw new InvalidOperationException(Resource.DomainClientFactory_ServiceContractMustBeAnInterface);
 
             // Compose absolute uri
             if (!serviceUri.IsAbsoluteUri)

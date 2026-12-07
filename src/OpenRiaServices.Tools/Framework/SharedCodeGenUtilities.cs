@@ -5,6 +5,8 @@ using System.Linq;
 using System.Reflection;
 using OpenRiaServices.Server;
 
+#nullable enable
+
 namespace OpenRiaServices.Tools
 {
     /// <summary>
@@ -32,7 +34,7 @@ namespace OpenRiaServices.Tools
                     continue;
 
                 AddContractType(translateType(operation.Operation == DomainOperation.Query && operation.ReturnType != typeof(void)
-                    ? operation.AssociatedType
+                    ? operation.AssociatedType!
                     : operation.ReturnType));
                 foreach (DomainOperationParameter parameter in operation.Parameters)
                     AddContractType(translateType(parameter.ParameterType));

@@ -40,7 +40,7 @@ namespace OpenRiaServices.Client.Test
         public void FactoryUsesSecureEndpointsByDefault(string serviceUri, string expectedUri)
         {
             using var httpClient = new HttpClient();
-            IDomainClientFactory factory = new BinaryHttpDomainClientFactory(new Uri("http://localhost/root/"), _ => httpClient);
+            BinaryHttpDomainClientFactory factory = new(new Uri("http://localhost/root/"), _ => httpClient);
 
             var client = factory.CreateDomainClient<ITestServiceContract>(new Uri(serviceUri, UriKind.RelativeOrAbsolute));
 
