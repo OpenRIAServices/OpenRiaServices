@@ -22,6 +22,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices.Saleテ;
     
     
@@ -11077,6 +11078,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(NullableFKChild), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ITestProvider_ScenariosContract
         {
             
@@ -12603,6 +12606,7 @@ namespace TestDomainServices.NamedUpdates
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices;
     
     
@@ -12734,6 +12738,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'CalculatorDomainService' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(decimal), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ICalculatorDomainServiceContract
         {
             
@@ -14760,6 +14766,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomAndUpdate' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(string), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomAndUpdateContract
         {
             
@@ -14875,6 +14883,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomOnly' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(string), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomOnlyContract
         {
             
@@ -14906,6 +14916,8 @@ namespace TestDomainServices.NamedUpdates
     /// <summary>
     /// The DomainContext corresponding to the 'NamedUpdate_CustomValidation' DomainService.
     /// </summary>
+    [GenerateShapeFor(typeof(MockComplexObject1[]))]
+    [GenerateShapeFor(typeof(MockComplexObject2[]))]
     public sealed partial class NamedUpdate_CustomValidation : DomainContext
     {
         
@@ -15096,6 +15108,10 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomValidation' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(MockComplexObject1), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(MockComplexObject2), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(MockComplexObject3), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomValidationContract
         {
             

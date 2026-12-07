@@ -2717,6 +2717,8 @@ namespace TestDomainServices.DbCtx
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::DbContextModels.Northwind.Territory), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface INorthwindContract
         {
             

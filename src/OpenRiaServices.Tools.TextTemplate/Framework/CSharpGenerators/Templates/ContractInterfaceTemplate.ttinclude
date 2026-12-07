@@ -28,10 +28,10 @@
 #>
 [PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]
 <#+
-			foreach (Type entityType in OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(this.DomainServiceDescription))
+			foreach (Type type in this.GetAssociatedShapeTypes().Where(type => !type.IsArray))
 			{
 #>
-[PolyType.AssociatedTypeShape(typeof(<#= CodeGenUtilities.GetTypeName(entityType) #>), Requirements = PolyType.TypeShapeRequirements.Full)]
+[PolyType.AssociatedTypeShape(typeof(<#= CodeGenUtilities.GetTypeName(type) #>), Requirements = PolyType.TypeShapeRequirements.Full)]
 <#+
 			}
 		}

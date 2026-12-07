@@ -2493,6 +2493,7 @@ namespace TestDomainServices.DbCtx
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -2668,6 +2669,8 @@ namespace TestDomainServices.DbCtx
         /// <summary>
         /// Service contract for the 'Catalog' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(PurchaseOrderDetail), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ICatalogContract
         {
             

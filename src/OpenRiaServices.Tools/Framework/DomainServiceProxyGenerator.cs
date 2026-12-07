@@ -474,8 +474,17 @@ namespace OpenRiaServices.Tools
                             new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.MethodShapeFlags), this.ClientProxyGenerator, contractInterface)),
                             nameof(PolyType.MethodShapeFlags.AllPublic)))));
 
-                    foreach(Type t in SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(_domainServiceDescription))
+                    foreach (Type t in SharedCodeGenUtilities.GetAssociatedShapeTypes(this._domainServiceDescription, CodeGenUtilities.TranslateType))
                     {
+                        if (t.IsArray)
+                        {
+                            // PolyType 1.4 does not generate shapes for arrays requested via AssociatedTypeShape.
+                            proxyClass.CustomAttributes.Add(new CodeAttributeDeclaration(
+                                CodeGenUtilities.GetTypeReference(typeof(PolyType.GenerateShapeForAttribute), this.ClientProxyGenerator, proxyClass, true),
+                                new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, proxyClass)))));
+                            continue;
+                        }
+
                         contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
                         CodeGenUtilities.GetTypeReference(typeof(PolyType.AssociatedTypeShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
                         new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, contractInterface))),
@@ -519,7 +528,7 @@ namespace OpenRiaServices.Tools
         {
             List<Attribute> knownTypeAttributes = new List<Attribute>();
 
-            foreach (DomainOperationParameter parameter in operation.Parameters)
+            foreach (DomainOperationParameter parameter in SharedCodeGenUtilities.GetEntityActionParameters(operation))
             {
                 Type t = CodeGenUtilities.TranslateType(parameter.ParameterType);
 

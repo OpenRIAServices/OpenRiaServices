@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -164,6 +165,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestService_RequiresSecureEndpoint' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ITestService_RequiresSecureEndpointContract
         {
             

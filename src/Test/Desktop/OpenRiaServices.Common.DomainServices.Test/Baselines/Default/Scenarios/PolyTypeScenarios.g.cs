@@ -126,6 +126,7 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'Mock_CG_PolyType_DomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IMock_CG_PolyType_DomainServiceContract
         {
             

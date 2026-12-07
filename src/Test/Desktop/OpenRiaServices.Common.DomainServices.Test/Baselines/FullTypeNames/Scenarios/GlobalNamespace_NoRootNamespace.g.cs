@@ -222,6 +222,7 @@ namespace GlobalNamespaceTest
         /// <summary>
         /// Service contract for the 'GlobalNamespaceTest_DomainService' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface IGlobalNamespaceTest_DomainServiceContract
         {
             

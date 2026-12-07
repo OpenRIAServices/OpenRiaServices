@@ -741,6 +741,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Inheritance1' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ITestProvider_Inheritance1Contract
         {
             

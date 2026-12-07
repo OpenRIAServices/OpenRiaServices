@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -304,6 +305,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'IncludeScenariosTestProvider' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IIncludeScenariosTestProviderContract
         {
             

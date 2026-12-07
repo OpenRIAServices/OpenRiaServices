@@ -89,6 +89,7 @@ namespace RootNamespace.TestNamespace
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -197,6 +198,7 @@ namespace RootNamespace.TestNamespace
         /// <summary>
         /// Service contract for the 'AuthenticationService1' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IAuthenticationService1Contract
         {
             

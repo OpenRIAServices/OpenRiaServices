@@ -97,7 +97,7 @@ namespace OpenRiaServices.Tools
         /// Generated shapes allow trimming and native AOT compatible serialization
         /// (such as MessagePack).
         /// </remarks>
-        public bool GenerateTypeShapes { get; set; }
+        public bool GenerateTypeShapes { get; set; } = true;
 
         /// <summary>
         /// See "Server.EndpointRoutePattern" determining how default Uri's for accessing DomainServices are generated.

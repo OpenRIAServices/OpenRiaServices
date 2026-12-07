@@ -1245,6 +1245,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_TestService' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(Phone), Requirements=TypeShapeRequirements.Full)]
         [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IComplexTypes_TestServiceContract
         {

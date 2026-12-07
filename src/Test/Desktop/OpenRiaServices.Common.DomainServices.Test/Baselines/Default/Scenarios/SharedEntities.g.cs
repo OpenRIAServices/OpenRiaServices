@@ -19,6 +19,7 @@ namespace SharedEntities
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -820,6 +821,9 @@ namespace SharedEntities
         /// <summary>
         /// Service contract for the 'ExposeChildEntityDomainService' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(EntityC), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(EntityZ), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IExposeChildEntityDomainServiceContract
         {
             
@@ -1001,6 +1005,9 @@ namespace SharedEntities
         /// <summary>
         /// Service contract for the 'ExposeParentEntityDomainService' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(EntityB), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(EntityZ), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IExposeParentEntityDomainServiceContract
         {
             

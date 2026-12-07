@@ -13,12 +13,25 @@ using OpenRiaServices.Client.DomainClients.Http;
 using PolyType;
 using PolyType.Abstractions;
 using PolyType.ReflectionProvider;
+using TestDomainServices.NamedUpdates;
 
 namespace OpenRiaServices.Client.Test
 {
     [TestClass]
     public partial class HttpDomainClientTests
     {
+        [TestMethod]
+        public void GeneratedContractProvidesEntityActionParameterShapes()
+        {
+            var provider = TypeShapeResolver.ResolveDynamicOrThrow<NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract>().Provider;
+            var payload = (IObjectTypeShape)provider.GetTypeShapeOrThrow<MockComplexObject1>();
+            var collection = (IEnumerableTypeShape)provider.GetTypeShapeOrThrow<MockComplexObject1[]>();
+
+            Assert.IsNotNull(payload.Constructor);
+            Assert.Contains(property => property.HasGetter && property.HasSetter, payload.Properties);
+            Assert.AreSame(payload, collection.ElementType);
+        }
+
         [TestMethod]
         [DataRow("http://localhost/TestService", "https://localhost/TestService/")]
         [DataRow("HTTP://localhost:5000/TestService", "https://localhost:5000/TestService/")]

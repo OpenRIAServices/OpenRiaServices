@@ -20,6 +20,7 @@ namespace DataTests.Inheritance.EF
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -598,6 +599,7 @@ namespace DataTests.Inheritance.EF
         /// <summary>
         /// Service contract for the 'EF_Inheritance_DomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IEF_Inheritance_DomainServiceContract
         {
             

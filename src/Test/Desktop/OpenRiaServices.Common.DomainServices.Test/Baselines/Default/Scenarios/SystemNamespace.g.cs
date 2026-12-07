@@ -20,6 +20,7 @@ namespace System
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -99,6 +100,7 @@ namespace System
         /// <summary>
         /// Service contract for the 'SystemDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ISystemDomainServiceContract
         {
             
@@ -297,6 +299,7 @@ namespace System.Subsystem
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -376,6 +379,7 @@ namespace System.Subsystem
         /// <summary>
         /// Service contract for the 'SubsystemDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ISubsystemDomainServiceContract
         {
             
@@ -573,6 +577,7 @@ namespace SystemExtensions
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -652,6 +657,7 @@ namespace SystemExtensions
         /// <summary>
         /// Service contract for the 'SystemExtensionsDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ISystemExtensionsDomainServiceContract
         {
             

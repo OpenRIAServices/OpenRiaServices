@@ -20,6 +20,7 @@ namespace People
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -590,6 +591,7 @@ namespace People
         /// <summary>
         /// Service contract for the 'PeopleDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IPeopleDomainServiceContract
         {
             

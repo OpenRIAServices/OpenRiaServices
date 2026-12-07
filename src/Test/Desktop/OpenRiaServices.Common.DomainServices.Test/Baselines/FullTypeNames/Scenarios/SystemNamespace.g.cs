@@ -88,6 +88,7 @@ namespace System
         /// <summary>
         /// Service contract for the 'SystemDomainService' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ISystemDomainServiceContract
         {
             
@@ -355,6 +356,7 @@ namespace System.Subsystem
         /// <summary>
         /// Service contract for the 'SubsystemDomainService' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ISubsystemDomainServiceContract
         {
             
@@ -621,6 +623,7 @@ namespace SystemExtensions
         /// <summary>
         /// Service contract for the 'SystemExtensionsDomainService' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ISystemExtensionsDomainServiceContract
         {
             

@@ -1013,6 +1013,7 @@ namespace Cities
         /// <summary>
         /// Service contract for the 'CityDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ICityDomainServiceContract
         {
             

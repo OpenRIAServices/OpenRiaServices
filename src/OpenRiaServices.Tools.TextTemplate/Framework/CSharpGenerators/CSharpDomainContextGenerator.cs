@@ -70,7 +70,22 @@ using OpenRiaServices.Client.Authentication;
 		{
 			baseType = @"global::OpenRiaServices.Client.Authentication.AuthenticationDomainContextBase";
 		}
-		 
+
+		if (this.ClientCodeGenerator.Options.GenerateTypeShapes)
+		{
+			// PolyType 1.4 does not generate shapes for arrays requested via AssociatedTypeShape.
+			foreach (Type type in this.GetAssociatedShapeTypes().Where(type => type.IsArray))
+			{
+
+this.Write("[PolyType.GenerateShapeFor(typeof(");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetTypeName(type)));
+
+this.Write("))]\r\n");
+
+
+			}
+		}
 
 this.Write("public sealed partial class ");
 
@@ -84,6 +99,9 @@ this.Write("\r\n");
 
 
 	}
+
+	private IEnumerable<Type> GetAssociatedShapeTypes()
+		=> OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedShapeTypes(this.DomainServiceDescription, CodeGenUtilities.TranslateType);
 	
     /// <summary>
     /// Generates the DomainContext class constructors.
@@ -683,12 +701,12 @@ this.Write(");\r\n");
 this.Write("[PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]\r\n");
 
 
-			foreach (Type entityType in OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedEntityShapeTypes(this.DomainServiceDescription))
+			foreach (Type type in this.GetAssociatedShapeTypes().Where(type => !type.IsArray))
 			{
 
 this.Write("[PolyType.AssociatedTypeShape(typeof(");
 
-this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetTypeName(entityType)));
+this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetTypeName(type)));
 
 this.Write("), Requirements = PolyType.TypeShapeRequirements.Full)]\r\n");
 

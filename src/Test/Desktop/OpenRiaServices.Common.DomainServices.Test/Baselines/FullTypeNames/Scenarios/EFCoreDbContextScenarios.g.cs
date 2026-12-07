@@ -2717,6 +2717,8 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::EFCoreModels.Northwind.Territory), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface INorthwindContract
         {
             

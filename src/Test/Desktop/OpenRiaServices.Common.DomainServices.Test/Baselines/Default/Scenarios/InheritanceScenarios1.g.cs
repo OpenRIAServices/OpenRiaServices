@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -751,6 +752,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Inheritance1' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ITestProvider_Inheritance1Contract
         {
             

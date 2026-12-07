@@ -2497,6 +2497,7 @@ namespace TestDomainServices.EFCore
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -2737,6 +2738,8 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
+        [AssociatedTypeShape(typeof(Territory), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface INorthwindContract
         {
             

@@ -12,23 +12,33 @@ namespace OpenRiaServices.Tools
     /// </summary>
     internal static partial class SharedCodeGenUtilities
     {
-        /// <summary>Gets the entity-set types that are not already named in generated contract method signatures.</summary>
-        public static IEnumerable<Type> GetAssociatedEntityShapeTypes(DomainServiceDescription description)
+        /// <summary>Gets entity-set and entity-action parameter types not covered by generated contract method signatures.</summary>
+        public static IEnumerable<Type> GetAssociatedShapeTypes(DomainServiceDescription description, Func<Type, Type> translateType)
         {
             var contractTypes = new HashSet<Type>();
+            var associatedTypes = new HashSet<Type>(description.RootEntityTypes);
             foreach (DomainOperationEntry operation in description.DomainOperationEntries)
             {
+                if (operation.Operation == DomainOperation.Custom)
+                {
+                    // The submit contract transports these as objects, but the client serializes them
+                    // using the exact generated parameter types, including collections and nullable types.
+                    foreach (DomainOperationParameter parameter in GetEntityActionParameters(operation))
+                        associatedTypes.Add(translateType(parameter.ParameterType));
+                    continue;
+                }
+
                 if (operation.Operation is not (DomainOperation.Query or DomainOperation.Invoke))
                     continue;
 
-                AddContractType(operation.Operation == DomainOperation.Query && operation.ReturnType != typeof(void)
+                AddContractType(translateType(operation.Operation == DomainOperation.Query && operation.ReturnType != typeof(void)
                     ? operation.AssociatedType
-                    : operation.ReturnType);
+                    : operation.ReturnType));
                 foreach (DomainOperationParameter parameter in operation.Parameters)
-                    AddContractType(parameter.ParameterType);
+                    AddContractType(translateType(parameter.ParameterType));
             }
 
-            return description.RootEntityTypes.Where(type => !contractTypes.Contains(type))
+            return associatedTypes.Where(type => !contractTypes.Contains(type))
                 .OrderBy(type => type.FullName, StringComparer.Ordinal);
 
             void AddContractType(Type type)
@@ -43,6 +53,10 @@ namespace OpenRiaServices.Tools
                         AddContractType(argument);
             }
         }
+
+        /// <summary>Gets the submitted action arguments, excluding the entity on which the action is invoked.</summary>
+        public static IEnumerable<DomainOperationParameter> GetEntityActionParameters(DomainOperationEntry operation)
+            => operation.Parameters.Skip(1);
 
         /// <summary>Gets the endpoint route pattern declared by the assembly, if any.</summary>
         public static EndpointRoutePattern? TryGetRoutePatternFromAssembly(Assembly assembly)

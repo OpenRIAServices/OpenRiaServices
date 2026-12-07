@@ -20,6 +20,7 @@ namespace SimpleStructs
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -267,6 +268,7 @@ namespace SimpleStructs
         /// <summary>
         /// Service contract for the 'SimpleStructDomainService' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface ISimpleStructDomainServiceContract
         {
             

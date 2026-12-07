@@ -19,6 +19,7 @@ namespace TestDomainServices.TypeNameConflictResolution
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -119,6 +120,7 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <summary>
         /// Service contract for the 'BaseTypeConflicts' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IBaseTypeConflictsContract
         {
             
@@ -293,6 +295,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1;
     
     
@@ -395,6 +398,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario1' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IDomainServiceScenario1Contract
         {
             
@@ -523,6 +527,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario2' DomainService.
         /// </summary>
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
         public partial interface IDomainServiceScenario2Contract
         {
             

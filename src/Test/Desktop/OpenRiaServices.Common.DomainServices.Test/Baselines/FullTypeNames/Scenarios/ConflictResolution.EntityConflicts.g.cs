@@ -109,6 +109,7 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <summary>
         /// Service contract for the 'BaseTypeConflicts' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface IBaseTypeConflictsContract
         {
             
@@ -375,6 +376,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario1' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface IDomainServiceScenario1Contract
         {
             
@@ -503,6 +505,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario2' DomainService.
         /// </summary>
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface IDomainServiceScenario2Contract
         {
             

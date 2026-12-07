@@ -11063,6 +11063,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NullableFKChild), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ITestProvider_ScenariosContract
         {
             
@@ -12709,6 +12711,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'CalculatorDomainService' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(decimal), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface ICalculatorDomainServiceContract
         {
             
@@ -14735,6 +14739,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomAndUpdate' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(string), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomAndUpdateContract
         {
             
@@ -14850,6 +14856,8 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomOnly' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(string), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomOnlyContract
         {
             
@@ -14881,6 +14889,8 @@ namespace TestDomainServices.NamedUpdates
     /// <summary>
     /// The DomainContext corresponding to the 'NamedUpdate_CustomValidation' DomainService.
     /// </summary>
+    [global::PolyType.GenerateShapeForAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1[]))]
+    [global::PolyType.GenerateShapeForAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2[]))]
     public sealed partial class NamedUpdate_CustomValidation : global::OpenRiaServices.Client.DomainContext
     {
         
@@ -15071,6 +15081,10 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomValidation' DomainService.
         /// </summary>
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject3), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
         public partial interface INamedUpdate_CustomValidationContract
         {
             
