@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
+using PolyType;
+using PolyType.Abstractions;
 
 namespace OpenRiaServices.Client.Internal
 {
@@ -35,7 +37,9 @@ namespace OpenRiaServices.Client.Internal
             if (hasGetter && (property.GetSetMethod() != null))
             {
                 IsDataMember = (IsComplex || TypeUtility.IsPredefinedType(property.PropertyType))
-                        && !TypeUtility.IsAttributeDefined(property, typeof(IgnoreDataMemberAttribute), false);
+                        && !TypeUtility.IsAttributeDefined(property, typeof(IgnoreDataMemberAttribute), false)
+                        && (TypeUtility.IsAttributeDefined(property, typeof(DataMemberAttribute), false)
+                           || !TypeUtility.IsAttributeDefined(property.DeclaringType, typeof(DataContractAttribute), false));
             }
 
             if (hasGetter)
@@ -156,9 +160,36 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_getter == null)
             {
-                _getter = CreateGetterDelegate(Member);
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
+                {
+                    InitializeGetterAndSetter(typeShapeProvider);
+                }
+                if (_getter == null)
+                {
+                    _getter = CreateGetterDelegate(Member);
+                }
             }
             return _getter(instance);
+        }
+
+        private void InitializeGetterAndSetter(ITypeShapeProvider typeShapeProvider)
+        {
+            // PolyType only maps data mambers, not associations and similar
+            if (!IsDataMember)
+                return;
+
+            var typeShape = typeShapeProvider.GetTypeShape(this.MetaType.Type);
+            if (typeShape is IUnionTypeShape union)
+                typeShape = union.BaseType;
+
+            if (typeShape is IObjectTypeShape objectTypeShape)
+            {
+                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.Name == Member.Name);
+                if (propertyShape != null && propertyShape.HasGetter)
+                {
+                    propertyShape.Accept(PropertyVisitor.Instance, this);
+                }
+            }
         }
 
         /// <summary>
@@ -171,7 +202,14 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_setter == null)
             {
-                _setter = CreateSetterDelegate(Member);
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
+                {
+                    InitializeGetterAndSetter(typeShapeProvider);
+                }
+                if (_setter == null) // for navigation properties
+                {
+                    _setter = CreateSetterDelegate(Member);
+                }
             }
             _setter(instance, value);
         }
@@ -184,8 +222,17 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_typedGetter == null)
             {
-                var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
-                _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
+                {
+                    InitializeGetterAndSetter(typeShapeProvider);
+                }
+
+                // Fallback to non-AOT safe code
+                if (_typedGetter == null)
+                {
+                    var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
+                    _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                }
             }
 
             return _typedGetter;
@@ -227,6 +274,46 @@ namespace OpenRiaServices.Client.Internal
         {
             var helper = s_getterDelegateHelper.MakeGenericMethod(propertyInfo.DeclaringType, propertyInfo.PropertyType);
             return (Func<object, object>)helper.Invoke(null, new[] { propertyInfo });
+        }
+
+        private class PropertyVisitor : TypeShapeVisitor
+        {
+            public static PropertyVisitor Instance { get; } = new PropertyVisitor();
+
+            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object state = null)
+            {
+                MetaMember member = (MetaMember)state;
+                var getter = propertyShape.GetGetter();
+
+                member._getter = (object obj) =>
+                {
+                    TDeclaringType instance = (TDeclaringType)obj;
+                    return (object)getter.Invoke(ref instance);
+                };
+
+                member._typedGetter = (Func<object, TPropertyType>)(
+                    (object obj) =>
+                    {
+                        TDeclaringType instance = (TDeclaringType)obj;
+                        return getter.Invoke(ref instance);
+                    });
+
+                if (propertyShape.HasSetter)
+                {
+                    var setter = propertyShape.GetSetter();
+                    member._setter = (object obj, object val) =>
+                    {
+                        TDeclaringType instance = (TDeclaringType)obj;
+                        setter.Invoke(ref instance, (TPropertyType)val);
+                    };
+                }
+                else
+                {
+                    member._setter = MetaMember.GetNoSetterCallback();
+                }
+
+                return member;
+            }
         }
 
         private static Func<object, object> CreateGetterDelegateHelper<T, Tprop>(PropertyInfo propertyInfo)
@@ -277,12 +364,17 @@ namespace OpenRiaServices.Client.Internal
             {
                 // If no setter was found, fallback to method throw same type of exception
                 // which exception would do, these should never propagate to the user
-                return (obj, val) => { throw new ArgumentException("Internal error: No setter"); };
+                return GetNoSetterCallback();
             }
 
             var setter = (Action<T, Tprop>)Delegate.CreateDelegate(typeof(Action<T, Tprop>), setMethod);
             // Add a wrapper which performs unboxing for the function
             return (object obj, object value) => setter((T)obj, (Tprop)value);
+        }
+
+        private static Action<object, object> GetNoSetterCallback()
+        {
+            return (obj, val) => { throw new ArgumentException("Internal error: No setter"); };
         }
 
         private static IValueAccessor CreateValueAccessorFactory(MetaMember member)
