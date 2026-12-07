@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
+using PolyType;
 using PolyType.Abstractions;
 
 namespace OpenRiaServices.Client.Internal
@@ -159,9 +160,9 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_getter == null)
             {
-                if (MetaType.TypeShapeProvider != null)
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
                 {
-                    InitializeGetterAndSetter();
+                    InitializeGetterAndSetter(typeShapeProvider);
                 }
                 if (_getter == null)
                 {
@@ -171,16 +172,20 @@ namespace OpenRiaServices.Client.Internal
             return _getter(instance);
         }
 
-        private void InitializeGetterAndSetter()
+        private void InitializeGetterAndSetter(ITypeShapeProvider typeShapeProvider)
         {
-            var typeShape = MetaType.TypeShapeProvider.GetTypeShape(this.MetaType.Type);
+            // PolyType only maps data mambers, not associations and similar
+            if (!IsDataMember)
+                return;
+
+            var typeShape = typeShapeProvider.GetTypeShape(this.MetaType.Type);
             IObjectTypeShape objectTypeShape = typeShape as IObjectTypeShape;
             if (objectTypeShape is null && typeShape is IUnionTypeShape union)
                 objectTypeShape = union.BaseType as IObjectTypeShape;
 
             if (objectTypeShape is not null)
             {
-                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.Name == Member.Name);
+                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.MetadataToken == Member.MetadataToken);
                 if (propertyShape != null && propertyShape.HasGetter)
                 {
                     propertyShape.Accept(PropertyVisitor.Instance, this);
@@ -198,9 +203,9 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_setter == null)
             {
-                if (MetaType.TypeShapeProvider != null)
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
                 {
-                    InitializeGetterAndSetter();
+                    InitializeGetterAndSetter(typeShapeProvider);
                 }
                 if (_setter == null) // for navigation properties
                 {
@@ -218,9 +223,9 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_typedGetter == null)
             {
-                if (MetaType.TypeShapeProvider is not null)
+                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
                 {
-                    InitializeGetterAndSetter();
+                    InitializeGetterAndSetter(typeShapeProvider);
                 }
 
                 // Fallback to non-AOT safe code
