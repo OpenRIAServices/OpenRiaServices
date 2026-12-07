@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
+using PolyType.Abstractions;
 
 namespace OpenRiaServices.Client.Internal
 {
@@ -158,9 +159,33 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_getter == null)
             {
-                _getter = CreateGetterDelegate(Member);
+                if (MetaType.TypeShapeProvider != null)
+                {
+                    InitializeGetterAndSetter();
+                }
+                if (_getter == null)
+                {
+                    _getter = CreateGetterDelegate(Member);
+                }
             }
             return _getter(instance);
+        }
+
+        private void InitializeGetterAndSetter()
+        {
+            var typeShape = MetaType.TypeShapeProvider.GetTypeShape(this.MetaType.Type);
+            IObjectTypeShape objectTypeShape = typeShape as IObjectTypeShape;
+            if (objectTypeShape is null && typeShape is IUnionTypeShape union)
+                objectTypeShape = union.BaseType as IObjectTypeShape;
+
+            if (objectTypeShape is not null)
+            {
+                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.Name == Member.Name);
+                if (propertyShape != null && propertyShape.HasGetter)
+                {
+                    propertyShape.Accept(PropertyVisitor.Instance, this);
+                }
+            }
         }
 
         /// <summary>
@@ -173,7 +198,14 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_setter == null)
             {
-                _setter = CreateSetterDelegate(Member);
+                if (MetaType.TypeShapeProvider != null)
+                {
+                    InitializeGetterAndSetter();
+                }
+                if (_setter == null) // for navigation properties
+                {
+                    _setter = CreateSetterDelegate(Member);
+                }
             }
             _setter(instance, value);
         }
@@ -186,8 +218,17 @@ namespace OpenRiaServices.Client.Internal
         {
             if (_typedGetter == null)
             {
-                var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
-                _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                if (MetaType.TypeShapeProvider is not null)
+                {
+                    InitializeGetterAndSetter();
+                }
+
+                // Fallback to non-AOT safe code
+                if (_typedGetter == null)
+                {
+                    var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
+                    _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
+                }
             }
 
             return _typedGetter;
@@ -229,6 +270,39 @@ namespace OpenRiaServices.Client.Internal
         {
             var helper = s_getterDelegateHelper.MakeGenericMethod(propertyInfo.DeclaringType, propertyInfo.PropertyType);
             return (Func<object, object>)helper.Invoke(null, new[] { propertyInfo });
+        }
+
+        private class PropertyVisitor : TypeShapeVisitor
+        {
+            public static PropertyVisitor Instance { get; } = new PropertyVisitor();
+
+            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object state = null)
+            {
+                MetaMember member = (MetaMember)state;
+                var getter = propertyShape.GetGetter();
+                var setter = propertyShape.GetSetter();
+
+                member._getter = (object obj) =>
+                {
+                    TDeclaringType instance = (TDeclaringType)obj;
+                    return (object)getter.Invoke(ref instance);
+                };
+
+                member._typedGetter = (Func<object, TPropertyType>)(
+                    (object obj) =>
+                    {
+                        TDeclaringType instance = (TDeclaringType)obj;
+                        return getter.Invoke(ref instance);
+                    });
+
+                member._setter = (object obj, object val) =>
+                {
+                    TDeclaringType instance = (TDeclaringType)obj;
+                    setter.Invoke(ref instance, (TPropertyType)val);
+                };
+
+                return member;
+            }
         }
 
         private static Func<object, object> CreateGetterDelegateHelper<T, Tprop>(PropertyInfo propertyInfo)

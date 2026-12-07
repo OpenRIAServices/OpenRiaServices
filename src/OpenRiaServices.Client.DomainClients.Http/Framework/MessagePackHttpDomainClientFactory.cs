@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using Nerdbank.MessagePack;
 using OpenRiaServices.Client.DomainClients.MessagePack;
 using OpenRiaServices.Client.DomainClients.MessagePack.Converters;
+using OpenRiaServices.Client.Internal;
 using PolyType;
 using PolyType.Abstractions;
 using PolyType.ReflectionProvider;
@@ -53,6 +54,8 @@ namespace OpenRiaServices.Client.DomainClients
         {
             ArgumentNullException.ThrowIfNull(typeShapeProvider);
             _explicitTypeShapeProvider = typeShapeProvider;
+
+            MetaType.TypeShapeProvider = typeShapeProvider;
         }
 
         /// <summary>
