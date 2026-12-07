@@ -24,13 +24,15 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
         private static readonly HttpMethod s_queryMethod = new("QUERY");
         private MessagePackSerializer _serializerCache;
         private readonly MessagePackHttpDomainClientFactory _factory;
+        private readonly ITypeShapeProvider _typeShapeProvider;
 
-        private MessagePackSerializer Serializer => (_serializerCache ??= _factory.GetSerializer(ServiceInterface, base.EntityTypes));
+        private MessagePackSerializer Serializer => (_serializerCache ??= _factory.GetSerializer(ServiceInterface, base.EntityTypes, _typeShapeProvider));
 
-        public MessagePackHttpDomainClient(HttpClient httpClient, Type serviceInterface, MessagePackHttpDomainClientFactory factory)
+        public MessagePackHttpDomainClient(HttpClient httpClient, Type serviceInterface, MessagePackHttpDomainClientFactory factory, ITypeShapeProvider typeShapeProvider)
             : base(httpClient, serviceInterface, factory)
         {
             _factory = factory;
+            _typeShapeProvider = typeShapeProvider;
             base.DefaultHttpCompletionOption = HttpCompletionOption.ResponseHeadersRead;
         }
 
@@ -50,7 +52,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
             // TODO: If possible, replace this buffering with a custom HttpContent override of SerializeToStream
             // so the request payload can be serialized asynchronously directly to the outgoing request stream.
             var envelopeType = envelope.GetType();
-            var envelopeShape = _factory.TypeShapeProvider.GetTypeShape(envelopeType) ?? ProtocolTypeShapes.GeneratedTypeShapeProvider.GetTypeShape(envelopeType);
+            var envelopeShape = _typeShapeProvider.GetTypeShape(envelopeType) ?? ProtocolTypeShapes.GeneratedTypeShapeProvider.GetTypeShape(envelopeType);
             Serializer.SerializeObject(stream, envelope, envelopeShape, cancellationToken);
 
             if (!stream.TryGetBuffer(out ArraySegment<byte> buffer))
@@ -135,7 +137,7 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack
                         }
                         case ResponseType.Result when returnType != typeof(void):
                         {
-                            var resultShape = _factory.TypeShapeProvider.GetTypeShapeOrThrow(returnType);
+                            var resultShape = _typeShapeProvider.GetTypeShapeOrThrow(returnType);
                             return await Serializer.DeserializeObjectAsync(pipeReader, resultShape, cancellationToken).ConfigureAwait(false);
                         }
                         case ResponseType.Result when returnType == typeof(void):

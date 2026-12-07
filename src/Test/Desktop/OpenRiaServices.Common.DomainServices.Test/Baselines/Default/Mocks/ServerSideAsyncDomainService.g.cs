@@ -239,7 +239,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The ServerSideAsyncDomainService service URI.</param>
         public ServerSideAsyncDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IServerSideAsyncDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IServerSideAsyncDomainServiceContract>(serviceUri))
         {
         }
         
@@ -640,7 +640,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ServerSideAsyncDomainService' DomainService.
         /// </summary>
-        public interface IServerSideAsyncDomainServiceContract
+        public partial interface IServerSideAsyncDomainServiceContract
         {
             
             /// <summary>

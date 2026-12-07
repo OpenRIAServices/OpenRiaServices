@@ -285,7 +285,9 @@ builder.WebHost.ConfigureKestrel(options =>
 
 Measure with representative workloads before changing limits, since the best values depend on the application, latency and available resources.
 
-#### MessagePack client responses
+#### MessagePack client configuration
+
+For trimmed clients, pass a generated `typeShapeProvider` explicitly so the factory does not keep the default reflection provider in the published app.
 
 The MessagePack client's `ResponsePipeReaderOptions` can be configured to adjust buffering.
 For large responses, increasing the buffer size may improve performance.

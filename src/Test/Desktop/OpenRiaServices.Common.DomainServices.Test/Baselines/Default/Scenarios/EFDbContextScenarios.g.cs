@@ -2529,7 +2529,7 @@ namespace TestDomainServices.DbCtx
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -2737,7 +2737,7 @@ namespace TestDomainServices.DbCtx
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        public partial interface INorthwindContract
         {
             
             /// <summary>

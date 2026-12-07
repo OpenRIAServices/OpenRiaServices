@@ -257,7 +257,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The IncludeScenariosTestProvider service URI.</param>
         public IncludeScenariosTestProvider(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IIncludeScenariosTestProviderContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IIncludeScenariosTestProviderContract>(serviceUri))
         {
         }
         
@@ -304,7 +304,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'IncludeScenariosTestProvider' DomainService.
         /// </summary>
-        public interface IIncludeScenariosTestProviderContract
+        public partial interface IIncludeScenariosTestProviderContract
         {
             
             /// <summary>

@@ -1297,7 +1297,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The TestProvider_Scenarios_CodeGen service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.TestProvider_Scenarios_CodeGen.ITestProvider_Scenarios_CodeGenContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.TestProvider_Scenarios_CodeGen.ITestProvider_Scenarios_CodeGenContract)(serviceUri))
         End Sub
         
         ''' <summary>

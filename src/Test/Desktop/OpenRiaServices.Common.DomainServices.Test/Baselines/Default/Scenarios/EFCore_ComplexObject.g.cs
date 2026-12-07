@@ -717,7 +717,7 @@ namespace OpenRiaServices.Tools.Test
         /// </summary>
         /// <param name="serviceUri">The EFCoreComplexTypesService service URI.</param>
         public EFCoreComplexTypesContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IEFCoreComplexTypesServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IEFCoreComplexTypesServiceContract>(serviceUri))
         {
         }
         
@@ -764,7 +764,7 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'EFCoreComplexTypesService' DomainService.
         /// </summary>
-        public interface IEFCoreComplexTypesServiceContract
+        public partial interface IEFCoreComplexTypesServiceContract
         {
             
             /// <summary>

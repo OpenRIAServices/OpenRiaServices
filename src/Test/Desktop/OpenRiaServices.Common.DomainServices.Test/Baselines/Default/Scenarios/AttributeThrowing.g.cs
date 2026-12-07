@@ -56,7 +56,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The AttributeThrowingDomainService service URI.</param>
         public AttributeThrowingDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IAttributeThrowingDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IAttributeThrowingDomainServiceContract>(serviceUri))
         {
         }
         
@@ -190,7 +190,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'AttributeThrowingDomainService' DomainService.
         /// </summary>
-        public interface IAttributeThrowingDomainServiceContract
+        public partial interface IAttributeThrowingDomainServiceContract
         {
             
             /// <summary>

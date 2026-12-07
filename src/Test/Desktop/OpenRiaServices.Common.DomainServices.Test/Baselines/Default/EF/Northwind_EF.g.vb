@@ -2333,7 +2333,7 @@ Namespace TestDomainServices.EF
         ''' </summary>
         ''' <param name="serviceUri">The Northwind service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(INorthwindContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of INorthwindContract)(serviceUri))
         End Sub
         
         ''' <summary>

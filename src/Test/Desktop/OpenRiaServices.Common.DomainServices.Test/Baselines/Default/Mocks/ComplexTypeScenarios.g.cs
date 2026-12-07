@@ -20,6 +20,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -657,7 +658,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The ComplexTypes_DomainService service URI.</param>
         public ComplexTypes_DomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IComplexTypes_DomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IComplexTypes_DomainServiceContract>(serviceUri))
         {
         }
         
@@ -805,7 +806,10 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_DomainService' DomainService.
         /// </summary>
-        public interface IComplexTypes_DomainServiceContract
+        [AssociatedTypeShape(typeof(ComplexInheritance_Child), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(ComplexInheritance_Child[]), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IComplexTypes_DomainServiceContract
         {
             
             /// <summary>
@@ -880,7 +884,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The ComplexTypes_InvokeOperationsOnly service URI.</param>
         public ComplexTypes_InvokeOperationsOnly(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IComplexTypes_InvokeOperationsOnlyContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IComplexTypes_InvokeOperationsOnlyContract>(serviceUri))
         {
         }
         
@@ -1023,7 +1027,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_InvokeOperationsOnly' DomainService.
         /// </summary>
-        public interface IComplexTypes_InvokeOperationsOnlyContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IComplexTypes_InvokeOperationsOnlyContract
         {
             
             /// <summary>
@@ -1088,7 +1093,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The ComplexTypes_TestService service URI.</param>
         public ComplexTypes_TestContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IComplexTypes_TestServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IComplexTypes_TestServiceContract>(serviceUri))
         {
         }
         
@@ -1242,7 +1247,9 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ComplexTypes_TestService' DomainService.
         /// </summary>
-        public interface IComplexTypes_TestServiceContract
+        [AssociatedTypeShape(typeof(Phone), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IComplexTypes_TestServiceContract
         {
             
             /// <summary>

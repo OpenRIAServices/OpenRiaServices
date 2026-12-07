@@ -353,7 +353,7 @@ namespace OpenRiaServices.Tools
             // Lookup DomainServiceEndpointRoutePatternAttribute first in same assembly as DomainService
             // Otherwise fallback to default
             EndpointRoutePattern routePattern = SharedCodeGenUtilities.TryGetRoutePatternFromAssembly(type.Assembly)
-                ??  base.ClientProxyGenerator.ClientProxyCodeGenerationOptions.DefaultEndpointRoutePattern;
+                ?? base.ClientProxyGenerator.ClientProxyCodeGenerationOptions.DefaultEndpointRoutePattern;
 
             return routePattern switch
             {
@@ -549,6 +549,16 @@ namespace OpenRiaServices.Tools
                     // Compose a virtual type that will reflect the correct namespace
                     // on the client when the [ServiceKnownType] is created.
                     t = new VirtualType(t.Name, CodeGenUtilities.TranslateNamespace(t, this.ClientProxyGenerator), t.Assembly, t.BaseType);
+                }
+
+                if (this.ClientProxyGenerator.ClientProxyCodeGenerationOptions.GenerateTypeShapes)
+                {
+                    contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
+                    CodeGenUtilities.GetTypeReference(typeof(PolyType.AssociatedTypeShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
+                    new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, contractInterface))),
+                    new CodeAttributeArgument(nameof(PolyType.AssociatedTypeShapeAttribute.Requirements), new CodeFieldReferenceExpression(
+                        new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.TypeShapeRequirements), this.ClientProxyGenerator, contractInterface)),
+                        nameof(PolyType.TypeShapeRequirements.Full)))));
                 }
             }
 

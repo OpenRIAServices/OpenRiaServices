@@ -844,7 +844,7 @@ namespace OpenRiaServices.Tools.Test
             };
             if (codeGenOptions.GenerateTypeShapes is bool generateTypeShapes)
             {
-                options.GenerateTypeShapes = generateTypeShapes;
+                options.GenerateTypeShapes = generateTypeShapes && (codeGenOptions.Language == "C#");
             }
 
             MockCodeGenerationHost host = TestHelper.CreateMockCodeGenerationHost(codeGenOptions.Logger, codeGenOptions.SharedCodeService);

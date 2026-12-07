@@ -328,7 +328,7 @@ Namespace OpenRiaServices.Tools.Test
         ''' </summary>
         ''' <param name="serviceUri">The EFComplexTypesService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IEFComplexTypesServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IEFComplexTypesServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

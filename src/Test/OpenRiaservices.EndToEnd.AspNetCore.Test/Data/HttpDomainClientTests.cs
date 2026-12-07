@@ -11,6 +11,8 @@ using Nerdbank.MessagePack;
 using OpenRiaServices.Client.DomainClients;
 using OpenRiaServices.Client.DomainClients.Http;
 using PolyType;
+using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
 
 namespace OpenRiaServices.Client.Test
 {
@@ -98,6 +100,93 @@ namespace OpenRiaServices.Client.Test
 
             await Assert.ThrowsAsync<DomainOperationException>(() => domainClient.InvokeAsync(args, CancellationToken.None));
             Assert.AreEqual(1, handler.RequestCount);
+        }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MessagePackSelectsTypeShapeProviderPerContract(bool useExplicitReflection)
+        {
+            var bytes = new ArrayBufferWriter<byte>();
+            var writer = new MessagePackWriter(bytes);
+            writer.WriteMapHeader(1);
+            writer.Write("Result");
+            writer.WriteMapHeader(1);
+            writer.Write(nameof(ShapeTestResult.Value));
+            writer.Write("echoed");
+            writer.Flush();
+
+            var reflection = ReflectionTypeShapeProvider.Default;
+            var generated = TypeShapeResolver.ResolveDynamicOrThrow<IGeneratedShapeContract>().Provider;
+            var converterFactory = new PayloadShapeTracker();
+            var serializer = new MessagePackSerializer { ConverterFactories = [converterFactory] };
+            using var handler = new MessagePackResponseHandler(bytes.WrittenMemory, HttpStatusCode.OK);
+            using var generatedHttpClient = new HttpClient(handler, disposeHandler: false);
+            using var unshapedHttpClient = new HttpClient(handler, disposeHandler: false);
+            var baseUri = new Uri("https://localhost/");
+            var generatedUri = new Uri(baseUri, "Generated/");
+            var unshapedUri = new Uri(baseUri, "Unshaped/");
+            HttpClient CreateHttpClient(Uri uri) => uri == generatedUri ? generatedHttpClient : unshapedHttpClient;
+            var factory = useExplicitReflection
+                ? new MessagePackHttpDomainClientFactory(baseUri, CreateHttpClient, reflection, serializer)
+                : new MessagePackHttpDomainClientFactory(baseUri, CreateHttpClient, serializer);
+
+            var generatedClient = factory.CreateDomainClient<IGeneratedShapeContract>(generatedUri);
+            var unshapedClient = factory.CreateDomainClient<IUnshapedContract>(unshapedUri);
+
+            foreach (var (client, expectedProvider) in new[]
+            {
+                (generatedClient, useExplicitReflection ? reflection : generated),
+                (unshapedClient, reflection),
+            })
+            {
+                converterFactory.RequestProvider = converterFactory.ResponseProvider = null;
+                client.EntityTypes = Array.Empty<Type>();
+                var args = new InvokeArgs("Echo", typeof(ShapeTestResult),
+                    new Dictionary<string, object> { { "value", new ShapeTestParameter { Value = "test" } } }, hasSideEffects: true);
+
+                var result = await client.InvokeAsync(args, CancellationToken.None);
+
+                Assert.AreEqual("echoed", ((ShapeTestResult)result.ReturnValue).Value);
+                Assert.AreSame(expectedProvider, converterFactory.RequestProvider);
+                Assert.AreSame(expectedProvider, converterFactory.ResponseProvider);
+            }
+        }
+
+        private sealed class PayloadShapeTracker : IMessagePackConverterFactory
+        {
+            public ITypeShapeProvider RequestProvider { get; set; }
+            public ITypeShapeProvider ResponseProvider { get; set; }
+
+            public MessagePackConverter CreateConverter(Type type, ITypeShape shape, in ConverterContext context)
+            {
+                if (type == typeof(ShapeTestParameter))
+                    RequestProvider = shape.Provider;
+                if (type == typeof(ShapeTestResult))
+                    ResponseProvider = shape.Provider;
+                return null;
+            }
+        }
+
+        [GenerateShape(IncludeMethods = MethodShapeFlags.AllPublic)]
+        public partial interface IGeneratedShapeContract
+        {
+            ShapeTestResult Echo(ShapeTestParameter value);
+        }
+
+        public interface IUnshapedContract
+        {
+            ShapeTestResult Echo(ShapeTestParameter value);
+        }
+
+        public sealed class ShapeTestParameter
+        {
+            public string Value { get; set; }
+        }
+
+        public sealed class ShapeTestResult
+        {
+            public string Value { get; set; }
         }
 
         [TestMethod]

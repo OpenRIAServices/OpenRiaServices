@@ -117,7 +117,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestService_RequiresSecureEndpoint service URI.</param>
         public TestService_RequiresSecureEndpoint(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ITestService_RequiresSecureEndpointContract), serviceUri, true))
+                this(DomainContext.CreateDomainClient<ITestService_RequiresSecureEndpointContract>(serviceUri))
         {
         }
         
@@ -164,7 +164,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestService_RequiresSecureEndpoint' DomainService.
         /// </summary>
-        public interface ITestService_RequiresSecureEndpointContract
+        public partial interface ITestService_RequiresSecureEndpointContract
         {
             
             /// <summary>

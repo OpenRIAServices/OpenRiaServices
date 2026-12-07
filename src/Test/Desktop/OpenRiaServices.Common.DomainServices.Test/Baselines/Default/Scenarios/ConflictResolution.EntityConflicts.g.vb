@@ -56,7 +56,7 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <param name="serviceUri">The BaseTypeConflicts service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(IBaseTypeConflictsContract), serviceUri, false))
+            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(Of IBaseTypeConflictsContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -308,7 +308,7 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <param name="serviceUri">The DomainServiceScenario1 service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(IDomainServiceScenario1Contract), serviceUri, false))
+            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(Of IDomainServiceScenario1Contract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -426,7 +426,7 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <param name="serviceUri">The DomainServiceScenario2 service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(IDomainServiceScenario2Contract), serviceUri, false))
+            Me.New(OpenRiaServices.Client.DomainContext.CreateDomainClient(Of IDomainServiceScenario2Contract)(serviceUri))
         End Sub
         
         ''' <summary>

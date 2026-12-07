@@ -5007,7 +5007,7 @@ namespace TestDomainServices.EF
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -5215,7 +5215,7 @@ namespace TestDomainServices.EF
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        public partial interface INorthwindContract
         {
             
             /// <summary>
@@ -5352,7 +5352,7 @@ namespace TestDomainServices.EFCore
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -5560,7 +5560,7 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        public partial interface INorthwindContract
         {
             
             /// <summary>

@@ -285,7 +285,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The MockCustomerDomainService service URI.</param>
         public MockCustomerDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IMockCustomerDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IMockCustomerDomainServiceContract>(serviceUri))
         {
         }
         
@@ -373,7 +373,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'MockCustomerDomainService' DomainService.
         /// </summary>
-        public interface IMockCustomerDomainServiceContract
+        public partial interface IMockCustomerDomainServiceContract
         {
             
             /// <summary>

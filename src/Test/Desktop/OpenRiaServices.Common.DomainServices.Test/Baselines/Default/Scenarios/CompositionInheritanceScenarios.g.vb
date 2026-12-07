@@ -635,7 +635,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The AssociationInheritanceScenarios service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IAssociationInheritanceScenariosContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IAssociationInheritanceScenariosContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -1275,7 +1275,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The CompositionInheritanceScenarios service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICompositionInheritanceScenariosContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICompositionInheritanceScenariosContract)(serviceUri))
         End Sub
         
         ''' <summary>

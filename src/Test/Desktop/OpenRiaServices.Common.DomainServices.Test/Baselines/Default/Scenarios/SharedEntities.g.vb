@@ -684,7 +684,7 @@ Namespace SharedEntities
         ''' </summary>
         ''' <param name="serviceUri">The ExposeChildEntityDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IExposeChildEntityDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IExposeChildEntityDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -860,7 +860,7 @@ Namespace SharedEntities
         ''' </summary>
         ''' <param name="serviceUri">The ExposeParentEntityDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IExposeParentEntityDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IExposeParentEntityDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

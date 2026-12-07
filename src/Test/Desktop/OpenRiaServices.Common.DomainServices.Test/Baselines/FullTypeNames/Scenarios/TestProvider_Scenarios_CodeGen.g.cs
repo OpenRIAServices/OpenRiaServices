@@ -1414,7 +1414,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Scenarios_CodeGen service URI.</param>
         public TestProvider_Scenarios_CodeGen(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TestProvider_Scenarios_CodeGen.ITestProvider_Scenarios_CodeGenContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TestProvider_Scenarios_CodeGen.ITestProvider_Scenarios_CodeGenContract>(serviceUri))
         {
         }
         
@@ -1732,7 +1732,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios_CodeGen' DomainService.
         /// </summary>
-        public interface ITestProvider_Scenarios_CodeGenContract
+        public partial interface ITestProvider_Scenarios_CodeGenContract
         {
             
             /// <summary>

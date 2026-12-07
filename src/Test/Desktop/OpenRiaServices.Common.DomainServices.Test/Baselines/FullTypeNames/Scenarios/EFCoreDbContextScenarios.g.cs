@@ -2509,7 +2509,7 @@ namespace TestDomainServices.EFCore
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.EFCore.Northwind.INorthwindContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.EFCore.Northwind.INorthwindContract>(serviceUri))
         {
         }
         
@@ -2717,7 +2717,7 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        public partial interface INorthwindContract
         {
             
             /// <summary>

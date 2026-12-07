@@ -218,7 +218,7 @@ namespace People
         /// </summary>
         /// <param name="serviceUri">The PeopleDomainService service URI.</param>
         public PeopleDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IPeopleDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IPeopleDomainServiceContract>(serviceUri))
         {
         }
         
@@ -590,7 +590,7 @@ namespace People
         /// <summary>
         /// Service contract for the 'PeopleDomainService' DomainService.
         /// </summary>
-        public interface IPeopleDomainServiceContract
+        public partial interface IPeopleDomainServiceContract
         {
             
             /// <summary>

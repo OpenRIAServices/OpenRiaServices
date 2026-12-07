@@ -231,7 +231,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The InterfaceInheritanceDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IInterfaceInheritanceDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IInterfaceInheritanceDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

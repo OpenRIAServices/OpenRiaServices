@@ -2520,7 +2520,7 @@ namespace TestDomainServices.EFCore
         /// </summary>
         /// <param name="serviceUri">The Catalog service URI.</param>
         public Catalog(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICatalogContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICatalogContract>(serviceUri))
         {
         }
         
@@ -2663,7 +2663,7 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Catalog' DomainService.
         /// </summary>
-        public interface ICatalogContract
+        public partial interface ICatalogContract
         {
             
             /// <summary>

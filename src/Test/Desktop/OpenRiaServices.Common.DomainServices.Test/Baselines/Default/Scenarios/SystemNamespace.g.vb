@@ -56,7 +56,7 @@ Namespace System
         ''' </summary>
         ''' <param name="serviceUri">The SystemDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ISystemDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ISystemDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -310,7 +310,7 @@ Namespace System.Subsystem
         ''' </summary>
         ''' <param name="serviceUri">The SubsystemDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ISubsystemDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ISubsystemDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -563,7 +563,7 @@ Namespace SystemExtensions
         ''' </summary>
         ''' <param name="serviceUri">The SystemExtensionsDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ISystemExtensionsDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ISystemExtensionsDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

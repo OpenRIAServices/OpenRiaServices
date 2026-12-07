@@ -662,7 +662,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Inheritance1 service URI.</param>
         public TestProvider_Inheritance1(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ITestProvider_Inheritance1Contract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ITestProvider_Inheritance1Contract>(serviceUri))
         {
         }
         
@@ -751,7 +751,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Inheritance1' DomainService.
         /// </summary>
-        public interface ITestProvider_Inheritance1Contract
+        public partial interface ITestProvider_Inheritance1Contract
         {
             
             /// <summary>

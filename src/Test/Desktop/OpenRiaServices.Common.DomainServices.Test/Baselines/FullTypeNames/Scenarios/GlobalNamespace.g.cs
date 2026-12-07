@@ -60,7 +60,7 @@ namespace GlobalNamespaceTest
         /// </summary>
         /// <param name="serviceUri">The GlobalNamespaceTest_DomainService service URI.</param>
         public GlobalNamespaceTest_DomainContext(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext.IGlobalNamespaceTest_DomainServiceContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext.IGlobalNamespaceTest_DomainServiceContract>(serviceUri))
         {
         }
         
@@ -222,7 +222,7 @@ namespace GlobalNamespaceTest
         /// <summary>
         /// Service contract for the 'GlobalNamespaceTest_DomainService' DomainService.
         /// </summary>
-        public interface IGlobalNamespaceTest_DomainServiceContract
+        public partial interface IGlobalNamespaceTest_DomainServiceContract
         {
             
             /// <summary>

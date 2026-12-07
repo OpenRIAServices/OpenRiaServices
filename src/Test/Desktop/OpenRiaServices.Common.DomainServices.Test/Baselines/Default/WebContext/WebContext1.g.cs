@@ -89,6 +89,7 @@ namespace RootNamespace.TestNamespace
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -121,7 +122,7 @@ namespace RootNamespace.TestNamespace
         /// </summary>
         /// <param name="serviceUri">The AuthenticationService1 service URI.</param>
         public AuthenticationService1(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IAuthenticationService1Contract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IAuthenticationService1Contract>(serviceUri))
         {
         }
         
@@ -197,7 +198,8 @@ namespace RootNamespace.TestNamespace
         /// <summary>
         /// Service contract for the 'AuthenticationService1' DomainService.
         /// </summary>
-        public interface IAuthenticationService1Contract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IAuthenticationService1Contract
         {
             
             /// <summary>

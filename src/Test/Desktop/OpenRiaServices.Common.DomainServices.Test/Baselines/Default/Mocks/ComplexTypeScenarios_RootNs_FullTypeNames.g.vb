@@ -632,7 +632,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_DomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.RootNamespaceName.TestDomainServices.ComplexTypes_DomainContext.IComplexTypes_DomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.RootNamespaceName.TestDomainServices.ComplexTypes_DomainContext.IComplexTypes_DomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -841,7 +841,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_InvokeOperationsOnly service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.RootNamespaceName.TestDomainServices.ComplexTypes_InvokeOperationsOnly.IComplexTypes_InvokeOperationsOnlyContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.RootNamespaceName.TestDomainServices.ComplexTypes_InvokeOperationsOnly.IComplexTypes_InvokeOperationsOnlyContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -1036,7 +1036,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_TestService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.RootNamespaceName.TestDomainServices.ComplexTypes_TestContext.IComplexTypes_TestServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.RootNamespaceName.TestDomainServices.ComplexTypes_TestContext.IComplexTypes_TestServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

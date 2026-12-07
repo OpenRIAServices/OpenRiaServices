@@ -41,7 +41,7 @@ namespace System
         /// </summary>
         /// <param name="serviceUri">The SystemDomainService service URI.</param>
         public SystemDomainContext(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::System.SystemDomainContext.ISystemDomainServiceContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::System.SystemDomainContext.ISystemDomainServiceContract>(serviceUri))
         {
         }
         
@@ -88,7 +88,7 @@ namespace System
         /// <summary>
         /// Service contract for the 'SystemDomainService' DomainService.
         /// </summary>
-        public interface ISystemDomainServiceContract
+        public partial interface ISystemDomainServiceContract
         {
             
             /// <summary>
@@ -308,7 +308,7 @@ namespace System.Subsystem
         /// </summary>
         /// <param name="serviceUri">The SubsystemDomainService service URI.</param>
         public SubsystemDomainContext(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::System.Subsystem.SubsystemDomainContext.ISubsystemDomainServiceContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::System.Subsystem.SubsystemDomainContext.ISubsystemDomainServiceContract>(serviceUri))
         {
         }
         
@@ -355,7 +355,7 @@ namespace System.Subsystem
         /// <summary>
         /// Service contract for the 'SubsystemDomainService' DomainService.
         /// </summary>
-        public interface ISubsystemDomainServiceContract
+        public partial interface ISubsystemDomainServiceContract
         {
             
             /// <summary>
@@ -574,7 +574,7 @@ namespace SystemExtensions
         /// </summary>
         /// <param name="serviceUri">The SystemExtensionsDomainService service URI.</param>
         public SystemExtensionsDomainContext(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::SystemExtensions.SystemExtensionsDomainContext.ISystemExtensionsDomainServiceContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::SystemExtensions.SystemExtensionsDomainContext.ISystemExtensionsDomainServiceContract>(serviceUri))
         {
         }
         
@@ -621,7 +621,7 @@ namespace SystemExtensions
         /// <summary>
         /// Service contract for the 'SystemExtensionsDomainService' DomainService.
         /// </summary>
-        public interface ISystemExtensionsDomainServiceContract
+        public partial interface ISystemExtensionsDomainServiceContract
         {
             
             /// <summary>

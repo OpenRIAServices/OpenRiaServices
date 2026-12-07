@@ -459,7 +459,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The CompositionScenarios_Explicit service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICompositionScenarios_ExplicitContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICompositionScenarios_ExplicitContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -711,7 +711,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The CompositionScenarios_Various service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICompositionScenarios_VariousContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICompositionScenarios_VariousContract)(serviceUri))
         End Sub
         
         ''' <summary>

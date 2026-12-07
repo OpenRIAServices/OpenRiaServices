@@ -101,7 +101,7 @@ namespace RootNamespace.TestNamespace
         /// </summary>
         /// <param name="serviceUri">The AuthenticationService1 service URI.</param>
         public AuthenticationService1(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::RootNamespace.TestNamespace.AuthenticationService1.IAuthenticationService1Contract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::RootNamespace.TestNamespace.AuthenticationService1.IAuthenticationService1Contract>(serviceUri))
         {
         }
         
@@ -177,7 +177,8 @@ namespace RootNamespace.TestNamespace
         /// <summary>
         /// Service contract for the 'AuthenticationService1' DomainService.
         /// </summary>
-        public interface IAuthenticationService1Contract
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface IAuthenticationService1Contract
         {
             
             /// <summary>

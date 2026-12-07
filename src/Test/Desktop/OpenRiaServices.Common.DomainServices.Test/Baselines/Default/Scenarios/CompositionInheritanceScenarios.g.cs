@@ -701,7 +701,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The AssociationInheritanceScenarios service URI.</param>
         public AssociationInheritanceScenarios(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IAssociationInheritanceScenariosContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IAssociationInheritanceScenariosContract>(serviceUri))
         {
         }
         
@@ -769,7 +769,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'AssociationInheritanceScenarios' DomainService.
         /// </summary>
-        public interface IAssociationInheritanceScenariosContract
+        public partial interface IAssociationInheritanceScenariosContract
         {
             
             /// <summary>
@@ -1387,7 +1387,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The CompositionInheritanceScenarios service URI.</param>
         public CompositionInheritanceScenarios(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICompositionInheritanceScenariosContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICompositionInheritanceScenariosContract>(serviceUri))
         {
         }
         
@@ -1461,7 +1461,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'CompositionInheritanceScenarios' DomainService.
         /// </summary>
-        public interface ICompositionInheritanceScenariosContract
+        public partial interface ICompositionInheritanceScenariosContract
         {
             
             /// <summary>

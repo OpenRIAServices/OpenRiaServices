@@ -2525,7 +2525,7 @@ namespace TestDomainServices.DbCtx
         /// </summary>
         /// <param name="serviceUri">The Catalog service URI.</param>
         public Catalog(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICatalogContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICatalogContract>(serviceUri))
         {
         }
         
@@ -2668,7 +2668,7 @@ namespace TestDomainServices.DbCtx
         /// <summary>
         /// Service contract for the 'Catalog' DomainService.
         /// </summary>
-        public interface ICatalogContract
+        public partial interface ICatalogContract
         {
             
             /// <summary>

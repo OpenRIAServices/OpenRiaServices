@@ -110,7 +110,7 @@ Namespace TestNamespace
         ''' </summary>
         ''' <param name="serviceUri">The AuthenticationService1 service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IAuthenticationService1Contract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IAuthenticationService1Contract)(serviceUri))
         End Sub
         
         ''' <summary>

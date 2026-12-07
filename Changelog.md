@@ -4,6 +4,7 @@
 
 * Generated simpler service contracts with a single method per remote call instead of "Begin/End" APM contracts.
 * Allow PolyType source generation of method shapes. 
+* Generated C# service contracts now request full PolyType shapes for entity-set types that do not appear in contract methods, including composition children.
 * New MSBuild property `OpenRiaClientGenerateTypeShapes` controls the generated `[GenerateShape]` attribute on C# service contracts. It defaults to `true` (also for trimmed and AOT projects). Set it to `false` to generate contracts without PolyType shapes.
 * Domain client factories use `CreateDomainClient<TService>(Uri)` and generic `CreateDomainClientCore<TService>(Uri)`. `DomainClientFactory.RequiresSecureEndpoint` is init-only and defaults to `true`; set it to `false` for HTTP development endpoints.
 * HTTP clients send parameters without a query string conversion in the POST or QUERY body, using the selected transport serializer instead of `DataContractJsonSerializer`.
@@ -12,6 +13,7 @@
 * Server projects such as ASP.NET Core hosting opts in to runtime-native async on .NET 11. The .NET 10 build is unchanged.
 * Client works better with Trimming and has limited AOT support
 * The MessagePack HTTP client reads standard single-member response envelopes directly from the pipe. Native AOT clients only need generated shapes for operation payloads.
+* `MessagePackHttpDomainClientFactory` now discovers generated PolyType providers per service contract when no provider is supplied, using reflection for types without generated shapes. Supplying a generated provider explicitly lets the trimmer remove the factory's reflection fallback.
 
 ## Removed
 

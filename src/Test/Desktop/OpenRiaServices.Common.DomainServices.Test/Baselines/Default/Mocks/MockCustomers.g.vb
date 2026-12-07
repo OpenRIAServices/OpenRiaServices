@@ -263,7 +263,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The MockCustomerDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IMockCustomerDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IMockCustomerDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

@@ -703,7 +703,7 @@ namespace OpenRiaServices.Tools
                     ServerProjectPath = this.ServerProjectPath,
                     IsApplicationContextGenerationEnabled = this.IsClientApplicationAsBool,
                     UseFullTypeNames = this.UseFullTypeNamesAsBool,
-                    GenerateTypeShapes = this.GenerateTypeShapesAsBool,
+                    GenerateTypeShapes = this.GenerateTypeShapesAsBool && Language != "VB",
                 };
 
                 // Compose the parameters we will pass to the other AppDomain to create the SharedCodeService

@@ -343,7 +343,7 @@ namespace OpenRiaServices.Tools.Test
         /// </summary>
         /// <param name="serviceUri">The EFComplexTypesService service URI.</param>
         public EFComplexTypesContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IEFComplexTypesServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IEFComplexTypesServiceContract>(serviceUri))
         {
         }
         
@@ -390,7 +390,7 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'EFComplexTypesService' DomainService.
         /// </summary>
-        public interface IEFComplexTypesServiceContract
+        public partial interface IEFComplexTypesServiceContract
         {
             
             /// <summary>

@@ -673,7 +673,7 @@ Namespace OpenRiaServices.Tools.Test
         ''' </summary>
         ''' <param name="serviceUri">The EFCoreComplexTypesService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IEFCoreComplexTypesServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IEFCoreComplexTypesServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

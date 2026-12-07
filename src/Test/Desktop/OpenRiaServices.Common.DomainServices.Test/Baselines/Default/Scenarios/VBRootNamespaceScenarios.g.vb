@@ -121,7 +121,7 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <param name="serviceUri">The VBRootNamespaceTestDomainService service URI.</param>
     Public Sub New(ByVal serviceUri As Uri)
-        Me.New(DomainContext.CreateDomainClient(GetType(IVBRootNamespaceTestDomainServiceContract), serviceUri, false))
+        Me.New(DomainContext.CreateDomainClient(Of IVBRootNamespaceTestDomainServiceContract)(serviceUri))
     End Sub
     
     ''' <summary>
@@ -305,7 +305,7 @@ Namespace Inner
         ''' </summary>
         ''' <param name="serviceUri">The VBRootNamespaceTestProviderInsideInner service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IVBRootNamespaceTestProviderInsideInnerContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IVBRootNamespaceTestProviderInsideInnerContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -558,7 +558,7 @@ Namespace VBRootNamespaceTest2
         ''' </summary>
         ''' <param name="serviceUri">The VBRootNamespaceTestDomainService2 service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IVBRootNamespaceTestDomainService2Contract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IVBRootNamespaceTestDomainService2Contract)(serviceUri))
         End Sub
         
         ''' <summary>
