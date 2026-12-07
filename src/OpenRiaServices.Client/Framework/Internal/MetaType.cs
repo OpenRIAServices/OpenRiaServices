@@ -23,6 +23,10 @@ namespace OpenRiaServices.Client.Internal
     [DebuggerDisplay("Type = {Type.Name}")]
     public sealed class MetaType
     {
+        /// <summary>
+        /// INTERNAL: NOT INTENDED FOR PUBLIC USE, CAN BE REMOVED WITHOUT NOTICE
+        /// </summary>
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         public static PolyType.ITypeShapeProvider? TypeShapeProvider { get; set; }
 
         private static readonly ConcurrentDictionary<Type, MetaType> s_metaTypes = new();
