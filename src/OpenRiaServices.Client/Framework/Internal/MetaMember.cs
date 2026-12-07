@@ -39,7 +39,7 @@ namespace OpenRiaServices.Client.Internal
                 IsDataMember = (IsComplex || TypeUtility.IsPredefinedType(property.PropertyType))
                         && !TypeUtility.IsAttributeDefined(property, typeof(IgnoreDataMemberAttribute), false)
                         && (TypeUtility.IsAttributeDefined(property, typeof(DataMemberAttribute), false)
-                           || !TypeUtility.IsAttributeDefined(metaType.Type, typeof(DataContractAttribute), false)) ;
+                           || !TypeUtility.IsAttributeDefined(property.DeclaringType, typeof(DataContractAttribute), false));
             }
 
             if (hasGetter)
@@ -179,13 +179,12 @@ namespace OpenRiaServices.Client.Internal
                 return;
 
             var typeShape = typeShapeProvider.GetTypeShape(this.MetaType.Type);
-            IObjectTypeShape objectTypeShape = typeShape as IObjectTypeShape;
-            if (objectTypeShape is null && typeShape is IUnionTypeShape union)
-                objectTypeShape = union.BaseType as IObjectTypeShape;
+            if (typeShape is IUnionTypeShape union)
+                typeShape = union.BaseType;
 
-            if (objectTypeShape is not null)
+            if (typeShape is IObjectTypeShape objectTypeShape)
             {
-                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.MetadataToken == Member.MetadataToken);
+                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.Name == Member.Name);
                 if (propertyShape != null && propertyShape.HasGetter)
                 {
                     propertyShape.Accept(PropertyVisitor.Instance, this);
