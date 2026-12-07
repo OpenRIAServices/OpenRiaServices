@@ -35,7 +35,9 @@ namespace OpenRiaServices.Client.Internal
             if (hasGetter && (property.GetSetMethod() != null))
             {
                 IsDataMember = (IsComplex || TypeUtility.IsPredefinedType(property.PropertyType))
-                        && !TypeUtility.IsAttributeDefined(property, typeof(IgnoreDataMemberAttribute), false);
+                        && !TypeUtility.IsAttributeDefined(property, typeof(IgnoreDataMemberAttribute), false)
+                        && (TypeUtility.IsAttributeDefined(property, typeof(DataMemberAttribute), false)
+                           || !TypeUtility.IsAttributeDefined(metaType.Type, typeof(DataContractAttribute), false)) ;
             }
 
             if (hasGetter)
