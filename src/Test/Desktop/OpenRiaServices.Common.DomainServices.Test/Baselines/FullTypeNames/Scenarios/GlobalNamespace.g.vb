@@ -63,7 +63,7 @@ Namespace GlobalNamespaceTest
         ''' </summary>
         ''' <param name="serviceUri">The GlobalNamespaceTest_DomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.GlobalNamespaceTest.GlobalNamespaceTest_DomainContext.IGlobalNamespaceTest_DomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.GlobalNamespaceTest.GlobalNamespaceTest_DomainContext.IGlobalNamespaceTest_DomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

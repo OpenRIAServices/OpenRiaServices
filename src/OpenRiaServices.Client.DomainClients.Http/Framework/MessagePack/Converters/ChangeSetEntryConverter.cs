@@ -72,12 +72,12 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             return result;
         }
 
-        private static T? ReadValue<T>(ref MessagePackReader reader, SerializationContext context)
+        private T? ReadValue<T>(ref MessagePackReader reader, SerializationContext context)
         {
             if (reader.TryReadNil())
                 return default(T);
 
-            return context.GetConverter<T>(context.TypeShapeProvider).Read(ref reader, context);
+            return context.GetConverter<T>(typeShapeProvider).Read(ref reader, context);
         }
 
         public override void Write(ref MessagePackWriter writer, in ChangeSetEntry? value, SerializationContext context)
@@ -219,12 +219,12 @@ namespace OpenRiaServices.Client.DomainClients.MessagePack.Converters
             throw new InvalidOperationException($"This DomainService does not support operation '{methodName}' for entity '{entityType.Name}'.");
         }
 
-        private static void WriteValue<T>(ref MessagePackWriter writer, T value, SerializationContext context)
+        private void WriteValue<T>(ref MessagePackWriter writer, T value, SerializationContext context)
         {
             if (value is null)
                 writer.WriteNil();
             else
-                context.GetConverter<T>(context.TypeShapeProvider).Write(ref writer, value, context);
+                context.GetConverter<T>(typeShapeProvider).Write(ref writer, value, context);
         }
 
         private Entity? ReadEntity(ref MessagePackReader reader, SerializationContext context)

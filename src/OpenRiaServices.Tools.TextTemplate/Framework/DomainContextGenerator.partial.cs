@@ -155,12 +155,6 @@ namespace OpenRiaServices.Tools.TextTemplate
             return domainContextTypeName;
         }
 
-        internal bool GetRequiresSecureEndpoint()
-        {
-            EnableClientAccessAttribute enableClientAccessAttribute = this.Attributes.OfType<EnableClientAccessAttribute>().Single();
-            return enableClientAccessAttribute.RequiresSecureEndpoint;
-        }
-
         internal bool RegisterEnumTypeIfNecessary(Type type, DomainOperationEntry domainOperationEntry)
         {
             Type enumType = TypeUtility.GetNonNullableType(type);
@@ -190,7 +184,7 @@ namespace OpenRiaServices.Tools.TextTemplate
         {
             List<Attribute> knownTypeAttributes = new List<Attribute>();
 
-            foreach (DomainOperationParameter parameter in operation.Parameters)
+            foreach (DomainOperationParameter parameter in OpenRiaServices.Tools.SharedCodeGenUtilities.GetEntityActionParameters(operation))
             {
                 Type t = CodeGenUtilities.TranslateType(parameter.ParameterType);
 

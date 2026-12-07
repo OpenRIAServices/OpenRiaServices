@@ -19,6 +19,7 @@ namespace TestDomainServices.TypeNameConflictResolution
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -51,7 +52,7 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// </summary>
         /// <param name="serviceUri">The BaseTypeConflicts service URI.</param>
         public BaseTypeConflicts(Uri serviceUri) : 
-                this(OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(IBaseTypeConflictsContract), serviceUri, false))
+                this(OpenRiaServices.Client.DomainContext.CreateDomainClient<IBaseTypeConflictsContract>(serviceUri))
         {
         }
         
@@ -119,7 +120,8 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <summary>
         /// Service contract for the 'BaseTypeConflicts' DomainService.
         /// </summary>
-        public interface IBaseTypeConflictsContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IBaseTypeConflictsContract
         {
             
             /// <summary>
@@ -293,6 +295,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1;
     
     
@@ -327,7 +330,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// </summary>
         /// <param name="serviceUri">The DomainServiceScenario1 service URI.</param>
         public DomainServiceScenario1(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IDomainServiceScenario1Contract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IDomainServiceScenario1Contract>(serviceUri))
         {
         }
         
@@ -395,7 +398,8 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario1' DomainService.
         /// </summary>
-        public interface IDomainServiceScenario1Contract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IDomainServiceScenario1Contract
         {
             
             /// <summary>
@@ -455,7 +459,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// </summary>
         /// <param name="serviceUri">The DomainServiceScenario2 service URI.</param>
         public DomainServiceScenario2(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IDomainServiceScenario2Contract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IDomainServiceScenario2Contract>(serviceUri))
         {
         }
         
@@ -523,7 +527,8 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario2' DomainService.
         /// </summary>
-        public interface IDomainServiceScenario2Contract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IDomainServiceScenario2Contract
         {
             
             /// <summary>

@@ -13,3 +13,8 @@ using System.Runtime.InteropServices;
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("5f70aa3c-4fb7-4c9e-8c07-4c1ec651ff8e")]
+
+#if NETFRAMEWORK
+// XML payloads use DataContractSerializer; avoid traversing .NET Framework's internal XML serialization types.
+[assembly: PolyType.TypeShapeExtension(typeof(System.Xml.Linq.XElement), Kind = PolyType.TypeShapeKind.None)]
+#endif

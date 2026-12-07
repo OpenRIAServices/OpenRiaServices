@@ -1309,7 +1309,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The TestProvider_Scenarios_CodeGen service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ITestProvider_Scenarios_CodeGenContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ITestProvider_Scenarios_CodeGenContract)(serviceUri))
         End Sub
         
         ''' <summary>

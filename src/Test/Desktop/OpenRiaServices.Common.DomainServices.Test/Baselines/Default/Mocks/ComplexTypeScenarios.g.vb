@@ -643,7 +643,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_DomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IComplexTypes_DomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IComplexTypes_DomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -852,7 +852,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_InvokeOperationsOnly service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IComplexTypes_InvokeOperationsOnlyContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IComplexTypes_InvokeOperationsOnlyContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -1047,7 +1047,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ComplexTypes_TestService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IComplexTypes_TestServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IComplexTypes_TestServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

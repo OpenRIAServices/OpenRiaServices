@@ -28,7 +28,7 @@ namespace OpenRiaServices.Client.Test
             List<Employee> employeeList = new List<Employee>();
             ConfigurableEntityContainer container = new ConfigurableEntityContainer();
             container.CreateSet<Employee>(EntitySetOperations.All);
-            var domainClient = DomainContext.DomainClientFactory.CreateDomainClient(typeof(TestDomainServices.EFCore.Catalog.ICatalogContract), TestURIs.EFCore_Catalog, false);
+            var domainClient = DomainContext.DomainClientFactory.CreateDomainClient<TestDomainServices.EFCore.Catalog.ICatalogContract>(TestURIs.EFCore_Catalog);
             ConfigurableDomainContext catalog = new ConfigurableDomainContext(domainClient, container);
 
             var load = catalog.Load(catalog.GetEntityQuery<Employee>("GetEmployees"), throwOnError:false);

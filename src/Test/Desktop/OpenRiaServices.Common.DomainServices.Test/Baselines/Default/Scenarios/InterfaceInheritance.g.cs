@@ -20,6 +20,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -236,7 +237,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The InterfaceInheritanceDomainService service URI.</param>
         public InterfaceInheritanceDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IInterfaceInheritanceDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IInterfaceInheritanceDomainServiceContract>(serviceUri))
         {
         }
         
@@ -301,7 +302,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'InterfaceInheritanceDomainService' DomainService.
         /// </summary>
-        public interface IInterfaceInheritanceDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IInterfaceInheritanceDomainServiceContract
         {
             
             /// <summary>

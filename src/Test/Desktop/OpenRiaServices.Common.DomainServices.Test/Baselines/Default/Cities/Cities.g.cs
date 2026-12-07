@@ -500,7 +500,7 @@ namespace Cities
         /// </summary>
         /// <param name="serviceUri">The CityDomainService service URI.</param>
         public CityDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICityDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICityDomainServiceContract>(serviceUri))
         {
         }
         
@@ -1013,7 +1013,8 @@ namespace Cities
         /// <summary>
         /// Service contract for the 'CityDomainService' DomainService.
         /// </summary>
-        public interface ICityDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ICityDomainServiceContract
         {
             
             /// <summary>

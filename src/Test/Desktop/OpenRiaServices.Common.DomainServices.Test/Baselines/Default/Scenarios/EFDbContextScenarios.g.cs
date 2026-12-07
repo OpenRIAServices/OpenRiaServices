@@ -2497,6 +2497,7 @@ namespace TestDomainServices.DbCtx
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -2529,7 +2530,7 @@ namespace TestDomainServices.DbCtx
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -2737,7 +2738,9 @@ namespace TestDomainServices.DbCtx
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        [AssociatedTypeShape(typeof(Territory), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INorthwindContract
         {
             
             /// <summary>

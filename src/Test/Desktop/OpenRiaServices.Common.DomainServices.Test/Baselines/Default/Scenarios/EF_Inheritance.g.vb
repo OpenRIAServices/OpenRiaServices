@@ -453,7 +453,7 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <param name="serviceUri">The EF_Inheritance_DomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IEF_Inheritance_DomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IEF_Inheritance_DomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

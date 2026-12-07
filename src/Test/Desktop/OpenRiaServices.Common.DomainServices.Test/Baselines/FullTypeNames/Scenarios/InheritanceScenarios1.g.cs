@@ -652,7 +652,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Inheritance1 service URI.</param>
         public TestProvider_Inheritance1(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TestProvider_Inheritance1.ITestProvider_Inheritance1Contract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TestProvider_Inheritance1.ITestProvider_Inheritance1Contract>(serviceUri))
         {
         }
         
@@ -741,7 +741,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Inheritance1' DomainService.
         /// </summary>
-        public interface ITestProvider_Inheritance1Contract
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface ITestProvider_Inheritance1Contract
         {
             
             /// <summary>

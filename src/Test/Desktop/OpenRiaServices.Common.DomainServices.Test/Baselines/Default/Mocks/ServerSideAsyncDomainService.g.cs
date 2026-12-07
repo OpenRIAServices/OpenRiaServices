@@ -20,6 +20,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -239,7 +240,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The ServerSideAsyncDomainService service URI.</param>
         public ServerSideAsyncDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IServerSideAsyncDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IServerSideAsyncDomainServiceContract>(serviceUri))
         {
         }
         
@@ -640,7 +641,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'ServerSideAsyncDomainService' DomainService.
         /// </summary>
-        public interface IServerSideAsyncDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IServerSideAsyncDomainServiceContract
         {
             
             /// <summary>

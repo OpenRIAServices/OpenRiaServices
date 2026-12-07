@@ -2322,7 +2322,7 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <param name="serviceUri">The Northwind service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.DbCtx.Northwind.INorthwindContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.DbCtx.Northwind.INorthwindContract)(serviceUri))
         End Sub
         
         ''' <summary>

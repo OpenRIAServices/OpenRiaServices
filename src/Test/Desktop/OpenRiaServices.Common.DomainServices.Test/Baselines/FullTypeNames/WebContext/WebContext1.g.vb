@@ -99,7 +99,7 @@ Namespace TestNamespace
         ''' </summary>
         ''' <param name="serviceUri">The AuthenticationService1 service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.RootNamespace.TestNamespace.AuthenticationService1.IAuthenticationService1Contract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.RootNamespace.TestNamespace.AuthenticationService1.IAuthenticationService1Contract)(serviceUri))
         End Sub
         
         ''' <summary>

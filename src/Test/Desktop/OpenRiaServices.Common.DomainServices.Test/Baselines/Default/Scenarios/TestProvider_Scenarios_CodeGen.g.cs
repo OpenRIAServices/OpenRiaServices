@@ -21,6 +21,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -1426,7 +1427,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Scenarios_CodeGen service URI.</param>
         public TestProvider_Scenarios_CodeGen(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ITestProvider_Scenarios_CodeGenContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ITestProvider_Scenarios_CodeGenContract>(serviceUri))
         {
         }
         
@@ -1744,7 +1745,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios_CodeGen' DomainService.
         /// </summary>
-        public interface ITestProvider_Scenarios_CodeGenContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ITestProvider_Scenarios_CodeGenContract
         {
             
             /// <summary>

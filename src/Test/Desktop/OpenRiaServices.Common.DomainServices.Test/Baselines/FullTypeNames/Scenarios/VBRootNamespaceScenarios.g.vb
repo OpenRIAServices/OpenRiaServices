@@ -109,7 +109,7 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <param name="serviceUri">The VBRootNamespaceTestDomainService service URI.</param>
     Public Sub New(ByVal serviceUri As Global.System.Uri)
-        Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.VBRootNamespaceTest.VBRootNamespaceTestDomainContext.IVBRootNamespaceTestDomainServiceContract), serviceUri, false))
+        Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.VBRootNamespaceTest.VBRootNamespaceTestDomainContext.IVBRootNamespaceTestDomainServiceContract)(serviceUri))
     End Sub
     
     ''' <summary>
@@ -293,7 +293,7 @@ Namespace Inner
         ''' </summary>
         ''' <param name="serviceUri">The VBRootNamespaceTestProviderInsideInner service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.VBRootNamespaceTest.Inner.VBRootNamespaceTestProviderInsideInner.IVBRootNamespaceTestProviderInsideInnerContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.VBRootNamespaceTest.Inner.VBRootNamespaceTestProviderInsideInner.IVBRootNamespaceTestProviderInsideInnerContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -546,7 +546,7 @@ Namespace VBRootNamespaceTest2
         ''' </summary>
         ''' <param name="serviceUri">The VBRootNamespaceTestDomainService2 service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.VBRootNamespaceTest.VBRootNamespaceTest2.VBRootNamespaceTestDomainService2.IVBRootNamespaceTestDomainService2Contract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.VBRootNamespaceTest.VBRootNamespaceTest2.VBRootNamespaceTestDomainService2.IVBRootNamespaceTestDomainService2Contract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -852,7 +852,7 @@ Namespace VBRootNamespaceTest3
         ''' </summary>
         ''' <param name="serviceUri">The VBRootNamespaceTestDomainService3 service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceTestDomainService3.IVBRootNamespaceTestDomainService3Contract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceTestDomainService3.IVBRootNamespaceTestDomainService3Contract)(serviceUri))
         End Sub
         
         ''' <summary>

@@ -45,6 +45,8 @@ Some of the features are:
 
    
 **Documentation**:
+* [HTTPS and client factory configuration](docs/ee707342.md): HTTPS is enabled by default; HTTP-only development endpoints require an explicit factory opt-out.
+  Set `<OpenRiaClientGenerateTypeShapes>false</OpenRiaClientGenerateTypeShapes>` in the client project to skip the `[GenerateShape]` attribute. The default is `true` if project has set `IsTrimmable` or `IsAotCompatible`.
 * General [Documentation](https://openriaservices.gitbook.io/openriaservices/) is based on WCF RIA Services documentation and while not fully updated it is still relevant.
 * Changes since WCF RIA Services can be found under https://github.com/OpenRIAServices/OpenRiaServices/releases) and [Change log](https://github.com/OpenRIAServices/OpenRiaServices/blob/main/Changelog.md) 
 * The [wiki](https://github.com/OpenRIAServices/OpenRiaServices/wiki) contains various good information

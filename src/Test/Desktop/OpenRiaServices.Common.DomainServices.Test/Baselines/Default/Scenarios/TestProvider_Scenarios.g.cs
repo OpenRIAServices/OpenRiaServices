@@ -22,6 +22,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices.Saleテ;
     
     
@@ -6868,7 +6869,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Scenarios service URI.</param>
         public TestProvider_Scenarios(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ITestProvider_ScenariosContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ITestProvider_ScenariosContract>(serviceUri))
         {
         }
         
@@ -11077,7 +11078,9 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios' DomainService.
         /// </summary>
-        public interface ITestProvider_ScenariosContract
+        [AssociatedTypeShape(typeof(NullableFKChild), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ITestProvider_ScenariosContract
         {
             
             /// <summary>
@@ -12603,6 +12606,7 @@ namespace TestDomainServices.NamedUpdates
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     using TestDomainServices;
     
     
@@ -12636,7 +12640,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The CalculatorDomainService service URI.</param>
         public CalculatorDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICalculatorDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICalculatorDomainServiceContract>(serviceUri))
         {
         }
         
@@ -12734,7 +12738,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'CalculatorDomainService' DomainService.
         /// </summary>
-        public interface ICalculatorDomainServiceContract
+        [AssociatedTypeShape(typeof(decimal), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ICalculatorDomainServiceContract
         {
             
             /// <summary>
@@ -14703,7 +14709,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomAndUpdate service URI.</param>
         public NamedUpdate_CustomAndUpdate(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INamedUpdate_CustomAndUpdateContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INamedUpdate_CustomAndUpdateContract>(serviceUri))
         {
         }
         
@@ -14760,7 +14766,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomAndUpdate' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomAndUpdateContract
+        [AssociatedTypeShape(typeof(string), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomAndUpdateContract
         {
             
             /// <summary>
@@ -14818,7 +14826,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomOnly service URI.</param>
         public NamedUpdate_CustomOnly(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INamedUpdate_CustomOnlyContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INamedUpdate_CustomOnlyContract>(serviceUri))
         {
         }
         
@@ -14875,7 +14883,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomOnly' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomOnlyContract
+        [AssociatedTypeShape(typeof(string), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomOnlyContract
         {
             
             /// <summary>
@@ -14906,6 +14916,8 @@ namespace TestDomainServices.NamedUpdates
     /// <summary>
     /// The DomainContext corresponding to the 'NamedUpdate_CustomValidation' DomainService.
     /// </summary>
+    [GenerateShapeFor(typeof(MockComplexObject1[]))]
+    [GenerateShapeFor(typeof(MockComplexObject2[]))]
     public sealed partial class NamedUpdate_CustomValidation : DomainContext
     {
         
@@ -14933,7 +14945,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomValidation service URI.</param>
         public NamedUpdate_CustomValidation(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INamedUpdate_CustomValidationContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INamedUpdate_CustomValidationContract>(serviceUri))
         {
         }
         
@@ -15096,7 +15108,11 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomValidation' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomValidationContract
+        [AssociatedTypeShape(typeof(MockComplexObject1), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(MockComplexObject2), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(MockComplexObject3), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomValidationContract
         {
             
             /// <summary>

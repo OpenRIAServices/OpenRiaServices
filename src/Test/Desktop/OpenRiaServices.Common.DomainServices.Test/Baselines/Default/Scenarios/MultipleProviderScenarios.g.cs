@@ -4975,6 +4975,7 @@ namespace TestDomainServices.EF
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -5007,7 +5008,7 @@ namespace TestDomainServices.EF
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -5215,7 +5216,9 @@ namespace TestDomainServices.EF
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        [AssociatedTypeShape(typeof(Territory), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INorthwindContract
         {
             
             /// <summary>
@@ -5320,6 +5323,7 @@ namespace TestDomainServices.EFCore
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -5352,7 +5356,7 @@ namespace TestDomainServices.EFCore
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -5560,7 +5564,9 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        [AssociatedTypeShape(typeof(Territory), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INorthwindContract
         {
             
             /// <summary>

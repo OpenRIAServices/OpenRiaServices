@@ -7,7 +7,7 @@ namespace OpenRiaServices.Client
     /// Provides a base upon which classes implementing <see cref="IDomainClientFactory"/> should derive.
     /// 
     /// It provides some basic support for specifying the applications base uri using <see cref="ServerBaseUri"/> as 
-    /// well as converts http: into https: when requiresSecureEndpoint is specified.
+    /// well as converts http: into https: when <see cref="RequiresSecureEndpoint"/> is enabled.
     /// </summary>
     public abstract class DomainClientFactory : IDomainClientFactory
     {
@@ -43,23 +43,27 @@ namespace OpenRiaServices.Client
         }
 
         /// <summary>
-        /// Entry point for creating a a new <see cref="DomainClient" /> instance.
-        /// 
-        /// Arguments are validated and the <paramref name="serviceUri"/> is transformed if necessary based on <see cref="ServerBaseUri"/> and <paramref name="requiresSecureEndpoint"/>
-        /// The actual creation is deferred to the <see cref="CreateDomainClientCore(Type, Uri, bool)"/> method.
+        /// Gets or initializes a value indicating whether HTTP service URIs are upgraded to HTTPS.
+        /// The default is <see langword="true"/>.
         /// </summary>
-        /// <param name="serviceContract">The service contract (not null).</param>
+        public bool RequiresSecureEndpoint { get; init; } = true;
+
+        /// <summary>
+        /// Entry point for creating a new <see cref="DomainClient" /> instance.
+        /// 
+        /// Arguments are validated and the <paramref name="serviceUri"/> is transformed if necessary based on <see cref="ServerBaseUri"/> and <see cref="RequiresSecureEndpoint"/>.
+        /// The actual creation is deferred to the <see cref="CreateDomainClientCore{TService}"/> method.
+        /// </summary>
+        /// <typeparam name="TService">The service contract interface.</typeparam>
         /// <param name="serviceUri">The service URI (not null).</param>
-        /// <param name="requiresSecureEndpoint"><c>true</c> if DomainService has the RequiresSecureEndpoint attribute and encryption should be enabled.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="serviceContract"/> or <paramref name="serviceUri"/> is null</exception>
-        /// <exception cref="ArgumentException"><paramref name="serviceContract"/>  is not an interface</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="serviceUri"/> is null.</exception>
+        /// <exception cref="InvalidOperationException"><typeparamref name="TService"/> is not an interface.</exception>
         /// <returns>A <see cref="DomainClient"/> to use when communicating with the service</returns>
-        public DomainClient CreateDomainClient([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type serviceContract, Uri serviceUri, bool requiresSecureEndpoint)
+        public DomainClient CreateDomainClient<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri) where TService : class
         {
-            ArgumentNullException.ThrowIfNull(serviceContract);
             ArgumentNullException.ThrowIfNull(serviceUri);
-            if (!serviceContract.IsInterface)
-                throw new ArgumentException(Resource.DomainClientFactory_ServiceContractMustBeAnInterface, nameof(serviceContract));
+            if (!typeof(TService).IsInterface)
+                throw new InvalidOperationException(Resource.DomainClientFactory_ServiceContractMustBeAnInterface);
 
             // Compose absolute uri
             if (!serviceUri.IsAbsoluteUri)
@@ -76,12 +80,12 @@ namespace OpenRiaServices.Client
             // Desired output: http://my.domain/mySite.aspx -> https://my.domain/mySite.aspx
             // Builder output: http://my.domain/mySite.aspx -> https://my.domain:80/mySite.aspx
             //   The actual port is probably 443, but including it increases the cross-domain complexity.
-            if (requiresSecureEndpoint && serviceUri.OriginalString.StartsWith("http:", StringComparison.OrdinalIgnoreCase))
+            if (RequiresSecureEndpoint && serviceUri.OriginalString.StartsWith("http:", StringComparison.OrdinalIgnoreCase))
             {
                 serviceUri = new Uri("https:" + serviceUri.OriginalString.Substring(5 /*("http:").Length*/));
             }
 
-            return CreateDomainClientCore(serviceContract, serviceUri, requiresSecureEndpoint);
+            return CreateDomainClientCore<TService>(serviceUri);
         }
 
         /// <summary>
@@ -106,10 +110,9 @@ namespace OpenRiaServices.Client
         /// to <see cref="CreateDomainClient"/> but where the original serviceUri has been processed so that if it was relative
         /// it is now absolute (based on ServerBaseUri) and is the endpoint must be secure then http:// has been changed to https://.
         /// </summary>
-        /// <param name="serviceContract">The service contract (not null).</param>
+        /// <typeparam name="TService">The service contract interface.</typeparam>
         /// <param name="serviceUri">The service URI (not null, exanded based on <see cref="ServerBaseUri"/>).</param>
-        /// <param name="requiresSecureEndpoint"><c>true</c> if DomainService has the RequiresSecureEndpoint attribute and encryption should be enabled.</param>
         /// <returns>A <see cref="DomainClient"/> to use when communicating with the service</returns>
-        abstract protected DomainClient CreateDomainClientCore(Type serviceContract, Uri serviceUri, bool requiresSecureEndpoint);
+        abstract protected DomainClient CreateDomainClientCore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri) where TService : class;
     }
 }

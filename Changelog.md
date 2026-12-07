@@ -2,16 +2,22 @@
 
 ## Changed
 
-* Generated service contracts use Task-based methods instead of Begin/End methods. HTTP clients also accept existing Begin/End contracts.
+* Generated simpler service contracts with a single method per remote call instead of "Begin/End" APM contracts.
+* Allow PolyType source generation of method shapes. 
+* Generated C# service contracts now request full PolyType shapes for entity-set types that do not appear in contract methods, including composition children.
+* New MSBuild property `OpenRiaClientGenerateTypeShapes` controls the generated `[GenerateShape]` attribute on C# service contracts. It defaults to `true` (also for trimmed and AOT projects). Set it to `false` to generate contracts without PolyType shapes.
+* Domain client factories use `CreateDomainClient<TService>(Uri)` and generic `CreateDomainClientCore<TService>(Uri)`. `DomainClientFactory.RequiresSecureEndpoint` is init-only and defaults to `true`; set it to `false` for HTTP development endpoints.
 * HTTP clients send parameters without a query string conversion in the POST or QUERY body, using the selected transport serializer instead of `DataContractJsonSerializer`.
 * Updated TestHost for .NET 10 and test-only dependencies, including Roslyn and MSTest. Code generation compiles against MSBuild 18.0 to support all .NET 10 SDKs. EF Core dependencies remain on 10.0.
 * Moved Client.Core, Server, EntityFramework, UnitTesting, and T4 packaging into their projects. CI uses GitVersion package versions. Suppressed CA1826 in test projects.
 * Server projects such as ASP.NET Core hosting opts in to runtime-native async on .NET 11. The .NET 10 build is unchanged.
 * Client works better with Trimming and has limited AOT support
 * The MessagePack HTTP client reads standard single-member response envelopes directly from the pipe. Native AOT clients only need generated shapes for operation payloads.
+* `MessagePackHttpDomainClientFactory` now discovers generated PolyType providers per service contract when no provider is supplied, using reflection for types without generated shapes. Supplying a generated provider explicitly lets the trimmer remove the factory's reflection fallback.
 
 ## Removed
 
+* Removed `EnableClientAccessAttribute.RequiresSecureEndpoint`. Enforce HTTPS in the web host instead.
 * Removed WCF hosting and .NET Framework server support. Server libraries and tests now target modern .NET; .NET Framework remains supported for client libraries and tests.
 * Removed obsolete Silverlight conditional code and simplified framework guards outside files shared with .NET Framework projects.
 

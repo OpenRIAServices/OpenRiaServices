@@ -11,12 +11,74 @@ using Nerdbank.MessagePack;
 using OpenRiaServices.Client.DomainClients;
 using OpenRiaServices.Client.DomainClients.Http;
 using PolyType;
+using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
+using TestDomainServices.NamedUpdates;
 
 namespace OpenRiaServices.Client.Test
 {
     [TestClass]
     public partial class HttpDomainClientTests
     {
+        [TestMethod]
+        public void GeneratedContractProvidesEntityActionParameterShapes()
+        {
+            var provider = TypeShapeResolver.ResolveDynamicOrThrow<NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract>().Provider;
+            var payload = (IObjectTypeShape)provider.GetTypeShapeOrThrow<MockComplexObject1>();
+            var collection = (IEnumerableTypeShape)provider.GetTypeShapeOrThrow<MockComplexObject1[]>();
+
+            Assert.IsNotNull(payload.Constructor);
+            Assert.Contains(property => property.HasGetter && property.HasSetter, payload.Properties);
+            Assert.AreSame(payload, collection.ElementType);
+        }
+
+        [TestMethod]
+        [DataRow("http://localhost/TestService", "https://localhost/TestService/")]
+        [DataRow("HTTP://localhost:5000/TestService", "https://localhost:5000/TestService/")]
+        [DataRow("https://localhost/TestService", "https://localhost/TestService/")]
+        [DataRow("TestService", "https://localhost/root/TestService/")]
+        public void FactoryUsesSecureEndpointsByDefault(string serviceUri, string expectedUri)
+        {
+            using var httpClient = new HttpClient();
+            BinaryHttpDomainClientFactory factory = new(new Uri("http://localhost/root/"), _ => httpClient);
+
+            var client = factory.CreateDomainClient<ITestServiceContract>(new Uri(serviceUri, UriKind.RelativeOrAbsolute));
+
+            Assert.IsNotNull(client);
+            Assert.AreEqual(new Uri(expectedUri), httpClient.BaseAddress);
+        }
+
+        [TestMethod]
+        [DataRow(DomainClientType.Binary)]
+        [DataRow(DomainClientType.Xml)]
+        [DataRow(DomainClientType.MessagePack)]
+        public void FactoryCanOptOutOfSecureEndpoints(DomainClientType clientType)
+        {
+            using var httpClient = new HttpClient();
+            var baseUri = new Uri("http://localhost/root/");
+            IDomainClientFactory factory = clientType switch
+            {
+                DomainClientType.Binary => new BinaryHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                DomainClientType.Xml => new XmlHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                DomainClientType.MessagePack => new MessagePackHttpDomainClientFactory(baseUri, _ => httpClient) { RequiresSecureEndpoint = false },
+                _ => throw new ArgumentOutOfRangeException(nameof(clientType))
+            };
+
+            var client = factory.CreateDomainClient<ITestServiceContract>(new Uri("TestService", UriKind.Relative));
+
+            Assert.IsNotNull(client);
+            Assert.AreEqual(new Uri("http://localhost/root/TestService/"), httpClient.BaseAddress);
+        }
+
+        [TestMethod]
+        public void FactoryValidatesContractAndServiceUri()
+        {
+            var factory = new BinaryHttpDomainClientFactory(new Uri("https://localhost/"), _ => throw new AssertFailedException("HTTP client creation was not expected."));
+
+            Assert.Throws<ArgumentNullException>(() => factory.CreateDomainClient<ITestServiceContract>(null));
+            Assert.Throws<InvalidOperationException>(() => factory.CreateDomainClient<string>(new Uri("TestService", UriKind.Relative)));
+        }
+
         [TestMethod]
         [DataRow(DomainClientType.Binary, false)]
         [DataRow(DomainClientType.Binary, true)]
@@ -44,13 +106,100 @@ namespace OpenRiaServices.Client.Test
             factory.UseQueryHttpMethod = useQuery;
             factory.MaxQueryStringLength = 0;
 
-            var domainClient = factory.CreateDomainClient(typeof(ITestServiceContract), serviceUri, false);
+            var domainClient = factory.CreateDomainClient<ISynchronousServiceContract>(serviceUri);
             domainClient.EntityTypes = Array.Empty<Type>();
             var args = new InvokeArgs("Echo", typeof(string),
                 new Dictionary<string, object> { { "value", "test" } }, hasSideEffects: !useQuery);
 
             await Assert.ThrowsAsync<DomainOperationException>(() => domainClient.InvokeAsync(args, CancellationToken.None));
             Assert.AreEqual(1, handler.RequestCount);
+        }
+
+        [TestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public async Task MessagePackSelectsTypeShapeProviderPerContract(bool useExplicitReflection)
+        {
+            var bytes = new ArrayBufferWriter<byte>();
+            var writer = new MessagePackWriter(bytes);
+            writer.WriteMapHeader(1);
+            writer.Write("Result");
+            writer.WriteMapHeader(1);
+            writer.Write(nameof(ShapeTestResult.Value));
+            writer.Write("echoed");
+            writer.Flush();
+
+            var reflection = ReflectionTypeShapeProvider.Default;
+            var generated = TypeShapeResolver.ResolveDynamicOrThrow<IGeneratedShapeContract>().Provider;
+            var converterFactory = new PayloadShapeTracker();
+            var serializer = new MessagePackSerializer { ConverterFactories = [converterFactory] };
+            using var handler = new MessagePackResponseHandler(bytes.WrittenMemory, HttpStatusCode.OK);
+            using var generatedHttpClient = new HttpClient(handler, disposeHandler: false);
+            using var unshapedHttpClient = new HttpClient(handler, disposeHandler: false);
+            var baseUri = new Uri("https://localhost/");
+            var generatedUri = new Uri(baseUri, "Generated/");
+            var unshapedUri = new Uri(baseUri, "Unshaped/");
+            HttpClient CreateHttpClient(Uri uri) => uri == generatedUri ? generatedHttpClient : unshapedHttpClient;
+            var factory = useExplicitReflection
+                ? new MessagePackHttpDomainClientFactory(baseUri, CreateHttpClient, reflection, serializer)
+                : new MessagePackHttpDomainClientFactory(baseUri, CreateHttpClient, serializer);
+
+            var generatedClient = factory.CreateDomainClient<IGeneratedShapeContract>(generatedUri);
+            var unshapedClient = factory.CreateDomainClient<IUnshapedContract>(unshapedUri);
+
+            foreach (var (client, expectedProvider) in new[]
+            {
+                (generatedClient, useExplicitReflection ? reflection : generated),
+                (unshapedClient, reflection),
+            })
+            {
+                converterFactory.RequestProvider = converterFactory.ResponseProvider = null;
+                client.EntityTypes = Array.Empty<Type>();
+                var args = new InvokeArgs("Echo", typeof(ShapeTestResult),
+                    new Dictionary<string, object> { { "value", new ShapeTestParameter { Value = "test" } } }, hasSideEffects: true);
+
+                var result = await client.InvokeAsync(args, CancellationToken.None);
+
+                Assert.AreEqual("echoed", ((ShapeTestResult)result.ReturnValue).Value);
+                Assert.AreSame(expectedProvider, converterFactory.RequestProvider);
+                Assert.AreSame(expectedProvider, converterFactory.ResponseProvider);
+            }
+        }
+
+        private sealed class PayloadShapeTracker : IMessagePackConverterFactory
+        {
+            public ITypeShapeProvider RequestProvider { get; set; }
+            public ITypeShapeProvider ResponseProvider { get; set; }
+
+            public MessagePackConverter CreateConverter(Type type, ITypeShape shape, in ConverterContext context)
+            {
+                if (type == typeof(ShapeTestParameter))
+                    RequestProvider = shape.Provider;
+                if (type == typeof(ShapeTestResult))
+                    ResponseProvider = shape.Provider;
+                return null;
+            }
+        }
+
+        [GenerateShape(IncludeMethods = MethodShapeFlags.AllPublic)]
+        public partial interface IGeneratedShapeContract
+        {
+            ShapeTestResult Echo(ShapeTestParameter value);
+        }
+
+        public interface IUnshapedContract
+        {
+            ShapeTestResult Echo(ShapeTestParameter value);
+        }
+
+        public sealed class ShapeTestParameter
+        {
+            public string Value { get; set; }
+        }
+
+        public sealed class ShapeTestResult
+        {
+            public string Value { get; set; }
         }
 
         [TestMethod]
@@ -120,7 +269,7 @@ namespace OpenRiaServices.Client.Test
             var serviceUri = new Uri("https://localhost/TestService/");
             var factory = new MessagePackHttpDomainClientFactory(serviceUri, _ => httpClient,
                 typeShapeProvider: MessagePackResponseTestShapes.GeneratedTypeShapeProvider);
-            var client = factory.CreateDomainClient(typeof(ITestServiceContract), serviceUri, false);
+            var client = factory.CreateDomainClient<ITestServiceContract>(serviceUri);
             client.EntityTypes = Array.Empty<Type>();
             return await client.InvokeAsync(new InvokeArgs("Echo", returnType, new Dictionary<string, object>(), hasSideEffects: false), CancellationToken.None);
         }
@@ -161,13 +310,22 @@ namespace OpenRiaServices.Client.Test
             string EndEcho(IAsyncResult result);
         }
 
-        [TestMethod]
-        public void MethodParametersSupportsTaskAndLegacyContracts()
+        public interface ISynchronousServiceContract
         {
-            var taskParameters = new MethodParameters(typeof(ITestServiceContract), "WithParameters");
-            Assert.AreEqual(typeof(string), taskParameters.GetTypeForMethodParameter("callback"));
-            Assert.AreEqual(typeof(int), taskParameters.GetTypeForMethodParameter("asyncState"));
-            var emptyParameters = new MethodParameters(typeof(ITestServiceContract), "NoParameters");
+            string Echo(string value);
+            void WithParameters(string callback, int asyncState);
+            void NoParameters();
+        }
+
+        [TestMethod]
+        [DataRow(typeof(ITestServiceContract))]
+        [DataRow(typeof(ISynchronousServiceContract))]
+        public void MethodParametersSupportsSynchronousTaskAndLegacyContracts(Type serviceContract)
+        {
+            var parameters = new MethodParameters(serviceContract, "WithParameters");
+            Assert.AreEqual(typeof(string), parameters.GetTypeForMethodParameter("callback"));
+            Assert.AreEqual(typeof(int), parameters.GetTypeForMethodParameter("asyncState"));
+            var emptyParameters = new MethodParameters(serviceContract, "NoParameters");
             Assert.Throws<MissingMethodException>(() => emptyParameters.GetTypeForMethodParameter("callback"));
 
             var legacyParameters = new MethodParameters(typeof(ILegacyServiceContract), "Echo");

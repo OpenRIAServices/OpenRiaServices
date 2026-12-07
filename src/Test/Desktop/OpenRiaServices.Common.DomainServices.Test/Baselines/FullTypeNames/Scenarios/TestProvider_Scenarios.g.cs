@@ -6854,7 +6854,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The TestProvider_Scenarios service URI.</param>
         public TestProvider_Scenarios(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TestProvider_Scenarios.ITestProvider_ScenariosContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TestProvider_Scenarios.ITestProvider_ScenariosContract>(serviceUri))
         {
         }
         
@@ -11063,7 +11063,9 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'TestProvider_Scenarios' DomainService.
         /// </summary>
-        public interface ITestProvider_ScenariosContract
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NullableFKChild), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface ITestProvider_ScenariosContract
         {
             
             /// <summary>
@@ -12611,7 +12613,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The CalculatorDomainService service URI.</param>
         public CalculatorDomainContext(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.NamedUpdates.CalculatorDomainContext.ICalculatorDomainServiceContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.NamedUpdates.CalculatorDomainContext.ICalculatorDomainServiceContract>(serviceUri))
         {
         }
         
@@ -12709,7 +12711,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'CalculatorDomainService' DomainService.
         /// </summary>
-        public interface ICalculatorDomainServiceContract
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(decimal), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface ICalculatorDomainServiceContract
         {
             
             /// <summary>
@@ -14678,7 +14682,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomAndUpdate service URI.</param>
         public NamedUpdate_CustomAndUpdate(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.NamedUpdates.NamedUpdate_CustomAndUpdate.INamedUpdate_CustomAndUpdateContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.NamedUpdates.NamedUpdate_CustomAndUpdate.INamedUpdate_CustomAndUpdateContract>(serviceUri))
         {
         }
         
@@ -14735,7 +14739,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomAndUpdate' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomAndUpdateContract
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(string), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomAndUpdateContract
         {
             
             /// <summary>
@@ -14793,7 +14799,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomOnly service URI.</param>
         public NamedUpdate_CustomOnly(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.NamedUpdates.NamedUpdate_CustomOnly.INamedUpdate_CustomOnlyContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.NamedUpdates.NamedUpdate_CustomOnly.INamedUpdate_CustomOnlyContract>(serviceUri))
         {
         }
         
@@ -14850,7 +14856,9 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomOnly' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomOnlyContract
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(string), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomOnlyContract
         {
             
             /// <summary>
@@ -14881,6 +14889,8 @@ namespace TestDomainServices.NamedUpdates
     /// <summary>
     /// The DomainContext corresponding to the 'NamedUpdate_CustomValidation' DomainService.
     /// </summary>
+    [global::PolyType.GenerateShapeForAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1[]))]
+    [global::PolyType.GenerateShapeForAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2[]))]
     public sealed partial class NamedUpdate_CustomValidation : global::OpenRiaServices.Client.DomainContext
     {
         
@@ -14908,7 +14918,7 @@ namespace TestDomainServices.NamedUpdates
         /// </summary>
         /// <param name="serviceUri">The NamedUpdate_CustomValidation service URI.</param>
         public NamedUpdate_CustomValidation(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.NamedUpdates.NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.NamedUpdates.NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract>(serviceUri))
         {
         }
         
@@ -15071,7 +15081,11 @@ namespace TestDomainServices.NamedUpdates
         /// <summary>
         /// Service contract for the 'NamedUpdate_CustomValidation' DomainService.
         /// </summary>
-        public interface INamedUpdate_CustomValidationContract
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.AssociatedTypeShapeAttribute(typeof(global::TestDomainServices.NamedUpdates.MockComplexObject3), Requirements=global::PolyType.TypeShapeRequirements.Full)]
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface INamedUpdate_CustomValidationContract
         {
             
             /// <summary>

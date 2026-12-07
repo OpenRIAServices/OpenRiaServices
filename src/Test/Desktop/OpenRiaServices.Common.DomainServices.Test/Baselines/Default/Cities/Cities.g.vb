@@ -454,7 +454,7 @@ Namespace Cities
         ''' </summary>
         ''' <param name="serviceUri">The CityDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICityDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICityDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

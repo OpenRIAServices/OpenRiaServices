@@ -22,7 +22,21 @@
         }
 
 #>
-public interface <#= this.ContractInterfaceName #>
+<#+
+		if (this.ClientCodeGenerator.Options.GenerateTypeShapes)
+		{
+#>
+[PolyType.GenerateShape(IncludeMethods = PolyType.MethodShapeFlags.AllPublic)]
+<#+
+			foreach (Type type in this.GetAssociatedShapeTypes().Where(type => !type.IsArray))
+			{
+#>
+[PolyType.AssociatedTypeShape(typeof(<#= CodeGenUtilities.GetTypeName(type) #>), Requirements = PolyType.TypeShapeRequirements.Full)]
+<#+
+			}
+		}
+#>
+public partial interface <#= this.ContractInterfaceName #>
 <#+ 
 		this.GenerateOpeningBrace();
 		foreach(DomainOperationEntry operation in contractMethods)

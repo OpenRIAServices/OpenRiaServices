@@ -42,18 +42,30 @@ using OpenRiaServices.Client.Authentication;
 		{
 			baseType = @"global::OpenRiaServices.Client.Authentication.AuthenticationDomainContextBase";
 		}
-		 
+
+		if (this.ClientCodeGenerator.Options.GenerateTypeShapes)
+		{
+			// PolyType 1.4 does not generate shapes for arrays requested via AssociatedTypeShape.
+			foreach (Type type in this.GetAssociatedShapeTypes().Where(type => type.IsArray))
+			{
+#>
+[PolyType.GenerateShapeFor(typeof(<#= CodeGenUtilities.GetTypeName(type) #>))]
+<#+
+			}
+		}
 #>
 public sealed partial class <#= this.DomainContextTypeName #> : <#= baseType #>
 <#+
 	}
+
+	private IEnumerable<Type> GetAssociatedShapeTypes()
+		=> OpenRiaServices.Tools.SharedCodeGenUtilities.GetAssociatedShapeTypes(this.DomainServiceDescription, CodeGenUtilities.TranslateType);
 	
     /// <summary>
     /// Generates the DomainContext class constructors.
     /// </summary>	
 	protected virtual void GenerateConstructors()
 	{
-		bool requiresSecureEndpoint = this.GetRequiresSecureEndpoint();
 		string relativeServiceUri = GetDomainServiceUri();
 #>
 public <#= this.DomainContextTypeName #>() : 
@@ -62,7 +74,7 @@ public <#= this.DomainContextTypeName #>() :
 }
 
 public <#= this.DomainContextTypeName #>(Uri serviceUri) : 
-	this(OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(<#= this.ContractInterfaceName #>), serviceUri, <#= requiresSecureEndpoint.ToString().ToLower() #>))
+	this(OpenRiaServices.Client.DomainContext.CreateDomainClient<<#= this.ContractInterfaceName #>>(serviceUri))
 {
 	
 }

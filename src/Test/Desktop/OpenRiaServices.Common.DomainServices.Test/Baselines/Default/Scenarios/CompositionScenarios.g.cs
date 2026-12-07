@@ -496,7 +496,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The CompositionScenarios_Explicit service URI.</param>
         public CompositionScenarios_Explicit(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICompositionScenarios_ExplicitContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICompositionScenarios_ExplicitContract>(serviceUri))
         {
         }
         
@@ -579,7 +579,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'CompositionScenarios_Explicit' DomainService.
         /// </summary>
-        public interface ICompositionScenarios_ExplicitContract
+        public partial interface ICompositionScenarios_ExplicitContract
         {
             
             /// <summary>
@@ -768,7 +768,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The CompositionScenarios_Various service URI.</param>
         public CompositionScenarios_Various(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICompositionScenarios_VariousContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICompositionScenarios_VariousContract>(serviceUri))
         {
         }
         
@@ -870,7 +870,7 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'CompositionScenarios_Various' DomainService.
         /// </summary>
-        public interface ICompositionScenarios_VariousContract
+        public partial interface ICompositionScenarios_VariousContract
         {
             
             /// <summary>

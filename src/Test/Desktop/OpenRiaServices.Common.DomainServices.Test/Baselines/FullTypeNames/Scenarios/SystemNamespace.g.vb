@@ -45,7 +45,7 @@ Namespace System
         ''' </summary>
         ''' <param name="serviceUri">The SystemDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.System.SystemDomainContext.ISystemDomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.System.SystemDomainContext.ISystemDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -299,7 +299,7 @@ Namespace System.Subsystem
         ''' </summary>
         ''' <param name="serviceUri">The SubsystemDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.System.Subsystem.SubsystemDomainContext.ISubsystemDomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.System.Subsystem.SubsystemDomainContext.ISubsystemDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -552,7 +552,7 @@ Namespace SystemExtensions
         ''' </summary>
         ''' <param name="serviceUri">The SystemExtensionsDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.SystemExtensions.SystemExtensionsDomainContext.ISystemExtensionsDomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.SystemExtensions.SystemExtensionsDomainContext.ISystemExtensionsDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

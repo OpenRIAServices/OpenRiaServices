@@ -19,6 +19,7 @@ namespace SharedEntities
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -712,7 +713,7 @@ namespace SharedEntities
         /// </summary>
         /// <param name="serviceUri">The ExposeChildEntityDomainService service URI.</param>
         public ExposeChildEntityDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IExposeChildEntityDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IExposeChildEntityDomainServiceContract>(serviceUri))
         {
         }
         
@@ -820,7 +821,10 @@ namespace SharedEntities
         /// <summary>
         /// Service contract for the 'ExposeChildEntityDomainService' DomainService.
         /// </summary>
-        public interface IExposeChildEntityDomainServiceContract
+        [AssociatedTypeShape(typeof(EntityC), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(EntityZ), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IExposeChildEntityDomainServiceContract
         {
             
             /// <summary>
@@ -903,7 +907,7 @@ namespace SharedEntities
         /// </summary>
         /// <param name="serviceUri">The ExposeParentEntityDomainService service URI.</param>
         public ExposeParentEntityDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IExposeParentEntityDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IExposeParentEntityDomainServiceContract>(serviceUri))
         {
         }
         
@@ -1001,7 +1005,10 @@ namespace SharedEntities
         /// <summary>
         /// Service contract for the 'ExposeParentEntityDomainService' DomainService.
         /// </summary>
-        public interface IExposeParentEntityDomainServiceContract
+        [AssociatedTypeShape(typeof(EntityB), Requirements=TypeShapeRequirements.Full)]
+        [AssociatedTypeShape(typeof(EntityZ), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IExposeParentEntityDomainServiceContract
         {
             
             /// <summary>

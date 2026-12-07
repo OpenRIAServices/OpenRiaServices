@@ -218,7 +218,7 @@ Namespace People
         ''' </summary>
         ''' <param name="serviceUri">The PeopleDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IPeopleDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IPeopleDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

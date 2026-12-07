@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -285,7 +286,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The MockCustomerDomainService service URI.</param>
         public MockCustomerDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IMockCustomerDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IMockCustomerDomainServiceContract>(serviceUri))
         {
         }
         
@@ -373,7 +374,9 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'MockCustomerDomainService' DomainService.
         /// </summary>
-        public interface IMockCustomerDomainServiceContract
+        [AssociatedTypeShape(typeof(string), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IMockCustomerDomainServiceContract
         {
             
             /// <summary>

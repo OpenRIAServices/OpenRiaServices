@@ -92,8 +92,7 @@ namespace OpenRiaServices.Tools
             // ----------------------------------------------------------------
             // Generate constructors
             // ----------------------------------------------------------------
-            EnableClientAccessAttribute enableClientAccessAttribute = attributes.OfType<EnableClientAccessAttribute>().Single();
-            this.GenerateConstructors(proxyClass, contractInterface, enableClientAccessAttribute, notificationMethodGen.OnCreatedMethodInvokeExpression);
+            this.GenerateConstructors(proxyClass, contractInterface, notificationMethodGen.OnCreatedMethodInvokeExpression);
 
             // ----------------------------------------------------------------
             // Separate proxies for each domain operation entry
@@ -354,7 +353,7 @@ namespace OpenRiaServices.Tools
             // Lookup DomainServiceEndpointRoutePatternAttribute first in same assembly as DomainService
             // Otherwise fallback to default
             EndpointRoutePattern routePattern = SharedCodeGenUtilities.TryGetRoutePatternFromAssembly(type.Assembly)
-                ??  base.ClientProxyGenerator.ClientProxyCodeGenerationOptions.DefaultEndpointRoutePattern;
+                ?? base.ClientProxyGenerator.ClientProxyCodeGenerationOptions.DefaultEndpointRoutePattern;
 
             return routePattern switch
             {
@@ -365,7 +364,7 @@ namespace OpenRiaServices.Tools
             };
         }
 
-        private void GenerateConstructors(CodeTypeDeclaration proxyClass, CodeTypeDeclaration contractInterface, EnableClientAccessAttribute enableClientAccessAttribute, CodeMethodInvokeExpression onCreatedExpression)
+        private void GenerateConstructors(CodeTypeDeclaration proxyClass, CodeTypeDeclaration contractInterface, CodeMethodInvokeExpression onCreatedExpression)
         {
             CodeTypeReference uriTypeRef = CodeGenUtilities.GetTypeReference(typeof(Uri), this.ClientProxyGenerator, proxyClass);
             CodeTypeReference uriKindTypeRef = CodeGenUtilities.GetTypeReference(typeof(UriKind), this.ClientProxyGenerator, proxyClass);
@@ -416,16 +415,14 @@ namespace OpenRiaServices.Tools
             comments.AddRange(CodeGenUtilities.GenerateParamCodeComment("serviceUri", string.Format(CultureInfo.CurrentCulture, Resource.EntityCodeGen_ConstructorComments_Param_ServiceUri, this._domainServiceDescription.DomainServiceType.Name), this.ClientProxyGenerator.IsCSharp));
 
             // <comments>...</comments>
-            // public .ctor(Uri serviceUri) : this(DomainContext.CreateDomainClient(typeof(TContract), serviceUri, true/false))
+            // public .ctor(Uri serviceUri) : this(DomainContext.CreateDomainClient<TContract>(serviceUri))
 
             // ctor base parameters
             baseParams = new List<CodeExpression>(1);
             CodeTypeReference domainContextRef = CodeGenUtilities.GetTypeReference(TypeConstants.DomainContextTypeFullName, proxyClass.UserData["Namespace"] as string, false);
             baseParams.Add(new CodeMethodInvokeExpression(
-                                new CodeMethodReferenceExpression(new CodeTypeReferenceExpression(domainContextRef), "CreateDomainClient"),
-                                new CodeTypeOfExpression(contractTypeParameter),
-                                new CodeArgumentReferenceExpression("serviceUri"),
-                                new CodePrimitiveExpression(enableClientAccessAttribute.RequiresSecureEndpoint)));
+                                new CodeMethodReferenceExpression(new CodeTypeReferenceExpression(domainContextRef), "CreateDomainClient", contractTypeParameter),
+                                new CodeArgumentReferenceExpression("serviceUri")));
 
             GenerateConstructor(proxyClass, ctorParams, baseParams, comments, false);
 
@@ -465,6 +462,39 @@ namespace OpenRiaServices.Tools
 
             contractInterface.IsInterface = true;
 
+            // PolyType's source generator supports C# only.
+            if (this.ClientProxyGenerator.IsCSharp)
+            {
+                contractInterface.IsPartial = true;
+                if (this.ClientProxyGenerator.ClientProxyCodeGenerationOptions.GenerateTypeShapes)
+                {
+                    contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
+                        CodeGenUtilities.GetTypeReference(typeof(PolyType.GenerateShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
+                        new CodeAttributeArgument("IncludeMethods", new CodeFieldReferenceExpression(
+                            new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.MethodShapeFlags), this.ClientProxyGenerator, contractInterface)),
+                            nameof(PolyType.MethodShapeFlags.AllPublic)))));
+
+                    foreach (Type t in SharedCodeGenUtilities.GetAssociatedShapeTypes(this._domainServiceDescription, CodeGenUtilities.TranslateType))
+                    {
+                        if (t.IsArray)
+                        {
+                            // PolyType 1.4 does not generate shapes for arrays requested via AssociatedTypeShape.
+                            proxyClass.CustomAttributes.Add(new CodeAttributeDeclaration(
+                                CodeGenUtilities.GetTypeReference(typeof(PolyType.GenerateShapeForAttribute), this.ClientProxyGenerator, proxyClass, true),
+                                new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, proxyClass)))));
+                            continue;
+                        }
+
+                        contractInterface.CustomAttributes.Add(new CodeAttributeDeclaration(
+                        CodeGenUtilities.GetTypeReference(typeof(PolyType.AssociatedTypeShapeAttribute), this.ClientProxyGenerator, contractInterface, true),
+                        new CodeAttributeArgument(new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(t, this.ClientProxyGenerator, contractInterface))),
+                        new CodeAttributeArgument(nameof(PolyType.AssociatedTypeShapeAttribute.Requirements), new CodeFieldReferenceExpression(
+                            new CodeTypeReferenceExpression(CodeGenUtilities.GetTypeReference(typeof(PolyType.TypeShapeRequirements), this.ClientProxyGenerator, contractInterface)),
+                            nameof(PolyType.TypeShapeRequirements.Full)))));
+                    }
+                }
+            }
+
             // Used to track types registered with ServiceKnownTypeAttribute (for Custom methods)
             HashSet<Type> registeredServiceTypes = new HashSet<Type>();
 
@@ -498,7 +528,7 @@ namespace OpenRiaServices.Tools
         {
             List<Attribute> knownTypeAttributes = new List<Attribute>();
 
-            foreach (DomainOperationParameter parameter in operation.Parameters)
+            foreach (DomainOperationParameter parameter in SharedCodeGenUtilities.GetEntityActionParameters(operation))
             {
                 Type t = CodeGenUtilities.TranslateType(parameter.ParameterType);
 
@@ -539,6 +569,7 @@ namespace OpenRiaServices.Tools
                     // on the client when the [ServiceKnownType] is created.
                     t = new VirtualType(t.Name, CodeGenUtilities.TranslateNamespace(t, this.ClientProxyGenerator), t.Assembly, t.BaseType);
                 }
+
             }
 
             if (knownTypeAttributes.Count > 0)

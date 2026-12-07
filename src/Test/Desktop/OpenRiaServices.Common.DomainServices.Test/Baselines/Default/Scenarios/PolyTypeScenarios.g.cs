@@ -79,7 +79,7 @@ namespace OpenRiaServices.Tools.Test
         /// </summary>
         /// <param name="serviceUri">The Mock_CG_PolyType_DomainService service URI.</param>
         public Mock_CG_PolyType_DomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IMock_CG_PolyType_DomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IMock_CG_PolyType_DomainServiceContract>(serviceUri))
         {
         }
         
@@ -126,7 +126,8 @@ namespace OpenRiaServices.Tools.Test
         /// <summary>
         /// Service contract for the 'Mock_CG_PolyType_DomainService' DomainService.
         /// </summary>
-        public interface IMock_CG_PolyType_DomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IMock_CG_PolyType_DomainServiceContract
         {
             
             /// <summary>

@@ -10,6 +10,8 @@ using System.Runtime.Serialization;
 using Microsoft.Silverlight.Testing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenRiaServices.Silverlight.Testing;
+using PolyType;
+using PolyType.Abstractions;
 using TestDomainServices;
 
 using DescriptionAttribute = Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute;
@@ -693,6 +695,20 @@ namespace OpenRiaServices.Client.Test
                 Assert.IsNotNull(parent1.Children.Where(c => c.ID == childID && c.Property == "NewProp"));
             });
             EnqueueTestComplete();
+        }
+
+        [TestMethod]
+        public void TypeShape_CompositionContractProvidesChildEntityShapes()
+        {
+            var contract = TypeShapeResolver.ResolveDynamicOrThrow<CompositionInheritanceScenarios.ICompositionInheritanceScenariosContract>();
+            var childShape = contract.Provider.GetTypeShapeOrThrow<CI_Child>();
+            var childObject = (IObjectTypeShape)(childShape is IUnionTypeShape union ? union.BaseType : childShape);
+            Assert.IsNotNull(childObject.Constructor);
+            Assert.Contains(property => property.Name == nameof(CI_Child.ID), childObject.Properties);
+
+            var adoptedChild = (IObjectTypeShape)contract.Provider.GetTypeShapeOrThrow<CI_AdoptedChild>();
+            Assert.IsNotNull(adoptedChild.Constructor);
+            Assert.Contains(property => property.Name == nameof(CI_Child.ID), adoptedChild.Properties);
         }
 
         #region Composition update tests

@@ -2319,7 +2319,7 @@ Namespace TestDomainServices.EFCF
         ''' </summary>
         ''' <param name="serviceUri">The Northwind service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.EFCF.Northwind.INorthwindContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.EFCF.Northwind.INorthwindContract)(serviceUri))
         End Sub
         
         ''' <summary>

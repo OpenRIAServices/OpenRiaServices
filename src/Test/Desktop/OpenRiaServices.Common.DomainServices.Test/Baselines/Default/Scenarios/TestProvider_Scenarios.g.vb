@@ -6440,7 +6440,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The TestProvider_Scenarios service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ITestProvider_ScenariosContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ITestProvider_ScenariosContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -11864,7 +11864,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The CalculatorDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICalculatorDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICalculatorDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -13824,7 +13824,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomAndUpdate service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(INamedUpdate_CustomAndUpdateContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of INamedUpdate_CustomAndUpdateContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -13931,7 +13931,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomOnly service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(INamedUpdate_CustomOnlyContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of INamedUpdate_CustomOnlyContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -14038,7 +14038,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomValidation service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(INamedUpdate_CustomValidationContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of INamedUpdate_CustomValidationContract)(serviceUri))
         End Sub
         
         ''' <summary>

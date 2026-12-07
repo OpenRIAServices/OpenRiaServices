@@ -20,6 +20,7 @@ namespace DataTests.Inheritance.EF
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -469,7 +470,7 @@ namespace DataTests.Inheritance.EF
         /// </summary>
         /// <param name="serviceUri">The EF_Inheritance_DomainService service URI.</param>
         public EF_Inheritance_DomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IEF_Inheritance_DomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IEF_Inheritance_DomainServiceContract>(serviceUri))
         {
         }
         
@@ -598,7 +599,8 @@ namespace DataTests.Inheritance.EF
         /// <summary>
         /// Service contract for the 'EF_Inheritance_DomainService' DomainService.
         /// </summary>
-        public interface IEF_Inheritance_DomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IEF_Inheritance_DomainServiceContract
         {
             
             /// <summary>

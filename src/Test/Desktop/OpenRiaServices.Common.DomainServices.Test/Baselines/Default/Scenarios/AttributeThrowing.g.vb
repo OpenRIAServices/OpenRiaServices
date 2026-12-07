@@ -60,7 +60,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The AttributeThrowingDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IAttributeThrowingDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IAttributeThrowingDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

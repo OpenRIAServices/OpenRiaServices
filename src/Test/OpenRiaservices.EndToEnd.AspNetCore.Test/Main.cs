@@ -65,14 +65,15 @@ namespace OpenRiaServices.Client.Test
             var messagePack = new MessagePackHttpDomainClientFactory(TestURIs.RootURI, httpClientFactory, msgPackSerializer)
             {
                 UseQueryHttpMethod = true,
-
+                RequiresSecureEndpoint = false,
             };
 #endif
             var binary = new BinaryHttpDomainClientFactory(TestURIs.RootURI, httpClientFactory)
             {
                 UseQueryHttpMethod = true,
+                RequiresSecureEndpoint = false,
             };
-            var xml = new XmlHttpDomainClientFactory(TestURIs.RootURI, httpClientFactory);
+            var xml = new XmlHttpDomainClientFactory(TestURIs.RootURI, httpClientFactory) { RequiresSecureEndpoint = false };
 
 
 #if NET10_0 && !VBTests

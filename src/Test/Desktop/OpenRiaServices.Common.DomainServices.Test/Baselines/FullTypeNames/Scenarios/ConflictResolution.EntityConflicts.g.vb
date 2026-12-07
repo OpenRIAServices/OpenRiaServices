@@ -45,7 +45,7 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <param name="serviceUri">The BaseTypeConflicts service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.TypeNameConflictResolution.BaseTypeConflicts.IBaseTypeConflictsContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.TypeNameConflictResolution.BaseTypeConflicts.IBaseTypeConflictsContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -297,7 +297,7 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <param name="serviceUri">The DomainServiceScenario1 service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario1.IDomainServiceScenario1Contract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario1.IDomainServiceScenario1Contract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -415,7 +415,7 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <param name="serviceUri">The DomainServiceScenario2 service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario2.IDomainServiceScenario2Contract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario2.IDomainServiceScenario2Contract)(serviceUri))
         End Sub
         
         ''' <summary>

@@ -20,6 +20,7 @@ namespace SimpleStructs
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -52,7 +53,7 @@ namespace SimpleStructs
         /// </summary>
         /// <param name="serviceUri">The SimpleStructDomainService service URI.</param>
         public SimpleStructDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ISimpleStructDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ISimpleStructDomainServiceContract>(serviceUri))
         {
         }
         
@@ -267,7 +268,8 @@ namespace SimpleStructs
         /// <summary>
         /// Service contract for the 'SimpleStructDomainService' DomainService.
         /// </summary>
-        public interface ISimpleStructDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ISimpleStructDomainServiceContract
         {
             
             /// <summary>

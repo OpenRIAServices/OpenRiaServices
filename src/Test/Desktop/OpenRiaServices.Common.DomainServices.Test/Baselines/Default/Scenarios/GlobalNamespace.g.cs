@@ -48,6 +48,7 @@ namespace GlobalNamespaceTest
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -81,7 +82,7 @@ namespace GlobalNamespaceTest
         /// </summary>
         /// <param name="serviceUri">The GlobalNamespaceTest_DomainService service URI.</param>
         public GlobalNamespaceTest_DomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IGlobalNamespaceTest_DomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IGlobalNamespaceTest_DomainServiceContract>(serviceUri))
         {
         }
         
@@ -243,7 +244,8 @@ namespace GlobalNamespaceTest
         /// <summary>
         /// Service contract for the 'GlobalNamespaceTest_DomainService' DomainService.
         /// </summary>
-        public interface IGlobalNamespaceTest_DomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IGlobalNamespaceTest_DomainServiceContract
         {
             
             /// <summary>

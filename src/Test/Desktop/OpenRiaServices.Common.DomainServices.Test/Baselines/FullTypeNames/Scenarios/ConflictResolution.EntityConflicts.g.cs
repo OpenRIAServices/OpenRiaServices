@@ -41,7 +41,7 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// </summary>
         /// <param name="serviceUri">The BaseTypeConflicts service URI.</param>
         public BaseTypeConflicts(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TypeNameConflictResolution.BaseTypeConflicts.IBaseTypeConflictsContract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TypeNameConflictResolution.BaseTypeConflicts.IBaseTypeConflictsContract>(serviceUri))
         {
         }
         
@@ -109,7 +109,8 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <summary>
         /// Service contract for the 'BaseTypeConflicts' DomainService.
         /// </summary>
-        public interface IBaseTypeConflictsContract
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface IBaseTypeConflictsContract
         {
             
             /// <summary>
@@ -307,7 +308,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// </summary>
         /// <param name="serviceUri">The DomainServiceScenario1 service URI.</param>
         public DomainServiceScenario1(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario1.IDomainServiceScenario1Contract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario1.IDomainServiceScenario1Contract>(serviceUri))
         {
         }
         
@@ -375,7 +376,8 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario1' DomainService.
         /// </summary>
-        public interface IDomainServiceScenario1Contract
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface IDomainServiceScenario1Contract
         {
             
             /// <summary>
@@ -435,7 +437,7 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// </summary>
         /// <param name="serviceUri">The DomainServiceScenario2 service URI.</param>
         public DomainServiceScenario2(global::System.Uri serviceUri) : 
-                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient(typeof(global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario2.IDomainServiceScenario2Contract), serviceUri, false))
+                this(global::OpenRiaServices.Client.DomainContext.CreateDomainClient<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.DomainServiceScenario2.IDomainServiceScenario2Contract>(serviceUri))
         {
         }
         
@@ -503,7 +505,8 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <summary>
         /// Service contract for the 'DomainServiceScenario2' DomainService.
         /// </summary>
-        public interface IDomainServiceScenario2Contract
+        [global::PolyType.GenerateShapeAttribute(IncludeMethods=global::PolyType.MethodShapeFlags.AllPublic)]
+        public partial interface IDomainServiceScenario2Contract
         {
             
             /// <summary>

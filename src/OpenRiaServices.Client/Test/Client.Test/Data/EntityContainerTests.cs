@@ -4584,7 +4584,7 @@ namespace OpenRiaServices.Client.Test
     public class ChangeTrackingTestContext : DomainContext
     {
         public ChangeTrackingTestContext()
-            : base(DomainClientFactory.CreateDomainClient(typeof(TestDomainServices.EFCore.Catalog.ICatalogContract), TestURIs.EFCore_Catalog, false))
+            : base(DomainClientFactory.CreateDomainClient<TestDomainServices.EFCore.Catalog.ICatalogContract>(TestURIs.EFCore_Catalog))
         {
 
         }
@@ -4616,7 +4616,7 @@ namespace OpenRiaServices.Client.Test
     public class EventingTestDataContext : DomainContext
     {
         public EventingTestDataContext()
-            : base(DomainClientFactory.CreateDomainClient(typeof(TestDomainServices.EF.Catalog.ICatalogContract), TestURIs.RootURI, false))
+            : base(DomainClientFactory.CreateDomainClient<TestDomainServices.EF.Catalog.ICatalogContract>(TestURIs.RootURI))
         {
         }
 

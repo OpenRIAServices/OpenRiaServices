@@ -19,6 +19,7 @@ namespace TestDomainServices
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -257,7 +258,7 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="serviceUri">The IncludeScenariosTestProvider service URI.</param>
         public IncludeScenariosTestProvider(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(IIncludeScenariosTestProviderContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<IIncludeScenariosTestProviderContract>(serviceUri))
         {
         }
         
@@ -304,7 +305,8 @@ namespace TestDomainServices
         /// <summary>
         /// Service contract for the 'IncludeScenariosTestProvider' DomainService.
         /// </summary>
-        public interface IIncludeScenariosTestProviderContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface IIncludeScenariosTestProviderContract
         {
             
             /// <summary>

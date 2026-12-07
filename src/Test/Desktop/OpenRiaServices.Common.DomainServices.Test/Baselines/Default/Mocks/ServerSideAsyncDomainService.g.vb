@@ -235,7 +235,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The ServerSideAsyncDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(IServerSideAsyncDomainServiceContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of IServerSideAsyncDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>

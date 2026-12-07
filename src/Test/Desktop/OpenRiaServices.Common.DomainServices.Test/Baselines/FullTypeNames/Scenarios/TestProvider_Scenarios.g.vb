@@ -6425,7 +6425,7 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <param name="serviceUri">The TestProvider_Scenarios service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.TestProvider_Scenarios.ITestProvider_ScenariosContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.TestProvider_Scenarios.ITestProvider_ScenariosContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -11849,7 +11849,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The CalculatorDomainService service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.NamedUpdates.CalculatorDomainContext.ICalculatorDomainServiceContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.NamedUpdates.CalculatorDomainContext.ICalculatorDomainServiceContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -13809,7 +13809,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomAndUpdate service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomAndUpdate.INamedUpdate_CustomAndUpdateContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomAndUpdate.INamedUpdate_CustomAndUpdateContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -13916,7 +13916,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomOnly service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomOnly.INamedUpdate_CustomOnlyContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomOnly.INamedUpdate_CustomOnlyContract)(serviceUri))
         End Sub
         
         ''' <summary>
@@ -14023,7 +14023,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <param name="serviceUri">The NamedUpdate_CustomValidation service URI.</param>
         Public Sub New(ByVal serviceUri As Global.System.Uri)
-            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(GetType(Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract), serviceUri, false))
+            Me.New(Global.OpenRiaServices.Client.DomainContext.CreateDomainClient(Of Global.TestDomainServices.NamedUpdates.NamedUpdate_CustomValidation.INamedUpdate_CustomValidationContract)(serviceUri))
         End Sub
         
         ''' <summary>

@@ -2494,6 +2494,7 @@ namespace TestDomainServices.EFCF
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -2526,7 +2527,7 @@ namespace TestDomainServices.EFCF
         /// </summary>
         /// <param name="serviceUri">The Northwind service URI.</param>
         public Northwind(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(INorthwindContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<INorthwindContract>(serviceUri))
         {
         }
         
@@ -2734,7 +2735,9 @@ namespace TestDomainServices.EFCF
         /// <summary>
         /// Service contract for the 'Northwind' DomainService.
         /// </summary>
-        public interface INorthwindContract
+        [AssociatedTypeShape(typeof(Territory), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface INorthwindContract
         {
             
             /// <summary>

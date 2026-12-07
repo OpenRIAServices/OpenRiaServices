@@ -2355,7 +2355,7 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <param name="serviceUri">The Catalog service URI.</param>
         Public Sub New(ByVal serviceUri As Uri)
-            Me.New(DomainContext.CreateDomainClient(GetType(ICatalogContract), serviceUri, false))
+            Me.New(DomainContext.CreateDomainClient(Of ICatalogContract)(serviceUri))
         End Sub
         
         ''' <summary>

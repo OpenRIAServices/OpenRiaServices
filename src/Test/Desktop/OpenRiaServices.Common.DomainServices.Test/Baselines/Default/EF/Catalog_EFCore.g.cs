@@ -2488,6 +2488,7 @@ namespace TestDomainServices.EFCore
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -2520,7 +2521,7 @@ namespace TestDomainServices.EFCore
         /// </summary>
         /// <param name="serviceUri">The Catalog service URI.</param>
         public Catalog(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ICatalogContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ICatalogContract>(serviceUri))
         {
         }
         
@@ -2663,7 +2664,9 @@ namespace TestDomainServices.EFCore
         /// <summary>
         /// Service contract for the 'Catalog' DomainService.
         /// </summary>
-        public interface ICatalogContract
+        [AssociatedTypeShape(typeof(PurchaseOrderDetail), Requirements=TypeShapeRequirements.Full)]
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ICatalogContract
         {
             
             /// <summary>

@@ -20,6 +20,7 @@ namespace System
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -52,7 +53,7 @@ namespace System
         /// </summary>
         /// <param name="serviceUri">The SystemDomainService service URI.</param>
         public SystemDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ISystemDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ISystemDomainServiceContract>(serviceUri))
         {
         }
         
@@ -99,7 +100,8 @@ namespace System
         /// <summary>
         /// Service contract for the 'SystemDomainService' DomainService.
         /// </summary>
-        public interface ISystemDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ISystemDomainServiceContract
         {
             
             /// <summary>
@@ -297,6 +299,7 @@ namespace System.Subsystem
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -329,7 +332,7 @@ namespace System.Subsystem
         /// </summary>
         /// <param name="serviceUri">The SubsystemDomainService service URI.</param>
         public SubsystemDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ISubsystemDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ISubsystemDomainServiceContract>(serviceUri))
         {
         }
         
@@ -376,7 +379,8 @@ namespace System.Subsystem
         /// <summary>
         /// Service contract for the 'SubsystemDomainService' DomainService.
         /// </summary>
-        public interface ISubsystemDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ISubsystemDomainServiceContract
         {
             
             /// <summary>
@@ -573,6 +577,7 @@ namespace SystemExtensions
     using OpenRiaServices;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
+    using PolyType;
     
     
     /// <summary>
@@ -605,7 +610,7 @@ namespace SystemExtensions
         /// </summary>
         /// <param name="serviceUri">The SystemExtensionsDomainService service URI.</param>
         public SystemExtensionsDomainContext(Uri serviceUri) : 
-                this(DomainContext.CreateDomainClient(typeof(ISystemExtensionsDomainServiceContract), serviceUri, false))
+                this(DomainContext.CreateDomainClient<ISystemExtensionsDomainServiceContract>(serviceUri))
         {
         }
         
@@ -652,7 +657,8 @@ namespace SystemExtensions
         /// <summary>
         /// Service contract for the 'SystemExtensionsDomainService' DomainService.
         /// </summary>
-        public interface ISystemExtensionsDomainServiceContract
+        [GenerateShape(IncludeMethods=MethodShapeFlags.AllPublic)]
+        public partial interface ISystemExtensionsDomainServiceContract
         {
             
             /// <summary>
