@@ -180,7 +180,7 @@ namespace OpenRiaServices.Client.Internal
 
             if (objectTypeShape is not null)
             {
-                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.Name == Member.Name);
+                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.Name == Member.Name);
                 if (propertyShape != null && propertyShape.HasGetter)
                 {
                     propertyShape.Accept(PropertyVisitor.Instance, this);
