@@ -280,7 +280,6 @@ namespace OpenRiaServices.Client.Internal
             {
                 MetaMember member = (MetaMember)state;
                 var getter = propertyShape.GetGetter();
-                var setter = propertyShape.GetSetter();
 
                 member._getter = (object obj) =>
                 {
@@ -295,11 +294,19 @@ namespace OpenRiaServices.Client.Internal
                         return getter.Invoke(ref instance);
                     });
 
-                member._setter = (object obj, object val) =>
+                if (propertyShape.HasSetter)
                 {
-                    TDeclaringType instance = (TDeclaringType)obj;
-                    setter.Invoke(ref instance, (TPropertyType)val);
-                };
+                    var setter = propertyShape.GetSetter();
+                    member._setter = (object obj, object val) =>
+                    {
+                        TDeclaringType instance = (TDeclaringType)obj;
+                        setter.Invoke(ref instance, (TPropertyType)val);
+                    };
+                }
+                else
+                {
+                    member._setter = MetaMember.GetNoSetterCallback();
+                }
 
                 return member;
             }
@@ -353,12 +360,17 @@ namespace OpenRiaServices.Client.Internal
             {
                 // If no setter was found, fallback to method throw same type of exception
                 // which exception would do, these should never propagate to the user
-                return (obj, val) => { throw new ArgumentException("Internal error: No setter"); };
+                return GetNoSetterCallback();
             }
 
             var setter = (Action<T, Tprop>)Delegate.CreateDelegate(typeof(Action<T, Tprop>), setMethod);
             // Add a wrapper which performs unboxing for the function
             return (object obj, object value) => setter((T)obj, (Tprop)value);
+        }
+
+        private static Action<object, object> GetNoSetterCallback()
+        {
+            return (obj, val) => { throw new ArgumentException("Internal error: No setter"); };
         }
 
         private static IValueAccessor CreateValueAccessorFactory(MetaMember member)
