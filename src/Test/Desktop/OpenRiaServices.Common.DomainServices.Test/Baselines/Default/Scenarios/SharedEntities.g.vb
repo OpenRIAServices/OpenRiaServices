@@ -693,6 +693,7 @@ Namespace SharedEntities
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("UpdateAThroughChild", GetType(EntityA))
             Me.OnCreated
         End Sub
         
@@ -865,6 +866,7 @@ Namespace SharedEntities
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("UpdateAThroughParent", GetType(EntityA))
             Me.OnCreated
         End Sub
         

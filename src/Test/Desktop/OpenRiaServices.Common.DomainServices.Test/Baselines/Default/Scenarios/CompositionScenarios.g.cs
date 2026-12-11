@@ -507,6 +507,10 @@ namespace TestDomainServices
         public CompositionScenarios_Explicit(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomOp_Child", typeof(Child));
+            base.RegisterEntityAction("CustomOp_GrandChild", typeof(GrandChild));
+            base.RegisterEntityAction("CustomOp_GreatGrandChild", typeof(GreatGrandChild));
+            base.RegisterEntityAction("CustomOp_Parent", typeof(Parent));
             this.OnCreated();
         }
         

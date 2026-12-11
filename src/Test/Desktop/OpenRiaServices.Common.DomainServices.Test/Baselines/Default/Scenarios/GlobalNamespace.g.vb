@@ -83,6 +83,7 @@ Namespace GlobalNamespaceTest
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomUpdateEntity", GetType(GlobalNamespaceTest_Entity), GetType(GlobalNamespaceTest_Enum))
             Me.OnCreated
         End Sub
         

@@ -6880,6 +6880,10 @@ namespace TestDomainServices
         public TestProvider_Scenarios(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("TestNullablePredefined", typeof(MixedType), typeof(Nullable<decimal>), typeof(Nullable<DateTime>), typeof(Nullable<TimeSpan>), typeof(Nullable<Guid>), typeof(Nullable<TestEnum>), typeof(Nullable<DateTimeOffset>));
+            base.RegisterEntityAction("TestNullablePrimitive", typeof(MixedType), typeof(Nullable<bool>), typeof(Nullable<byte>), typeof(Nullable<sbyte>), typeof(Nullable<short>), typeof(Nullable<ushort>), typeof(Nullable<int>), typeof(Nullable<uint>), typeof(Nullable<long>), typeof(Nullable<ulong>), typeof(Nullable<char>), typeof(Nullable<double>), typeof(Nullable<float>));
+            base.RegisterEntityAction("TestPredefined", typeof(MixedType), typeof(string), typeof(decimal), typeof(DateTime), typeof(TimeSpan), typeof(IEnumerable<string>), typeof(Uri), typeof(Guid), typeof(byte[]), typeof(byte[]), typeof(TestEnum), typeof(Dictionary<string, string>), typeof(DateTimeOffset));
+            base.RegisterEntityAction("TestPrimitive", typeof(MixedType), typeof(bool), typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long), typeof(ulong), typeof(char), typeof(double), typeof(float));
             this.OnCreated();
         }
         
@@ -12412,6 +12416,9 @@ namespace TestDomainServices.NamedUpdates
         public CalculatorDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("Add", typeof(CalculatorValue), typeof(decimal));
+            base.RegisterEntityAction("AddTwice", typeof(CalculatorValueOldCodeGen), typeof(decimal));
+            base.RegisterEntityAction("Multiply", typeof(CalculatorValue), typeof(decimal));
             this.OnCreated();
         }
         
@@ -14479,6 +14486,7 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomAndUpdate(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateMethod", typeof(MockEntity2), typeof(string));
             this.OnCreated();
         }
         
@@ -14595,6 +14603,7 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomOnly(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateMethod", typeof(MockEntity1), typeof(string));
             this.OnCreated();
         }
         
@@ -14713,6 +14722,11 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomValidation(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateWithCommonProperties", typeof(MockEntity5), typeof(MockComplexObject3));
+            base.RegisterEntityAction("NamedUpdateWithNoEntityValidation", typeof(MockEntity6), typeof(MockComplexObject2));
+            base.RegisterEntityAction("NamedUpdateWithParamValidation", typeof(MockEntity3), typeof(MockComplexObject1[]), typeof(MockComplexObject1));
+            base.RegisterEntityAction("NamedUpdateWithPropValidation", typeof(MockEntity3), typeof(MockComplexObject1[]), typeof(MockComplexObject1));
+            base.RegisterEntityAction("NamedUpdateWithTypeValidation", typeof(MockEntity4), typeof(MockComplexObject2[]), typeof(MockComplexObject2));
             this.OnCreated();
         }
         

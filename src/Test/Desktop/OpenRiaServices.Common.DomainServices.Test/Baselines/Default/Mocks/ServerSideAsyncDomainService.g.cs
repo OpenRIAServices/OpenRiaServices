@@ -251,6 +251,7 @@ namespace TestDomainServices
         public ServerSideAsyncDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateRange", typeof(RangeItem));
             this.OnCreated();
         }
         

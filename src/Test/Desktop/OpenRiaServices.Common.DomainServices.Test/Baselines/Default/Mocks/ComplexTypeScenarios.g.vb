@@ -652,6 +652,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("ChooseHighestStubOrChild", GetType(ComplexTypeInheritance_EntityGrandchild), GetType(ComplexInheritance_Child), GetType(ComplexInheritance_Child()))
             Me.OnCreated
         End Sub
         
@@ -1040,6 +1041,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestAutoSync", GetType(ComplexType_Parent), GetType(Phone))
             Me.OnCreated
         End Sub
         

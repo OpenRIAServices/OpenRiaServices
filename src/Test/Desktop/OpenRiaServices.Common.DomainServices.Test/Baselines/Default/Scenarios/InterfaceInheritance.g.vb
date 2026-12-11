@@ -240,6 +240,8 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("EntityWithXElement_Custom_AttributeAggregation", GetType(EntityWithXElement))
+            MyBase.RegisterEntityAction("EntityWithXElement_Custom_AttributeOverrides", GetType(EntityWithXElement))
             Me.OnCreated
         End Sub
         

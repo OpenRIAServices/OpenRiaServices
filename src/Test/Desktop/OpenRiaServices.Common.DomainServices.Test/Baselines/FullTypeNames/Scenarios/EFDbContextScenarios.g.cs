@@ -2520,6 +2520,7 @@ namespace TestDomainServices.DbCtx
         public Northwind(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("DiscontinueProduct", typeof(global::DbContextModels.Northwind.Product));
             this.OnCreated();
         }
         

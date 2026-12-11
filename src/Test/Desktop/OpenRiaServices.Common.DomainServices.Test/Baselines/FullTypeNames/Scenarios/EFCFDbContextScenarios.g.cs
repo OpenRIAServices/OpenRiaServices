@@ -2517,6 +2517,7 @@ namespace TestDomainServices.EFCF
         public Northwind(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("DiscontinueProduct", typeof(global::CodeFirstModels.Product));
             this.OnCreated();
         }
         

@@ -6449,6 +6449,10 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestNullablePredefined", GetType(MixedType), GetType(Nullable(Of Decimal)), GetType(Nullable(Of DateTime)), GetType(Nullable(Of TimeSpan)), GetType(Nullable(Of Guid)), GetType(Nullable(Of TestEnum)), GetType(Nullable(Of DateTimeOffset)))
+            MyBase.RegisterEntityAction("TestNullablePrimitive", GetType(MixedType), GetType(Nullable(Of Boolean)), GetType(Nullable(Of Byte)), GetType(Nullable(Of SByte)), GetType(Nullable(Of Short)), GetType(Nullable(Of UShort)), GetType(Nullable(Of Integer)), GetType(Nullable(Of UInteger)), GetType(Nullable(Of Long)), GetType(Nullable(Of ULong)), GetType(Nullable(Of Char)), GetType(Nullable(Of Double)), GetType(Nullable(Of Single)))
+            MyBase.RegisterEntityAction("TestPredefined", GetType(MixedType), GetType(String), GetType(Decimal), GetType(DateTime), GetType(TimeSpan), GetType(IEnumerable(Of String)), GetType(Uri), GetType(Guid), GetType(Byte()), GetType(Byte()), GetType(TestEnum), GetType(Dictionary(Of String, String)), GetType(DateTimeOffset))
+            MyBase.RegisterEntityAction("TestPrimitive", GetType(MixedType), GetType(Boolean), GetType(Byte), GetType(SByte), GetType(Short), GetType(UShort), GetType(Integer), GetType(UInteger), GetType(Long), GetType(ULong), GetType(Char), GetType(Double), GetType(Single))
             Me.OnCreated
         End Sub
         
@@ -11634,6 +11638,9 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("Add", GetType(CalculatorValue), GetType(Decimal))
+            MyBase.RegisterEntityAction("AddTwice", GetType(CalculatorValueOldCodeGen), GetType(Decimal))
+            MyBase.RegisterEntityAction("Multiply", GetType(CalculatorValue), GetType(Decimal))
             Me.OnCreated
         End Sub
         
@@ -13592,6 +13599,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(MockEntity2), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13698,6 +13706,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(MockEntity1), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13804,6 +13813,11 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateWithCommonProperties", GetType(MockEntity5), GetType(MockComplexObject3))
+            MyBase.RegisterEntityAction("NamedUpdateWithNoEntityValidation", GetType(MockEntity6), GetType(MockComplexObject2))
+            MyBase.RegisterEntityAction("NamedUpdateWithParamValidation", GetType(MockEntity3), GetType(MockComplexObject1()), GetType(MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithPropValidation", GetType(MockEntity3), GetType(MockComplexObject1()), GetType(MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithTypeValidation", GetType(MockEntity4), GetType(MockComplexObject2()), GetType(MockComplexObject2))
             Me.OnCreated
         End Sub
         

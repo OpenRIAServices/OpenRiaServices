@@ -72,6 +72,7 @@ Namespace GlobalNamespaceTest
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomUpdateEntity", GetType(Global.GlobalNamespaceTest.GlobalNamespaceTest_Entity), GetType(Global.GlobalNamespaceTest_Enum))
             Me.OnCreated
         End Sub
         

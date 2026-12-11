@@ -2331,6 +2331,7 @@ Namespace TestDomainServices.DbCtx
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("DiscontinueProduct", GetType(Global.DbContextModels.Northwind.Product))
             Me.OnCreated
         End Sub
         

@@ -2541,6 +2541,7 @@ namespace TestDomainServices.EF
         public Northwind(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("DiscontinueProduct", typeof(Product));
             this.OnCreated();
         }
         

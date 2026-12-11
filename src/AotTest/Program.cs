@@ -1,6 +1,5 @@
 ﻿
 
-using System.Diagnostics.CodeAnalysis;
 using Nerdbank.MessagePack;
 using OpenRiaServices.Client;
 using OpenRiaServices.Client.DomainClients;
@@ -69,12 +68,6 @@ catch (Exception ex)
     throw;
 }
 
-// DomainContext looks up the generated query method by name for validation.
-
-// Needed for "ValidateMethod" call that in all GetXXXQuery methods
-[DynamicDependency(DynamicallyAccessedMemberTypes.PublicMethods, typeof(CityDomainContext))]
-// Needed for reflection on the generated service contract interface, replace by adding parameter information to InvokeArgs/QueryArgs 
-//[DynamicDependency(DynamicallyAccessedMemberTypes.PublicMethods, typeof(CityDomainContext.ICityDomainServiceContract))]
 static void Setup()
 {
     var clientHandler = new HttpClientHandler();

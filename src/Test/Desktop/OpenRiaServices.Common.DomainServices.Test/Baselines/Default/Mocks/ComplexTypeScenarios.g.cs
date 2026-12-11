@@ -669,6 +669,7 @@ namespace TestDomainServices
         public ComplexTypes_DomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("ChooseHighestStubOrChild", typeof(ComplexTypeInheritance_EntityGrandchild), typeof(ComplexInheritance_Child), typeof(ComplexInheritance_Child[]));
             this.OnCreated();
         }
         
@@ -1086,6 +1087,7 @@ namespace TestDomainServices
         public ComplexTypes_TestContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("TestAutoSync", typeof(ComplexType_Parent), typeof(Phone));
             this.OnCreated();
         }
         

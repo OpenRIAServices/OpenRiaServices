@@ -1282,6 +1282,9 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomOp_AdoptedChild", GetType(CI_AdoptedChild))
+            MyBase.RegisterEntityAction("CustomOp_Child", GetType(CI_Child))
+            MyBase.RegisterEntityAction("CustomOp_Parent", GetType(CI_Parent))
             Me.OnCreated
         End Sub
         

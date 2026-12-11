@@ -297,6 +297,8 @@ namespace TestDomainServices
         public MockCustomerDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("MockCustomerCustomMethod", typeof(MockCustomer), typeof(string), typeof(string));
+            base.RegisterEntityAction("MockReportCustomMethod", typeof(MockReport));
             this.OnCreated();
         }
         

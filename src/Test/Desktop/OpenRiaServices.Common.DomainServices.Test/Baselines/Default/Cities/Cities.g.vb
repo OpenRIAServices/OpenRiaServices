@@ -463,6 +463,13 @@ Namespace Cities
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("AssignCityZone", GetType(City), GetType(String))
+            MyBase.RegisterEntityAction("AssignCityZoneIfAuthorized", GetType(City), GetType(String))
+            MyBase.RegisterEntityAction("AutoAssignCityZone", GetType(City))
+            MyBase.RegisterEntityAction("ReassignZipCode", GetType(Zip), GetType(Integer), GetType(Boolean))
+            MyBase.RegisterEntityAction("SetCityInfo", GetType(CityWithInfo), GetType(String))
+            MyBase.RegisterEntityAction("ThrowException", GetType(Zip), GetType(String))
+            MyBase.RegisterEntityAction("TouchHistory", GetType(CityWithEditHistory), GetType(String))
             Me.OnCreated
         End Sub
         

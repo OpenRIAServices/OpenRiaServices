@@ -93,6 +93,7 @@ namespace GlobalNamespaceTest
         public GlobalNamespaceTest_DomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateEntity", typeof(GlobalNamespaceTest_Entity), typeof(GlobalNamespaceTest_Enum));
             this.OnCreated();
         }
         

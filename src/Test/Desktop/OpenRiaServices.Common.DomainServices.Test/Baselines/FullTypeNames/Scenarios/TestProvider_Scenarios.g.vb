@@ -6434,6 +6434,10 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestNullablePredefined", GetType(Global.TestDomainServices.MixedType), GetType(Global.System.Nullable(Of Decimal)), GetType(Global.System.Nullable(Of Date)), GetType(Global.System.Nullable(Of Global.System.TimeSpan)), GetType(Global.System.Nullable(Of Global.System.Guid)), GetType(Global.System.Nullable(Of Global.TestDomainServices.TestEnum)), GetType(Global.System.Nullable(Of Global.System.DateTimeOffset)))
+            MyBase.RegisterEntityAction("TestNullablePrimitive", GetType(Global.TestDomainServices.MixedType), GetType(Global.System.Nullable(Of Boolean)), GetType(Global.System.Nullable(Of Byte)), GetType(Global.System.Nullable(Of SByte)), GetType(Global.System.Nullable(Of Short)), GetType(Global.System.Nullable(Of UShort)), GetType(Global.System.Nullable(Of Integer)), GetType(Global.System.Nullable(Of UInteger)), GetType(Global.System.Nullable(Of Long)), GetType(Global.System.Nullable(Of ULong)), GetType(Global.System.Nullable(Of Char)), GetType(Global.System.Nullable(Of Double)), GetType(Global.System.Nullable(Of Single)))
+            MyBase.RegisterEntityAction("TestPredefined", GetType(Global.TestDomainServices.MixedType), GetType(String), GetType(Decimal), GetType(Date), GetType(Global.System.TimeSpan), GetType(Global.System.Collections.Generic.IEnumerable(Of String)), GetType(Global.System.Uri), GetType(Global.System.Guid), GetType(Byte()), GetType(Byte()), GetType(Global.TestDomainServices.TestEnum), GetType(Global.System.Collections.Generic.Dictionary(Of String, String)), GetType(Global.System.DateTimeOffset))
+            MyBase.RegisterEntityAction("TestPrimitive", GetType(Global.TestDomainServices.MixedType), GetType(Boolean), GetType(Byte), GetType(SByte), GetType(Short), GetType(UShort), GetType(Integer), GetType(UInteger), GetType(Long), GetType(ULong), GetType(Char), GetType(Double), GetType(Single))
             Me.OnCreated
         End Sub
         
@@ -11619,6 +11623,9 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("Add", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValue), GetType(Decimal))
+            MyBase.RegisterEntityAction("AddTwice", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen), GetType(Decimal))
+            MyBase.RegisterEntityAction("Multiply", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValue), GetType(Decimal))
             Me.OnCreated
         End Sub
         
@@ -13577,6 +13584,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(Global.TestDomainServices.NamedUpdates.MockEntity2), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13683,6 +13691,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(Global.TestDomainServices.NamedUpdates.MockEntity1), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13789,6 +13798,11 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateWithCommonProperties", GetType(Global.TestDomainServices.NamedUpdates.MockEntity5), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject3))
+            MyBase.RegisterEntityAction("NamedUpdateWithNoEntityValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity6), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2))
+            MyBase.RegisterEntityAction("NamedUpdateWithParamValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity3), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithPropValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity3), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithTypeValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity4), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2))
             Me.OnCreated
         End Sub
         

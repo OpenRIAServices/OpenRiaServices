@@ -511,6 +511,13 @@ namespace Cities
         public CityDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("AssignCityZone", typeof(City), typeof(string));
+            base.RegisterEntityAction("AssignCityZoneIfAuthorized", typeof(City), typeof(string));
+            base.RegisterEntityAction("AutoAssignCityZone", typeof(City));
+            base.RegisterEntityAction("ReassignZipCode", typeof(Zip), typeof(int), typeof(bool));
+            base.RegisterEntityAction("SetCityInfo", typeof(CityWithInfo), typeof(string));
+            base.RegisterEntityAction("ThrowException", typeof(Zip), typeof(string));
+            base.RegisterEntityAction("TouchHistory", typeof(CityWithEditHistory), typeof(string));
             this.OnCreated();
         }
         

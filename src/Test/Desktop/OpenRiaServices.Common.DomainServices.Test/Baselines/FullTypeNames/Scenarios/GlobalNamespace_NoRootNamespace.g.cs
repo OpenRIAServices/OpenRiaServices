@@ -71,6 +71,7 @@ namespace GlobalNamespaceTest
         public GlobalNamespaceTest_DomainContext(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateEntity", typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_Entity), typeof(global::GlobalNamespaceTest_Enum));
             this.OnCreated();
         }
         

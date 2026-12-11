@@ -244,6 +244,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomUpdateRange", GetType(RangeItem))
             Me.OnCreated
         End Sub
         

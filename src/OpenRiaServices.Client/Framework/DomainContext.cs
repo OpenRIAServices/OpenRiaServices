@@ -39,6 +39,7 @@ namespace OpenRiaServices.Client
         private ValidationContext? _validationContext;
         private bool _isSubmitting;
         private readonly Dictionary<MethodInfo, bool> _requiresValidationMap = new Dictionary<MethodInfo, bool>();
+        private Dictionary<string, Type[]>? _entityActionParameters;
         private readonly object _syncRoot = new object();
         private static IDomainClientFactory? s_domainClientFactory;
 
@@ -978,6 +979,20 @@ namespace OpenRiaServices.Client
         }
 
         /// <summary>
+        /// Registers an entity action signature so submission can check it without reflection.
+        /// </summary>
+        /// <param name="actionName">The action name.</param>
+        /// <param name="parameterTypes">The parameter types, including the entity as the first parameter.</param>
+        protected void RegisterEntityAction(string actionName, params Type[] parameterTypes)
+        {
+            ArgumentException.ThrowIfNullOrEmpty(actionName);
+            ArgumentNullException.ThrowIfNull(parameterTypes);
+
+            this._entityActionParameters ??= new Dictionary<string, Type[]>();
+            this._entityActionParameters.Add(actionName, (Type[])parameterTypes.Clone());
+        }
+
+        /// <summary>
         /// Validates the specified change-set.
         /// </summary>
         /// <param name="changeSet">The change-set to validate.</param>
@@ -1005,7 +1020,14 @@ namespace OpenRiaServices.Client
                         // the first param is the entity. Ensure the entity is the first param in the list.
                         object?[] parameters = [entity, ..customMethod.Parameters];
 
-                        // Validate the method exists.
+                        if (this._entityActionParameters != null
+                            && this._entityActionParameters.TryGetValue(customMethod.Name, out Type[]? parameterTypes)
+                            && ValidationUtilities.IsBindable(parameterTypes, parameters))
+                        {
+                            continue;
+                        }
+
+                        // Older generated and handwritten contexts still use method lookup.
                         ValidationUtilities.GetMethod(this, customMethod.Name, parameters);
                     }
                     catch (MissingMethodException innerException)

@@ -6865,6 +6865,10 @@ namespace TestDomainServices
         public TestProvider_Scenarios(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("TestNullablePredefined", typeof(global::TestDomainServices.MixedType), typeof(global::System.Nullable<decimal>), typeof(global::System.Nullable<global::System.DateTime>), typeof(global::System.Nullable<global::System.TimeSpan>), typeof(global::System.Nullable<global::System.Guid>), typeof(global::System.Nullable<global::TestDomainServices.TestEnum>), typeof(global::System.Nullable<global::System.DateTimeOffset>));
+            base.RegisterEntityAction("TestNullablePrimitive", typeof(global::TestDomainServices.MixedType), typeof(global::System.Nullable<bool>), typeof(global::System.Nullable<byte>), typeof(global::System.Nullable<sbyte>), typeof(global::System.Nullable<short>), typeof(global::System.Nullable<ushort>), typeof(global::System.Nullable<int>), typeof(global::System.Nullable<uint>), typeof(global::System.Nullable<long>), typeof(global::System.Nullable<ulong>), typeof(global::System.Nullable<char>), typeof(global::System.Nullable<double>), typeof(global::System.Nullable<float>));
+            base.RegisterEntityAction("TestPredefined", typeof(global::TestDomainServices.MixedType), typeof(string), typeof(decimal), typeof(global::System.DateTime), typeof(global::System.TimeSpan), typeof(global::System.Collections.Generic.IEnumerable<string>), typeof(global::System.Uri), typeof(global::System.Guid), typeof(byte[]), typeof(byte[]), typeof(global::TestDomainServices.TestEnum), typeof(global::System.Collections.Generic.Dictionary<string, string>), typeof(global::System.DateTimeOffset));
+            base.RegisterEntityAction("TestPrimitive", typeof(global::TestDomainServices.MixedType), typeof(bool), typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long), typeof(ulong), typeof(char), typeof(double), typeof(float));
             this.OnCreated();
         }
         
@@ -12385,6 +12389,9 @@ namespace TestDomainServices.NamedUpdates
         public CalculatorDomainContext(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("Add", typeof(global::TestDomainServices.NamedUpdates.CalculatorValue), typeof(decimal));
+            base.RegisterEntityAction("AddTwice", typeof(global::TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen), typeof(decimal));
+            base.RegisterEntityAction("Multiply", typeof(global::TestDomainServices.NamedUpdates.CalculatorValue), typeof(decimal));
             this.OnCreated();
         }
         
@@ -14452,6 +14459,7 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomAndUpdate(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateMethod", typeof(global::TestDomainServices.NamedUpdates.MockEntity2), typeof(string));
             this.OnCreated();
         }
         
@@ -14568,6 +14576,7 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomOnly(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateMethod", typeof(global::TestDomainServices.NamedUpdates.MockEntity1), typeof(string));
             this.OnCreated();
         }
         
@@ -14686,6 +14695,11 @@ namespace TestDomainServices.NamedUpdates
         public NamedUpdate_CustomValidation(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("NamedUpdateWithCommonProperties", typeof(global::TestDomainServices.NamedUpdates.MockEntity5), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject3));
+            base.RegisterEntityAction("NamedUpdateWithNoEntityValidation", typeof(global::TestDomainServices.NamedUpdates.MockEntity6), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2));
+            base.RegisterEntityAction("NamedUpdateWithParamValidation", typeof(global::TestDomainServices.NamedUpdates.MockEntity3), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1[]), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1));
+            base.RegisterEntityAction("NamedUpdateWithPropValidation", typeof(global::TestDomainServices.NamedUpdates.MockEntity3), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1[]), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject1));
+            base.RegisterEntityAction("NamedUpdateWithTypeValidation", typeof(global::TestDomainServices.NamedUpdates.MockEntity4), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2[]), typeof(global::TestDomainServices.NamedUpdates.MockComplexObject2));
             this.OnCreated();
         }
         

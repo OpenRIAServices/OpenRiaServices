@@ -248,6 +248,8 @@ namespace TestDomainServices
         public InterfaceInheritanceDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("EntityWithXElement_Custom_AttributeAggregation", typeof(EntityWithXElement));
+            base.RegisterEntityAction("EntityWithXElement_Custom_AttributeOverrides", typeof(EntityWithXElement));
             this.OnCreated();
         }
         

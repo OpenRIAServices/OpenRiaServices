@@ -641,6 +641,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("ChooseHighestStubOrChild", GetType(Global.RootNamespaceName.TestDomainServices.ComplexTypeInheritance_EntityGrandchild), GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child), GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child()))
             Me.OnCreated
         End Sub
         
@@ -1029,6 +1030,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestAutoSync", GetType(Global.RootNamespaceName.TestDomainServices.ComplexType_Parent), GetType(Global.RootNamespaceName.TestDomainServices.Phone))
             Me.OnCreated
         End Sub
         

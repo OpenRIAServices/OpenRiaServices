@@ -724,6 +724,7 @@ namespace SharedEntities
         public ExposeChildEntityDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateAThroughChild", typeof(EntityA));
             this.OnCreated();
         }
         
@@ -914,6 +915,7 @@ namespace SharedEntities
         public ExposeParentEntityDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateAThroughParent", typeof(EntityA));
             this.OnCreated();
         }
         

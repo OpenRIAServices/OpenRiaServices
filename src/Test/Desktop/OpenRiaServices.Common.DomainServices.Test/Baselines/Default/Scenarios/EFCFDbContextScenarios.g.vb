@@ -2339,6 +2339,7 @@ Namespace TestDomainServices.EFCF
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("DiscontinueProduct", GetType(Product))
             Me.OnCreated
         End Sub
         

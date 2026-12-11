@@ -68,6 +68,7 @@ namespace TestDomainServices
         public AttributeThrowingDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateThrowing", typeof(AttributeThrowingEntity), typeof(int));
             this.OnCreated();
         }
         

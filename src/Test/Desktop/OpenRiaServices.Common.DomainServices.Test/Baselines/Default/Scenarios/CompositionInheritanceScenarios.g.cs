@@ -1398,6 +1398,9 @@ namespace TestDomainServices
         public CompositionInheritanceScenarios(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomOp_AdoptedChild", typeof(CI_AdoptedChild));
+            base.RegisterEntityAction("CustomOp_Child", typeof(CI_Child));
+            base.RegisterEntityAction("CustomOp_Parent", typeof(CI_Parent));
             this.OnCreated();
         }
         
