@@ -6,6 +6,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using PolyType;
+using PolyType.Abstractions;
 
 namespace OpenRiaServices.Client.Internal
 {
@@ -67,12 +69,16 @@ namespace OpenRiaServices.Client.Internal
             bool isRoundtripEntity = TypeUtility.IsAttributeDefined(type, typeof(RoundtripOriginalAttribute), true);
             bool hasOtherRoundtripMembers = false;
 
+            // The type shape is only used to create strongly typed accessors, which members are data members
+            // is still determined using reflection since non data members (such as associations) are needed as well
+            IObjectTypeShape objectTypeShape = GetObjectTypeShape(type);
+
             IEnumerable<PropertyInfo> properties = type.GetProperties(MemberBindingFlags)
                 .Where(p => p.GetIndexParameters().Length == 0)
                 .OrderBy(p => p.Name);
             foreach (PropertyInfo property in properties)
             {
-                MetaMember metaMember = new MetaMember(this, property, isRoundtripEntity);
+                MetaMember metaMember = MetaMember.Create(this, property, isRoundtripEntity, FindPropertyShape(objectTypeShape, property));
 
                 if (metaMember.IsComplex)
                     this.HasComplexMembers = true;
@@ -144,6 +150,43 @@ namespace OpenRiaServices.Client.Internal
         /// Gets the correct property binding flags to use for data members.
         /// </summary>
         private const BindingFlags MemberBindingFlags = BindingFlags.Instance | BindingFlags.Public;
+
+        /// <summary>
+        /// Gets the object shape for <paramref name="type"/> from <see cref="TypeShapeProvider"/>, or <c>null</c> if not available.
+        /// </summary>
+        internal static IObjectTypeShape GetObjectTypeShape(Type type)
+        {
+            if (TypeShapeProvider is not { } typeShapeProvider)
+                return null;
+
+            ITypeShape typeShape = typeShapeProvider.GetTypeShape(type);
+            if (typeShape is IUnionTypeShape union)
+                typeShape = union.BaseType;
+
+            return typeShape as IObjectTypeShape;
+        }
+
+        /// <summary>
+        /// Finds the property shape for <paramref name="property"/>, matching on CLR property name and type.
+        /// </summary>
+        /// <returns>The property shape, or <c>null</c> if not found.</returns>
+        internal static IPropertyShape FindPropertyShape(IObjectTypeShape objectTypeShape, PropertyInfo property)
+        {
+            if (objectTypeShape == null)
+                return null;
+
+            foreach (IPropertyShape propertyShape in objectTypeShape.Properties)
+            {
+                if (propertyShape.MemberInfo is PropertyInfo shapeProperty
+                    && shapeProperty.Name == property.Name
+                    && propertyShape.PropertyType.Type == property.PropertyType)
+                {
+                    return propertyShape;
+                }
+            }
+
+            return null;
+        }
 
         /// <summary>
         /// Get the <see cref="MetaMember"/> for the property with name <paramref name="memberName"/>

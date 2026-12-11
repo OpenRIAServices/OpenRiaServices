@@ -25,9 +25,7 @@ namespace OpenRiaServices.Client
             {
                 if (keyMembers.Count == 1)
                 {
-                    MetaMember.IValueAccessor accessor = keyMembers[0].GetValueAccessor();
-                    Type indexType = typeof(IdentityKeyIndex<>).MakeGenericType(accessor.KeyType);
-                    return (IdentityKeyIndex)Activator.CreateInstance(indexType, [accessor])!;
+                    return keyMembers[0].GetValueAccessor().Accept(IdentityKeyIndexFactory.Instance);
                 }
 
                 return new IdentityKeyIndex<object>(IdentityValueAccessor.Instance);
@@ -40,13 +38,24 @@ namespace OpenRiaServices.Client
             public abstract void Update(Entity entity, string propertyName);
 
             /// <summary>
+            /// Creates a <see cref="IdentityKeyIndex{TKey}"/> for the key type of the accessor.
+            /// </summary>
+            private sealed class IdentityKeyIndexFactory : MetaMember.IValueAccessorVisitor<IdentityKeyIndex>
+            {
+                public static IdentityKeyIndexFactory Instance { get; } = new IdentityKeyIndexFactory();
+
+                public IdentityKeyIndex Visit<TKey>(MetaMember.IValueAccessor<TKey> accessor) where TKey : notnull
+                    => new IdentityKeyIndex<TKey>(accessor);
+            }
+
+            /// <summary>
             /// A value accessor that retrieves the identity of an entity using <see cref="Entity.GetIdentity()"/>.
             /// </summary>
             private sealed class IdentityValueAccessor : MetaMember.IValueAccessor<object>
             {
                 public static IdentityValueAccessor Instance { get; } = new IdentityValueAccessor();
 
-                Type MetaMember.IValueAccessor.KeyType => typeof(object);
+                TResult MetaMember.IValueAccessor.Accept<TResult>(MetaMember.IValueAccessorVisitor<TResult> visitor) => visitor.Visit(this);
 
                 bool MetaMember.IValueAccessor<object>.TryGetValue(object instance, out object value)
                 {

@@ -590,30 +590,13 @@ namespace OpenRiaServices.Client
             /// <returns>A factory compatible with <paramref name="member"/>.</returns>
             public static EntityAssociationIndex Create(MetaMember member)
             {
-                var accessor = member.GetValueAccessor();
+                return member.GetValueAccessor().Accept(new SingleValueIndexFactory(member.Name));
+            }
 
-                switch (accessor)
-                {
-                    case IValueAccessor<int> intAccessor:
-                        return new SingleValueIndex<int>(member.Name, intAccessor);
-                    case IValueAccessor<long> longAccessor:
-                        return new SingleValueIndex<long>(member.Name, longAccessor);
-                    case IValueAccessor<Guid> guidAccessor:
-                        return new SingleValueIndex<Guid>(member.Name, guidAccessor);
-                    case IValueAccessor<string> stringAccessor:
-                        return new SingleValueIndex<string>(member.Name, stringAccessor);
-                    case IValueAccessor<DateTime> dateTimeAccessor:
-                        return new SingleValueIndex<DateTime>(member.Name, dateTimeAccessor);
-                }
-
-                if (accessor.GetType().GetInterfaces().FirstOrDefault(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(MetaMember.IValueAccessor<>))
-                        is Type genericAccessorInterface)
-                {
-                    Type indexType = typeof(SingleValueIndex<>).MakeGenericType(genericAccessorInterface.GetGenericArguments()[0]);
-                    return (EntityAssociationIndex)Activator.CreateInstance(indexType, [member.Name, accessor])!;
-                }
-
-                return new SingleValueIndex<object>(member.Name, member.GetObjectValueAccessor());
+            private sealed class SingleValueIndexFactory(string memberName) : IValueAccessorVisitor<EntityAssociationIndex>
+            {
+                public EntityAssociationIndex Visit<TKey>(IValueAccessor<TKey> accessor) where TKey : notnull
+                    => new SingleValueIndex<TKey>(memberName, accessor);
             }
         }
 

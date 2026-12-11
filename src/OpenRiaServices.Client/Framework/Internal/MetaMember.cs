@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using PolyType;
 using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
 
 namespace OpenRiaServices.Client.Internal
 {
@@ -13,19 +14,14 @@ namespace OpenRiaServices.Client.Internal
     /// INTERNAL - Public API surface might change from version to version.
     /// This class caches all the interesting attributes of an property.
     /// </summary>
+    /// <remarks>
+    /// All instances are of type <see cref="MetaMember{TEntity, TProp}"/>, which provides strongly typed access
+    /// to the property without boxing.
+    /// </remarks>
     [DebuggerDisplay("Name = {Member.Name}")]
-    public sealed class MetaMember
+    public abstract class MetaMember
     {
-        private static MethodInfo s_getterDelegateHelper = typeof(MetaMember).GetMethod(nameof(MetaMember.CreateGetterDelegateHelper), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-        private static MethodInfo s_setterDelegateHelper = typeof(MetaMember).GetMethod(nameof(MetaMember.CreateSetterDelegateHelper), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-        private static readonly MethodInfo s_typedGetterDelegateHelper = typeof(MetaMember).GetMethod(nameof(MetaMember.CreateTypedGetterDelegateHelper), BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-
-        private Func<object, object> _getter;
-        private Action<object, object> _setter;
-        private Delegate _typedGetter;
-        private IValueAccessor _valueAccessor;
-
-        internal MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity)
+        private protected MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity)
         {
             this.Member = property;
             this.MetaType = metaType;
@@ -70,6 +66,47 @@ namespace OpenRiaServices.Client.Internal
 
             IsRoundtripMember = CheckIfRoundtripMember(this, isRoundtripEntity);
             IsMergable = CheckIfMergeableMember(this);
+        }
+
+        /// <summary>
+        /// Creates a <see cref="MetaMember{TEntity, TProp}"/> for <paramref name="property"/>.
+        /// </summary>
+        /// <param name="metaType">The <see cref="MetaType"/> the member belongs to.</param>
+        /// <param name="property">The property.</param>
+        /// <param name="isRoundtripEntity"><c>true</c> if the type has a <see cref="RoundtripOriginalAttribute"/>.</param>
+        /// <param name="propertyShape">
+        /// The PolyType property shape for <paramref name="property"/> declared on <see cref="MetaType.Type"/>, or <c>null</c>.
+        /// When specified, the member is created without using reflection to create generic types (AOT compatible).
+        /// </param>
+        internal static MetaMember Create(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape propertyShape)
+        {
+            if (propertyShape != null)
+            {
+                return (MetaMember)propertyShape.Accept(CreateMemberVisitor.Instance, new CreateMemberState(metaType, property, isRoundtripEntity));
+            }
+
+            // Fallback for when no type shape is available, this is not AOT compatible
+            Type propertyType = property.PropertyType;
+            if (propertyType.IsByRef || propertyType.IsPointer || propertyType.ContainsGenericParameters)
+            {
+                // Types which cannot be used as generic arguments are never data members,
+                // so they are created as object members without typed access
+                propertyType = typeof(object);
+            }
+
+            Type memberType;
+            try
+            {
+                memberType = typeof(MetaMember<,>).MakeGenericType(metaType.Type, propertyType);
+            }
+            catch (ArgumentException)
+            {
+                // ref structs (such as Span<T>) are not allowed as generic arguments
+                memberType = typeof(MetaMember<,>).MakeGenericType(metaType.Type, typeof(object));
+            }
+
+            return (MetaMember)Activator.CreateInstance(memberType, BindingFlags.Instance | BindingFlags.NonPublic, binder: null,
+                [metaType, property, isRoundtripEntity, null], culture: null);
         }
 
         /// <summary>
@@ -152,108 +189,6 @@ namespace OpenRiaServices.Client.Internal
         public bool RequiresValidation { get; }
 
         /// <summary>
-        /// Get the value of the member
-        /// </summary>
-        /// <param name="instance">the instance from which the member should be accessed</param>
-        /// <returns>the value of the property</returns>
-        public object GetValue(object instance)
-        {
-            if (_getter == null)
-            {
-                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
-                {
-                    InitializeGetterAndSetter(typeShapeProvider);
-                }
-                if (_getter == null)
-                {
-                    _getter = CreateGetterDelegate(Member);
-                }
-            }
-            return _getter(instance);
-        }
-
-        private void InitializeGetterAndSetter(ITypeShapeProvider typeShapeProvider)
-        {
-            // PolyType only maps data mambers, not associations and similar
-            if (!IsDataMember)
-                return;
-
-            var typeShape = typeShapeProvider.GetTypeShape(this.MetaType.Type);
-            if (typeShape is IUnionTypeShape union)
-                typeShape = union.BaseType;
-
-            if (typeShape is IObjectTypeShape objectTypeShape)
-            {
-                var propertyShape = objectTypeShape.Properties.FirstOrDefault(p => p.MemberInfo?.Name == Member.Name);
-                if (propertyShape != null && propertyShape.HasGetter)
-                {
-                    propertyShape.Accept(PropertyVisitor.Instance, this);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Set the value of the member
-        /// </summary>
-        /// <param name="instance">the instance from which the member should be accessed</param>
-        /// <param name="value">the value to set</param>
-        /// <returns>the value of the property</returns>
-        public void SetValue(object instance, object value)
-        {
-            if (_setter == null)
-            {
-                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
-                {
-                    InitializeGetterAndSetter(typeShapeProvider);
-                }
-                if (_setter == null) // for navigation properties
-                {
-                    _setter = CreateSetterDelegate(Member);
-                }
-            }
-            _setter(instance, value);
-        }
-
-        /// <summary>
-        /// Gets a cached, strongly typed getter delegate for use by internal property-value accessors.
-        /// </summary>
-        /// <returns>A delegate that reads this member from an entity instance.</returns>
-        internal Delegate GetTypedGetter()
-        {
-            if (_typedGetter == null)
-            {
-                if (MetaType.TypeShapeProvider is { } typeShapeProvider)
-                {
-                    InitializeGetterAndSetter(typeShapeProvider);
-                }
-
-                // Fallback to non-AOT safe code
-                if (_typedGetter == null)
-                {
-                    var helper = s_typedGetterDelegateHelper.MakeGenericMethod(Member.DeclaringType, Member.PropertyType);
-                    _typedGetter = (Delegate)helper.Invoke(null, new[] { Member });
-                }
-            }
-
-            return _typedGetter;
-        }
-
-        /// <summary>
-        /// Gets accessor used to read this member without boxing.
-        /// </summary>
-        /// <returns>The accessor for this member.</returns>
-        internal IValueAccessor GetValueAccessor()
-        {
-            return _valueAccessor ??= CreateValueAccessorFactory(this);
-        }
-
-        /// <summary>
-        /// Gets accessor used to read this member as object.
-        /// </summary>
-        internal IValueAccessor<object> GetObjectValueAccessor()
-            => new MemberValueAccessor(this);
-
-        /// <summary>
         /// Gets a value indicating whether this member is mergable 
         /// (should be updated when loading with behaviour <see cref="LoadBehavior.MergeIntoCurrent"/> or <see cref="LoadBehavior.RefreshCurrent"/>).
         /// Supported types are mergable by default unless a <see cref="IgnoreDataMemberAttribute"/> is defined.
@@ -266,168 +201,30 @@ namespace OpenRiaServices.Client.Internal
         public bool IsComposition { get; }
 
         /// <summary>
-        /// Helper method which creates a delegate which can be used to invoke a specific getter
+        /// Get the value of the member
         /// </summary>
-        /// <param name="propertyInfo"></param>
-        /// <returns></returns>
-        private static Func<object, object> CreateGetterDelegate(PropertyInfo propertyInfo)
-        {
-            var helper = s_getterDelegateHelper.MakeGenericMethod(propertyInfo.DeclaringType, propertyInfo.PropertyType);
-            return (Func<object, object>)helper.Invoke(null, new[] { propertyInfo });
-        }
-
-        private class PropertyVisitor : TypeShapeVisitor
-        {
-            public static PropertyVisitor Instance { get; } = new PropertyVisitor();
-
-            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object state = null)
-            {
-                MetaMember member = (MetaMember)state;
-                var getter = propertyShape.GetGetter();
-
-                member._getter = (object obj) =>
-                {
-                    TDeclaringType instance = (TDeclaringType)obj;
-                    return (object)getter.Invoke(ref instance);
-                };
-
-                member._typedGetter = (Func<object, TPropertyType>)(
-                    (object obj) =>
-                    {
-                        TDeclaringType instance = (TDeclaringType)obj;
-                        return getter.Invoke(ref instance);
-                    });
-
-                if (propertyShape.HasSetter)
-                {
-                    var setter = propertyShape.GetSetter();
-                    member._setter = (object obj, object val) =>
-                    {
-                        TDeclaringType instance = (TDeclaringType)obj;
-                        setter.Invoke(ref instance, (TPropertyType)val);
-                    };
-                }
-                else
-                {
-                    member._setter = MetaMember.GetNoSetterCallback();
-                }
-
-                return member;
-            }
-        }
-
-        private static Func<object, object> CreateGetterDelegateHelper<T, Tprop>(PropertyInfo propertyInfo)
-        {
-            var getMethod = propertyInfo.GetGetMethod();
-            if (getMethod == null)
-            {
-                // If no getter was found, fallback to method throw same type of exception
-                // which exception would do, these should never propagate to the user
-                return obj => { throw new ArgumentException("Internal error: No getter"); };
-            }
-
-            var getter = (Func<T, Tprop>)Delegate.CreateDelegate(typeof(Func<T, Tprop>), getMethod);
-            // Add a wrapper which performs boxing of the function
-            return (object instance) => (object)getter((T)instance);
-        }
-
-        private static Delegate CreateTypedGetterDelegateHelper<T, Tprop>(PropertyInfo propertyInfo)
-        {
-            var getMethod = propertyInfo.GetGetMethod();
-            if (getMethod == null)
-            {
-                // If no getter was found, fallback to method throw same type of exception
-                // which exception would do, these should never propagate to the user
-                return (Func<object, Tprop>)(obj => throw new ArgumentException("Internal error: No getter"));
-            }
-
-            var getter = (Func<T, Tprop>)Delegate.CreateDelegate(typeof(Func<T, Tprop>), getMethod);
-            return (Func<object, Tprop>)(instance => getter((T)instance));
-        }
+        /// <param name="instance">the instance from which the member should be accessed</param>
+        /// <returns>the value of the property</returns>
+        public abstract object GetValue(object instance);
 
         /// <summary>
-        /// Helper method which creates a delegate which can be used to invoke a specific getter
+        /// Set the value of the member
         /// </summary>
-        /// <param name="propertyInfo"></param>
-        /// <returns></returns>
-        private static Action<object, object> CreateSetterDelegate(PropertyInfo propertyInfo)
-        {
-            var helper = s_setterDelegateHelper.MakeGenericMethod(propertyInfo.DeclaringType, propertyInfo.PropertyType);
-            return (Action<object, object>)helper.Invoke(null, new[] { propertyInfo });
-        }
+        /// <param name="instance">the instance from which the member should be accessed</param>
+        /// <param name="value">the value to set</param>
+        public abstract void SetValue(object instance, object value);
 
-        private static Action<object, object> CreateSetterDelegateHelper<T, Tprop>(PropertyInfo propertyInfo)
-        {
-            // If no getter was found, fallback to using reflection which will throw exception
-            var setMethod = propertyInfo.GetSetMethod();
-            if (setMethod == null)
-            {
-                // If no setter was found, fallback to method throw same type of exception
-                // which exception would do, these should never propagate to the user
-                return GetNoSetterCallback();
-            }
-
-            var setter = (Action<T, Tprop>)Delegate.CreateDelegate(typeof(Action<T, Tprop>), setMethod);
-            // Add a wrapper which performs unboxing for the function
-            return (object obj, object value) => setter((T)obj, (Tprop)value);
-        }
-
-        private static Action<object, object> GetNoSetterCallback()
-        {
-            return (obj, val) => { throw new ArgumentException("Internal error: No setter"); };
-        }
-
-        private static IValueAccessor CreateValueAccessorFactory(MetaMember member)
-        {
-            Type propertyType = member.PropertyType;
-            if (propertyType == typeof(int))
-            {
-                return new NonNullableValueAccessor<int>((Func<object, int>)member.GetTypedGetter());
-            }
-            if (propertyType == typeof(int?))
-            {
-                return new NullableValueAccessor<int>((Func<object, int?>)member.GetTypedGetter());
-            }
-            if (propertyType == typeof(long))
-            {
-                return new NonNullableValueAccessor<long>((Func<object, long>)member.GetTypedGetter());
-            }
-            if (propertyType == typeof(long?))
-            {
-                return new NullableValueAccessor<long>((Func<object, long?>)member.GetTypedGetter());
-            }
-            if (propertyType == typeof(string))
-            {
-                return new ReferenceValueAccessor<string>((Func<object, string>)member.GetTypedGetter());
-            }
-            if (propertyType == typeof(Guid))
-            {
-                return new NonNullableValueAccessor<Guid>((Func<object, Guid>) member.GetTypedGetter());
-            }
-            if (propertyType == typeof(Guid?))
-            {
-                return new NullableValueAccessor<Guid>((Func<object, Guid?>)member.GetTypedGetter());
-            }
-
-            // Reflection based fallback for other types
-            if (propertyType.IsValueType)
-            {
-                if (TypeUtility.IsNullableType(propertyType))
-                    return (IValueAccessor)Activator.CreateInstance(typeof(NullableValueAccessor<>).MakeGenericType(TypeUtility.GetNonNullableType(propertyType))
-                        , member.GetTypedGetter());
-                else
-                    return (IValueAccessor)Activator.CreateInstance(typeof(NonNullableValueAccessor<>).MakeGenericType(propertyType)
-                        , member.GetTypedGetter());
-            }
-            else
-                return Activator.CreateInstance(typeof(ReferenceValueAccessor<>).MakeGenericType(propertyType), member.GetTypedGetter()) as IValueAccessor;
-        }
+        /// <summary>
+        /// Gets accessor used to read this member without boxing.
+        /// For <see cref="Nullable{T}"/> members the accessor is an <see cref="IValueAccessor{TKey}"/> for the underlying type.
+        /// </summary>
+        /// <returns>The accessor for this member.</returns>
+        internal abstract IValueAccessor GetValueAccessor();
 
         private static bool CheckIfMergeableMember(MetaMember metaMember)
         {
             return metaMember.IsDataMember && !metaMember.IsAssociationMember;
         }
-
 
         private static bool CheckIfRoundtripMember(MetaMember metaMember, bool isRoundtripEntity)
         {
@@ -435,19 +232,33 @@ namespace OpenRiaServices.Client.Internal
                        (isRoundtripEntity || TypeUtility.IsAttributeDefined(metaMember.Member, typeof(RoundtripOriginalAttribute), false));
         }
 
+        private sealed record CreateMemberState(MetaType MetaType, PropertyInfo Property, bool IsRoundtripEntity);
+
+        private sealed class CreateMemberVisitor : TypeShapeVisitor
+        {
+            public static CreateMemberVisitor Instance { get; } = new CreateMemberVisitor();
+
+            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object state = null)
+            {
+                var (metaType, property, isRoundtripEntity) = (CreateMemberState)state;
+                return new MetaMember<TDeclaringType, TPropertyType>(metaType, property, isRoundtripEntity, propertyShape);
+            }
+        }
+
+#nullable enable
         /// <summary>
         /// Defines an internal accessor for reading a value without boxing
         /// </summary>
         /// <remarks>
-        /// Cast to <see cref="IValueAccessor{TKey}"/> where <see cref="KeyType"/> corresponds to <c>TKey</c>,
-        /// to be able to retrieve a value of Type <see cref="KeyType"/> without boxing.
+        /// Use <see cref="Accept{TResult}(IValueAccessorVisitor{TResult})"/> to get access to the strongly typed
+        /// <see cref="IValueAccessor{TKey}"/> without using reflection.
         /// </remarks>
         internal interface IValueAccessor
         {
             /// <summary>
-            /// Gets the CLR type of the key value produced by this accessor.
+            /// Calls <see cref="IValueAccessorVisitor{TResult}.Visit{TKey}(IValueAccessor{TKey})"/> with the strongly typed accessor.
             /// </summary>
-            Type KeyType { get; }
+            TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor);
         }
 
         /// <summary>
@@ -465,76 +276,164 @@ namespace OpenRiaServices.Client.Internal
             bool TryGetValue(object instance, out TKey value);
         }
 
-        private abstract class ValueAccessor<TKey> : IValueAccessor<TKey>
+        /// <summary>
+        /// Visitor used to create generic types based on the key type of a <see cref="IValueAccessor"/> without reflection.
+        /// </summary>
+        internal interface IValueAccessorVisitor<TResult>
         {
-            public Type KeyType => typeof(TKey);
+            /// <summary>
+            /// Called with the strongly typed accessor
+            /// </summary>
+            TResult Visit<TKey>(IValueAccessor<TKey> accessor) where TKey : notnull;
+        }
+#nullable restore
+    }
 
-            public abstract bool TryGetValue(object instance, out TKey value);
+    /// <summary>
+    /// INTERNAL - Public API surface might change from version to version.
+    /// <see cref="MetaMember"/> for a property of type <typeparamref name="TProp"/> declared on <typeparamref name="TEntity"/>
+    /// with strongly typed access to the property.
+    /// </summary>
+    /// <remarks>
+    /// The PolyType getter and setter are used when a <see cref="MetaType.TypeShapeProvider"/> is configured,
+    /// otherwise delegates are created using reflection.
+    /// <para>
+    /// <typeparamref name="TEntity"/> is always a reference type so the code is shared between all entity types,
+    /// only value type properties result in separate code.
+    /// </para>
+    /// </remarks>
+    /// <typeparam name="TEntity">The type of <see cref="MetaType"/></typeparam>
+    /// <typeparam name="TProp">The property type</typeparam>
+    internal sealed class MetaMember<TEntity, TProp> : MetaMember, MetaMember.IValueAccessor<TProp>
+    {
+        private IPropertyShape<TEntity, TProp> _propertyShape;
+        private Getter<TEntity, TProp> _getter;
+        private Setter<TEntity, TProp> _setter;
+        private IValueAccessor _valueAccessor;
+
+        internal MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape<TEntity, TProp> propertyShape)
+            : base(metaType, property, isRoundtripEntity)
+        {
+            Debug.Assert(metaType.Type == typeof(TEntity));
+            _propertyShape = propertyShape;
         }
 
+        /// <inheritdoc />
+        public override object GetValue(object instance) => GetTypedValue(instance);
+
         /// <summary>
-        /// Implements <see cref="IValueAccessor{TKey}"/> for struct types.
+        /// Get the value of the member without boxing.
         /// </summary>
-        private sealed class NonNullableValueAccessor<TKey>(Func<object, TKey> getter) : ValueAccessor<TKey>
+        /// <param name="instance">the instance from which the member should be accessed</param>
+        /// <returns>the value of the property</returns>
+        public TProp GetTypedValue(object instance)
         {
-            public override bool TryGetValue(object instance, out TKey value)
+            TEntity entity = (TEntity)instance;
+            return (_getter ?? InitializeGetter())(ref entity);
+        }
+
+        /// <inheritdoc />
+        public override void SetValue(object instance, object value) => SetTypedValue(instance, (TProp)value);
+
+        /// <summary>
+        /// Set the value of the member without boxing.
+        /// </summary>
+        /// <param name="instance">the instance from which the member should be accessed</param>
+        /// <param name="value">the value to set</param>
+        public void SetTypedValue(object instance, TProp value)
+        {
+            TEntity entity = (TEntity)instance;
+            (_setter ?? InitializeSetter())(ref entity, value);
+        }
+
+        internal override IValueAccessor GetValueAccessor() => _valueAccessor ??= CreateValueAccessor();
+
+        bool IValueAccessor<TProp>.TryGetValue(object instance, out TProp value)
+        {
+            value = GetTypedValue(instance);
+            return value != null;
+        }
+
+        TResult IValueAccessor.Accept<TResult>(IValueAccessorVisitor<TResult> visitor) => visitor.Visit(this);
+
+        /// <summary>
+        /// Get the property shape, it is looked up again if no shape was available when the member was created
+        /// since <see cref="MetaType.TypeShapeProvider"/> might have been set later.
+        /// </summary>
+        private IPropertyShape<TEntity, TProp> GetPropertyShape()
+            => _propertyShape ??= MetaType.FindPropertyShape(MetaType.GetObjectTypeShape(typeof(TEntity)), Member) as IPropertyShape<TEntity, TProp>;
+
+        private Getter<TEntity, TProp> InitializeGetter()
+        {
+            if (GetPropertyShape() is { HasGetter: true } propertyShape)
             {
-                value = getter(instance);
-                return true;
+                return _getter = propertyShape.GetGetter();
+            }
+
+            MethodInfo getMethod = Member.GetGetMethod();
+            if (getMethod == null)
+            {
+                // These should never propagate to the user
+                return _getter = static (ref TEntity _) => throw new ArgumentException("Internal error: No getter");
+            }
+
+            var getter = (Func<TEntity, TProp>)Delegate.CreateDelegate(typeof(Func<TEntity, TProp>), getMethod);
+            return _getter = (ref TEntity entity) => getter(entity);
+        }
+
+        private Setter<TEntity, TProp> InitializeSetter()
+        {
+            if (GetPropertyShape() is { HasSetter: true } propertyShape)
+            {
+                return _setter = propertyShape.GetSetter();
+            }
+
+            MethodInfo setMethod = Member.GetSetMethod();
+            if (setMethod == null)
+            {
+                // These should never propagate to the user
+                return _setter = static (ref TEntity _, TProp _) => throw new ArgumentException("Internal error: No setter");
+            }
+
+            var setter = (Action<TEntity, TProp>)Delegate.CreateDelegate(typeof(Action<TEntity, TProp>), setMethod);
+            return _setter = (ref TEntity entity, TProp value) => setter(entity, value);
+        }
+
+        private IValueAccessor CreateValueAccessor()
+        {
+            if (Nullable.GetUnderlyingType(typeof(TProp)) == null)
+            {
+                return this;
+            }
+
+            // Nullable<T> members are accessed as T, so that they can be used to lookup non nullable keys
+            ITypeShape typeShape = GetPropertyShape()?.PropertyType
+                // Fallback for when no type shape is available, this is not AOT compatible
+                ?? ReflectionTypeShapeProvider.Default.GetTypeShape<TProp>();
+
+            return (IValueAccessor)((IOptionalTypeShape)typeShape).Accept(OptionalValueAccessorVisitor.Instance, this);
+        }
+
+        private sealed class OptionalValueAccessorVisitor : TypeShapeVisitor
+        {
+            public static OptionalValueAccessorVisitor Instance { get; } = new OptionalValueAccessorVisitor();
+
+            public override object VisitOptional<TOptional, TElement>(IOptionalTypeShape<TOptional, TElement> optionalShape, object state = null)
+            {
+                return new OptionalValueAccessor<TOptional, TElement>((MetaMember<TEntity, TOptional>)state, optionalShape.GetDeconstructor());
             }
         }
 
         /// <summary>
-        /// Implements <see cref="IValueAccessor{TKey}"/> for Nullable{TKey}
+        /// Implements <see cref="MetaMember.IValueAccessor{TKey}"/> for optional types such as <see cref="Nullable{T}"/>
+        /// where <typeparamref name="TElement"/> is the underlying type.
         /// </summary>
-        private sealed class NullableValueAccessor<TKey>(Func<object, TKey?> getter) : ValueAccessor<TKey> where TKey : struct
+        private sealed class OptionalValueAccessor<TOptional, TElement>(MetaMember<TEntity, TOptional> member, OptionDeconstructor<TOptional, TElement> deconstructor)
+            : IValueAccessor<TElement>
         {
-            public override bool TryGetValue(object instance, out TKey value)
-            {
-                TKey? nullableValue = getter(instance);
-                if (nullableValue.HasValue)
-                {
-                    value = nullableValue.Value;
-                    return true;
-                }
+            public bool TryGetValue(object instance, out TElement value) => deconstructor(member.GetTypedValue(instance), out value);
 
-                value = default;
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// Implements <see cref="IValueAccessor{TKey}"/> for reference types
-        /// </summary>
-        private sealed class ReferenceValueAccessor<TKey>(Func<object, TKey> getter) : ValueAccessor<TKey>
-            where TKey : class
-        {
-            public override bool TryGetValue(object instance, out TKey value)
-            {
-                value = getter(instance);
-                return value != null;
-            }
-        }
-
-        /// <summary>
-        /// Reads an association key through reflection when no typed member accessor is available.
-        /// </summary>
-        private sealed class MemberValueAccessor(MetaMember member) : IValueAccessor<object>
-        {
-            public Type KeyType => typeof(object);
-
-            public bool TryGetValue(object instance, out object value)
-            {
-                object memberValue = member.GetValue(instance);
-                if (memberValue == null)
-                {
-                    value = default;
-                    return false;
-                }
-
-                value = memberValue;
-                return true;
-            }
+            public TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor) => visitor.Visit(this);
         }
     }
 }
