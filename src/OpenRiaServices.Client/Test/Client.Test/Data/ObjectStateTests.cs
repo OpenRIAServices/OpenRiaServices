@@ -82,6 +82,77 @@ public static class ObjectStateTests
         }
 
         /// <summary>
+        /// Merge of unmodified entity copies values directly (without extracting state)
+        /// </summary>
+        [TestMethod]
+        [DataRow(LoadBehavior.MergeIntoCurrent)]
+        [DataRow(LoadBehavior.RefreshCurrent)]
+        public void MergeUnmodified(LoadBehavior loadBehavior)
+        {
+            var entity = CreateVersionedEntity("original");
+            var container = new ConfigurableEntityContainer();
+            container.CreateSet<VersionedEntity>(EntitySetOperations.Edit);
+            container.GetEntitySet<VersionedEntity>().Attach(entity);
+            var detail = entity.Detail;
+            var server = CreateVersionedEntity("server");
+
+            entity.Merge(server, loadBehavior);
+
+            AssertVersionedData(entity, "server");
+            Assert.AreSame(detail, entity.Detail, "Existing complex object should be updated");
+            Assert.AreSame(server.Details, entity.Details, "Complex collections are copied by reference, same as ApplyState(ExtractState())");
+            Assert.AreEqual(EntityState.Unmodified, entity.EntityState);
+            Assert.IsNull(entity.OriginalValues);
+        }
+
+        [TestMethod]
+        public void CopyDataMembers()
+        {
+            var source = CreateVersionedEntity("original");
+            var metaType = Internal.MetaType.GetMetaType(typeof(VersionedEntity));
+
+            var copy = new VersionedEntity();
+            metaType.CopyDataMembers(source, copy);
+            AssertVersionedData(copy, "original");
+            Assert.AreNotSame(source.Detail, copy.Detail, "Complex objects should not be shared");
+            Assert.AreSame(source.Details, copy.Details);
+
+            // null MessagePackUnusedData is copied
+            metaType.CopyDataMembers(new VersionedEntity { Detail = new VersionedComplexObject() }, copy);
+            Assert.IsNull(copy.UnusedData);
+            Assert.IsNull(copy.Detail.UnusedData);
+            Assert.IsNull(copy.Name);
+        }
+
+        [TestMethod]
+        public void CopyDataMembers_CyclicReference()
+        {
+            var metaType = Internal.MetaType.GetMetaType(typeof(CyclicComplexObject));
+            var source = new CyclicComplexObject { Caption = "source" };
+            source.Child = new CyclicComplexObject { Caption = "child", Child = source };
+            var targetChild = new CyclicComplexObject { Caption = "targetChild" };
+            var target = new CyclicComplexObject { Caption = "target", Child = targetChild };
+
+            Assert.ThrowsExactly<System.InvalidOperationException>(() => metaType.CopyDataMembers(source, target));
+
+            // Cycle is detected before any value is copied
+            Assert.AreEqual("target", target.Caption);
+            Assert.AreSame(targetChild, target.Child);
+            Assert.AreEqual("targetChild", targetChild.Caption);
+            Assert.IsNull(targetChild.Child);
+        }
+
+        [DataContract]
+        public class CyclicComplexObject : ComplexObject
+        {
+            [DataMember]
+            public CyclicComplexObject Child { get; set; }
+
+            [DataMember]
+            public string Caption { get; set; }
+        }
+
+        /// <summary>
         /// ApplyState should not overwrite the "Extra" (MessagePackUnusedData) property if it is not part of the state
         /// </summary>
         [TestMethod]

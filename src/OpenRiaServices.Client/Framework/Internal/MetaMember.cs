@@ -215,6 +215,14 @@ namespace OpenRiaServices.Client.Internal
         public abstract void SetValue(object instance, object value);
 
         /// <summary>
+        /// Copies the value of the member from <paramref name="source"/> to <paramref name="target"/>
+        /// using the property getter and setter, without boxing the value.
+        /// </summary>
+        /// <param name="source">the instance to read the value from</param>
+        /// <param name="target">the instance to write the value to</param>
+        internal abstract void CopyValue(object source, object target);
+
+        /// <summary>
         /// Gets accessor used to read this member without boxing.
         /// For <see cref="Nullable{T}"/> members the accessor is an <see cref="IValueAccessor{TKey}"/> for the underlying type.
         /// </summary>
@@ -345,6 +353,8 @@ namespace OpenRiaServices.Client.Internal
             TEntity entity = (TEntity)instance;
             (_setter ?? InitializeSetter())(ref entity, value);
         }
+
+        internal override void CopyValue(object source, object target) => SetTypedValue(target, GetTypedValue(source));
 
         internal override IValueAccessor GetValueAccessor() => _valueAccessor ??= CreateValueAccessor();
 

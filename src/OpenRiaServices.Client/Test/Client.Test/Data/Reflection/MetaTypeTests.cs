@@ -38,6 +38,29 @@ namespace OpenRiaServices.Client.Test.Reflection
         }
 
         [TestMethod]
+        public void CopyValueUsingTypeShapeProvider()
+        {
+            var previous = MetaType.TypeShapeProvider;
+            try
+            {
+                MetaType.TypeShapeProvider = PolyType.ReflectionProvider.ReflectionTypeShapeProvider.Default;
+                var metaType = MetaType.GetMetaType(typeof(CopyEntity));
+                var source = new CopyEntity { Id = 5, Name = "name" };
+                var target = new CopyEntity();
+
+                metaType[nameof(CopyEntity.Id)].CopyValue(source, target);
+                metaType[nameof(CopyEntity.Name)].CopyValue(source, target);
+
+                Assert.AreEqual(5, target.Id);
+                Assert.AreEqual("name", target.Name);
+            }
+            finally
+            {
+                MetaType.TypeShapeProvider = previous;
+            }
+        }
+
+        [TestMethod]
         public void TypedMembersWithoutTypeShapeProvider()
         {
             VerifyTypedMembers(MetaType.GetMetaType(typeof(KeyEntity)));
@@ -96,6 +119,16 @@ namespace OpenRiaServices.Client.Test.Reflection
 
         public class KeyEntityWithShape : KeyEntity
         {
+        }
+
+        [DataContract]
+        public class CopyEntity : Entity
+        {
+            [DataMember]
+            public int Id { get; set; }
+
+            [DataMember]
+            public string Name { get; set; }
         }
 
         public class EntityWithIgnoreProperty : Entity

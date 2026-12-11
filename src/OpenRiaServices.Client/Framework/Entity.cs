@@ -954,6 +954,14 @@ namespace OpenRiaServices.Client
 
         internal void ApplyState(IDictionary<string, object?> entityStateToApply, LoadBehavior loadBehavior)
         {
+            ApplyStateCore(entityStateToApply, source: null, loadBehavior);
+        }
+
+        /// <summary>
+        /// Applies state from either <paramref name="entityStateToApply"/> or (if not null) <paramref name="source"/>.
+        /// </summary>
+        private void ApplyStateCore(IDictionary<string, object?>? entityStateToApply, Entity? source, LoadBehavior loadBehavior)
+        {
             if (loadBehavior == LoadBehavior.KeepCurrent)
             {
                 return;
@@ -964,7 +972,10 @@ namespace OpenRiaServices.Client
                 // We use this state to suppress validation during property sets
                 this._isApplyingState = true;
 
-                ObjectStateUtility.ApplyState(this, entityStateToApply, this._originalValues, loadBehavior);
+                if (source != null)
+                    ObjectStateUtility.CopyState(source, this, this._originalValues, loadBehavior);
+                else
+                    ObjectStateUtility.ApplyState(this, entityStateToApply!, this._originalValues, loadBehavior);
             }
             catch (TargetInvocationException tie)
             {
@@ -1008,8 +1019,15 @@ namespace OpenRiaServices.Client
                 return;
             }
 
-            IDictionary<string, object?> otherState = otherEntity.ExtractState();
-            Merge(otherState, loadBehavior);
+            if (loadBehavior == LoadBehavior.MergeIntoCurrent && this._originalValues != null)
+            {
+                // The merged state becomes the new original values, so it must be extracted
+                IDictionary<string, object?> otherState = otherEntity.ExtractState();
+                Merge(otherState, loadBehavior);
+                return;
+            }
+
+            MergeCore(null, otherEntity, loadBehavior);
         }
 
         /// <summary>
@@ -1021,6 +1039,14 @@ namespace OpenRiaServices.Client
         /// <param name="loadBehavior">The load behavior to use</param>
         internal void Merge(IDictionary<string, object?> otherState, LoadBehavior loadBehavior)
         {
+            MergeCore(otherState, null, loadBehavior);
+        }
+
+        /// <summary>
+        /// Merges state from either <paramref name="otherState"/> or (if not null) <paramref name="otherEntity"/>.
+        /// </summary>
+        private void MergeCore(IDictionary<string, object?>? otherState, Entity? otherEntity, LoadBehavior loadBehavior)
+        {
             if (loadBehavior == LoadBehavior.KeepCurrent)
             {
                 return;
@@ -1030,7 +1056,7 @@ namespace OpenRiaServices.Client
             // is suspended during the merge
             this.IsMergingState = true;
 
-            this.ApplyState(otherState, loadBehavior);
+            this.ApplyStateCore(otherState, otherEntity, loadBehavior);
 
             // after the merge update our original state based on the
             // load behavior selected
@@ -1053,7 +1079,7 @@ namespace OpenRiaServices.Client
                 }
                 else
                 {
-                    this._originalValues = otherState;
+                    this._originalValues = otherState ?? otherEntity!.ExtractState();
                 }
             }
 

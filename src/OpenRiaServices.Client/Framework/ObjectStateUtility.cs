@@ -139,6 +139,120 @@ namespace OpenRiaServices.Client
         }
 
         /// <summary>
+        /// Copies the state of <paramref name="source"/> to <paramref name="target"/> taking the specified LoadBehavior into account.
+        /// The result is the same as <c>ApplyState(target, ExtractState(source), originalState, loadBehavior)</c>
+        /// but without allocating state dictionaries or boxing values when both objects have the same type.
+        /// </summary>
+        /// <param name="source">The object to copy state from.</param>
+        /// <param name="target">The object to copy state to.</param>
+        /// <param name="originalState">The original state map for the modified target object.</param>
+        /// <param name="loadBehavior">The LoadBehavior to govern property merge behavior.</param>
+        internal static void CopyState(object source, object target, IDictionary<string, object?>? originalState, LoadBehavior loadBehavior)
+        {
+            if (loadBehavior == LoadBehavior.KeepCurrent)
+            {
+                return;
+            }
+
+            // Validate the whole source graph before changing target, so that a cyclic graph
+            // leaves target unchanged (same as when ExtractState throws before ApplyState)
+            if (MetaType.GetMetaType(source.GetType()).HasComplexMembers)
+            {
+                ThrowIfCyclicReference(source, new HashSet<object>());
+            }
+
+            CopyStateCore(source, target, originalState, loadBehavior);
+        }
+
+        /// <summary>
+        /// Throws if the graph of complex objects reachable from <paramref name="o"/> visits any object twice,
+        /// using the same rules as <see cref="ExtractState(object)"/>.
+        /// </summary>
+        private static void ThrowIfCyclicReference(object o, HashSet<object> visited)
+        {
+            if (!visited.Add(o))
+            {
+                throw new InvalidOperationException(Resource.CyclicReferenceError);
+            }
+
+            MetaType metaType = MetaType.GetMetaType(o.GetType());
+            if (!metaType.HasComplexMembers)
+            {
+                return;
+            }
+
+            foreach (MetaMember metaMember in metaType.DataMembers)
+            {
+                if (metaMember.IsComplex && !metaMember.IsCollection
+                    && metaMember.GetValue(o) is { } value)
+                {
+                    ThrowIfCyclicReference(value, visited);
+                }
+            }
+        }
+
+        private static void CopyStateCore(object source, object target, IDictionary<string, object?>? originalState, LoadBehavior loadBehavior)
+        {
+            Type type = target.GetType();
+            if (source.GetType() != type)
+            {
+                // Members are matched by name, so fall back to the state dictionary for different types
+                ApplyState(target, ExtractState(source), originalState, loadBehavior);
+                return;
+            }
+
+            MetaType metaType = MetaType.GetMetaType(type);
+
+            bool isMerging = (target is Entity entity) ? entity.IsMergingState : (target is ComplexObject co) && co.IsMergingState;
+
+            foreach (MetaMember metaMember in metaType.DataMembers)
+            {
+                if (isMerging && !metaMember.IsMergable)
+                {
+                    continue;
+                }
+
+                object? sourceValue;
+                if (metaMember.IsComplex && !metaMember.IsCollection
+                    && (sourceValue = metaMember.GetValue(source)) != null)
+                {
+                    object? currValue = metaMember.GetValue(target);
+                    if (currValue != null)
+                    {
+                        // if the current and new values are both non-null, we have to do a merge
+                        object? complexTypeOriginalValues = null;
+                        originalState?.TryGetValue(metaMember.Name, out complexTypeOriginalValues);
+                        CopyStateCore(sourceValue, currValue, (IDictionary<string, object?>?)complexTypeOriginalValues, loadBehavior);
+                    }
+                    else if (ShouldApplyValue(target, metaMember, originalState, loadBehavior))
+                    {
+                        object newInstance = Activator.CreateInstance(metaMember.PropertyType)!;
+                        CopyStateCore(sourceValue, newInstance, null, LoadBehavior.RefreshCurrent);
+                        metaMember.SetValue(target, newInstance);
+                    }
+                }
+                else if (ShouldApplyValue(target, metaMember, originalState, loadBehavior))
+                {
+                    metaMember.CopyValue(source, target);
+                }
+            }
+
+            if (source is Entity sourceEntity)
+                ((Entity)target).UnusedData = sourceEntity.UnusedData;
+            else if (source is ComplexObject sourceComplexObject)
+                ((ComplexObject)target).UnusedData = sourceComplexObject.UnusedData;
+        }
+
+        /// <summary>
+        /// Determines if a value should be applied to the member, based on <paramref name="loadBehavior"/>.
+        /// </summary>
+        private static bool ShouldApplyValue(object o, MetaMember member, IDictionary<string, object?>? originalState, LoadBehavior loadBehavior)
+        {
+            return loadBehavior == LoadBehavior.RefreshCurrent
+                || (loadBehavior == LoadBehavior.MergeIntoCurrent && !PropertyHasChanged(o, originalState, member));
+        }
+
+        /// <summary>
         /// Method used to apply a value taking the specified LoadBehavior into account.
         /// </summary>
         /// <param name="o">The target object</param>

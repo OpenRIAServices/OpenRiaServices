@@ -15,6 +15,7 @@
 * The MessagePack HTTP client reads standard single-member response envelopes directly from the pipe. Native AOT clients only need generated shapes for operation payloads.
 * `MessagePackHttpDomainClientFactory` now discovers generated PolyType providers per service contract when no provider is supplied, using reflection for types without generated shapes. Supplying a generated provider explicitly lets the trimmer remove the factory's reflection fallback and enables AOT-safe metadata property access.
 * Client metadata now correctly honors `[DataMember]` on `[DataContract]` types.
+* Loading an already cached entity (and refreshing entities after submit) copies values directly to the cached entity, without creating state dictionaries or boxing values. Unknown MessagePack data is copied as well.
 * The internal `MetaMember` class is now abstract. Each property uses a typed `MetaMember<TEntity, TProp>`, which reads and writes values without boxing. With a PolyType provider, client entity indexes are created without reflection (AOT safe).
 
 ## Removed

@@ -189,6 +189,24 @@ namespace OpenRiaServices.Client.Internal
         }
 
         /// <summary>
+        /// Copies all data members from <paramref name="source"/> to <paramref name="target"/>, including complex members
+        /// (copied into new or existing instances) and any data not known by the client (MessagePack unused data)
+        /// for <see cref="Entity"/> and <see cref="ComplexObject"/> instances.
+        /// The result is the same as applying the state extracted from <paramref name="source"/> to <paramref name="target"/>.
+        /// </summary>
+        /// <param name="source">The instance to copy from, must be of type <see cref="Type"/>.</param>
+        /// <param name="target">The instance to copy to, must be of type <see cref="Type"/>.</param>
+        /// <param name="loadBehavior">The <see cref="LoadBehavior"/> to govern property merge behavior.</param>
+        /// <param name="originalState">The original state of <paramref name="target"/>, used by <see cref="LoadBehavior.MergeIntoCurrent"/> to skip modified members.</param>
+        internal void CopyDataMembers(object source, object target, LoadBehavior loadBehavior = LoadBehavior.RefreshCurrent, IDictionary<string, object> originalState = null)
+        {
+            if (source.GetType() != Type || target.GetType() != Type)
+                throw new ArgumentException($"Both instances must be of type {Type}");
+
+            ObjectStateUtility.CopyState(source, target, originalState, loadBehavior);
+        }
+
+        /// <summary>
         /// Get the <see cref="MetaMember"/> for the property with name <paramref name="memberName"/>
         /// or <c>null</c> if no member with the name exist.
         /// </summary>
