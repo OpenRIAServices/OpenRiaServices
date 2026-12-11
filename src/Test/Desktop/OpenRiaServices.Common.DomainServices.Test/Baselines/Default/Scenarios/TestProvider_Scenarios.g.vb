@@ -6449,6 +6449,10 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestNullablePredefined", GetType(MixedType), GetType(Nullable(Of Decimal)), GetType(Nullable(Of DateTime)), GetType(Nullable(Of TimeSpan)), GetType(Nullable(Of Guid)), GetType(Nullable(Of TestEnum)), GetType(Nullable(Of DateTimeOffset)))
+            MyBase.RegisterEntityAction("TestNullablePrimitive", GetType(MixedType), GetType(Nullable(Of Boolean)), GetType(Nullable(Of Byte)), GetType(Nullable(Of SByte)), GetType(Nullable(Of Short)), GetType(Nullable(Of UShort)), GetType(Nullable(Of Integer)), GetType(Nullable(Of UInteger)), GetType(Nullable(Of Long)), GetType(Nullable(Of ULong)), GetType(Nullable(Of Char)), GetType(Nullable(Of Double)), GetType(Nullable(Of Single)))
+            MyBase.RegisterEntityAction("TestPredefined", GetType(MixedType), GetType(String), GetType(Decimal), GetType(DateTime), GetType(TimeSpan), GetType(IEnumerable(Of String)), GetType(Uri), GetType(Guid), GetType(Byte()), GetType(Byte()), GetType(TestEnum), GetType(Dictionary(Of String, String)), GetType(DateTimeOffset))
+            MyBase.RegisterEntityAction("TestPrimitive", GetType(MixedType), GetType(Boolean), GetType(Byte), GetType(SByte), GetType(Short), GetType(UShort), GetType(Integer), GetType(UInteger), GetType(Long), GetType(ULong), GetType(Char), GetType(Double), GetType(Single))
             Me.OnCreated
         End Sub
         
@@ -6703,7 +6707,6 @@ Namespace TestDomainServices
         Public Function CreateAndGetSideEffectsObjectsQuery(ByVal name As String) As EntityQuery(Of TestSideEffects)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("CreateAndGetSideEffectsObjectsQuery", parameters)
             Return MyBase.CreateQuery(Of TestSideEffects)("CreateAndGetSideEffectsObjects", parameters, true, true)
         End Function
         
@@ -6712,7 +6715,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAReturnNullQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAReturnNullQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetAReturnNull", Nothing, false, false)
         End Function
         
@@ -6721,7 +6723,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAsQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetAs", Nothing, false, false)
         End Function
         
@@ -6730,7 +6731,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsReturnNullQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAsReturnNullQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetAsReturnNull", Nothing, false, true)
         End Function
         
@@ -6739,7 +6739,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetBsQuery() As EntityQuery(Of B)
-            Me.ValidateMethod("GetBsQuery", Nothing)
             Return MyBase.CreateQuery(Of B)("GetBs", Nothing, false, true)
         End Function
         
@@ -6748,7 +6747,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CartItem"/> entity instances.</returns>
         Public Function GetCartItemsQuery() As EntityQuery(Of CartItem)
-            Me.ValidateMethod("GetCartItemsQuery", Nothing)
             Return MyBase.CreateQuery(Of CartItem)("GetCartItems", Nothing, false, true)
         End Function
         
@@ -6757,7 +6755,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Cart"/> entity instances.</returns>
         Public Function GetCartsQuery() As EntityQuery(Of Cart)
-            Me.ValidateMethod("GetCartsQuery", Nothing)
             Return MyBase.CreateQuery(Of Cart)("GetCarts", Nothing, false, true)
         End Function
         
@@ -6766,7 +6763,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCities", Nothing, false, true)
         End Function
         
@@ -6778,7 +6774,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateQuery(ByVal state As String) As EntityQuery(Of CityWithCacheData)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateQuery", parameters)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesInState", parameters, false, true)
         End Function
         
@@ -6790,7 +6785,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateWithCachingQuery(ByVal state As String) As EntityQuery(Of CityWithCacheData)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateWithCachingQuery", parameters)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesInStateWithCaching", parameters, false, true)
         End Function
         
@@ -6802,7 +6796,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateWithCaching2Query(ByVal state As String) As EntityQuery(Of CityWithCacheData)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateWithCaching2Query", parameters)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesInStateWithCaching2", parameters, false, true)
         End Function
         
@@ -6811,7 +6804,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationAnyQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationAnyQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCacheLocationAny", Nothing, false, true)
         End Function
         
@@ -6820,7 +6812,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationDownstreamQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationDownstreamQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCacheLocationDownstream", Nothing, false, true)
         End Function
         
@@ -6829,7 +6820,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationServerQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationServerQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCacheLocationServer", Nothing, false, true)
         End Function
         
@@ -6838,7 +6828,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationServerAndClientQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationServerAndClientQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCacheLocationServerAndClient", Nothing, false, true)
         End Function
         
@@ -6847,7 +6836,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCaching", Nothing, false, true)
         End Function
         
@@ -6856,7 +6844,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCaching2Query() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCaching2Query", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCaching2", Nothing, false, true)
         End Function
         
@@ -6865,7 +6852,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingAndThrowQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCachingAndThrow", Nothing, false, true)
         End Function
         
@@ -6874,7 +6860,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingVaryByHeadersQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingVaryByHeadersQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCachingVaryByHeaders", Nothing, false, true)
         End Function
         
@@ -6883,7 +6868,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingViaCacheProfileQuery() As EntityQuery(Of CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingViaCacheProfileQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithCacheData)("GetCitiesWithCachingViaCacheProfile", Nothing, false, true)
         End Function
         
@@ -6892,7 +6876,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetCsQuery() As EntityQuery(Of C)
-            Me.ValidateMethod("GetCsQuery", Nothing)
             Return MyBase.CreateQuery(Of C)("GetCs", Nothing, false, true)
         End Function
         
@@ -6901,7 +6884,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function GetDsQuery() As EntityQuery(Of D)
-            Me.ValidateMethod("GetDsQuery", Nothing)
             Return MyBase.CreateQuery(Of D)("GetDs", Nothing, false, true)
         End Function
         
@@ -6910,7 +6892,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract"/> entity instances.</returns>
         Public Function GetEntitiesWithDataContractsQuery() As EntityQuery(Of EntityWithDataContract)
-            Me.ValidateMethod("GetEntitiesWithDataContractsQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithDataContract)("GetEntitiesWithDataContracts", Nothing, false, true)
         End Function
         
@@ -6919,7 +6900,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract2"/> entity instances.</returns>
         Public Function GetEntitiesWithDataContracts2Query() As EntityQuery(Of EntityWithDataContract2)
-            Me.ValidateMethod("GetEntitiesWithDataContracts2Query", Nothing)
             Return MyBase.CreateQuery(Of EntityWithDataContract2)("GetEntitiesWithDataContracts2", Nothing, false, true)
         End Function
         
@@ -6928,7 +6908,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithSpecialTypeName"/> entity instances.</returns>
         Public Function GetEntitiesWithSpecialTypeNameQuery() As EntityQuery(Of EntityWithSpecialTypeName)
-            Me.ValidateMethod("GetEntitiesWithSpecialTypeNameQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithSpecialTypeName)("GetEntitiesWithSpecialTypeName", Nothing, false, true)
         End Function
         
@@ -6937,7 +6916,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity_TestEditableAttribute"/> entity instances.</returns>
         Public Function GetEntity_TestEditableAttributesQuery() As EntityQuery(Of Entity_TestEditableAttribute)
-            Me.ValidateMethod("GetEntity_TestEditableAttributesQuery", Nothing)
             Return MyBase.CreateQuery(Of Entity_TestEditableAttribute)("GetEntity_TestEditableAttributes", Nothing, false, true)
         End Function
         
@@ -6946,7 +6924,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDefaultDefaultValue"/> entity instances.</returns>
         Public Function GetEntityWithDefaultValueQuery() As EntityQuery(Of EntityWithDefaultDefaultValue)
-            Me.ValidateMethod("GetEntityWithDefaultValueQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithDefaultDefaultValue)("GetEntityWithDefaultValue", Nothing, false, true)
         End Function
         
@@ -6955,7 +6932,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypesQuery() As EntityQuery(Of MixedType)
-            Me.ValidateMethod("GetMixedTypesQuery", Nothing)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes", Nothing, false, true)
         End Function
         
@@ -6981,7 +6957,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("broiled", broiled)
             parameters.Add("cheese", cheese)
-            Me.ValidateMethod("GetMixedTypes_BadAttributesQuery", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "GetMixedTypes_BadAttributesQuery", parameters)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes_BadAttributes", parameters, false, true)
         End Function
         
@@ -7051,7 +7027,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("nullableDictionaryDateTime", nullableDictionaryDateTime)
-            Me.ValidateMethod("GetMixedTypes_NullableQuery", parameters)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes_Nullable", parameters, false, true)
         End Function
         
@@ -7121,7 +7096,6 @@ Namespace TestDomainServices
             parameters.Add("dictionaryTestEnum", dictionaryTestEnum)
             parameters.Add("dictionaryXElement", dictionaryXElement)
             parameters.Add("dictionaryDateTimeOffset", dictionaryDateTimeOffset)
-            Me.ValidateMethod("GetMixedTypes_PredefinedQuery", parameters)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes_Predefined", parameters, false, true)
         End Function
         
@@ -7157,7 +7131,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("GetMixedTypes_PrimitiveQuery", parameters)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes_Primitive", parameters, false, true)
         End Function
         
@@ -7166,7 +7139,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypesThrowQuery() As EntityQuery(Of MixedType)
-            Me.ValidateMethod("GetMixedTypesThrowQuery", Nothing)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypesThrow", Nothing, false, true)
         End Function
         
@@ -7175,7 +7147,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypeSupersetQuery() As EntityQuery(Of MixedType)
-            Me.ValidateMethod("GetMixedTypeSupersetQuery", Nothing)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypeSuperset", Nothing, false, true)
         End Function
         
@@ -7184,7 +7155,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity1"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity1sQuery() As EntityQuery(Of MultipartKeyTestEntity1)
-            Me.ValidateMethod("GetMultipartKeyTestEntity1sQuery", Nothing)
             Return MyBase.CreateQuery(Of MultipartKeyTestEntity1)("GetMultipartKeyTestEntity1s", Nothing, false, true)
         End Function
         
@@ -7193,7 +7163,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity2"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity2sQuery() As EntityQuery(Of MultipartKeyTestEntity2)
-            Me.ValidateMethod("GetMultipartKeyTestEntity2sQuery", Nothing)
             Return MyBase.CreateQuery(Of MultipartKeyTestEntity2)("GetMultipartKeyTestEntity2s", Nothing, false, true)
         End Function
         
@@ -7202,7 +7171,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity3"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity3sQuery() As EntityQuery(Of MultipartKeyTestEntity3)
-            Me.ValidateMethod("GetMultipartKeyTestEntity3sQuery", Nothing)
             Return MyBase.CreateQuery(Of MultipartKeyTestEntity3)("GetMultipartKeyTestEntity3s", Nothing, false, true)
         End Function
         
@@ -7211,7 +7179,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="NullableFKParent"/> entity instances.</returns>
         Public Function GetNullableFKParentsQuery() As EntityQuery(Of NullableFKParent)
-            Me.ValidateMethod("GetNullableFKParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of NullableFKParent)("GetNullableFKParents", Nothing, false, true)
         End Function
         
@@ -7220,7 +7187,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="POCONoValidation"/> entity instances.</returns>
         Public Function GetPOCONoValidationsQuery() As EntityQuery(Of POCONoValidation)
-            Me.ValidateMethod("GetPOCONoValidationsQuery", Nothing)
             Return MyBase.CreateQuery(Of POCONoValidation)("GetPOCONoValidations", Nothing, false, true)
         End Function
         
@@ -7229,7 +7195,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity2"/> entity instances.</returns>
         Public Function GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery() As EntityQuery(Of RoundtripOriginal_TestEntity2)
-            Me.ValidateMethod("GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of RoundtripOriginal_TestEntity2)("GetRoundtripOriginal_ClassAttribute_TestEntities", Nothing, false, true)
         End Function
         
@@ -7238,7 +7203,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity"/> entity instances.</returns>
         Public Function GetRoundtripOriginal_TestEntitiesQuery() As EntityQuery(Of RoundtripOriginal_TestEntity)
-            Me.ValidateMethod("GetRoundtripOriginal_TestEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of RoundtripOriginal_TestEntity)("GetRoundtripOriginal_TestEntities", Nothing, false, true)
         End Function
         
@@ -7247,7 +7211,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripQueryEntity"/> entity instances.</returns>
         Public Function GetRoundtripQueryEntitiesQuery() As EntityQuery(Of RoundtripQueryEntity)
-            Me.ValidateMethod("GetRoundtripQueryEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of RoundtripQueryEntity)("GetRoundtripQueryEntities", Nothing, false, true)
         End Function
         
@@ -7256,7 +7219,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         Public Function GetTestCyclesRootQuery() As EntityQuery(Of TestCycles)
-            Me.ValidateMethod("GetTestCyclesRootQuery", Nothing)
             Return MyBase.CreateQuery(Of TestCycles)("GetTestCyclesRoot", Nothing, false, true)
         End Function
         
@@ -7265,7 +7227,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         Public Function GetTestCyclesTier1Query() As EntityQuery(Of TestCycles)
-            Me.ValidateMethod("GetTestCyclesTier1Query", Nothing)
             Return MyBase.CreateQuery(Of TestCycles)("GetTestCyclesTier1", Nothing, false, true)
         End Function
         
@@ -7274,7 +7235,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntityForInvokeOperations"/> entity instances.</returns>
         Public Function GetTestEntityForInvokeOperationsQuery() As EntityQuery(Of TestEntityForInvokeOperations)
-            Me.ValidateMethod("GetTestEntityForInvokeOperationsQuery", Nothing)
             Return MyBase.CreateQuery(Of TestEntityForInvokeOperations)("GetTestEntityForInvokeOperations", Nothing, false, true)
         End Function
         
@@ -7283,7 +7243,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityA"/> entity instances.</returns>
         Public Function GetTimestampEntityAsQuery() As EntityQuery(Of TimestampEntityA)
-            Me.ValidateMethod("GetTimestampEntityAsQuery", Nothing)
             Return MyBase.CreateQuery(Of TimestampEntityA)("GetTimestampEntityAs", Nothing, false, true)
         End Function
         
@@ -7292,7 +7251,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityB"/> entity instances.</returns>
         Public Function GetTimestampEntityBsQuery() As EntityQuery(Of TimestampEntityB)
-            Me.ValidateMethod("GetTimestampEntityBsQuery", Nothing)
             Return MyBase.CreateQuery(Of TimestampEntityB)("GetTimestampEntityBs", Nothing, false, true)
         End Function
         
@@ -7301,7 +7259,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         Public Function GetXElemEntitiesQuery() As EntityQuery(Of EntityWithXElement)
-            Me.ValidateMethod("GetXElemEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithXElement)("GetXElemEntities", Nothing, false, true)
         End Function
         
@@ -7315,7 +7272,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("b", b)
-            Me.ValidateMethod("QueryWithParamValidationQuery", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "QueryWithParamValidationQuery", parameters)
             Return MyBase.CreateQuery(Of A)("QueryWithParamValidation", parameters, false, true)
         End Function
         
@@ -7400,7 +7357,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingAndThrowInvoke(ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of CityWithCacheData))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, callback, userState)
         End Function
         
@@ -7409,7 +7365,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingAndThrowInvoke() As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7419,7 +7374,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingAndThrowInvokeAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", Nothing, false, cancellationToken)
         End Function
         
@@ -7430,7 +7384,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingInvoke(ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of CityWithCacheData))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, callback, userState)
         End Function
         
@@ -7439,7 +7392,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingInvoke() As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7449,7 +7401,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingInvokeAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", Nothing, false, cancellationToken)
         End Function
         
@@ -7463,7 +7414,6 @@ Namespace TestDomainServices
         Public Overloads Function IncrementBid1ForA(ByVal a As A, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -7475,7 +7425,6 @@ Namespace TestDomainServices
         Public Overloads Function IncrementBid1ForA(ByVal a As A) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7488,7 +7437,6 @@ Namespace TestDomainServices
         Public Function IncrementBid1ForAAsync(ByVal a As A, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForA", parameters, true, cancellationToken)
         End Function
         
@@ -7504,7 +7452,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -7518,7 +7466,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7533,7 +7481,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForABy", parameters, true, cancellationToken)
         End Function
         
@@ -7551,7 +7499,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -7567,7 +7515,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7584,7 +7532,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeOperationWithParamValidation", parameters, true, cancellationToken)
         End Function
         
@@ -7598,7 +7546,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, true, callback, userState)
         End Function
         
@@ -7610,7 +7557,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As IEnumerable(Of TestEntityForInvokeOperations)) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7623,7 +7569,6 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAsync(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TestEntityForInvokeOperations)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken)
         End Function
         
@@ -7637,7 +7582,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, false, callback, userState)
         End Function
         
@@ -7649,7 +7593,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As IEnumerable(Of TestEntityForInvokeOperations)) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, false, Nothing, Nothing)
         End Function
         
@@ -7662,7 +7605,6 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAndNoSideEffectsAsync(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TestEntityForInvokeOperations)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken)
         End Function
         
@@ -7673,7 +7615,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function MethodRequiresAuthentication(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -7682,7 +7623,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function MethodRequiresAuthentication() As InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -7692,7 +7632,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function MethodRequiresAuthenticationAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperationAsync("MethodRequiresAuthentication", Nothing, true, cancellationToken)
         End Function
         
@@ -7703,7 +7642,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online(ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, callback, userState)
         End Function
         
@@ -7712,7 +7650,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online() As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7722,7 +7659,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithoutSideEffects_OnlineAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithoutSideEffects_Online", Nothing, false, cancellationToken)
         End Function
         
@@ -7733,7 +7669,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithSideEffects_Online(ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, callback, userState)
         End Function
         
@@ -7742,7 +7677,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithSideEffects_Online() As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -7752,7 +7686,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithSideEffects_OnlineAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithSideEffects_Online", Nothing, true, cancellationToken)
         End Function
         
@@ -7766,7 +7699,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte())), ByVal userState As Object) As InvokeOperation(Of Byte())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, callback, userState)
         End Function
         
@@ -7778,7 +7710,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte) As InvokeOperation(Of Byte())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7791,7 +7722,6 @@ Namespace TestDomainServices
         Public Function ReturnsBinary_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsBinary_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7805,7 +7735,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -7817,7 +7746,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean) As InvokeOperation(Of Boolean)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7830,7 +7758,6 @@ Namespace TestDomainServices
         Public Function ReturnsBoolean_OnlineAsync(ByVal value As Boolean, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("ReturnsBoolean_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7844,7 +7771,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByte_Online(ByVal value As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte)), ByVal userState As Object) As InvokeOperation(Of Byte)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, callback, userState)
         End Function
         
@@ -7856,7 +7782,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByte_Online(ByVal value As Byte) As InvokeOperation(Of Byte)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7869,7 +7794,6 @@ Namespace TestDomainServices
         Public Function ReturnsByte_OnlineAsync(ByVal value As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte)("ReturnsByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7883,7 +7807,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte())), ByVal userState As Object) As InvokeOperation(Of Byte())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, callback, userState)
         End Function
         
@@ -7895,7 +7818,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte) As InvokeOperation(Of Byte())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7908,7 +7830,6 @@ Namespace TestDomainServices
         Public Function ReturnsByteArray_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsByteArray_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7922,7 +7843,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsChar_Online(ByVal value As Char, ByVal callback As Action(Of InvokeOperation(Of Char)), ByVal userState As Object) As InvokeOperation(Of Char)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, callback, userState)
         End Function
         
@@ -7934,7 +7854,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsChar_Online(ByVal value As Char) As InvokeOperation(Of Char)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7947,7 +7866,6 @@ Namespace TestDomainServices
         Public Function ReturnsChar_OnlineAsync(ByVal value As Char, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Char))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperationAsync(Of Char)("ReturnsChar_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7961,7 +7879,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTime_Online(ByVal value As DateTime, ByVal callback As Action(Of InvokeOperation(Of DateTime)), ByVal userState As Object) As InvokeOperation(Of DateTime)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperation(Of DateTime)("ReturnsDateTime_Online", GetType(DateTime), parameters, true, callback, userState)
         End Function
         
@@ -7973,7 +7890,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTime_Online(ByVal value As DateTime) As InvokeOperation(Of DateTime)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperation(Of DateTime)("ReturnsDateTime_Online", GetType(DateTime), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7986,7 +7902,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTime_OnlineAsync(ByVal value As DateTime, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTime))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperationAsync(Of DateTime)("ReturnsDateTime_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8000,7 +7915,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As DateTimeOffset, ByVal callback As Action(Of InvokeOperation(Of DateTimeOffset)), ByVal userState As Object) As InvokeOperation(Of DateTimeOffset)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(DateTimeOffset), parameters, true, callback, userState)
         End Function
         
@@ -8012,7 +7926,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As DateTimeOffset) As InvokeOperation(Of DateTimeOffset)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(DateTimeOffset), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8025,7 +7938,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffset_OnlineAsync(ByVal value As DateTimeOffset, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTimeOffset))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperationAsync(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8039,7 +7951,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As DateTimeOffset, ByVal callback As Action(Of InvokeOperation(Of DateTimeOffset())), ByVal userState As Object) As InvokeOperation(Of DateTimeOffset())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperation(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(DateTimeOffset()), parameters, true, callback, userState)
         End Function
         
@@ -8051,7 +7962,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As DateTimeOffset) As InvokeOperation(Of DateTimeOffset())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperation(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(DateTimeOffset()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8064,7 +7974,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffsets_OnlineAsync(ByVal value() As DateTimeOffset, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTimeOffset()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperationAsync(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8078,7 +7987,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimes_Online(ByVal value() As DateTime, ByVal callback As Action(Of InvokeOperation(Of DateTime())), ByVal userState As Object) As InvokeOperation(Of DateTime())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperation(Of DateTime())("ReturnsDateTimes_Online", GetType(DateTime()), parameters, true, callback, userState)
         End Function
         
@@ -8090,7 +7998,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimes_Online(ByVal value() As DateTime) As InvokeOperation(Of DateTime())
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperation(Of DateTime())("ReturnsDateTimes_Online", GetType(DateTime()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8103,7 +8010,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimes_OnlineAsync(ByVal value() As DateTime, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTime()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperationAsync(Of DateTime())("ReturnsDateTimes_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8117,7 +8023,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal, ByVal callback As Action(Of InvokeOperation(Of Decimal)), ByVal userState As Object) As InvokeOperation(Of Decimal)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, callback, userState)
         End Function
         
@@ -8129,7 +8034,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal) As InvokeOperation(Of Decimal)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8142,7 +8046,6 @@ Namespace TestDomainServices
         Public Function ReturnsDecimal_OnlineAsync(ByVal value As Decimal, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Decimal))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperationAsync(Of Decimal)("ReturnsDecimal_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8156,7 +8059,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDictionary(ByVal value As Dictionary(Of String, Integer), ByVal callback As Action(Of InvokeOperation(Of Dictionary(Of String, Integer))), ByVal userState As Object) As InvokeOperation(Of Dictionary(Of String, Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperation(Of Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Dictionary(Of String, Integer)), parameters, true, callback, userState)
         End Function
         
@@ -8168,7 +8070,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDictionary(ByVal value As Dictionary(Of String, Integer)) As InvokeOperation(Of Dictionary(Of String, Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperation(Of Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Dictionary(Of String, Integer)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8181,7 +8082,6 @@ Namespace TestDomainServices
         Public Function ReturnsDictionaryAsync(ByVal value As Dictionary(Of String, Integer), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Dictionary(Of String, Integer)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperationAsync(Of Dictionary(Of String, Integer))("ReturnsDictionary", parameters, true, cancellationToken)
         End Function
         
@@ -8195,7 +8095,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDouble_Online(ByVal value As Double, ByVal callback As Action(Of InvokeOperation(Of Double)), ByVal userState As Object) As InvokeOperation(Of Double)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, callback, userState)
         End Function
         
@@ -8207,7 +8106,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDouble_Online(ByVal value As Double) As InvokeOperation(Of Double)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8220,7 +8118,6 @@ Namespace TestDomainServices
         Public Function ReturnsDouble_OnlineAsync(ByVal value As Double, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperationAsync(Of Double)("ReturnsDouble_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8236,7 +8133,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperation(Of MixedType)("ReturnsEntity_Online", GetType(MixedType), parameters, true, callback, userState)
         End Function
         
@@ -8250,7 +8146,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperation(Of MixedType)("ReturnsEntity_Online", GetType(MixedType), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8265,7 +8160,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperationAsync(Of MixedType)("ReturnsEntity_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8279,7 +8173,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer, ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of MixedType))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of MixedType))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", GetType(IEnumerable(Of MixedType)), parameters, true, callback, userState)
         End Function
         
@@ -8291,7 +8184,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer) As InvokeOperation(Of IEnumerable(Of MixedType))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", GetType(IEnumerable(Of MixedType)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8304,7 +8196,6 @@ Namespace TestDomainServices
         Public Function ReturnsEntityCollection_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of MixedType)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8318,7 +8209,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEnum_Online(ByVal value As TestEnum, ByVal callback As Action(Of InvokeOperation(Of TestEnum)), ByVal userState As Object) As InvokeOperation(Of TestEnum)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperation(Of TestEnum)("ReturnsEnum_Online", GetType(TestEnum), parameters, true, callback, userState)
         End Function
         
@@ -8330,7 +8220,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEnum_Online(ByVal value As TestEnum) As InvokeOperation(Of TestEnum)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperation(Of TestEnum)("ReturnsEnum_Online", GetType(TestEnum), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8343,7 +8232,6 @@ Namespace TestDomainServices
         Public Function ReturnsEnum_OnlineAsync(ByVal value As TestEnum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TestEnum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperationAsync(Of TestEnum)("ReturnsEnum_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8357,7 +8245,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsGuid_Online(ByVal value As Guid, ByVal callback As Action(Of InvokeOperation(Of Guid)), ByVal userState As Object) As InvokeOperation(Of Guid)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperation(Of Guid)("ReturnsGuid_Online", GetType(Guid), parameters, true, callback, userState)
         End Function
         
@@ -8369,7 +8256,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsGuid_Online(ByVal value As Guid) As InvokeOperation(Of Guid)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperation(Of Guid)("ReturnsGuid_Online", GetType(Guid), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8382,7 +8268,6 @@ Namespace TestDomainServices
         Public Function ReturnsGuid_OnlineAsync(ByVal value As Guid, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Guid))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperationAsync(Of Guid)("ReturnsGuid_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8396,7 +8281,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt16_Online(ByVal value As Short, ByVal callback As Action(Of InvokeOperation(Of Short)), ByVal userState As Object) As InvokeOperation(Of Short)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, callback, userState)
         End Function
         
@@ -8408,7 +8292,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt16_Online(ByVal value As Short) As InvokeOperation(Of Short)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8421,7 +8304,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt16_OnlineAsync(ByVal value As Short, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Short))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Short)("ReturnsInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8435,7 +8317,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt32_Online(ByVal value As Integer, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -8447,7 +8328,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt32_Online(ByVal value As Integer) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8460,7 +8340,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt32_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("ReturnsInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8474,7 +8353,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt64_Online(ByVal value As Long, ByVal callback As Action(Of InvokeOperation(Of Long)), ByVal userState As Object) As InvokeOperation(Of Long)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, callback, userState)
         End Function
         
@@ -8486,7 +8364,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt64_Online(ByVal value As Long) As InvokeOperation(Of Long)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8499,7 +8376,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt64_OnlineAsync(ByVal value As Long, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Long))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Long)("ReturnsInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8513,7 +8389,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Nullable(Of Boolean), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Boolean))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Nullable(Of Boolean)), parameters, true, callback, userState)
         End Function
         
@@ -8525,7 +8400,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Nullable(Of Boolean)) As InvokeOperation(Of Nullable(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Nullable(Of Boolean)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8538,7 +8412,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableBoolean_OnlineAsync(ByVal value As Nullable(Of Boolean), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Boolean)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8552,7 +8425,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableByte_Online(ByVal value As Nullable(Of Byte), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Byte))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Byte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Nullable(Of Byte)), parameters, true, callback, userState)
         End Function
         
@@ -8564,7 +8436,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableByte_Online(ByVal value As Nullable(Of Byte)) As InvokeOperation(Of Nullable(Of Byte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Nullable(Of Byte)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8577,7 +8448,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableByte_OnlineAsync(ByVal value As Nullable(Of Byte), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Byte)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Byte))("ReturnsNullableByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8591,7 +8461,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableChar_Online(ByVal value As Nullable(Of Char), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Char))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Char))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Nullable(Of Char)), parameters, true, callback, userState)
         End Function
         
@@ -8603,7 +8472,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableChar_Online(ByVal value As Nullable(Of Char)) As InvokeOperation(Of Nullable(Of Char))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Nullable(Of Char)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8616,7 +8484,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableChar_OnlineAsync(ByVal value As Nullable(Of Char), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Char)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Char))("ReturnsNullableChar_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8630,7 +8497,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Nullable(Of DateTime), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateTime))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateTime))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", GetType(Nullable(Of DateTime)), parameters, true, callback, userState)
         End Function
         
@@ -8642,7 +8508,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Nullable(Of DateTime)) As InvokeOperation(Of Nullable(Of DateTime))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", GetType(Nullable(Of DateTime)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8655,7 +8520,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTime_OnlineAsync(ByVal value As Nullable(Of DateTime), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateTime)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8669,7 +8533,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Nullable(Of DateTimeOffset), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateTimeOffset))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateTimeOffset))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Nullable(Of DateTimeOffset)), parameters, true, callback, userState)
         End Function
         
@@ -8681,7 +8544,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Nullable(Of DateTimeOffset)) As InvokeOperation(Of Nullable(Of DateTimeOffset))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Nullable(Of DateTimeOffset)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8694,7 +8556,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTimeOffset_OnlineAsync(ByVal value As Nullable(Of DateTimeOffset), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateTimeOffset)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8708,7 +8569,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Nullable(Of Decimal), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Decimal))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Decimal))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Nullable(Of Decimal)), parameters, true, callback, userState)
         End Function
         
@@ -8720,7 +8580,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Nullable(Of Decimal)) As InvokeOperation(Of Nullable(Of Decimal))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Nullable(Of Decimal)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8733,7 +8592,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDecimal_OnlineAsync(ByVal value As Nullable(Of Decimal), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Decimal)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8747,7 +8605,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Nullable(Of Double), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Double))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Nullable(Of Double)), parameters, true, callback, userState)
         End Function
         
@@ -8759,7 +8616,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Nullable(Of Double)) As InvokeOperation(Of Nullable(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Nullable(Of Double)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8772,7 +8628,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDouble_OnlineAsync(ByVal value As Nullable(Of Double), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Double)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Double))("ReturnsNullableDouble_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8786,7 +8641,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Nullable(Of TestEnum), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TestEnum))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TestEnum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", GetType(Nullable(Of TestEnum)), parameters, true, callback, userState)
         End Function
         
@@ -8798,7 +8652,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Nullable(Of TestEnum)) As InvokeOperation(Of Nullable(Of TestEnum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", GetType(Nullable(Of TestEnum)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8811,7 +8664,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableEnum_OnlineAsync(ByVal value As Nullable(Of TestEnum), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TestEnum)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8825,7 +8677,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Nullable(Of Guid), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Guid))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Guid))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", GetType(Nullable(Of Guid)), parameters, true, callback, userState)
         End Function
         
@@ -8837,7 +8688,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Nullable(Of Guid)) As InvokeOperation(Of Nullable(Of Guid))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", GetType(Nullable(Of Guid)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8850,7 +8700,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableGuid_OnlineAsync(ByVal value As Nullable(Of Guid), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Guid)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8864,7 +8713,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Nullable(Of Short), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Short))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Short))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Nullable(Of Short)), parameters, true, callback, userState)
         End Function
         
@@ -8876,7 +8724,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Nullable(Of Short)) As InvokeOperation(Of Nullable(Of Short))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Nullable(Of Short)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8889,7 +8736,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt16_OnlineAsync(ByVal value As Nullable(Of Short), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Short)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Short))("ReturnsNullableInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8903,7 +8749,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Nullable(Of Integer), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Integer))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Nullable(Of Integer)), parameters, true, callback, userState)
         End Function
         
@@ -8915,7 +8760,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Nullable(Of Integer)) As InvokeOperation(Of Nullable(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Nullable(Of Integer)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8928,7 +8772,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt32_OnlineAsync(ByVal value As Nullable(Of Integer), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Integer)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8942,7 +8785,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Nullable(Of Long), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Long))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Long))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Nullable(Of Long)), parameters, true, callback, userState)
         End Function
         
@@ -8954,7 +8796,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Nullable(Of Long)) As InvokeOperation(Of Nullable(Of Long))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Nullable(Of Long)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8967,7 +8808,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt64_OnlineAsync(ByVal value As Nullable(Of Long), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Long)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Long))("ReturnsNullableInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8981,7 +8821,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Nullable(Of SByte), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of SByte))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of SByte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Nullable(Of SByte)), parameters, true, callback, userState)
         End Function
         
@@ -8993,7 +8832,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Nullable(Of SByte)) As InvokeOperation(Of Nullable(Of SByte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Nullable(Of SByte)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9006,7 +8844,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSByte_OnlineAsync(ByVal value As Nullable(Of SByte), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of SByte)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9020,7 +8857,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Nullable(Of Single), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Single))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Single))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Nullable(Of Single)), parameters, true, callback, userState)
         End Function
         
@@ -9032,7 +8868,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Nullable(Of Single)) As InvokeOperation(Of Nullable(Of Single))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Nullable(Of Single)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9045,7 +8880,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSingle_OnlineAsync(ByVal value As Nullable(Of Single), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Single)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of Single))("ReturnsNullableSingle_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9059,7 +8893,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Nullable(Of TimeSpan), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TimeSpan))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Nullable(Of TimeSpan)), parameters, true, callback, userState)
         End Function
         
@@ -9071,7 +8904,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Nullable(Of TimeSpan)) As InvokeOperation(Of Nullable(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Nullable(Of TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9084,7 +8916,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableTimeSpan_OnlineAsync(ByVal value As Nullable(Of TimeSpan), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TimeSpan)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9098,7 +8929,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Nullable(Of UShort), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of UShort))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of UShort))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Nullable(Of UShort)), parameters, true, callback, userState)
         End Function
         
@@ -9110,7 +8940,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Nullable(Of UShort)) As InvokeOperation(Of Nullable(Of UShort))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Nullable(Of UShort)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9123,7 +8952,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt16_OnlineAsync(ByVal value As Nullable(Of UShort), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of UShort)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9137,7 +8965,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Nullable(Of UInteger), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of UInteger))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of UInteger))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Nullable(Of UInteger)), parameters, true, callback, userState)
         End Function
         
@@ -9149,7 +8976,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Nullable(Of UInteger)) As InvokeOperation(Of Nullable(Of UInteger))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Nullable(Of UInteger)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9162,7 +8988,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt32_OnlineAsync(ByVal value As Nullable(Of UInteger), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of UInteger)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9176,7 +9001,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Nullable(Of ULong), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of ULong))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of ULong))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Nullable(Of ULong)), parameters, true, callback, userState)
         End Function
         
@@ -9188,7 +9012,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Nullable(Of ULong)) As InvokeOperation(Of Nullable(Of ULong))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperation(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Nullable(Of ULong)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9201,7 +9024,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt64_OnlineAsync(ByVal value As Nullable(Of ULong), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of ULong)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9215,7 +9037,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSByte_Online(ByVal value As SByte, ByVal callback As Action(Of InvokeOperation(Of SByte)), ByVal userState As Object) As InvokeOperation(Of SByte)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, callback, userState)
         End Function
         
@@ -9227,7 +9048,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSByte_Online(ByVal value As SByte) As InvokeOperation(Of SByte)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9240,7 +9060,6 @@ Namespace TestDomainServices
         Public Function ReturnsSByte_OnlineAsync(ByVal value As SByte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of SByte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of SByte)("ReturnsSByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9254,7 +9073,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSingle_Online(ByVal value As Single, ByVal callback As Action(Of InvokeOperation(Of Single)), ByVal userState As Object) As InvokeOperation(Of Single)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, callback, userState)
         End Function
         
@@ -9266,7 +9084,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSingle_Online(ByVal value As Single) As InvokeOperation(Of Single)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9279,7 +9096,6 @@ Namespace TestDomainServices
         Public Function ReturnsSingle_OnlineAsync(ByVal value As Single, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Single))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperationAsync(Of Single)("ReturnsSingle_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9293,7 +9109,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsString_Online(ByVal value As String, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, callback, userState)
         End Function
         
@@ -9305,7 +9120,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsString_Online(ByVal value As String) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9318,7 +9132,6 @@ Namespace TestDomainServices
         Public Function ReturnsString_OnlineAsync(ByVal value As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperationAsync(Of String)("ReturnsString_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9332,7 +9145,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsStrings_Online(ByVal value As IEnumerable(Of String), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of String))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of String))("ReturnsStrings_Online", GetType(IEnumerable(Of String)), parameters, true, callback, userState)
         End Function
         
@@ -9344,7 +9156,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsStrings_Online(ByVal value As IEnumerable(Of String)) As InvokeOperation(Of IEnumerable(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of String))("ReturnsStrings_Online", GetType(IEnumerable(Of String)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9357,7 +9168,6 @@ Namespace TestDomainServices
         Public Function ReturnsStrings_OnlineAsync(ByVal value As IEnumerable(Of String), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of String)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of String))("ReturnsStrings_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9371,7 +9181,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpan_Online(ByVal value As TimeSpan, ByVal callback As Action(Of InvokeOperation(Of TimeSpan)), ByVal userState As Object) As InvokeOperation(Of TimeSpan)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of TimeSpan)("ReturnsTimeSpan_Online", GetType(TimeSpan), parameters, true, callback, userState)
         End Function
         
@@ -9383,7 +9192,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpan_Online(ByVal value As TimeSpan) As InvokeOperation(Of TimeSpan)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of TimeSpan)("ReturnsTimeSpan_Online", GetType(TimeSpan), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9396,7 +9204,6 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpan_OnlineAsync(ByVal value As TimeSpan, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperationAsync(Of TimeSpan)("ReturnsTimeSpan_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9410,7 +9217,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpans_Online(ByVal value As IEnumerable(Of TimeSpan), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TimeSpan))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", GetType(IEnumerable(Of TimeSpan)), parameters, true, callback, userState)
         End Function
         
@@ -9422,7 +9228,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpans_Online(ByVal value As IEnumerable(Of TimeSpan)) As InvokeOperation(Of IEnumerable(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperation(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", GetType(IEnumerable(Of TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9435,7 +9240,6 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpans_OnlineAsync(ByVal value As IEnumerable(Of TimeSpan), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TimeSpan)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9449,7 +9253,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort, ByVal callback As Action(Of InvokeOperation(Of UShort)), ByVal userState As Object) As InvokeOperation(Of UShort)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, callback, userState)
         End Function
         
@@ -9461,7 +9264,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort) As InvokeOperation(Of UShort)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9474,7 +9276,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt16_OnlineAsync(ByVal value As UShort, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of UShort))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of UShort)("ReturnsUInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9488,7 +9289,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger, ByVal callback As Action(Of InvokeOperation(Of UInteger)), ByVal userState As Object) As InvokeOperation(Of UInteger)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, callback, userState)
         End Function
         
@@ -9500,7 +9300,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger) As InvokeOperation(Of UInteger)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9513,7 +9312,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt32_OnlineAsync(ByVal value As UInteger, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of UInteger))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of UInteger)("ReturnsUInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9527,7 +9325,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong, ByVal callback As Action(Of InvokeOperation(Of ULong)), ByVal userState As Object) As InvokeOperation(Of ULong)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, callback, userState)
         End Function
         
@@ -9539,7 +9336,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong) As InvokeOperation(Of ULong)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9552,7 +9348,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt64_OnlineAsync(ByVal value As ULong, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of ULong))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of ULong)("ReturnsUInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9566,7 +9361,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUri_Online(ByVal value As Uri, ByVal callback As Action(Of InvokeOperation(Of Uri)), ByVal userState As Object) As InvokeOperation(Of Uri)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperation(Of Uri)("ReturnsUri_Online", GetType(Uri), parameters, true, callback, userState)
         End Function
         
@@ -9578,7 +9372,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUri_Online(ByVal value As Uri) As InvokeOperation(Of Uri)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperation(Of Uri)("ReturnsUri_Online", GetType(Uri), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9591,7 +9384,6 @@ Namespace TestDomainServices
         Public Function ReturnsUri_OnlineAsync(ByVal value As Uri, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Uri))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperationAsync(Of Uri)("ReturnsUri_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9605,7 +9397,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsXElement(ByVal value As XElement, ByVal callback As Action(Of InvokeOperation(Of XElement)), ByVal userState As Object) As InvokeOperation(Of XElement)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperation(Of XElement)("ReturnsXElement", GetType(XElement), parameters, true, callback, userState)
         End Function
         
@@ -9617,7 +9408,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsXElement(ByVal value As XElement) As InvokeOperation(Of XElement)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperation(Of XElement)("ReturnsXElement", GetType(XElement), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9630,7 +9420,6 @@ Namespace TestDomainServices
         Public Function ReturnsXElementAsync(ByVal value As XElement, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of XElement))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperationAsync(Of XElement)("ReturnsXElement", parameters, true, cancellationToken)
         End Function
         
@@ -9644,7 +9433,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripDouble(ByVal d As Double, ByVal callback As Action(Of InvokeOperation(Of Double)), ByVal userState As Object) As InvokeOperation(Of Double)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, callback, userState)
         End Function
         
@@ -9656,7 +9444,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripDouble(ByVal d As Double) As InvokeOperation(Of Double)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9669,7 +9456,6 @@ Namespace TestDomainServices
         Public Function RoundtripDoubleAsync(ByVal d As Double, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperationAsync(Of Double)("RoundtripDouble", parameters, true, cancellationToken)
         End Function
         
@@ -9743,7 +9529,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -9813,7 +9598,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9885,7 +9669,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestNullable_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9944,7 +9727,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -9984,7 +9766,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10041,7 +9822,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPredefined_Online", parameters, true, cancellationToken)
         End Function
         
@@ -10079,7 +9859,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -10115,7 +9894,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10152,7 +9930,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPrimitive_Online", parameters, true, cancellationToken)
         End Function
         
@@ -10163,7 +9940,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowOnlineException(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperation("ThrowOnlineException", GetType(System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10172,7 +9948,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowOnlineException() As InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperation("ThrowOnlineException", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10182,7 +9957,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowOnlineExceptionAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperationAsync("ThrowOnlineException", Nothing, true, cancellationToken)
         End Function
         
@@ -10193,7 +9967,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowValidationException(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperation("ThrowValidationException", GetType(System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10202,7 +9975,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowValidationException() As InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperation("ThrowValidationException", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10212,7 +9984,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowValidationExceptionAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperationAsync("ThrowValidationException", Nothing, true, cancellationToken)
         End Function
         
@@ -10230,7 +10001,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -10246,7 +10017,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10263,7 +10034,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("VariousParameterTypes", parameters, true, cancellationToken)
         End Function
         
@@ -10274,7 +10045,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(System.Void), Nothing, false, callback, userState)
         End Function
         
@@ -10283,7 +10053,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching() As InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(System.Void), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -10293,7 +10062,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeNoSideEffectsAndNoCachingAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", Nothing, false, cancellationToken)
         End Function
         
@@ -10304,7 +10072,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeWithSideEffectsAndCaching(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10313,7 +10080,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeWithSideEffectsAndCaching() As InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10323,7 +10089,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeWithSideEffectsAndCachingAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", Nothing, true, cancellationToken)
         End Function
         
@@ -11873,6 +11638,9 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("Add", GetType(CalculatorValue), GetType(Decimal))
+            MyBase.RegisterEntityAction("AddTwice", GetType(CalculatorValueOldCodeGen), GetType(Decimal))
+            MyBase.RegisterEntityAction("Multiply", GetType(CalculatorValue), GetType(Decimal))
             Me.OnCreated
         End Sub
         
@@ -11899,7 +11667,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValue"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As EntityQuery(Of CalculatorValue)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of CalculatorValue)("GetEntities", Nothing, false, true)
         End Function
         
@@ -11908,7 +11675,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValueOldCodeGen"/> entity instances.</returns>
         Public Function GetEntitiesOldCodeGenQuery() As EntityQuery(Of CalculatorValueOldCodeGen)
-            Me.ValidateMethod("GetEntitiesOldCodeGenQuery", Nothing)
             Return MyBase.CreateQuery(Of CalculatorValueOldCodeGen)("GetEntitiesOldCodeGen", Nothing, false, true)
         End Function
         
@@ -13833,6 +13599,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(MockEntity2), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13850,7 +13617,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As EntityQuery(Of MockEntity2)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of MockEntity2)("GetEntities", Nothing, false, true)
         End Function
         
@@ -13940,6 +13706,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(MockEntity1), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13957,7 +13724,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As EntityQuery(Of MockEntity1)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of MockEntity1)("GetEntities", Nothing, false, true)
         End Function
         
@@ -14047,6 +13813,11 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateWithCommonProperties", GetType(MockEntity5), GetType(MockComplexObject3))
+            MyBase.RegisterEntityAction("NamedUpdateWithNoEntityValidation", GetType(MockEntity6), GetType(MockComplexObject2))
+            MyBase.RegisterEntityAction("NamedUpdateWithParamValidation", GetType(MockEntity3), GetType(MockComplexObject1()), GetType(MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithPropValidation", GetType(MockEntity3), GetType(MockComplexObject1()), GetType(MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithTypeValidation", GetType(MockEntity4), GetType(MockComplexObject2()), GetType(MockComplexObject2))
             Me.OnCreated
         End Sub
         
@@ -14091,7 +13862,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity3"/> entity instances.</returns>
         Public Function GetEntities3Query() As EntityQuery(Of MockEntity3)
-            Me.ValidateMethod("GetEntities3Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity3)("GetEntities3", Nothing, false, true)
         End Function
         
@@ -14100,7 +13870,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity4"/> entity instances.</returns>
         Public Function GetEntities4Query() As EntityQuery(Of MockEntity4)
-            Me.ValidateMethod("GetEntities4Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity4)("GetEntities4", Nothing, false, true)
         End Function
         
@@ -14109,7 +13878,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity5"/> entity instances.</returns>
         Public Function GetEntities5Query() As EntityQuery(Of MockEntity5)
-            Me.ValidateMethod("GetEntities5Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity5)("GetEntities5", Nothing, false, true)
         End Function
         
@@ -14118,7 +13886,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity6"/> entity instances.</returns>
         Public Function GetEntities6Query() As EntityQuery(Of MockEntity6)
-            Me.ValidateMethod("GetEntities6Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity6)("GetEntities6", Nothing, false, true)
         End Function
         

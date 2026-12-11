@@ -1511,7 +1511,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> FetchDs2Query()
         {
-            this.ValidateMethod("FetchDs2Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("FetchDs2", null, false, true);
         }
         
@@ -1521,7 +1520,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> FindDs6Query()
         {
-            this.ValidateMethod("FindDs6Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("FindDs6", null, false, true);
         }
         
@@ -1531,7 +1529,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> Get_ImagesQuery()
         {
-            this.ValidateMethod("Get_ImagesQuery", null);
             return base.CreateQuery<global::TestDomainServices.D>("Get_Images", null, false, true);
         }
         
@@ -1544,7 +1541,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("kind", kind);
-            this.ValidateMethod("Get_Images_OfKindQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.D>("Get_Images_OfKind", parameters, false, true);
         }
         
@@ -1554,7 +1550,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.A> GetAsQuery()
         {
-            this.ValidateMethod("GetAsQuery", null);
             return base.CreateQuery<global::TestDomainServices.A>("GetAs", null, false, false);
         }
         
@@ -1564,7 +1559,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.A> GetAsWithSideEffectsQuery()
         {
-            this.ValidateMethod("GetAsWithSideEffectsQuery", null);
             return base.CreateQuery<global::TestDomainServices.A>("GetAsWithSideEffects", null, true, false);
         }
         
@@ -1574,7 +1568,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.B> GetBsQuery()
         {
-            this.ValidateMethod("GetBsQuery", null);
             return base.CreateQuery<global::TestDomainServices.B>("GetBs", null, false, true);
         }
         
@@ -1584,7 +1577,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.C> GetCsQuery()
         {
-            this.ValidateMethod("GetCsQuery", null);
             return base.CreateQuery<global::TestDomainServices.C>("GetCs", null, false, true);
         }
         
@@ -1594,7 +1586,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SpecialDataTypes"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.SpecialDataTypes> GetSpecialDataTypesQuery()
         {
-            this.ValidateMethod("GetSpecialDataTypesQuery", null);
             return base.CreateQuery<global::TestDomainServices.SpecialDataTypes>("GetSpecialDataTypes", null, false, true);
         }
         
@@ -1604,7 +1595,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntity_DataMemberBuddy"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TestEntity_DataMemberBuddy> GetTestEntity_DataMemberBuddysQuery()
         {
-            this.ValidateMethod("GetTestEntity_DataMemberBuddysQuery", null);
             return base.CreateQuery<global::TestDomainServices.TestEntity_DataMemberBuddy>("GetTestEntity_DataMemberBuddys", null, false, true);
         }
         
@@ -1614,7 +1604,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Turkishİ2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.Turkishİ2> GetTurkishİ2Query()
         {
-            this.ValidateMethod("GetTurkishİ2Query", null);
             return base.CreateQuery<global::TestDomainServices.Turkishİ2>("GetTurkishİ2", null, false, true);
         }
         
@@ -1624,7 +1613,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> GettyImagesQuery()
         {
-            this.ValidateMethod("GettyImagesQuery", null);
             return base.CreateQuery<global::TestDomainServices.D>("GettyImages", null, false, true);
         }
         
@@ -1634,7 +1622,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> QueryDs3Query()
         {
-            this.ValidateMethod("QueryDs3Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("QueryDs3", null, false, true);
         }
         
@@ -1644,7 +1631,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> RandomNameButStillAQueryQuery()
         {
-            this.ValidateMethod("RandomNameButStillAQueryQuery", null);
             return base.CreateQuery<global::TestDomainServices.D>("RandomNameButStillAQuery", null, false, true);
         }
         
@@ -1654,7 +1640,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> RetrieveDs4Query()
         {
-            this.ValidateMethod("RetrieveDs4Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("RetrieveDs4", null, false, true);
         }
         
@@ -1664,7 +1649,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> RetrieveDs5Query()
         {
-            this.ValidateMethod("RetrieveDs5Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("RetrieveDs5", null, false, true);
         }
         
@@ -1674,7 +1658,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> SelectDs1Query()
         {
-            this.ValidateMethod("SelectDs1Query", null);
             return base.CreateQuery<global::TestDomainServices.D>("SelectDs1", null, false, true);
         }
         
@@ -1689,7 +1672,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, callback, userState);
         }
         
@@ -1702,7 +1684,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, null, null);
         }
         
@@ -1716,7 +1697,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken);
         }
         

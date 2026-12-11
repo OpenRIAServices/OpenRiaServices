@@ -144,7 +144,6 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject"/> entity instances.</returns>
     Public Function MQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceDomainObject)
-        Me.ValidateMethod("MQuery", Nothing)
         Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceDomainObject)("M", Nothing, false, true)
     End Function
     
@@ -153,7 +152,6 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject4"/> entity instances.</returns>
     Public Function M4Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.Other.VBRootNamespaceDomainObject4)
-        Me.ValidateMethod("M4Query", Nothing)
         Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.Other.VBRootNamespaceDomainObject4)("M4", Nothing, false, true)
     End Function
     
@@ -328,7 +326,6 @@ Namespace Inner
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObjectInsideInner"/> entity instances.</returns>
         Public Function MQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.Inner.VBRootNamespaceDomainObjectInsideInner)
-            Me.ValidateMethod("MQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.Inner.VBRootNamespaceDomainObjectInsideInner)("M", Nothing, false, true)
         End Function
         
@@ -337,7 +334,6 @@ Namespace Inner
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject3"/> entity instances.</returns>
         Public Function M1Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceDomainObject3)
-            Me.ValidateMethod("M1Query", Nothing)
             Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceDomainObject3)("M1", Nothing, false, true)
         End Function
         
@@ -572,7 +568,6 @@ Namespace VBRootNamespaceTest2
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject2"/> entity instances.</returns>
         Public Function MQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest2.VBRootNamespaceDomainObject2)
-            Me.ValidateMethod("MQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest2.VBRootNamespaceDomainObject2)("M", Nothing, false, true)
         End Function
         
@@ -878,7 +873,6 @@ Namespace VBRootNamespaceTest3
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceEntityWithComplexProperty"/> entity instances.</returns>
         Public Function MQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceEntityWithComplexProperty)
-            Me.ValidateMethod("MQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.VBRootNamespaceTest.VBRootNamespaceTest3.VBRootNamespaceEntityWithComplexProperty)("M", Nothing, false, true)
         End Function
         

@@ -149,7 +149,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntity_RequiresSecureEndpoint"/> entity instances.</returns>
         public EntityQuery<TestEntity_RequiresSecureEndpoint> GetTestEntitiesQuery()
         {
-            this.ValidateMethod("GetTestEntitiesQuery", null);
             return base.CreateQuery<TestEntity_RequiresSecureEndpoint>("GetTestEntities", null, false, true);
         }
         

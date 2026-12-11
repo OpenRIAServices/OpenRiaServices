@@ -84,7 +84,6 @@ namespace SimpleStructs
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SimpleStructEntity"/> entity instances.</returns>
         public EntityQuery<SimpleStructEntity> GetSimpleStructEntitiesQuery()
         {
-            this.ValidateMethod("GetSimpleStructEntitiesQuery", null);
             return base.CreateQuery<SimpleStructEntity>("GetSimpleStructEntities", null, false, true);
         }
         
@@ -99,7 +98,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
             return this.InvokeOperation<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", typeof(CompositeSimpleStruct), parameters, false, callback, userState);
         }
         
@@ -112,7 +110,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
             return this.InvokeOperation<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", typeof(CompositeSimpleStruct), parameters, false, null, null);
         }
         
@@ -126,7 +123,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
             return this.InvokeOperationAsync<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", parameters, false, cancellationToken);
         }
         
@@ -141,7 +137,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
             return this.InvokeOperation<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", typeof(IEnumerable<CompositeSimpleStruct>), parameters, true, callback, userState);
         }
         
@@ -154,7 +149,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
             return this.InvokeOperation<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", typeof(IEnumerable<CompositeSimpleStruct>), parameters, true, null, null);
         }
         
@@ -168,7 +162,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
             return this.InvokeOperationAsync<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", parameters, true, cancellationToken);
         }
         
@@ -183,7 +176,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
             return this.InvokeOperation<SimpleStruct>("RoundtripSimpleStruct", typeof(SimpleStruct), parameters, false, callback, userState);
         }
         
@@ -196,7 +188,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
             return this.InvokeOperation<SimpleStruct>("RoundtripSimpleStruct", typeof(SimpleStruct), parameters, false, null, null);
         }
         
@@ -210,7 +201,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
             return this.InvokeOperationAsync<SimpleStruct>("RoundtripSimpleStruct", parameters, false, cancellationToken);
         }
         
@@ -225,7 +215,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
             return this.InvokeOperation<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", typeof(IEnumerable<SimpleStruct>), parameters, true, callback, userState);
         }
         
@@ -238,7 +227,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
             return this.InvokeOperation<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", typeof(IEnumerable<SimpleStruct>), parameters, true, null, null);
         }
         
@@ -252,7 +240,6 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
             return this.InvokeOperationAsync<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", parameters, true, cancellationToken);
         }
         

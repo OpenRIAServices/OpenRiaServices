@@ -6434,6 +6434,10 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestNullablePredefined", GetType(Global.TestDomainServices.MixedType), GetType(Global.System.Nullable(Of Decimal)), GetType(Global.System.Nullable(Of Date)), GetType(Global.System.Nullable(Of Global.System.TimeSpan)), GetType(Global.System.Nullable(Of Global.System.Guid)), GetType(Global.System.Nullable(Of Global.TestDomainServices.TestEnum)), GetType(Global.System.Nullable(Of Global.System.DateTimeOffset)))
+            MyBase.RegisterEntityAction("TestNullablePrimitive", GetType(Global.TestDomainServices.MixedType), GetType(Global.System.Nullable(Of Boolean)), GetType(Global.System.Nullable(Of Byte)), GetType(Global.System.Nullable(Of SByte)), GetType(Global.System.Nullable(Of Short)), GetType(Global.System.Nullable(Of UShort)), GetType(Global.System.Nullable(Of Integer)), GetType(Global.System.Nullable(Of UInteger)), GetType(Global.System.Nullable(Of Long)), GetType(Global.System.Nullable(Of ULong)), GetType(Global.System.Nullable(Of Char)), GetType(Global.System.Nullable(Of Double)), GetType(Global.System.Nullable(Of Single)))
+            MyBase.RegisterEntityAction("TestPredefined", GetType(Global.TestDomainServices.MixedType), GetType(String), GetType(Decimal), GetType(Date), GetType(Global.System.TimeSpan), GetType(Global.System.Collections.Generic.IEnumerable(Of String)), GetType(Global.System.Uri), GetType(Global.System.Guid), GetType(Byte()), GetType(Byte()), GetType(Global.TestDomainServices.TestEnum), GetType(Global.System.Collections.Generic.Dictionary(Of String, String)), GetType(Global.System.DateTimeOffset))
+            MyBase.RegisterEntityAction("TestPrimitive", GetType(Global.TestDomainServices.MixedType), GetType(Boolean), GetType(Byte), GetType(SByte), GetType(Short), GetType(UShort), GetType(Integer), GetType(UInteger), GetType(Long), GetType(ULong), GetType(Char), GetType(Double), GetType(Single))
             Me.OnCreated
         End Sub
         
@@ -6688,7 +6692,6 @@ Namespace TestDomainServices
         Public Function CreateAndGetSideEffectsObjectsQuery(ByVal name As String) As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TestSideEffects)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("CreateAndGetSideEffectsObjectsQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TestSideEffects)("CreateAndGetSideEffectsObjects", parameters, true, true)
         End Function
         
@@ -6697,7 +6700,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAReturnNullQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.A)
-            Me.ValidateMethod("GetAReturnNullQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("GetAReturnNull", Nothing, false, false)
         End Function
         
@@ -6706,7 +6708,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.A)
-            Me.ValidateMethod("GetAsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("GetAs", Nothing, false, false)
         End Function
         
@@ -6715,7 +6716,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsReturnNullQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.A)
-            Me.ValidateMethod("GetAsReturnNullQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("GetAsReturnNull", Nothing, false, true)
         End Function
         
@@ -6724,7 +6724,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetBsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.B)
-            Me.ValidateMethod("GetBsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.B)("GetBs", Nothing, false, true)
         End Function
         
@@ -6733,7 +6732,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CartItem"/> entity instances.</returns>
         Public Function GetCartItemsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CartItem)
-            Me.ValidateMethod("GetCartItemsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CartItem)("GetCartItems", Nothing, false, true)
         End Function
         
@@ -6742,7 +6740,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Cart"/> entity instances.</returns>
         Public Function GetCartsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.Cart)
-            Me.ValidateMethod("GetCartsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.Cart)("GetCarts", Nothing, false, true)
         End Function
         
@@ -6751,7 +6748,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCities", Nothing, false, true)
         End Function
         
@@ -6763,7 +6759,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateQuery(ByVal state As String) As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesInState", parameters, false, true)
         End Function
         
@@ -6775,7 +6770,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateWithCachingQuery(ByVal state As String) As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateWithCachingQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesInStateWithCaching", parameters, false, true)
         End Function
         
@@ -6787,7 +6781,6 @@ Namespace TestDomainServices
         Public Function GetCitiesInStateWithCaching2Query(ByVal state As String) As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateWithCaching2Query", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesInStateWithCaching2", parameters, false, true)
         End Function
         
@@ -6796,7 +6789,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationAnyQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationAnyQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCacheLocationAny", Nothing, false, true)
         End Function
         
@@ -6805,7 +6797,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationDownstreamQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationDownstreamQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCacheLocationDownstream", Nothing, false, true)
         End Function
         
@@ -6814,7 +6805,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationServerQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationServerQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCacheLocationServer", Nothing, false, true)
         End Function
         
@@ -6823,7 +6813,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCacheLocationServerAndClientQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCacheLocationServerAndClientQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCacheLocationServerAndClient", Nothing, false, true)
         End Function
         
@@ -6832,7 +6821,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCaching", Nothing, false, true)
         End Function
         
@@ -6841,7 +6829,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCaching2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCaching2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCaching2", Nothing, false, true)
         End Function
         
@@ -6850,7 +6837,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingAndThrowQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCachingAndThrow", Nothing, false, true)
         End Function
         
@@ -6859,7 +6845,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingVaryByHeadersQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingVaryByHeadersQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCachingVaryByHeaders", Nothing, false, true)
         End Function
         
@@ -6868,7 +6853,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         Public Function GetCitiesWithCachingViaCacheProfileQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.CityWithCacheData)
-            Me.ValidateMethod("GetCitiesWithCachingViaCacheProfileQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.CityWithCacheData)("GetCitiesWithCachingViaCacheProfile", Nothing, false, true)
         End Function
         
@@ -6877,7 +6861,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetCsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.C)
-            Me.ValidateMethod("GetCsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.C)("GetCs", Nothing, false, true)
         End Function
         
@@ -6886,7 +6869,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function GetDsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("GetDsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("GetDs", Nothing, false, true)
         End Function
         
@@ -6895,7 +6877,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract"/> entity instances.</returns>
         Public Function GetEntitiesWithDataContractsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.EntityWithDataContract)
-            Me.ValidateMethod("GetEntitiesWithDataContractsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.EntityWithDataContract)("GetEntitiesWithDataContracts", Nothing, false, true)
         End Function
         
@@ -6904,7 +6885,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract2"/> entity instances.</returns>
         Public Function GetEntitiesWithDataContracts2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.EntityWithDataContract2)
-            Me.ValidateMethod("GetEntitiesWithDataContracts2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.EntityWithDataContract2)("GetEntitiesWithDataContracts2", Nothing, false, true)
         End Function
         
@@ -6913,7 +6893,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithSpecialTypeName"/> entity instances.</returns>
         Public Function GetEntitiesWithSpecialTypeNameQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.Saleテ.EntityWithSpecialTypeName)
-            Me.ValidateMethod("GetEntitiesWithSpecialTypeNameQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.Saleテ.EntityWithSpecialTypeName)("GetEntitiesWithSpecialTypeName", Nothing, false, true)
         End Function
         
@@ -6922,7 +6901,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity_TestEditableAttribute"/> entity instances.</returns>
         Public Function GetEntity_TestEditableAttributesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.Entity_TestEditableAttribute)
-            Me.ValidateMethod("GetEntity_TestEditableAttributesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.Entity_TestEditableAttribute)("GetEntity_TestEditableAttributes", Nothing, false, true)
         End Function
         
@@ -6931,7 +6909,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDefaultDefaultValue"/> entity instances.</returns>
         Public Function GetEntityWithDefaultValueQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.EntityWithDefaultDefaultValue)
-            Me.ValidateMethod("GetEntityWithDefaultValueQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.EntityWithDefaultDefaultValue)("GetEntityWithDefaultValue", Nothing, false, true)
         End Function
         
@@ -6940,7 +6917,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MixedType)
-            Me.ValidateMethod("GetMixedTypesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypes", Nothing, false, true)
         End Function
         
@@ -6966,7 +6942,7 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("broiled", broiled)
             parameters.Add("cheese", cheese)
-            Me.ValidateMethod("GetMixedTypes_BadAttributesQuery", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "GetMixedTypes_BadAttributesQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypes_BadAttributes", parameters, false, true)
         End Function
         
@@ -7036,7 +7012,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("nullableDictionaryDateTime", nullableDictionaryDateTime)
-            Me.ValidateMethod("GetMixedTypes_NullableQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypes_Nullable", parameters, false, true)
         End Function
         
@@ -7106,7 +7081,6 @@ Namespace TestDomainServices
             parameters.Add("dictionaryTestEnum", dictionaryTestEnum)
             parameters.Add("dictionaryXElement", dictionaryXElement)
             parameters.Add("dictionaryDateTimeOffset", dictionaryDateTimeOffset)
-            Me.ValidateMethod("GetMixedTypes_PredefinedQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypes_Predefined", parameters, false, true)
         End Function
         
@@ -7142,7 +7116,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("GetMixedTypes_PrimitiveQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypes_Primitive", parameters, false, true)
         End Function
         
@@ -7151,7 +7124,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypesThrowQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MixedType)
-            Me.ValidateMethod("GetMixedTypesThrowQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypesThrow", Nothing, false, true)
         End Function
         
@@ -7160,7 +7132,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         Public Function GetMixedTypeSupersetQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MixedType)
-            Me.ValidateMethod("GetMixedTypeSupersetQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MixedType)("GetMixedTypeSuperset", Nothing, false, true)
         End Function
         
@@ -7169,7 +7140,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity1"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity1sQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MultipartKeyTestEntity1)
-            Me.ValidateMethod("GetMultipartKeyTestEntity1sQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MultipartKeyTestEntity1)("GetMultipartKeyTestEntity1s", Nothing, false, true)
         End Function
         
@@ -7178,7 +7148,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity2"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity2sQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MultipartKeyTestEntity2)
-            Me.ValidateMethod("GetMultipartKeyTestEntity2sQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MultipartKeyTestEntity2)("GetMultipartKeyTestEntity2s", Nothing, false, true)
         End Function
         
@@ -7187,7 +7156,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity3"/> entity instances.</returns>
         Public Function GetMultipartKeyTestEntity3sQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.MultipartKeyTestEntity3)
-            Me.ValidateMethod("GetMultipartKeyTestEntity3sQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.MultipartKeyTestEntity3)("GetMultipartKeyTestEntity3s", Nothing, false, true)
         End Function
         
@@ -7196,7 +7164,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="NullableFKParent"/> entity instances.</returns>
         Public Function GetNullableFKParentsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NullableFKParent)
-            Me.ValidateMethod("GetNullableFKParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NullableFKParent)("GetNullableFKParents", Nothing, false, true)
         End Function
         
@@ -7205,7 +7172,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="POCONoValidation"/> entity instances.</returns>
         Public Function GetPOCONoValidationsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.POCONoValidation)
-            Me.ValidateMethod("GetPOCONoValidationsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.POCONoValidation)("GetPOCONoValidations", Nothing, false, true)
         End Function
         
@@ -7214,7 +7180,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity2"/> entity instances.</returns>
         Public Function GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.RoundtripOriginal_TestEntity2)
-            Me.ValidateMethod("GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.RoundtripOriginal_TestEntity2)("GetRoundtripOriginal_ClassAttribute_TestEntities", Nothing, false, true)
         End Function
         
@@ -7223,7 +7188,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity"/> entity instances.</returns>
         Public Function GetRoundtripOriginal_TestEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.RoundtripOriginal_TestEntity)
-            Me.ValidateMethod("GetRoundtripOriginal_TestEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.RoundtripOriginal_TestEntity)("GetRoundtripOriginal_TestEntities", Nothing, false, true)
         End Function
         
@@ -7232,7 +7196,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripQueryEntity"/> entity instances.</returns>
         Public Function GetRoundtripQueryEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.RoundtripQueryEntity)
-            Me.ValidateMethod("GetRoundtripQueryEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.RoundtripQueryEntity)("GetRoundtripQueryEntities", Nothing, false, true)
         End Function
         
@@ -7241,7 +7204,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         Public Function GetTestCyclesRootQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TestCycles)
-            Me.ValidateMethod("GetTestCyclesRootQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TestCycles)("GetTestCyclesRoot", Nothing, false, true)
         End Function
         
@@ -7250,7 +7212,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         Public Function GetTestCyclesTier1Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TestCycles)
-            Me.ValidateMethod("GetTestCyclesTier1Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TestCycles)("GetTestCyclesTier1", Nothing, false, true)
         End Function
         
@@ -7259,7 +7220,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntityForInvokeOperations"/> entity instances.</returns>
         Public Function GetTestEntityForInvokeOperationsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TestEntityForInvokeOperations)
-            Me.ValidateMethod("GetTestEntityForInvokeOperationsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TestEntityForInvokeOperations)("GetTestEntityForInvokeOperations", Nothing, false, true)
         End Function
         
@@ -7268,7 +7228,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityA"/> entity instances.</returns>
         Public Function GetTimestampEntityAsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TimestampEntityA)
-            Me.ValidateMethod("GetTimestampEntityAsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TimestampEntityA)("GetTimestampEntityAs", Nothing, false, true)
         End Function
         
@@ -7277,7 +7236,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityB"/> entity instances.</returns>
         Public Function GetTimestampEntityBsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TimestampEntityB)
-            Me.ValidateMethod("GetTimestampEntityBsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TimestampEntityB)("GetTimestampEntityBs", Nothing, false, true)
         End Function
         
@@ -7286,7 +7244,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         Public Function GetXElemEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.EntityWithXElement)
-            Me.ValidateMethod("GetXElemEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.EntityWithXElement)("GetXElemEntities", Nothing, false, true)
         End Function
         
@@ -7300,7 +7257,7 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("b", b)
-            Me.ValidateMethod("QueryWithParamValidationQuery", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "QueryWithParamValidationQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("QueryWithParamValidation", parameters, false, true)
         End Function
         
@@ -7385,7 +7342,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingAndThrowInvoke(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)), Nothing, false, callback, userState)
         End Function
         
@@ -7394,7 +7350,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingAndThrowInvoke() As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7404,7 +7359,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingAndThrowInvokeAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", Nothing, false, cancellationToken)
         End Function
         
@@ -7415,7 +7369,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingInvoke(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)), Nothing, false, callback, userState)
         End Function
         
@@ -7424,7 +7377,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function GetCitiesWithCachingInvoke() As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7434,7 +7386,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingInvokeAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.CityWithCacheData))("GetCitiesWithCachingInvoke", Nothing, false, cancellationToken)
         End Function
         
@@ -7448,7 +7399,6 @@ Namespace TestDomainServices
         Public Overloads Function IncrementBid1ForA(ByVal a As Global.TestDomainServices.A, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Integer)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Integer)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -7460,7 +7410,6 @@ Namespace TestDomainServices
         Public Overloads Function IncrementBid1ForA(ByVal a As Global.TestDomainServices.A) As Global.OpenRiaServices.Client.InvokeOperation(Of Integer)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7473,7 +7422,6 @@ Namespace TestDomainServices
         Public Function IncrementBid1ForAAsync(ByVal a As Global.TestDomainServices.A, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForA", parameters, true, cancellationToken)
         End Function
         
@@ -7489,7 +7437,7 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -7503,7 +7451,7 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7518,7 +7466,7 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForABy", parameters, true, cancellationToken)
         End Function
         
@@ -7536,7 +7484,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -7552,7 +7500,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7569,7 +7517,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeOperationWithParamValidation", parameters, true, cancellationToken)
         End Function
         
@@ -7583,7 +7531,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)), parameters, true, callback, userState)
         End Function
         
@@ -7595,7 +7542,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7608,7 +7554,6 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAsync(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken)
         End Function
         
@@ -7622,7 +7567,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)), parameters, false, callback, userState)
         End Function
         
@@ -7634,7 +7578,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)), parameters, false, Nothing, Nothing)
         End Function
         
@@ -7647,7 +7590,6 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAndNoSideEffectsAsync(ByVal list As Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken)
         End Function
         
@@ -7658,7 +7600,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function MethodRequiresAuthentication(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(Global.System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -7667,7 +7608,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function MethodRequiresAuthentication() As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(Global.System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -7677,7 +7617,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function MethodRequiresAuthenticationAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
             Return Me.InvokeOperationAsync("MethodRequiresAuthentication", Nothing, true, cancellationToken)
         End Function
         
@@ -7688,7 +7627,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of String)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, callback, userState)
         End Function
         
@@ -7697,7 +7635,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online() As Global.OpenRiaServices.Client.InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -7707,7 +7644,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithoutSideEffects_OnlineAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithoutSideEffects_Online", Nothing, false, cancellationToken)
         End Function
         
@@ -7718,7 +7654,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithSideEffects_Online(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of String)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, callback, userState)
         End Function
         
@@ -7727,7 +7662,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ReturnHttpMethodWithSideEffects_Online() As Global.OpenRiaServices.Client.InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -7737,7 +7671,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithSideEffects_OnlineAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithSideEffects_Online", Nothing, true, cancellationToken)
         End Function
         
@@ -7751,7 +7684,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Byte())), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, callback, userState)
         End Function
         
@@ -7763,7 +7695,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7776,7 +7707,6 @@ Namespace TestDomainServices
         Public Function ReturnsBinary_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Byte()))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsBinary_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7790,7 +7720,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Boolean)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Boolean)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -7802,7 +7731,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean) As Global.OpenRiaServices.Client.InvokeOperation(Of Boolean)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7815,7 +7743,6 @@ Namespace TestDomainServices
         Public Function ReturnsBoolean_OnlineAsync(ByVal value As Boolean, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Boolean))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("ReturnsBoolean_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7829,7 +7756,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByte_Online(ByVal value As Byte, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Byte)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, callback, userState)
         End Function
         
@@ -7841,7 +7767,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByte_Online(ByVal value As Byte) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7854,7 +7779,6 @@ Namespace TestDomainServices
         Public Function ReturnsByte_OnlineAsync(ByVal value As Byte, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Byte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte)("ReturnsByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7868,7 +7792,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Byte())), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, callback, userState)
         End Function
         
@@ -7880,7 +7803,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte) As Global.OpenRiaServices.Client.InvokeOperation(Of Byte())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7893,7 +7815,6 @@ Namespace TestDomainServices
         Public Function ReturnsByteArray_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Byte()))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsByteArray_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7907,7 +7828,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsChar_Online(ByVal value As Char, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Char)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Char)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, callback, userState)
         End Function
         
@@ -7919,7 +7839,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsChar_Online(ByVal value As Char) As Global.OpenRiaServices.Client.InvokeOperation(Of Char)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7932,7 +7851,6 @@ Namespace TestDomainServices
         Public Function ReturnsChar_OnlineAsync(ByVal value As Char, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Char))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
             Return Me.InvokeOperationAsync(Of Char)("ReturnsChar_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7946,7 +7864,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTime_Online(ByVal value As Date, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Date)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Date)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Date)("ReturnsDateTime_Online", GetType(Date), parameters, true, callback, userState)
         End Function
         
@@ -7958,7 +7875,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTime_Online(ByVal value As Date) As Global.OpenRiaServices.Client.InvokeOperation(Of Date)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Date)("ReturnsDateTime_Online", GetType(Date), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7971,7 +7887,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTime_OnlineAsync(ByVal value As Date, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Date))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
             Return Me.InvokeOperationAsync(Of Date)("ReturnsDateTime_Online", parameters, true, cancellationToken)
         End Function
         
@@ -7985,7 +7900,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As Global.System.DateTimeOffset, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(Global.System.DateTimeOffset), parameters, true, callback, userState)
         End Function
         
@@ -7997,7 +7911,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As Global.System.DateTimeOffset) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(Global.System.DateTimeOffset), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8010,7 +7923,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffset_OnlineAsync(ByVal value As Global.System.DateTimeOffset, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.DateTimeOffset))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.DateTimeOffset)("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8024,7 +7936,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As Global.System.DateTimeOffset, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset())), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(Global.System.DateTimeOffset()), parameters, true, callback, userState)
         End Function
         
@@ -8036,7 +7947,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As Global.System.DateTimeOffset) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.DateTimeOffset())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(Global.System.DateTimeOffset()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8049,7 +7959,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffsets_OnlineAsync(ByVal value() As Global.System.DateTimeOffset, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.DateTimeOffset()))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.DateTimeOffset())("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8063,7 +7972,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimes_Online(ByVal value() As Date, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Date())), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Date())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperation(Of Date())("ReturnsDateTimes_Online", GetType(Date()), parameters, true, callback, userState)
         End Function
         
@@ -8075,7 +7983,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDateTimes_Online(ByVal value() As Date) As Global.OpenRiaServices.Client.InvokeOperation(Of Date())
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperation(Of Date())("ReturnsDateTimes_Online", GetType(Date()), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8088,7 +7995,6 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimes_OnlineAsync(ByVal value() As Date, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Date()))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
             Return Me.InvokeOperationAsync(Of Date())("ReturnsDateTimes_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8102,7 +8008,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Decimal)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Decimal)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, callback, userState)
         End Function
         
@@ -8114,7 +8019,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal) As Global.OpenRiaServices.Client.InvokeOperation(Of Decimal)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8127,7 +8031,6 @@ Namespace TestDomainServices
         Public Function ReturnsDecimal_OnlineAsync(ByVal value As Decimal, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Decimal))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
             Return Me.InvokeOperationAsync(Of Decimal)("ReturnsDecimal_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8141,7 +8044,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDictionary(ByVal value As Global.System.Collections.Generic.Dictionary(Of String, Integer), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Global.System.Collections.Generic.Dictionary(Of String, Integer)), parameters, true, callback, userState)
         End Function
         
@@ -8153,7 +8055,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDictionary(ByVal value As Global.System.Collections.Generic.Dictionary(Of String, Integer)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Global.System.Collections.Generic.Dictionary(Of String, Integer)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8166,7 +8067,6 @@ Namespace TestDomainServices
         Public Function ReturnsDictionaryAsync(ByVal value As Global.System.Collections.Generic.Dictionary(Of String, Integer), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.Dictionary(Of String, Integer)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.Dictionary(Of String, Integer))("ReturnsDictionary", parameters, true, cancellationToken)
         End Function
         
@@ -8180,7 +8080,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDouble_Online(ByVal value As Double, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Double)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Double)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, callback, userState)
         End Function
         
@@ -8192,7 +8091,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsDouble_Online(ByVal value As Double) As Global.OpenRiaServices.Client.InvokeOperation(Of Double)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8205,7 +8103,6 @@ Namespace TestDomainServices
         Public Function ReturnsDouble_OnlineAsync(ByVal value As Double, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Double))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
             Return Me.InvokeOperationAsync(Of Double)("ReturnsDouble_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8221,7 +8118,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperation(Of Global.TestDomainServices.MixedType)("ReturnsEntity_Online", GetType(Global.TestDomainServices.MixedType), parameters, true, callback, userState)
         End Function
         
@@ -8235,7 +8131,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperation(Of Global.TestDomainServices.MixedType)("ReturnsEntity_Online", GetType(Global.TestDomainServices.MixedType), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8250,7 +8145,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.TestDomainServices.MixedType)("ReturnsEntity_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8264,7 +8158,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))("ReturnsEntityCollection_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType)), parameters, true, callback, userState)
         End Function
         
@@ -8276,7 +8169,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))("ReturnsEntityCollection_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8289,7 +8181,6 @@ Namespace TestDomainServices
         Public Function ReturnsEntityCollection_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.TestDomainServices.MixedType))("ReturnsEntityCollection_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8303,7 +8194,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEnum_Online(ByVal value As Global.TestDomainServices.TestEnum, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.TestDomainServices.TestEnum)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.TestDomainServices.TestEnum)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperation(Of Global.TestDomainServices.TestEnum)("ReturnsEnum_Online", GetType(Global.TestDomainServices.TestEnum), parameters, true, callback, userState)
         End Function
         
@@ -8315,7 +8205,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsEnum_Online(ByVal value As Global.TestDomainServices.TestEnum) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.TestDomainServices.TestEnum)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperation(Of Global.TestDomainServices.TestEnum)("ReturnsEnum_Online", GetType(Global.TestDomainServices.TestEnum), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8328,7 +8217,6 @@ Namespace TestDomainServices
         Public Function ReturnsEnum_OnlineAsync(ByVal value As Global.TestDomainServices.TestEnum, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.TestDomainServices.TestEnum))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.TestDomainServices.TestEnum)("ReturnsEnum_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8342,7 +8230,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsGuid_Online(ByVal value As Global.System.Guid, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Guid)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Guid)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Guid)("ReturnsGuid_Online", GetType(Global.System.Guid), parameters, true, callback, userState)
         End Function
         
@@ -8354,7 +8241,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsGuid_Online(ByVal value As Global.System.Guid) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Guid)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Guid)("ReturnsGuid_Online", GetType(Global.System.Guid), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8367,7 +8253,6 @@ Namespace TestDomainServices
         Public Function ReturnsGuid_OnlineAsync(ByVal value As Global.System.Guid, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Guid))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Guid)("ReturnsGuid_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8381,7 +8266,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt16_Online(ByVal value As Short, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Short)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Short)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, callback, userState)
         End Function
         
@@ -8393,7 +8277,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt16_Online(ByVal value As Short) As Global.OpenRiaServices.Client.InvokeOperation(Of Short)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8406,7 +8289,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt16_OnlineAsync(ByVal value As Short, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Short))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Short)("ReturnsInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8420,7 +8302,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt32_Online(ByVal value As Integer, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Integer)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Integer)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -8432,7 +8313,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt32_Online(ByVal value As Integer) As Global.OpenRiaServices.Client.InvokeOperation(Of Integer)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8445,7 +8325,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt32_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("ReturnsInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8459,7 +8338,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt64_Online(ByVal value As Long, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Long)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Long)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, callback, userState)
         End Function
         
@@ -8471,7 +8349,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsInt64_Online(ByVal value As Long) As Global.OpenRiaServices.Client.InvokeOperation(Of Long)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8484,7 +8361,6 @@ Namespace TestDomainServices
         Public Function ReturnsInt64_OnlineAsync(ByVal value As Long, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Long))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Long)("ReturnsInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8498,7 +8374,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Global.System.Nullable(Of Boolean), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Boolean))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Boolean))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Global.System.Nullable(Of Boolean)), parameters, true, callback, userState)
         End Function
         
@@ -8510,7 +8385,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Global.System.Nullable(Of Boolean)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Boolean))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Global.System.Nullable(Of Boolean)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8523,7 +8397,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableBoolean_OnlineAsync(ByVal value As Global.System.Nullable(Of Boolean), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Boolean)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Boolean))("ReturnsNullableBoolean_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8537,7 +8410,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableByte_Online(ByVal value As Global.System.Nullable(Of Byte), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Byte))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Byte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Global.System.Nullable(Of Byte)), parameters, true, callback, userState)
         End Function
         
@@ -8549,7 +8421,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableByte_Online(ByVal value As Global.System.Nullable(Of Byte)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Byte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Global.System.Nullable(Of Byte)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8562,7 +8433,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableByte_OnlineAsync(ByVal value As Global.System.Nullable(Of Byte), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Byte)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Byte))("ReturnsNullableByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8576,7 +8446,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableChar_Online(ByVal value As Global.System.Nullable(Of Char), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Char))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Char))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Global.System.Nullable(Of Char)), parameters, true, callback, userState)
         End Function
         
@@ -8588,7 +8457,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableChar_Online(ByVal value As Global.System.Nullable(Of Char)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Char))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Global.System.Nullable(Of Char)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8601,7 +8469,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableChar_OnlineAsync(ByVal value As Global.System.Nullable(Of Char), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Char)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Char))("ReturnsNullableChar_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8615,7 +8482,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Global.System.Nullable(Of Date), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Date))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Date))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Date))("ReturnsNullableDateTime_Online", GetType(Global.System.Nullable(Of Date)), parameters, true, callback, userState)
         End Function
         
@@ -8627,7 +8493,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Global.System.Nullable(Of Date)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Date))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Date))("ReturnsNullableDateTime_Online", GetType(Global.System.Nullable(Of Date)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8640,7 +8505,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTime_OnlineAsync(ByVal value As Global.System.Nullable(Of Date), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Date)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Date))("ReturnsNullableDateTime_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8654,7 +8518,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Global.System.Nullable(Of Global.System.DateTimeOffset), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.DateTimeOffset))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.DateTimeOffset))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Global.System.Nullable(Of Global.System.DateTimeOffset)), parameters, true, callback, userState)
         End Function
         
@@ -8666,7 +8529,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Global.System.Nullable(Of Global.System.DateTimeOffset)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.DateTimeOffset))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Global.System.Nullable(Of Global.System.DateTimeOffset)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8679,7 +8541,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTimeOffset_OnlineAsync(ByVal value As Global.System.Nullable(Of Global.System.DateTimeOffset), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Global.System.DateTimeOffset)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Global.System.DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8693,7 +8554,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Global.System.Nullable(Of Decimal), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Decimal))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Decimal))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Global.System.Nullable(Of Decimal)), parameters, true, callback, userState)
         End Function
         
@@ -8705,7 +8565,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Global.System.Nullable(Of Decimal)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Decimal))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Global.System.Nullable(Of Decimal)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8718,7 +8577,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDecimal_OnlineAsync(ByVal value As Global.System.Nullable(Of Decimal), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Decimal)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Decimal))("ReturnsNullableDecimal_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8732,7 +8590,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Global.System.Nullable(Of Double), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Double))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Double))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Global.System.Nullable(Of Double)), parameters, true, callback, userState)
         End Function
         
@@ -8744,7 +8601,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Global.System.Nullable(Of Double)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Double))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Global.System.Nullable(Of Double)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8757,7 +8613,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDouble_OnlineAsync(ByVal value As Global.System.Nullable(Of Double), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Double)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Double))("ReturnsNullableDouble_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8771,7 +8626,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Global.System.Nullable(Of Global.TestDomainServices.TestEnum), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))("ReturnsNullableEnum_Online", GetType(Global.System.Nullable(Of Global.TestDomainServices.TestEnum)), parameters, true, callback, userState)
         End Function
         
@@ -8783,7 +8637,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Global.System.Nullable(Of Global.TestDomainServices.TestEnum)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))("ReturnsNullableEnum_Online", GetType(Global.System.Nullable(Of Global.TestDomainServices.TestEnum)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8796,7 +8649,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableEnum_OnlineAsync(ByVal value As Global.System.Nullable(Of Global.TestDomainServices.TestEnum), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Global.TestDomainServices.TestEnum))("ReturnsNullableEnum_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8810,7 +8662,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Global.System.Nullable(Of Global.System.Guid), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.Guid))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.Guid))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.Guid))("ReturnsNullableGuid_Online", GetType(Global.System.Nullable(Of Global.System.Guid)), parameters, true, callback, userState)
         End Function
         
@@ -8822,7 +8673,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Global.System.Nullable(Of Global.System.Guid)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.Guid))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.Guid))("ReturnsNullableGuid_Online", GetType(Global.System.Nullable(Of Global.System.Guid)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8835,7 +8685,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableGuid_OnlineAsync(ByVal value As Global.System.Nullable(Of Global.System.Guid), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Global.System.Guid)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Global.System.Guid))("ReturnsNullableGuid_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8849,7 +8698,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Global.System.Nullable(Of Short), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Short))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Short))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Global.System.Nullable(Of Short)), parameters, true, callback, userState)
         End Function
         
@@ -8861,7 +8709,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Global.System.Nullable(Of Short)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Short))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Global.System.Nullable(Of Short)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8874,7 +8721,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt16_OnlineAsync(ByVal value As Global.System.Nullable(Of Short), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Short)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Short))("ReturnsNullableInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8888,7 +8734,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Global.System.Nullable(Of Integer), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Integer))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Global.System.Nullable(Of Integer)), parameters, true, callback, userState)
         End Function
         
@@ -8900,7 +8745,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Global.System.Nullable(Of Integer)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Integer))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Global.System.Nullable(Of Integer)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8913,7 +8757,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt32_OnlineAsync(ByVal value As Global.System.Nullable(Of Integer), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Integer)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Integer))("ReturnsNullableInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8927,7 +8770,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Global.System.Nullable(Of Long), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Long))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Long))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Global.System.Nullable(Of Long)), parameters, true, callback, userState)
         End Function
         
@@ -8939,7 +8781,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Global.System.Nullable(Of Long)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Long))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Global.System.Nullable(Of Long)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8952,7 +8793,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt64_OnlineAsync(ByVal value As Global.System.Nullable(Of Long), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Long)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Long))("ReturnsNullableInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -8966,7 +8806,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Global.System.Nullable(Of SByte), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of SByte))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of SByte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Global.System.Nullable(Of SByte)), parameters, true, callback, userState)
         End Function
         
@@ -8978,7 +8817,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Global.System.Nullable(Of SByte)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of SByte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Global.System.Nullable(Of SByte)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -8991,7 +8829,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSByte_OnlineAsync(ByVal value As Global.System.Nullable(Of SByte), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of SByte)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of SByte))("ReturnsNullableSByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9005,7 +8842,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Global.System.Nullable(Of Single), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Single))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Single))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Global.System.Nullable(Of Single)), parameters, true, callback, userState)
         End Function
         
@@ -9017,7 +8853,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Global.System.Nullable(Of Single)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Single))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Global.System.Nullable(Of Single)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9030,7 +8865,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSingle_OnlineAsync(ByVal value As Global.System.Nullable(Of Single), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Single)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Single))("ReturnsNullableSingle_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9044,7 +8878,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Global.System.Nullable(Of Global.System.TimeSpan), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.TimeSpan))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.TimeSpan))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Global.System.Nullable(Of Global.System.TimeSpan)), parameters, true, callback, userState)
         End Function
         
@@ -9056,7 +8889,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Global.System.Nullable(Of Global.System.TimeSpan)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of Global.System.TimeSpan))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of Global.System.TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Global.System.Nullable(Of Global.System.TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9069,7 +8901,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableTimeSpan_OnlineAsync(ByVal value As Global.System.Nullable(Of Global.System.TimeSpan), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of Global.System.TimeSpan)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of Global.System.TimeSpan))("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9083,7 +8914,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Global.System.Nullable(Of UShort), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UShort))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UShort))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Global.System.Nullable(Of UShort)), parameters, true, callback, userState)
         End Function
         
@@ -9095,7 +8925,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Global.System.Nullable(Of UShort)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UShort))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Global.System.Nullable(Of UShort)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9108,7 +8937,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt16_OnlineAsync(ByVal value As Global.System.Nullable(Of UShort), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of UShort)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of UShort))("ReturnsNullableUInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9122,7 +8950,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Global.System.Nullable(Of UInteger), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UInteger))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UInteger))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Global.System.Nullable(Of UInteger)), parameters, true, callback, userState)
         End Function
         
@@ -9134,7 +8961,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Global.System.Nullable(Of UInteger)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of UInteger))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Global.System.Nullable(Of UInteger)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9147,7 +8973,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt32_OnlineAsync(ByVal value As Global.System.Nullable(Of UInteger), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of UInteger)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of UInteger))("ReturnsNullableUInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9161,7 +8986,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Global.System.Nullable(Of ULong), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of ULong))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of ULong))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Global.System.Nullable(Of ULong)), parameters, true, callback, userState)
         End Function
         
@@ -9173,7 +8997,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Global.System.Nullable(Of ULong)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Nullable(Of ULong))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Global.System.Nullable(Of ULong)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9186,7 +9009,6 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt64_OnlineAsync(ByVal value As Global.System.Nullable(Of ULong), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Nullable(Of ULong)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Nullable(Of ULong))("ReturnsNullableUInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9200,7 +9022,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSByte_Online(ByVal value As SByte, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of SByte)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of SByte)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, callback, userState)
         End Function
         
@@ -9212,7 +9033,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSByte_Online(ByVal value As SByte) As Global.OpenRiaServices.Client.InvokeOperation(Of SByte)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9225,7 +9045,6 @@ Namespace TestDomainServices
         Public Function ReturnsSByte_OnlineAsync(ByVal value As SByte, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of SByte))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
             Return Me.InvokeOperationAsync(Of SByte)("ReturnsSByte_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9239,7 +9058,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSingle_Online(ByVal value As Single, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Single)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Single)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, callback, userState)
         End Function
         
@@ -9251,7 +9069,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsSingle_Online(ByVal value As Single) As Global.OpenRiaServices.Client.InvokeOperation(Of Single)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9264,7 +9081,6 @@ Namespace TestDomainServices
         Public Function ReturnsSingle_OnlineAsync(ByVal value As Single, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Single))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
             Return Me.InvokeOperationAsync(Of Single)("ReturnsSingle_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9278,7 +9094,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsString_Online(ByVal value As String, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of String)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of String)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, callback, userState)
         End Function
         
@@ -9290,7 +9105,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsString_Online(ByVal value As String) As Global.OpenRiaServices.Client.InvokeOperation(Of String)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9303,7 +9117,6 @@ Namespace TestDomainServices
         Public Function ReturnsString_OnlineAsync(ByVal value As String, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of String))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
             Return Me.InvokeOperationAsync(Of String)("ReturnsString_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9317,7 +9130,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsStrings_Online(ByVal value As Global.System.Collections.Generic.IEnumerable(Of String), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of String))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of String))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of String))("ReturnsStrings_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of String)), parameters, true, callback, userState)
         End Function
         
@@ -9329,7 +9141,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsStrings_Online(ByVal value As Global.System.Collections.Generic.IEnumerable(Of String)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of String))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of String))("ReturnsStrings_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of String)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9342,7 +9153,6 @@ Namespace TestDomainServices
         Public Function ReturnsStrings_OnlineAsync(ByVal value As Global.System.Collections.Generic.IEnumerable(Of String), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of String)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of String))("ReturnsStrings_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9356,7 +9166,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpan_Online(ByVal value As Global.System.TimeSpan, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.TimeSpan)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.TimeSpan)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.TimeSpan)("ReturnsTimeSpan_Online", GetType(Global.System.TimeSpan), parameters, true, callback, userState)
         End Function
         
@@ -9368,7 +9177,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpan_Online(ByVal value As Global.System.TimeSpan) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.TimeSpan)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.TimeSpan)("ReturnsTimeSpan_Online", GetType(Global.System.TimeSpan), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9381,7 +9189,6 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpan_OnlineAsync(ByVal value As Global.System.TimeSpan, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.TimeSpan))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.TimeSpan)("ReturnsTimeSpan_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9395,7 +9202,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpans_Online(ByVal value As Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan), ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))("ReturnsTimeSpans_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan)), parameters, true, callback, userState)
         End Function
         
@@ -9407,7 +9213,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsTimeSpans_Online(ByVal value As Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan)) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))("ReturnsTimeSpans_Online", GetType(Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9420,7 +9225,6 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpans_OnlineAsync(ByVal value As Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan), Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan)))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Collections.Generic.IEnumerable(Of Global.System.TimeSpan))("ReturnsTimeSpans_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9434,7 +9238,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of UShort)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of UShort)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, callback, userState)
         End Function
         
@@ -9446,7 +9249,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort) As Global.OpenRiaServices.Client.InvokeOperation(Of UShort)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9459,7 +9261,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt16_OnlineAsync(ByVal value As UShort, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of UShort))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
             Return Me.InvokeOperationAsync(Of UShort)("ReturnsUInt16_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9473,7 +9274,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of UInteger)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of UInteger)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, callback, userState)
         End Function
         
@@ -9485,7 +9285,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger) As Global.OpenRiaServices.Client.InvokeOperation(Of UInteger)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9498,7 +9297,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt32_OnlineAsync(ByVal value As UInteger, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of UInteger))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
             Return Me.InvokeOperationAsync(Of UInteger)("ReturnsUInt32_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9512,7 +9310,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of ULong)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of ULong)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, callback, userState)
         End Function
         
@@ -9524,7 +9321,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong) As Global.OpenRiaServices.Client.InvokeOperation(Of ULong)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9537,7 +9333,6 @@ Namespace TestDomainServices
         Public Function ReturnsUInt64_OnlineAsync(ByVal value As ULong, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of ULong))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
             Return Me.InvokeOperationAsync(Of ULong)("ReturnsUInt64_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9551,7 +9346,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUri_Online(ByVal value As Global.System.Uri, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Uri)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Uri)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Uri)("ReturnsUri_Online", GetType(Global.System.Uri), parameters, true, callback, userState)
         End Function
         
@@ -9563,7 +9357,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsUri_Online(ByVal value As Global.System.Uri) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Uri)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperation(Of Global.System.Uri)("ReturnsUri_Online", GetType(Global.System.Uri), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9576,7 +9369,6 @@ Namespace TestDomainServices
         Public Function ReturnsUri_OnlineAsync(ByVal value As Global.System.Uri, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Uri))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Uri)("ReturnsUri_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9590,7 +9382,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsXElement(ByVal value As Global.System.Xml.Linq.XElement, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Xml.Linq.XElement)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Xml.Linq.XElement)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperation(Of Global.System.Xml.Linq.XElement)("ReturnsXElement", GetType(Global.System.Xml.Linq.XElement), parameters, true, callback, userState)
         End Function
         
@@ -9602,7 +9393,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnsXElement(ByVal value As Global.System.Xml.Linq.XElement) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.System.Xml.Linq.XElement)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperation(Of Global.System.Xml.Linq.XElement)("ReturnsXElement", GetType(Global.System.Xml.Linq.XElement), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9615,7 +9405,6 @@ Namespace TestDomainServices
         Public Function ReturnsXElementAsync(ByVal value As Global.System.Xml.Linq.XElement, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.System.Xml.Linq.XElement))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
             Return Me.InvokeOperationAsync(Of Global.System.Xml.Linq.XElement)("ReturnsXElement", parameters, true, cancellationToken)
         End Function
         
@@ -9629,7 +9418,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripDouble(ByVal d As Double, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Double)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Double)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, callback, userState)
         End Function
         
@@ -9641,7 +9429,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripDouble(ByVal d As Double) As Global.OpenRiaServices.Client.InvokeOperation(Of Double)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9654,7 +9441,6 @@ Namespace TestDomainServices
         Public Function RoundtripDoubleAsync(ByVal d As Double, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Double))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
             Return Me.InvokeOperationAsync(Of Double)("RoundtripDouble", parameters, true, cancellationToken)
         End Function
         
@@ -9728,7 +9514,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -9798,7 +9583,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -9870,7 +9654,6 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestNullable_Online", parameters, true, cancellationToken)
         End Function
         
@@ -9929,7 +9712,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -9969,7 +9751,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10026,7 +9807,6 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPredefined_Online", parameters, true, cancellationToken)
         End Function
         
@@ -10064,7 +9844,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -10100,7 +9879,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10137,7 +9915,6 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPrimitive_Online", parameters, true, cancellationToken)
         End Function
         
@@ -10148,7 +9925,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowOnlineException(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperation("ThrowOnlineException", GetType(Global.System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10157,7 +9933,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowOnlineException() As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperation("ThrowOnlineException", GetType(Global.System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10167,7 +9942,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowOnlineExceptionAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
             Return Me.InvokeOperationAsync("ThrowOnlineException", Nothing, true, cancellationToken)
         End Function
         
@@ -10178,7 +9952,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowValidationException(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperation("ThrowValidationException", GetType(Global.System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10187,7 +9960,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ThrowValidationException() As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperation("ThrowValidationException", GetType(Global.System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10197,7 +9969,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowValidationExceptionAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
-            Me.ValidateMethod("ThrowValidationException", Nothing)
             Return Me.InvokeOperationAsync("ThrowValidationException", Nothing, true, cancellationToken)
         End Function
         
@@ -10215,7 +9986,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -10231,7 +10002,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10248,7 +10019,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(Global.TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("VariousParameterTypes", parameters, true, cancellationToken)
         End Function
         
@@ -10259,7 +10030,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(Global.System.Void), Nothing, false, callback, userState)
         End Function
         
@@ -10268,7 +10038,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching() As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(Global.System.Void), Nothing, false, Nothing, Nothing)
         End Function
         
@@ -10278,7 +10047,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeNoSideEffectsAndNoCachingAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
             Return Me.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", Nothing, false, cancellationToken)
         End Function
         
@@ -10289,7 +10057,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeWithSideEffectsAndCaching(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(Global.System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -10298,7 +10065,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function VoidInvokeWithSideEffectsAndCaching() As Global.OpenRiaServices.Client.InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(Global.System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -10308,7 +10074,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeWithSideEffectsAndCachingAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
             Return Me.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", Nothing, true, cancellationToken)
         End Function
         
@@ -11858,6 +11623,9 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("Add", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValue), GetType(Decimal))
+            MyBase.RegisterEntityAction("AddTwice", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen), GetType(Decimal))
+            MyBase.RegisterEntityAction("Multiply", GetType(Global.TestDomainServices.NamedUpdates.CalculatorValue), GetType(Decimal))
             Me.OnCreated
         End Sub
         
@@ -11884,7 +11652,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValue"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.CalculatorValue)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.CalculatorValue)("GetEntities", Nothing, false, true)
         End Function
         
@@ -11893,7 +11660,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValueOldCodeGen"/> entity instances.</returns>
         Public Function GetEntitiesOldCodeGenQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen)
-            Me.ValidateMethod("GetEntitiesOldCodeGenQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen)("GetEntitiesOldCodeGen", Nothing, false, true)
         End Function
         
@@ -13818,6 +13584,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(Global.TestDomainServices.NamedUpdates.MockEntity2), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13835,7 +13602,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity2)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity2)("GetEntities", Nothing, false, true)
         End Function
         
@@ -13925,6 +13691,7 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateMethod", GetType(Global.TestDomainServices.NamedUpdates.MockEntity1), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -13942,7 +13709,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity1)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity1)("GetEntities", Nothing, false, true)
         End Function
         
@@ -14032,6 +13798,11 @@ Namespace TestDomainServices.NamedUpdates
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("NamedUpdateWithCommonProperties", GetType(Global.TestDomainServices.NamedUpdates.MockEntity5), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject3))
+            MyBase.RegisterEntityAction("NamedUpdateWithNoEntityValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity6), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2))
+            MyBase.RegisterEntityAction("NamedUpdateWithParamValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity3), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithPropValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity3), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject1))
+            MyBase.RegisterEntityAction("NamedUpdateWithTypeValidation", GetType(Global.TestDomainServices.NamedUpdates.MockEntity4), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2()), GetType(Global.TestDomainServices.NamedUpdates.MockComplexObject2))
             Me.OnCreated
         End Sub
         
@@ -14076,7 +13847,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity3"/> entity instances.</returns>
         Public Function GetEntities3Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity3)
-            Me.ValidateMethod("GetEntities3Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity3)("GetEntities3", Nothing, false, true)
         End Function
         
@@ -14085,7 +13855,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity4"/> entity instances.</returns>
         Public Function GetEntities4Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity4)
-            Me.ValidateMethod("GetEntities4Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity4)("GetEntities4", Nothing, false, true)
         End Function
         
@@ -14094,7 +13863,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity5"/> entity instances.</returns>
         Public Function GetEntities5Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity5)
-            Me.ValidateMethod("GetEntities5Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity5)("GetEntities5", Nothing, false, true)
         End Function
         
@@ -14103,7 +13871,6 @@ Namespace TestDomainServices.NamedUpdates
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity6"/> entity instances.</returns>
         Public Function GetEntities6Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity6)
-            Me.ValidateMethod("GetEntities6Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.NamedUpdates.MockEntity6)("GetEntities6", Nothing, false, true)
         End Function
         

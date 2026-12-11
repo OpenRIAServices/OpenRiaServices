@@ -1377,7 +1377,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function FetchDs2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("FetchDs2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("FetchDs2", Nothing, false, true)
         End Function
         
@@ -1386,7 +1385,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function FindDs6Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("FindDs6Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("FindDs6", Nothing, false, true)
         End Function
         
@@ -1395,7 +1393,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function Get_ImagesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("Get_ImagesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("Get_Images", Nothing, false, true)
         End Function
         
@@ -1407,7 +1404,6 @@ Namespace TestDomainServices
         Public Function Get_Images_OfKindQuery(ByVal kind As Global.System.Nullable(Of Global.TestDomainServices.ImageKindEnum)) As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("kind", kind)
-            Me.ValidateMethod("Get_Images_OfKindQuery", parameters)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("Get_Images_OfKind", parameters, false, true)
         End Function
         
@@ -1416,7 +1412,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.A)
-            Me.ValidateMethod("GetAsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("GetAs", Nothing, false, false)
         End Function
         
@@ -1425,7 +1420,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsWithSideEffectsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.A)
-            Me.ValidateMethod("GetAsWithSideEffectsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.A)("GetAsWithSideEffects", Nothing, true, false)
         End Function
         
@@ -1434,7 +1428,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetBsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.B)
-            Me.ValidateMethod("GetBsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.B)("GetBs", Nothing, false, true)
         End Function
         
@@ -1443,7 +1436,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetCsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.C)
-            Me.ValidateMethod("GetCsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.C)("GetCs", Nothing, false, true)
         End Function
         
@@ -1452,7 +1444,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SpecialDataTypes"/> entity instances.</returns>
         Public Function GetSpecialDataTypesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.SpecialDataTypes)
-            Me.ValidateMethod("GetSpecialDataTypesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.SpecialDataTypes)("GetSpecialDataTypes", Nothing, false, true)
         End Function
         
@@ -1461,7 +1452,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntity_DataMemberBuddy"/> entity instances.</returns>
         Public Function GetTestEntity_DataMemberBuddysQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TestEntity_DataMemberBuddy)
-            Me.ValidateMethod("GetTestEntity_DataMemberBuddysQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TestEntity_DataMemberBuddy)("GetTestEntity_DataMemberBuddys", Nothing, false, true)
         End Function
         
@@ -1470,7 +1460,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Turkishİ2"/> entity instances.</returns>
         Public Function GetTurkishİ2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.Turkishİ2)
-            Me.ValidateMethod("GetTurkishİ2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.Turkishİ2)("GetTurkishİ2", Nothing, false, true)
         End Function
         
@@ -1479,7 +1468,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function GettyImagesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("GettyImagesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("GettyImages", Nothing, false, true)
         End Function
         
@@ -1488,7 +1476,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function QueryDs3Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("QueryDs3Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("QueryDs3", Nothing, false, true)
         End Function
         
@@ -1497,7 +1484,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RandomNameButStillAQueryQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("RandomNameButStillAQueryQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("RandomNameButStillAQuery", Nothing, false, true)
         End Function
         
@@ -1506,7 +1492,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RetrieveDs4Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("RetrieveDs4Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("RetrieveDs4", Nothing, false, true)
         End Function
         
@@ -1515,7 +1500,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RetrieveDs5Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("RetrieveDs5Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("RetrieveDs5", Nothing, false, true)
         End Function
         
@@ -1524,7 +1508,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function SelectDs1Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.D)
-            Me.ValidateMethod("SelectDs1Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.D)("SelectDs1", Nothing, false, true)
         End Function
         
@@ -1538,7 +1521,6 @@ Namespace TestDomainServices
         Public Overloads Function OnlineMethod(ByVal x As Global.TestDomainServices.D, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperation("OnlineMethod", GetType(Global.System.Void), parameters, true, callback, userState)
         End Function
         
@@ -1550,7 +1532,6 @@ Namespace TestDomainServices
         Public Overloads Function OnlineMethod(ByVal x As Global.TestDomainServices.D) As Global.OpenRiaServices.Client.InvokeOperation
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperation("OnlineMethod", GetType(Global.System.Void), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1563,7 +1544,6 @@ Namespace TestDomainServices
         Public Function OnlineMethodAsync(ByVal x As Global.TestDomainServices.D, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken)
         End Function
         

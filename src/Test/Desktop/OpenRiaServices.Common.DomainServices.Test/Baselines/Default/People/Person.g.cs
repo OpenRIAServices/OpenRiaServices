@@ -261,7 +261,6 @@ namespace People
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Person"/> entity instances.</returns>
         public EntityQuery<Person> GetPersonsQuery()
         {
-            this.ValidateMethod("GetPersonsQuery", null);
             return base.CreateQuery<Person>("GetPersons", null, false, true);
         }
         
@@ -274,7 +273,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("favouriteDay", favouriteDay);
-            this.ValidateMethod("GetPersonsByFavouriteDayQuery", parameters);
             return base.CreateQuery<Person>("GetPersonsByFavouriteDay", parameters, false, true);
         }
         
@@ -287,7 +285,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("weddingDay", weddingDay);
-            this.ValidateMethod("GetPersonsByWeddingDayQuery", parameters);
             return base.CreateQuery<Person>("GetPersonsByWeddingDay", parameters, false, true);
         }
         
@@ -300,7 +297,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("endTime", endTime);
-            this.ValidateMethod("GetWorkdayScheduleByEndTimeQuery", parameters);
             return base.CreateQuery<WorkdaySchedule>("GetWorkdayScheduleByEndTime", parameters, false, true);
         }
         
@@ -313,7 +309,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("startTime", startTime);
-            this.ValidateMethod("GetWorkdayScheduleByStartTimeQuery", parameters);
             return base.CreateQuery<WorkdaySchedule>("GetWorkdayScheduleByStartTime", parameters, false, true);
         }
         
@@ -323,7 +318,6 @@ namespace People
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="WorkdaySchedule"/> entity instances.</returns>
         public EntityQuery<WorkdaySchedule> GetWorkdaySchedulesQuery()
         {
-            this.ValidateMethod("GetWorkdaySchedulesQuery", null);
             return base.CreateQuery<WorkdaySchedule>("GetWorkdaySchedules", null, false, true);
         }
         
@@ -338,7 +332,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
             return this.InvokeOperation<Nullable<TimeOnly>>("GetEndTimeById", typeof(Nullable<TimeOnly>), parameters, true, callback, userState);
         }
         
@@ -351,7 +344,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
             return this.InvokeOperation<Nullable<TimeOnly>>("GetEndTimeById", typeof(Nullable<TimeOnly>), parameters, true, null, null);
         }
         
@@ -365,7 +357,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
             return this.InvokeOperationAsync<Nullable<TimeOnly>>("GetEndTimeById", parameters, true, cancellationToken);
         }
         
@@ -380,7 +371,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
             return this.InvokeOperation<DateOnly>("GetFavouriteDayByName", typeof(DateOnly), parameters, true, callback, userState);
         }
         
@@ -393,7 +383,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
             return this.InvokeOperation<DateOnly>("GetFavouriteDayByName", typeof(DateOnly), parameters, true, null, null);
         }
         
@@ -407,7 +396,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
             return this.InvokeOperationAsync<DateOnly>("GetFavouriteDayByName", parameters, true, cancellationToken);
         }
         
@@ -422,7 +410,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
             return this.InvokeOperation<LunchBreak>("GetLunchBreakById", typeof(LunchBreak), parameters, true, callback, userState);
         }
         
@@ -435,7 +422,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
             return this.InvokeOperation<LunchBreak>("GetLunchBreakById", typeof(LunchBreak), parameters, true, null, null);
         }
         
@@ -449,7 +435,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
             return this.InvokeOperationAsync<LunchBreak>("GetLunchBreakById", parameters, true, cancellationToken);
         }
         
@@ -464,7 +449,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
             return this.InvokeOperation<Lifespan>("GetPersonLifespanByName", typeof(Lifespan), parameters, true, callback, userState);
         }
         
@@ -477,7 +461,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
             return this.InvokeOperation<Lifespan>("GetPersonLifespanByName", typeof(Lifespan), parameters, true, null, null);
         }
         
@@ -491,7 +474,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
             return this.InvokeOperationAsync<Lifespan>("GetPersonLifespanByName", parameters, true, cancellationToken);
         }
         
@@ -506,7 +488,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
             return this.InvokeOperation<TimeOnly>("GetStartTimeById", typeof(TimeOnly), parameters, true, callback, userState);
         }
         
@@ -519,7 +500,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
             return this.InvokeOperation<TimeOnly>("GetStartTimeById", typeof(TimeOnly), parameters, true, null, null);
         }
         
@@ -533,7 +513,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
             return this.InvokeOperationAsync<TimeOnly>("GetStartTimeById", parameters, true, cancellationToken);
         }
         
@@ -548,7 +527,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
             return this.InvokeOperation<Nullable<DateOnly>>("GetWeddingDayByName", typeof(Nullable<DateOnly>), parameters, true, callback, userState);
         }
         
@@ -561,7 +539,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
             return this.InvokeOperation<Nullable<DateOnly>>("GetWeddingDayByName", typeof(Nullable<DateOnly>), parameters, true, null, null);
         }
         
@@ -575,7 +552,6 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
             return this.InvokeOperationAsync<Nullable<DateOnly>>("GetWeddingDayByName", parameters, true, cancellationToken);
         }
         

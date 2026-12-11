@@ -156,7 +156,6 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject"/> entity instances.</returns>
     Public Function MQuery() As EntityQuery(Of VBRootNamespaceDomainObject)
-        Me.ValidateMethod("MQuery", Nothing)
         Return MyBase.CreateQuery(Of VBRootNamespaceDomainObject)("M", Nothing, false, true)
     End Function
     
@@ -165,7 +164,6 @@ Partial Public NotInheritable Class VBRootNamespaceTestDomainContext
     ''' </summary>
     ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject4"/> entity instances.</returns>
     Public Function M4Query() As EntityQuery(Of VBRootNamespaceDomainObject4)
-        Me.ValidateMethod("M4Query", Nothing)
         Return MyBase.CreateQuery(Of VBRootNamespaceDomainObject4)("M4", Nothing, false, true)
     End Function
     
@@ -340,7 +338,6 @@ Namespace Inner
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObjectInsideInner"/> entity instances.</returns>
         Public Function MQuery() As EntityQuery(Of VBRootNamespaceDomainObjectInsideInner)
-            Me.ValidateMethod("MQuery", Nothing)
             Return MyBase.CreateQuery(Of VBRootNamespaceDomainObjectInsideInner)("M", Nothing, false, true)
         End Function
         
@@ -349,7 +346,6 @@ Namespace Inner
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject3"/> entity instances.</returns>
         Public Function M1Query() As EntityQuery(Of VBRootNamespaceDomainObject3)
-            Me.ValidateMethod("M1Query", Nothing)
             Return MyBase.CreateQuery(Of VBRootNamespaceDomainObject3)("M1", Nothing, false, true)
         End Function
         
@@ -584,7 +580,6 @@ Namespace VBRootNamespaceTest2
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="VBRootNamespaceDomainObject2"/> entity instances.</returns>
         Public Function MQuery() As EntityQuery(Of VBRootNamespaceDomainObject2)
-            Me.ValidateMethod("MQuery", Nothing)
             Return MyBase.CreateQuery(Of VBRootNamespaceDomainObject2)("M", Nothing, false, true)
         End Function
         

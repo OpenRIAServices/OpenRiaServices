@@ -84,7 +84,6 @@ namespace System
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemEntity"/> entity instances.</returns>
         public EntityQuery<SystemEntity> GetSystemEntitiesQuery()
         {
-            this.ValidateMethod("GetSystemEntitiesQuery", null);
             return base.CreateQuery<SystemEntity>("GetSystemEntities", null, false, true);
         }
         
@@ -363,7 +362,6 @@ namespace System.Subsystem
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SubsystemEntity"/> entity instances.</returns>
         public EntityQuery<SubsystemEntity> GetSubsystemEntitiesQuery()
         {
-            this.ValidateMethod("GetSubsystemEntitiesQuery", null);
             return base.CreateQuery<SubsystemEntity>("GetSubsystemEntities", null, false, true);
         }
         
@@ -641,7 +639,6 @@ namespace SystemExtensions
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemExtensionsEntity"/> entity instances.</returns>
         public EntityQuery<SystemExtensionsEntity> GetSystemExtensionsEntitiesQuery()
         {
-            this.ValidateMethod("GetSystemExtensionsEntitiesQuery", null);
             return base.CreateQuery<SystemExtensionsEntity>("GetSystemExtensionsEntities", null, false, true);
         }
         

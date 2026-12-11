@@ -83,6 +83,7 @@ Namespace GlobalNamespaceTest
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomUpdateEntity", GetType(GlobalNamespaceTest_Entity), GetType(GlobalNamespaceTest_Enum))
             Me.OnCreated
         End Sub
         
@@ -101,7 +102,6 @@ Namespace GlobalNamespaceTest
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="GlobalNamespaceTest_Entity"/> entity instances.</returns>
         <GlobalNamespaceTest_()>  _
         Public Function GetEntitiesQuery() As EntityQuery(Of GlobalNamespaceTest_Entity)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of GlobalNamespaceTest_Entity)("GetEntities", Nothing, false, true)
         End Function
         
@@ -114,7 +114,7 @@ Namespace GlobalNamespaceTest
         Public Function ReadEntitiesQuery(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum) As EntityQuery(Of GlobalNamespaceTest_Entity)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("ReadEntitiesQuery", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "ReadEntitiesQuery", parameters)
             Return MyBase.CreateQuery(Of GlobalNamespaceTest_Entity)("ReadEntities", parameters, false, true)
         End Function
         
@@ -138,7 +138,7 @@ Namespace GlobalNamespaceTest
         Public Overloads Function InvokeReturn(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, ByVal callback As Action(Of InvokeOperation(Of GlobalNamespaceTest_Enum)), ByVal userState As Object) As InvokeOperation(Of GlobalNamespaceTest_Enum)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters)
             Return Me.InvokeOperation(Of GlobalNamespaceTest_Enum)("InvokeReturn", GetType(GlobalNamespaceTest_Enum), parameters, true, callback, userState)
         End Function
         
@@ -151,7 +151,7 @@ Namespace GlobalNamespaceTest
         Public Overloads Function InvokeReturn(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum) As InvokeOperation(Of GlobalNamespaceTest_Enum)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters)
             Return Me.InvokeOperation(Of GlobalNamespaceTest_Enum)("InvokeReturn", GetType(GlobalNamespaceTest_Enum), parameters, true, Nothing, Nothing)
         End Function
         
@@ -165,7 +165,7 @@ Namespace GlobalNamespaceTest
         Public Function InvokeReturnAsync(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of GlobalNamespaceTest_Enum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters)
             Return Me.InvokeOperationAsync(Of GlobalNamespaceTest_Enum)("InvokeReturn", parameters, true, cancellationToken)
         End Function
         
@@ -180,7 +180,7 @@ Namespace GlobalNamespaceTest
         Public Overloads Function InvokeVoid(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters)
             Return Me.InvokeOperation("InvokeVoid", GetType(System.Void), parameters, true, callback, userState)
         End Function
         
@@ -193,7 +193,7 @@ Namespace GlobalNamespaceTest
         Public Overloads Function InvokeVoid(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters)
             Return Me.InvokeOperation("InvokeVoid", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
@@ -207,7 +207,7 @@ Namespace GlobalNamespaceTest
         Public Function InvokeVoidAsync(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
+            Me.ValidateMethod(GetType(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters)
             Return Me.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken)
         End Function
         

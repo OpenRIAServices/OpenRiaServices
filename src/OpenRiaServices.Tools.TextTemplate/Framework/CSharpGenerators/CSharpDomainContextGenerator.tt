@@ -82,6 +82,17 @@ public <#= this.DomainContextTypeName #>(Uri serviceUri) :
 public <#= this.DomainContextTypeName #>(DomainClient domainClient) :
 	base(domainClient)
 {
+<#+
+		foreach (DomainOperationEntry action in this.DomainServiceDescription.DomainOperationEntries
+			.Where(operation => operation.Operation == DomainOperation.Custom).OrderBy(operation => operation.Name))
+		{
+			string parameters = String.Join(", ", action.Parameters.Select(parameter =>
+				"typeof(" + CodeGenUtilities.GetTypeName(CodeGenUtilities.TranslateType(parameter.ParameterType)) + ")"));
+#>
+	base.RegisterEntityAction("<#= action.Name #>", <#= parameters #>);
+<#+
+		}
+#>
 	this.OnCreated();
 }
 <#+

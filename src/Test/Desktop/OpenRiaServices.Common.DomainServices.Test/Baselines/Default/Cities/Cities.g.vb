@@ -463,6 +463,13 @@ Namespace Cities
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("AssignCityZone", GetType(City), GetType(String))
+            MyBase.RegisterEntityAction("AssignCityZoneIfAuthorized", GetType(City), GetType(String))
+            MyBase.RegisterEntityAction("AutoAssignCityZone", GetType(City))
+            MyBase.RegisterEntityAction("ReassignZipCode", GetType(Zip), GetType(Integer), GetType(Boolean))
+            MyBase.RegisterEntityAction("SetCityInfo", GetType(CityWithInfo), GetType(String))
+            MyBase.RegisterEntityAction("ThrowException", GetType(Zip), GetType(String))
+            MyBase.RegisterEntityAction("TouchHistory", GetType(CityWithEditHistory), GetType(String))
             Me.OnCreated
         End Sub
         
@@ -507,7 +514,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="City"/> entity instances.</returns>
         Public Function GetCitiesQuery() As EntityQuery(Of City)
-            Me.ValidateMethod("GetCitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of City)("GetCities", Nothing, false, true)
         End Function
         
@@ -519,7 +525,6 @@ Namespace Cities
         Public Function GetCitiesInStateQuery(ByVal state As String) As EntityQuery(Of City)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("state", state)
-            Me.ValidateMethod("GetCitiesInStateQuery", parameters)
             Return MyBase.CreateQuery(Of City)("GetCitiesInState", parameters, false, true)
         End Function
         
@@ -528,7 +533,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithEditHistory"/> entity instances.</returns>
         Public Function GetCitiesWithEditHistoryQuery() As EntityQuery(Of CityWithEditHistory)
-            Me.ValidateMethod("GetCitiesWithEditHistoryQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithEditHistory)("GetCitiesWithEditHistory", Nothing, false, true)
         End Function
         
@@ -537,7 +541,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithInfo"/> entity instances.</returns>
         Public Function GetCitiesWithInfoQuery() As EntityQuery(Of CityWithInfo)
-            Me.ValidateMethod("GetCitiesWithInfoQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithInfo)("GetCitiesWithInfo", Nothing, false, true)
         End Function
         
@@ -546,7 +549,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="County"/> entity instances.</returns>
         Public Function GetCountiesQuery() As EntityQuery(Of County)
-            Me.ValidateMethod("GetCountiesQuery", Nothing)
             Return MyBase.CreateQuery(Of County)("GetCounties", Nothing, false, true)
         End Function
         
@@ -555,7 +557,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithEditHistory"/> entity instances.</returns>
         Public Function GetDeletedCitiesQuery() As EntityQuery(Of CityWithEditHistory)
-            Me.ValidateMethod("GetDeletedCitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of CityWithEditHistory)("GetDeletedCities", Nothing, false, true)
         End Function
         
@@ -564,7 +565,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="State"/> entity instances.</returns>
         Public Function GetStatesQuery() As EntityQuery(Of State)
-            Me.ValidateMethod("GetStatesQuery", Nothing)
             Return MyBase.CreateQuery(Of State)("GetStates", Nothing, false, true)
         End Function
         
@@ -576,7 +576,6 @@ Namespace Cities
         Public Function GetStatesInShippingZoneQuery(ByVal shippingZone As ShippingZone) As EntityQuery(Of State)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("shippingZone", shippingZone)
-            Me.ValidateMethod("GetStatesInShippingZoneQuery", parameters)
             Return MyBase.CreateQuery(Of State)("GetStatesInShippingZone", parameters, false, true)
         End Function
         
@@ -588,7 +587,6 @@ Namespace Cities
         Public Function GetZipByFourDigitCodeQuery(ByVal fourDigitCode As Integer) As EntityQuery(Of Zip)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("fourDigitCode", fourDigitCode)
-            Me.ValidateMethod("GetZipByFourDigitCodeQuery", parameters)
             Return MyBase.CreateQuery(Of Zip)("GetZipByFourDigitCode", parameters, false, false)
         End Function
         
@@ -600,7 +598,6 @@ Namespace Cities
         Public Function GetZipByFourDigitCode2Query(ByVal fourDigitCode As Integer) As EntityQuery(Of Zip)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("fourDigitCode", fourDigitCode)
-            Me.ValidateMethod("GetZipByFourDigitCode2Query", parameters)
             Return MyBase.CreateQuery(Of Zip)("GetZipByFourDigitCode2", parameters, false, false)
         End Function
         
@@ -609,7 +606,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         Public Function GetZipsQuery() As EntityQuery(Of Zip)
-            Me.ValidateMethod("GetZipsQuery", Nothing)
             Return MyBase.CreateQuery(Of Zip)("GetZips", Nothing, false, true)
         End Function
         
@@ -618,7 +614,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         Public Function GetZipsAsEnumerableQuery() As EntityQuery(Of Zip)
-            Me.ValidateMethod("GetZipsAsEnumerableQuery", Nothing)
             Return MyBase.CreateQuery(Of Zip)("GetZipsAsEnumerable", Nothing, false, true)
         End Function
         
@@ -627,7 +622,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         Public Function GetZipsIfAuthenticatedQuery() As EntityQuery(Of Zip)
-            Me.ValidateMethod("GetZipsIfAuthenticatedQuery", Nothing)
             Return MyBase.CreateQuery(Of Zip)("GetZipsIfAuthenticated", Nothing, false, true)
         End Function
         
@@ -636,7 +630,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         Public Function GetZipsIfInRoleQuery() As EntityQuery(Of Zip)
-            Me.ValidateMethod("GetZipsIfInRoleQuery", Nothing)
             Return MyBase.CreateQuery(Of Zip)("GetZipsIfInRole", Nothing, false, true)
         End Function
         
@@ -645,7 +638,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         Public Function GetZipsIfUserQuery() As EntityQuery(Of Zip)
-            Me.ValidateMethod("GetZipsIfUserQuery", Nothing)
             Return MyBase.CreateQuery(Of Zip)("GetZipsIfUser", Nothing, false, true)
         End Function
         
@@ -657,7 +649,6 @@ Namespace Cities
         Public Function GetZipsWithDelayQuery(ByVal delay As TimeSpan) As EntityQuery(Of Zip)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("delay", delay)
-            Me.ValidateMethod("GetZipsWithDelayQuery", parameters)
             Return MyBase.CreateQuery(Of Zip)("GetZipsWithDelay", parameters, false, true)
         End Function
         
@@ -734,7 +725,6 @@ Namespace Cities
         Public Overloads Function Echo(ByVal msg As String, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
             Return Me.InvokeOperation(Of String)("Echo", GetType(String), parameters, true, callback, userState)
         End Function
         
@@ -746,7 +736,6 @@ Namespace Cities
         Public Overloads Function Echo(ByVal msg As String) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
             Return Me.InvokeOperation(Of String)("Echo", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
@@ -759,7 +748,6 @@ Namespace Cities
         Public Function EchoAsync(ByVal msg As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
             Return Me.InvokeOperationAsync(Of String)("Echo", parameters, true, cancellationToken)
         End Function
         
@@ -775,7 +763,6 @@ Namespace Cities
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
             parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
             Return Me.InvokeOperation(Of String)("EchoWithDelay", GetType(String), parameters, true, callback, userState)
         End Function
         
@@ -789,7 +776,6 @@ Namespace Cities
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
             parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
             Return Me.InvokeOperation(Of String)("EchoWithDelay", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
@@ -804,7 +790,6 @@ Namespace Cities
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
             parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
             Return Me.InvokeOperationAsync(Of String)("EchoWithDelay", parameters, true, cancellationToken)
         End Function
         
@@ -818,7 +803,6 @@ Namespace Cities
         Public Overloads Function GetStateIfUser(ByVal city As City, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
             Return Me.InvokeOperation(Of String)("GetStateIfUser", GetType(String), parameters, true, callback, userState)
         End Function
         
@@ -830,7 +814,6 @@ Namespace Cities
         Public Overloads Function GetStateIfUser(ByVal city As City) As InvokeOperation(Of String)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
             Return Me.InvokeOperation(Of String)("GetStateIfUser", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
@@ -843,7 +826,6 @@ Namespace Cities
         Public Function GetStateIfUserAsync(ByVal city As City, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
             Return Me.InvokeOperationAsync(Of String)("GetStateIfUser", parameters, true, cancellationToken)
         End Function
         
@@ -854,7 +836,6 @@ Namespace Cities
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ResetData(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ResetData", Nothing)
             Return Me.InvokeOperation("ResetData", GetType(System.Void), Nothing, true, callback, userState)
         End Function
         
@@ -863,7 +844,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function ResetData() As InvokeOperation
-            Me.ValidateMethod("ResetData", Nothing)
             Return Me.InvokeOperation("ResetData", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -873,7 +853,6 @@ Namespace Cities
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ResetDataAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ResetData", Nothing)
             Return Me.InvokeOperationAsync("ResetData", Nothing, true, cancellationToken)
         End Function
         
@@ -884,7 +863,6 @@ Namespace Cities
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function UsesCustomHost(ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Me.ValidateMethod("UsesCustomHost", Nothing)
             Return Me.InvokeOperation(Of Boolean)("UsesCustomHost", GetType(Boolean), Nothing, true, callback, userState)
         End Function
         
@@ -893,7 +871,6 @@ Namespace Cities
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function UsesCustomHost() As InvokeOperation(Of Boolean)
-            Me.ValidateMethod("UsesCustomHost", Nothing)
             Return Me.InvokeOperation(Of Boolean)("UsesCustomHost", GetType(Boolean), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -903,7 +880,6 @@ Namespace Cities
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function UsesCustomHostAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
-            Me.ValidateMethod("UsesCustomHost", Nothing)
             Return Me.InvokeOperationAsync(Of Boolean)("UsesCustomHost", Nothing, true, cancellationToken)
         End Function
         

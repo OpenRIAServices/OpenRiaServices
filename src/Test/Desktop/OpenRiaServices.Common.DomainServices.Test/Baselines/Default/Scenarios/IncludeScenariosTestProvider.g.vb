@@ -276,7 +276,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="IncludesA"/> entity instances.</returns>
         Public Function GetAsQuery() As EntityQuery(Of IncludesA)
-            Me.ValidateMethod("GetAsQuery", Nothing)
             Return MyBase.CreateQuery(Of IncludesA)("GetAs", Nothing, false, true)
         End Function
         
