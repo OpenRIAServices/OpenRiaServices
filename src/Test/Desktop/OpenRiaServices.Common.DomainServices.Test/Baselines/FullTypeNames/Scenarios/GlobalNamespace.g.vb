@@ -90,7 +90,6 @@ Namespace GlobalNamespaceTest
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="GlobalNamespaceTest_Entity"/> entity instances.</returns>
         <Global.GlobalNamespaceTest_Attribute()>  _
         Public Function GetEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.GlobalNamespaceTest.GlobalNamespaceTest_Entity)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.GlobalNamespaceTest.GlobalNamespaceTest_Entity)("GetEntities", Nothing, false, true)
         End Function
         

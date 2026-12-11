@@ -402,7 +402,10 @@ namespace OpenRiaServices.Tools
                         paramsExpr
                     }));
 
-            queryMethod.Statements.Add(validateMethodCall);
+            if (SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
+            {
+                queryMethod.Statements.Add(validateMethodCall);
+            }
 
             // ----------------------------------------------------------------
             // method call: base.CreateQuery(arguments...)

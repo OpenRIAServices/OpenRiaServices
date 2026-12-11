@@ -689,7 +689,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexTypeInheritance_EntityGrandparent"/> entity instances.</returns>
         public EntityQuery<ComplexTypeInheritance_EntityGrandparent> GetStubQuery()
         {
-            this.ValidateMethod("GetStubQuery", null);
             return base.CreateQuery<ComplexTypeInheritance_EntityGrandparent>("GetStub", null, false, true);
         }
         
@@ -717,7 +716,6 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
             parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
             return this.InvokeOperation<ComplexInheritance_Child>("GetHighestChild", typeof(ComplexInheritance_Child), parameters, true, callback, userState);
         }
         
@@ -732,7 +730,6 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
             parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
             return this.InvokeOperation<ComplexInheritance_Child>("GetHighestChild", typeof(ComplexInheritance_Child), parameters, true, null, null);
         }
         
@@ -748,7 +745,6 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
             parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
             return this.InvokeOperationAsync<ComplexInheritance_Child>("GetHighestChild", parameters, true, cancellationToken);
         }
         
@@ -763,7 +759,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
             return this.InvokeOperation<ComplexInheritance_Child>("GetInheritedMember", typeof(ComplexInheritance_Child), parameters, true, callback, userState);
         }
         
@@ -776,7 +771,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
             return this.InvokeOperation<ComplexInheritance_Child>("GetInheritedMember", typeof(ComplexInheritance_Child), parameters, true, null, null);
         }
         
@@ -790,7 +784,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
             return this.InvokeOperationAsync<ComplexInheritance_Child>("GetInheritedMember", parameters, true, cancellationToken);
         }
         
@@ -904,7 +897,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<Address> InvokeGetInvalidAddress(Action<InvokeOperation<Address>> callback, object userState)
         {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
             return this.InvokeOperation<Address>("InvokeGetInvalidAddress", typeof(Address), null, true, callback, userState);
         }
         
@@ -914,7 +906,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<Address> InvokeGetInvalidAddress()
         {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
             return this.InvokeOperation<Address>("InvokeGetInvalidAddress", typeof(Address), null, true, null, null);
         }
         
@@ -925,7 +916,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<Address>> InvokeGetInvalidAddressAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
             return this.InvokeOperationAsync<Address>("InvokeGetInvalidAddress", null, true, cancellationToken);
         }
         
@@ -940,7 +930,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, callback, userState);
         }
         
@@ -953,7 +942,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, null, null);
         }
         
@@ -967,7 +955,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperationAsync<Address>("RoundtripAddress", parameters, true, cancellationToken);
         }
         
@@ -982,7 +969,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
             return this.InvokeOperation("UpdateContact", typeof(void), parameters, true, callback, userState);
         }
         
@@ -995,7 +981,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
             return this.InvokeOperation("UpdateContact", typeof(void), parameters, true, null, null);
         }
         
@@ -1009,7 +994,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
             return this.InvokeOperationAsync("UpdateContact", parameters, true, cancellationToken);
         }
         
@@ -1122,7 +1106,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexType_Parent"/> entity instances.</returns>
         public EntityQuery<ComplexType_Parent> GetParentsQuery()
         {
-            this.ValidateMethod("GetParentsQuery", null);
             return base.CreateQuery<ComplexType_Parent>("GetParents", null, false, true);
         }
         
@@ -1135,7 +1118,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("GetParentsByHomeAddressQuery", parameters);
             return base.CreateQuery<ComplexType_Parent>("GetParentsByHomeAddress", parameters, false, true);
         }
         
@@ -1160,7 +1142,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
             return this.InvokeOperation<Address>("ReturnHomeAddress", typeof(Address), parameters, true, callback, userState);
         }
         
@@ -1173,7 +1154,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
             return this.InvokeOperation<Address>("ReturnHomeAddress", typeof(Address), parameters, true, null, null);
         }
         
@@ -1187,7 +1167,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
             return this.InvokeOperationAsync<Address>("ReturnHomeAddress", parameters, true, cancellationToken);
         }
         
@@ -1202,7 +1181,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, callback, userState);
         }
         
@@ -1215,7 +1193,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, null, null);
         }
         
@@ -1229,7 +1206,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
             return this.InvokeOperationAsync<Address>("RoundtripAddress", parameters, true, cancellationToken);
         }
         

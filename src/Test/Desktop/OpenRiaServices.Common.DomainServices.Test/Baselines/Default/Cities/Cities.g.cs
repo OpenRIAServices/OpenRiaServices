@@ -564,7 +564,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="City"/> entity instances.</returns>
         public EntityQuery<City> GetCitiesQuery()
         {
-            this.ValidateMethod("GetCitiesQuery", null);
             return base.CreateQuery<City>("GetCities", null, false, true);
         }
         
@@ -577,7 +576,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("state", state);
-            this.ValidateMethod("GetCitiesInStateQuery", parameters);
             return base.CreateQuery<City>("GetCitiesInState", parameters, false, true);
         }
         
@@ -587,7 +585,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithEditHistory"/> entity instances.</returns>
         public EntityQuery<CityWithEditHistory> GetCitiesWithEditHistoryQuery()
         {
-            this.ValidateMethod("GetCitiesWithEditHistoryQuery", null);
             return base.CreateQuery<CityWithEditHistory>("GetCitiesWithEditHistory", null, false, true);
         }
         
@@ -597,7 +594,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithInfo"/> entity instances.</returns>
         public EntityQuery<CityWithInfo> GetCitiesWithInfoQuery()
         {
-            this.ValidateMethod("GetCitiesWithInfoQuery", null);
             return base.CreateQuery<CityWithInfo>("GetCitiesWithInfo", null, false, true);
         }
         
@@ -607,7 +603,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="County"/> entity instances.</returns>
         public EntityQuery<County> GetCountiesQuery()
         {
-            this.ValidateMethod("GetCountiesQuery", null);
             return base.CreateQuery<County>("GetCounties", null, false, true);
         }
         
@@ -617,7 +612,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithEditHistory"/> entity instances.</returns>
         public EntityQuery<CityWithEditHistory> GetDeletedCitiesQuery()
         {
-            this.ValidateMethod("GetDeletedCitiesQuery", null);
             return base.CreateQuery<CityWithEditHistory>("GetDeletedCities", null, false, true);
         }
         
@@ -627,7 +621,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="State"/> entity instances.</returns>
         public EntityQuery<State> GetStatesQuery()
         {
-            this.ValidateMethod("GetStatesQuery", null);
             return base.CreateQuery<State>("GetStates", null, false, true);
         }
         
@@ -640,7 +633,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("shippingZone", shippingZone);
-            this.ValidateMethod("GetStatesInShippingZoneQuery", parameters);
             return base.CreateQuery<State>("GetStatesInShippingZone", parameters, false, true);
         }
         
@@ -653,7 +645,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("fourDigitCode", fourDigitCode);
-            this.ValidateMethod("GetZipByFourDigitCodeQuery", parameters);
             return base.CreateQuery<Zip>("GetZipByFourDigitCode", parameters, false, false);
         }
         
@@ -666,7 +657,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("fourDigitCode", fourDigitCode);
-            this.ValidateMethod("GetZipByFourDigitCode2Query", parameters);
             return base.CreateQuery<Zip>("GetZipByFourDigitCode2", parameters, false, false);
         }
         
@@ -676,7 +666,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         public EntityQuery<Zip> GetZipsQuery()
         {
-            this.ValidateMethod("GetZipsQuery", null);
             return base.CreateQuery<Zip>("GetZips", null, false, true);
         }
         
@@ -686,7 +675,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         public EntityQuery<Zip> GetZipsAsEnumerableQuery()
         {
-            this.ValidateMethod("GetZipsAsEnumerableQuery", null);
             return base.CreateQuery<Zip>("GetZipsAsEnumerable", null, false, true);
         }
         
@@ -696,7 +684,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         public EntityQuery<Zip> GetZipsIfAuthenticatedQuery()
         {
-            this.ValidateMethod("GetZipsIfAuthenticatedQuery", null);
             return base.CreateQuery<Zip>("GetZipsIfAuthenticated", null, false, true);
         }
         
@@ -706,7 +693,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         public EntityQuery<Zip> GetZipsIfInRoleQuery()
         {
-            this.ValidateMethod("GetZipsIfInRoleQuery", null);
             return base.CreateQuery<Zip>("GetZipsIfInRole", null, false, true);
         }
         
@@ -716,7 +702,6 @@ namespace Cities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Zip"/> entity instances.</returns>
         public EntityQuery<Zip> GetZipsIfUserQuery()
         {
-            this.ValidateMethod("GetZipsIfUserQuery", null);
             return base.CreateQuery<Zip>("GetZipsIfUser", null, false, true);
         }
         
@@ -729,7 +714,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("GetZipsWithDelayQuery", parameters);
             return base.CreateQuery<Zip>("GetZipsWithDelay", parameters, false, true);
         }
         
@@ -814,7 +798,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
             return this.InvokeOperation<string>("Echo", typeof(string), parameters, true, callback, userState);
         }
         
@@ -827,7 +810,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
             return this.InvokeOperation<string>("Echo", typeof(string), parameters, true, null, null);
         }
         
@@ -841,7 +823,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
             return this.InvokeOperationAsync<string>("Echo", parameters, true, cancellationToken);
         }
         
@@ -858,7 +839,6 @@ namespace Cities
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
             parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
             return this.InvokeOperation<string>("EchoWithDelay", typeof(string), parameters, true, callback, userState);
         }
         
@@ -873,7 +853,6 @@ namespace Cities
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
             parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
             return this.InvokeOperation<string>("EchoWithDelay", typeof(string), parameters, true, null, null);
         }
         
@@ -889,7 +868,6 @@ namespace Cities
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
             parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
             return this.InvokeOperationAsync<string>("EchoWithDelay", parameters, true, cancellationToken);
         }
         
@@ -904,7 +882,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
             return this.InvokeOperation<string>("GetStateIfUser", typeof(string), parameters, true, callback, userState);
         }
         
@@ -917,7 +894,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
             return this.InvokeOperation<string>("GetStateIfUser", typeof(string), parameters, true, null, null);
         }
         
@@ -931,7 +907,6 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
             return this.InvokeOperationAsync<string>("GetStateIfUser", parameters, true, cancellationToken);
         }
         
@@ -943,7 +918,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation ResetData(Action<InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("ResetData", null);
             return this.InvokeOperation("ResetData", typeof(void), null, true, callback, userState);
         }
         
@@ -953,7 +927,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation ResetData()
         {
-            this.ValidateMethod("ResetData", null);
             return this.InvokeOperation("ResetData", typeof(void), null, true, null, null);
         }
         
@@ -964,7 +937,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> ResetDataAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ResetData", null);
             return this.InvokeOperationAsync("ResetData", null, true, cancellationToken);
         }
         
@@ -976,7 +948,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<bool> UsesCustomHost(Action<InvokeOperation<bool>> callback, object userState)
         {
-            this.ValidateMethod("UsesCustomHost", null);
             return this.InvokeOperation<bool>("UsesCustomHost", typeof(bool), null, true, callback, userState);
         }
         
@@ -986,7 +957,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<bool> UsesCustomHost()
         {
-            this.ValidateMethod("UsesCustomHost", null);
             return this.InvokeOperation<bool>("UsesCustomHost", typeof(bool), null, true, null, null);
         }
         
@@ -997,7 +967,6 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<bool>> UsesCustomHostAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("UsesCustomHost", null);
             return this.InvokeOperationAsync<bool>("UsesCustomHost", null, true, cancellationToken);
         }
         

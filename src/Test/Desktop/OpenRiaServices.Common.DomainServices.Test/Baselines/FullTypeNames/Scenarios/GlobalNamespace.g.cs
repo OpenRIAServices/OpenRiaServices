@@ -92,7 +92,6 @@ namespace GlobalNamespaceTest
         [global::GlobalNamespaceTest_Attribute()]
         public global::OpenRiaServices.Client.EntityQuery<global::GlobalNamespaceTest.GlobalNamespaceTest_Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::GlobalNamespaceTest.GlobalNamespaceTest_Entity>("GetEntities", null, false, true);
         }
         

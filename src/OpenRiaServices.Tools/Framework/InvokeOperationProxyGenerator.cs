@@ -335,7 +335,10 @@ namespace OpenRiaServices.Tools
                         paramsExpr
                     }));
 
-            method.Statements.Add(validateMethodCall);
+            if (SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
+            {
+                method.Statements.Add(validateMethodCall);
+            }
 
             var invokeMethod = (invokeKind == InvokeKind.Async) ? "InvokeOperationAsync" : "InvokeOperation";
             var typeParameters = (domainOperationEntry.ReturnType == typeof(void)) ? Array.Empty<CodeTypeReference>() : new[] { operationReturnType };

@@ -501,7 +501,6 @@ namespace DataTests.Inheritance.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public EntityQuery<A> GetAQuery()
         {
-            this.ValidateMethod("GetAQuery", null);
             return base.CreateQuery<A>("GetA", null, false, true);
         }
         
@@ -511,7 +510,6 @@ namespace DataTests.Inheritance.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         public EntityQuery<B> GetBQuery()
         {
-            this.ValidateMethod("GetBQuery", null);
             return base.CreateQuery<B>("GetB", null, false, true);
         }
         
@@ -521,7 +519,6 @@ namespace DataTests.Inheritance.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         public EntityQuery<C> GetCQuery()
         {
-            this.ValidateMethod("GetCQuery", null);
             return base.CreateQuery<C>("GetC", null, false, true);
         }
         
@@ -531,7 +528,6 @@ namespace DataTests.Inheritance.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         public EntityQuery<B> GetOneBQuery()
         {
-            this.ValidateMethod("GetOneBQuery", null);
             return base.CreateQuery<B>("GetOneB", null, false, false);
         }
         
@@ -541,7 +537,6 @@ namespace DataTests.Inheritance.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         public EntityQuery<C> GetOneCQuery()
         {
-            this.ValidateMethod("GetOneCQuery", null);
             return base.CreateQuery<C>("GetOneC", null, false, false);
         }
         
@@ -556,7 +551,6 @@ namespace DataTests.Inheritance.EF
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
             return this.InvokeOperation<int>("InvokeOnB", typeof(int), parameters, true, callback, userState);
         }
         
@@ -569,7 +563,6 @@ namespace DataTests.Inheritance.EF
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
             return this.InvokeOperation<int>("InvokeOnB", typeof(int), parameters, true, null, null);
         }
         
@@ -583,7 +576,6 @@ namespace DataTests.Inheritance.EF
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
             return this.InvokeOperationAsync<int>("InvokeOnB", parameters, true, cancellationToken);
         }
         

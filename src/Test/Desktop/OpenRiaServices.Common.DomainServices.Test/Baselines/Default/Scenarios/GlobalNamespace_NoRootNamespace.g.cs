@@ -114,7 +114,6 @@ namespace GlobalNamespaceTest
         [GlobalNamespaceTest_()]
         public EntityQuery<GlobalNamespaceTest_Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<GlobalNamespaceTest_Entity>("GetEntities", null, false, true);
         }
         

@@ -289,7 +289,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="IncludesA"/> entity instances.</returns>
         public EntityQuery<IncludesA> GetAsQuery()
         {
-            this.ValidateMethod("GetAsQuery", null);
             return base.CreateQuery<IncludesA>("GetAs", null, false, true);
         }
         

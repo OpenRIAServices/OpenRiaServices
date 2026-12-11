@@ -101,7 +101,6 @@ Namespace GlobalNamespaceTest
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="GlobalNamespaceTest_Entity"/> entity instances.</returns>
         <GlobalNamespaceTest_()>  _
         Public Function GetEntitiesQuery() As EntityQuery(Of GlobalNamespaceTest_Entity)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of GlobalNamespaceTest_Entity)("GetEntities", Nothing, false, true)
         End Function
         

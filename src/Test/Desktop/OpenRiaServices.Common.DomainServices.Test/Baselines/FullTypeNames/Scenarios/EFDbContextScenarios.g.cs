@@ -2606,7 +2606,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Category>("GetCategories", null, false, true);
         }
         
@@ -2616,7 +2615,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Customer>("GetCustomers", null, false, true);
         }
         
@@ -2626,7 +2624,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -2636,7 +2633,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Order>("GetOrders", null, false, true);
         }
         
@@ -2649,7 +2645,6 @@ namespace TestDomainServices.DbCtx
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<global::DbContextModels.Northwind.Product>("GetProductById", parameters, false, false);
         }
         
@@ -2659,7 +2654,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -2669,7 +2663,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Product>("GetProducts", null, false, true);
         }
         
@@ -2682,7 +2675,6 @@ namespace TestDomainServices.DbCtx
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<global::DbContextModels.Northwind.Region>("GetRegionById", parameters, false, false);
         }
         
@@ -2692,7 +2684,6 @@ namespace TestDomainServices.DbCtx
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::DbContextModels.Northwind.Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<global::DbContextModels.Northwind.Region>("GetRegions", null, false, true);
         }
         

@@ -268,7 +268,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         public EntityQuery<EntityWithXElement> EntityWithXElement_GetQuery()
         {
-            this.ValidateMethod("EntityWithXElement_GetQuery", null);
             return base.CreateQuery<EntityWithXElement>("EntityWithXElement_Get", null, false, true);
         }
         

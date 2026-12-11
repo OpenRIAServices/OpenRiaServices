@@ -7174,7 +7174,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("CreateAndGetSideEffectsObjectsQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.TestSideEffects>("CreateAndGetSideEffectsObjects", parameters, true, true);
         }
         
@@ -7184,7 +7183,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.A> GetAReturnNullQuery()
         {
-            this.ValidateMethod("GetAReturnNullQuery", null);
             return base.CreateQuery<global::TestDomainServices.A>("GetAReturnNull", null, false, false);
         }
         
@@ -7194,7 +7192,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.A> GetAsQuery()
         {
-            this.ValidateMethod("GetAsQuery", null);
             return base.CreateQuery<global::TestDomainServices.A>("GetAs", null, false, false);
         }
         
@@ -7204,7 +7201,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.A> GetAsReturnNullQuery()
         {
-            this.ValidateMethod("GetAsReturnNullQuery", null);
             return base.CreateQuery<global::TestDomainServices.A>("GetAsReturnNull", null, false, true);
         }
         
@@ -7214,7 +7210,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.B> GetBsQuery()
         {
-            this.ValidateMethod("GetBsQuery", null);
             return base.CreateQuery<global::TestDomainServices.B>("GetBs", null, false, true);
         }
         
@@ -7224,7 +7219,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CartItem"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CartItem> GetCartItemsQuery()
         {
-            this.ValidateMethod("GetCartItemsQuery", null);
             return base.CreateQuery<global::TestDomainServices.CartItem>("GetCartItems", null, false, true);
         }
         
@@ -7234,7 +7228,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Cart"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.Cart> GetCartsQuery()
         {
-            this.ValidateMethod("GetCartsQuery", null);
             return base.CreateQuery<global::TestDomainServices.Cart>("GetCarts", null, false, true);
         }
         
@@ -7244,7 +7237,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesQuery()
         {
-            this.ValidateMethod("GetCitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCities", null, false, true);
         }
         
@@ -7257,7 +7249,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("state", state);
-            this.ValidateMethod("GetCitiesInStateQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesInState", parameters, false, true);
         }
         
@@ -7270,7 +7261,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("state", state);
-            this.ValidateMethod("GetCitiesInStateWithCachingQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesInStateWithCaching", parameters, false, true);
         }
         
@@ -7283,7 +7273,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("state", state);
-            this.ValidateMethod("GetCitiesInStateWithCaching2Query", parameters);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesInStateWithCaching2", parameters, false, true);
         }
         
@@ -7293,7 +7282,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCacheLocationAnyQuery()
         {
-            this.ValidateMethod("GetCitiesWithCacheLocationAnyQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCacheLocationAny", null, false, true);
         }
         
@@ -7303,7 +7291,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCacheLocationDownstreamQuery()
         {
-            this.ValidateMethod("GetCitiesWithCacheLocationDownstreamQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCacheLocationDownstream", null, false, true);
         }
         
@@ -7313,7 +7300,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCacheLocationServerQuery()
         {
-            this.ValidateMethod("GetCitiesWithCacheLocationServerQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCacheLocationServer", null, false, true);
         }
         
@@ -7323,7 +7309,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCacheLocationServerAndClientQuery()
         {
-            this.ValidateMethod("GetCitiesWithCacheLocationServerAndClientQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCacheLocationServerAndClient", null, false, true);
         }
         
@@ -7333,7 +7318,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCachingQuery()
         {
-            this.ValidateMethod("GetCitiesWithCachingQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCaching", null, false, true);
         }
         
@@ -7343,7 +7327,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCaching2Query()
         {
-            this.ValidateMethod("GetCitiesWithCaching2Query", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCaching2", null, false, true);
         }
         
@@ -7353,7 +7336,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCachingAndThrowQuery()
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCachingAndThrow", null, false, true);
         }
         
@@ -7363,7 +7345,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCachingVaryByHeadersQuery()
         {
-            this.ValidateMethod("GetCitiesWithCachingVaryByHeadersQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCachingVaryByHeaders", null, false, true);
         }
         
@@ -7373,7 +7354,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CityWithCacheData"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.CityWithCacheData> GetCitiesWithCachingViaCacheProfileQuery()
         {
-            this.ValidateMethod("GetCitiesWithCachingViaCacheProfileQuery", null);
             return base.CreateQuery<global::TestDomainServices.CityWithCacheData>("GetCitiesWithCachingViaCacheProfile", null, false, true);
         }
         
@@ -7383,7 +7363,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.C> GetCsQuery()
         {
-            this.ValidateMethod("GetCsQuery", null);
             return base.CreateQuery<global::TestDomainServices.C>("GetCs", null, false, true);
         }
         
@@ -7393,7 +7372,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.D> GetDsQuery()
         {
-            this.ValidateMethod("GetDsQuery", null);
             return base.CreateQuery<global::TestDomainServices.D>("GetDs", null, false, true);
         }
         
@@ -7403,7 +7381,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.EntityWithDataContract> GetEntitiesWithDataContractsQuery()
         {
-            this.ValidateMethod("GetEntitiesWithDataContractsQuery", null);
             return base.CreateQuery<global::TestDomainServices.EntityWithDataContract>("GetEntitiesWithDataContracts", null, false, true);
         }
         
@@ -7413,7 +7390,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDataContract2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.EntityWithDataContract2> GetEntitiesWithDataContracts2Query()
         {
-            this.ValidateMethod("GetEntitiesWithDataContracts2Query", null);
             return base.CreateQuery<global::TestDomainServices.EntityWithDataContract2>("GetEntitiesWithDataContracts2", null, false, true);
         }
         
@@ -7423,7 +7399,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithSpecialTypeName"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.Saleテ.EntityWithSpecialTypeName> GetEntitiesWithSpecialTypeNameQuery()
         {
-            this.ValidateMethod("GetEntitiesWithSpecialTypeNameQuery", null);
             return base.CreateQuery<global::TestDomainServices.Saleテ.EntityWithSpecialTypeName>("GetEntitiesWithSpecialTypeName", null, false, true);
         }
         
@@ -7433,7 +7408,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity_TestEditableAttribute"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.Entity_TestEditableAttribute> GetEntity_TestEditableAttributesQuery()
         {
-            this.ValidateMethod("GetEntity_TestEditableAttributesQuery", null);
             return base.CreateQuery<global::TestDomainServices.Entity_TestEditableAttribute>("GetEntity_TestEditableAttributes", null, false, true);
         }
         
@@ -7443,7 +7417,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithDefaultDefaultValue"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.EntityWithDefaultDefaultValue> GetEntityWithDefaultValueQuery()
         {
-            this.ValidateMethod("GetEntityWithDefaultValueQuery", null);
             return base.CreateQuery<global::TestDomainServices.EntityWithDefaultDefaultValue>("GetEntityWithDefaultValue", null, false, true);
         }
         
@@ -7453,7 +7426,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MixedType> GetMixedTypesQuery()
         {
-            this.ValidateMethod("GetMixedTypesQuery", null);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypes", null, false, true);
         }
         
@@ -7551,7 +7523,6 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("nullableDictionaryDateTime", nullableDictionaryDateTime);
-            this.ValidateMethod("GetMixedTypes_NullableQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypes_Nullable", parameters, false, true);
         }
         
@@ -7622,7 +7593,6 @@ namespace TestDomainServices
             parameters.Add("dictionaryTestEnum", dictionaryTestEnum);
             parameters.Add("dictionaryXElement", dictionaryXElement);
             parameters.Add("dictionaryDateTimeOffset", dictionaryDateTimeOffset);
-            this.ValidateMethod("GetMixedTypes_PredefinedQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypes_Predefined", parameters, false, true);
         }
         
@@ -7659,7 +7629,6 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("GetMixedTypes_PrimitiveQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypes_Primitive", parameters, false, true);
         }
         
@@ -7669,7 +7638,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MixedType> GetMixedTypesThrowQuery()
         {
-            this.ValidateMethod("GetMixedTypesThrowQuery", null);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypesThrow", null, false, true);
         }
         
@@ -7679,7 +7647,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MixedType"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MixedType> GetMixedTypeSupersetQuery()
         {
-            this.ValidateMethod("GetMixedTypeSupersetQuery", null);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypeSuperset", null, false, true);
         }
         
@@ -7689,7 +7656,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MultipartKeyTestEntity1> GetMultipartKeyTestEntity1sQuery()
         {
-            this.ValidateMethod("GetMultipartKeyTestEntity1sQuery", null);
             return base.CreateQuery<global::TestDomainServices.MultipartKeyTestEntity1>("GetMultipartKeyTestEntity1s", null, false, true);
         }
         
@@ -7699,7 +7665,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MultipartKeyTestEntity2> GetMultipartKeyTestEntity2sQuery()
         {
-            this.ValidateMethod("GetMultipartKeyTestEntity2sQuery", null);
             return base.CreateQuery<global::TestDomainServices.MultipartKeyTestEntity2>("GetMultipartKeyTestEntity2s", null, false, true);
         }
         
@@ -7709,7 +7674,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MultipartKeyTestEntity3"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.MultipartKeyTestEntity3> GetMultipartKeyTestEntity3sQuery()
         {
-            this.ValidateMethod("GetMultipartKeyTestEntity3sQuery", null);
             return base.CreateQuery<global::TestDomainServices.MultipartKeyTestEntity3>("GetMultipartKeyTestEntity3s", null, false, true);
         }
         
@@ -7719,7 +7683,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="NullableFKParent"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NullableFKParent> GetNullableFKParentsQuery()
         {
-            this.ValidateMethod("GetNullableFKParentsQuery", null);
             return base.CreateQuery<global::TestDomainServices.NullableFKParent>("GetNullableFKParents", null, false, true);
         }
         
@@ -7729,7 +7692,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="POCONoValidation"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.POCONoValidation> GetPOCONoValidationsQuery()
         {
-            this.ValidateMethod("GetPOCONoValidationsQuery", null);
             return base.CreateQuery<global::TestDomainServices.POCONoValidation>("GetPOCONoValidations", null, false, true);
         }
         
@@ -7739,7 +7701,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.RoundtripOriginal_TestEntity2> GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery()
         {
-            this.ValidateMethod("GetRoundtripOriginal_ClassAttribute_TestEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.RoundtripOriginal_TestEntity2>("GetRoundtripOriginal_ClassAttribute_TestEntities", null, false, true);
         }
         
@@ -7749,7 +7710,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripOriginal_TestEntity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.RoundtripOriginal_TestEntity> GetRoundtripOriginal_TestEntitiesQuery()
         {
-            this.ValidateMethod("GetRoundtripOriginal_TestEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.RoundtripOriginal_TestEntity>("GetRoundtripOriginal_TestEntities", null, false, true);
         }
         
@@ -7759,7 +7719,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RoundtripQueryEntity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.RoundtripQueryEntity> GetRoundtripQueryEntitiesQuery()
         {
-            this.ValidateMethod("GetRoundtripQueryEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.RoundtripQueryEntity>("GetRoundtripQueryEntities", null, false, true);
         }
         
@@ -7769,7 +7728,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TestCycles> GetTestCyclesRootQuery()
         {
-            this.ValidateMethod("GetTestCyclesRootQuery", null);
             return base.CreateQuery<global::TestDomainServices.TestCycles>("GetTestCyclesRoot", null, false, true);
         }
         
@@ -7779,7 +7737,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestCycles"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TestCycles> GetTestCyclesTier1Query()
         {
-            this.ValidateMethod("GetTestCyclesTier1Query", null);
             return base.CreateQuery<global::TestDomainServices.TestCycles>("GetTestCyclesTier1", null, false, true);
         }
         
@@ -7789,7 +7746,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntityForInvokeOperations"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TestEntityForInvokeOperations> GetTestEntityForInvokeOperationsQuery()
         {
-            this.ValidateMethod("GetTestEntityForInvokeOperationsQuery", null);
             return base.CreateQuery<global::TestDomainServices.TestEntityForInvokeOperations>("GetTestEntityForInvokeOperations", null, false, true);
         }
         
@@ -7799,7 +7755,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityA"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TimestampEntityA> GetTimestampEntityAsQuery()
         {
-            this.ValidateMethod("GetTimestampEntityAsQuery", null);
             return base.CreateQuery<global::TestDomainServices.TimestampEntityA>("GetTimestampEntityAs", null, false, true);
         }
         
@@ -7809,7 +7764,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TimestampEntityB"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TimestampEntityB> GetTimestampEntityBsQuery()
         {
-            this.ValidateMethod("GetTimestampEntityBsQuery", null);
             return base.CreateQuery<global::TestDomainServices.TimestampEntityB>("GetTimestampEntityBs", null, false, true);
         }
         
@@ -7819,7 +7773,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.EntityWithXElement> GetXElemEntitiesQuery()
         {
-            this.ValidateMethod("GetXElemEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.EntityWithXElement>("GetXElemEntities", null, false, true);
         }
         
@@ -7924,7 +7877,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> callback, object userState)
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, callback, userState);
         }
         
@@ -7934,7 +7886,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke()
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, null, null);
         }
         
@@ -7945,7 +7896,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> GetCitiesWithCachingAndThrowInvokeAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", null, false, cancellationToken);
         }
         
@@ -7957,7 +7907,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingInvoke(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> callback, object userState)
         {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, callback, userState);
         }
         
@@ -7967,7 +7916,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingInvoke()
         {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, null, null);
         }
         
@@ -7978,7 +7926,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> GetCitiesWithCachingInvokeAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", null, false, cancellationToken);
         }
         
@@ -7993,7 +7940,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
             return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, callback, userState);
         }
         
@@ -8006,7 +7952,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
             return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, null, null);
         }
         
@@ -8020,7 +7965,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
             return this.InvokeOperationAsync<int>("IncrementBid1ForA", parameters, true, cancellationToken);
         }
         
@@ -8137,7 +8081,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, true, callback, userState);
         }
         
@@ -8150,7 +8093,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, true, null, null);
         }
         
@@ -8164,7 +8106,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken);
         }
         
@@ -8179,7 +8120,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, false, callback, userState);
         }
         
@@ -8192,7 +8132,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, false, null, null);
         }
         
@@ -8206,7 +8145,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken);
         }
         
@@ -8218,7 +8156,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation MethodRequiresAuthentication(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
             return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, callback, userState);
         }
         
@@ -8228,7 +8165,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation MethodRequiresAuthentication()
         {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
             return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, null, null);
         }
         
@@ -8239,7 +8175,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> MethodRequiresAuthenticationAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
             return this.InvokeOperationAsync("MethodRequiresAuthentication", null, true, cancellationToken);
         }
         
@@ -8251,7 +8186,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<string>> callback, object userState)
         {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
             return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, callback, userState);
         }
         
@@ -8261,7 +8195,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online()
         {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
             return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, null, null);
         }
         
@@ -8272,7 +8205,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<string>> ReturnHttpMethodWithoutSideEffects_OnlineAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithoutSideEffects_Online", null, false, cancellationToken);
         }
         
@@ -8284,7 +8216,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<string>> callback, object userState)
         {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
             return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, callback, userState);
         }
         
@@ -8294,7 +8225,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online()
         {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
             return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, null, null);
         }
         
@@ -8305,7 +8235,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<string>> ReturnHttpMethodWithSideEffects_OnlineAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithSideEffects_Online", null, true, cancellationToken);
         }
         
@@ -8320,7 +8249,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
             return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, callback, userState);
         }
         
@@ -8333,7 +8261,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
             return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, null, null);
         }
         
@@ -8347,7 +8274,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
             return this.InvokeOperationAsync<byte[]>("ReturnsBinary_Online", parameters, true, cancellationToken);
         }
         
@@ -8362,7 +8288,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
             return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -8375,7 +8300,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
             return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, null, null);
         }
         
@@ -8389,7 +8313,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
             return this.InvokeOperationAsync<bool>("ReturnsBoolean_Online", parameters, true, cancellationToken);
         }
         
@@ -8404,7 +8327,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
             return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, callback, userState);
         }
         
@@ -8417,7 +8339,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
             return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, null, null);
         }
         
@@ -8431,7 +8352,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
             return this.InvokeOperationAsync<byte>("ReturnsByte_Online", parameters, true, cancellationToken);
         }
         
@@ -8446,7 +8366,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
             return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, callback, userState);
         }
         
@@ -8459,7 +8378,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
             return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, null, null);
         }
         
@@ -8473,7 +8391,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
             return this.InvokeOperationAsync<byte[]>("ReturnsByteArray_Online", parameters, true, cancellationToken);
         }
         
@@ -8488,7 +8405,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
             return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, callback, userState);
         }
         
@@ -8501,7 +8417,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
             return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, null, null);
         }
         
@@ -8515,7 +8430,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
             return this.InvokeOperationAsync<char>("ReturnsChar_Online", parameters, true, cancellationToken);
         }
         
@@ -8530,7 +8444,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
             return this.InvokeOperation<global::System.DateTime>("ReturnsDateTime_Online", typeof(global::System.DateTime), parameters, true, callback, userState);
         }
         
@@ -8543,7 +8456,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
             return this.InvokeOperation<global::System.DateTime>("ReturnsDateTime_Online", typeof(global::System.DateTime), parameters, true, null, null);
         }
         
@@ -8557,7 +8469,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
             return this.InvokeOperationAsync<global::System.DateTime>("ReturnsDateTime_Online", parameters, true, cancellationToken);
         }
         
@@ -8572,7 +8483,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
             return this.InvokeOperation<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(global::System.DateTimeOffset), parameters, true, callback, userState);
         }
         
@@ -8585,7 +8495,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
             return this.InvokeOperation<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(global::System.DateTimeOffset), parameters, true, null, null);
         }
         
@@ -8599,7 +8508,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
             return this.InvokeOperationAsync<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken);
         }
         
@@ -8614,7 +8522,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
             return this.InvokeOperation<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(global::System.DateTimeOffset[]), parameters, true, callback, userState);
         }
         
@@ -8627,7 +8534,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
             return this.InvokeOperation<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(global::System.DateTimeOffset[]), parameters, true, null, null);
         }
         
@@ -8641,7 +8547,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
             return this.InvokeOperationAsync<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken);
         }
         
@@ -8656,7 +8561,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
             return this.InvokeOperation<global::System.DateTime[]>("ReturnsDateTimes_Online", typeof(global::System.DateTime[]), parameters, true, callback, userState);
         }
         
@@ -8669,7 +8573,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
             return this.InvokeOperation<global::System.DateTime[]>("ReturnsDateTimes_Online", typeof(global::System.DateTime[]), parameters, true, null, null);
         }
         
@@ -8683,7 +8586,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
             return this.InvokeOperationAsync<global::System.DateTime[]>("ReturnsDateTimes_Online", parameters, true, cancellationToken);
         }
         
@@ -8698,7 +8600,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
             return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, callback, userState);
         }
         
@@ -8711,7 +8612,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
             return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, null, null);
         }
         
@@ -8725,7 +8625,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
             return this.InvokeOperationAsync<decimal>("ReturnsDecimal_Online", parameters, true, cancellationToken);
         }
         
@@ -8740,7 +8639,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", typeof(global::System.Collections.Generic.Dictionary<string, int>), parameters, true, callback, userState);
         }
         
@@ -8753,7 +8651,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", typeof(global::System.Collections.Generic.Dictionary<string, int>), parameters, true, null, null);
         }
         
@@ -8767,7 +8664,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", parameters, true, cancellationToken);
         }
         
@@ -8782,7 +8678,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
             return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, callback, userState);
         }
         
@@ -8795,7 +8690,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
             return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, null, null);
         }
         
@@ -8809,7 +8703,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
             return this.InvokeOperationAsync<double>("ReturnsDouble_Online", parameters, true, cancellationToken);
         }
         
@@ -8826,7 +8719,6 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
             parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
             return this.InvokeOperation<global::TestDomainServices.MixedType>("ReturnsEntity_Online", typeof(global::TestDomainServices.MixedType), parameters, true, callback, userState);
         }
         
@@ -8841,7 +8733,6 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
             parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
             return this.InvokeOperation<global::TestDomainServices.MixedType>("ReturnsEntity_Online", typeof(global::TestDomainServices.MixedType), parameters, true, null, null);
         }
         
@@ -8857,7 +8748,6 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
             parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
             return this.InvokeOperationAsync<global::TestDomainServices.MixedType>("ReturnsEntity_Online", parameters, true, cancellationToken);
         }
         
@@ -8872,7 +8762,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>), parameters, true, callback, userState);
         }
         
@@ -8885,7 +8774,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>), parameters, true, null, null);
         }
         
@@ -8899,7 +8787,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", parameters, true, cancellationToken);
         }
         
@@ -8914,7 +8801,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
             return this.InvokeOperation<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", typeof(global::TestDomainServices.TestEnum), parameters, true, callback, userState);
         }
         
@@ -8927,7 +8813,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
             return this.InvokeOperation<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", typeof(global::TestDomainServices.TestEnum), parameters, true, null, null);
         }
         
@@ -8941,7 +8826,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
             return this.InvokeOperationAsync<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", parameters, true, cancellationToken);
         }
         
@@ -8956,7 +8840,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
             return this.InvokeOperation<global::System.Guid>("ReturnsGuid_Online", typeof(global::System.Guid), parameters, true, callback, userState);
         }
         
@@ -8969,7 +8852,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
             return this.InvokeOperation<global::System.Guid>("ReturnsGuid_Online", typeof(global::System.Guid), parameters, true, null, null);
         }
         
@@ -8983,7 +8865,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
             return this.InvokeOperationAsync<global::System.Guid>("ReturnsGuid_Online", parameters, true, cancellationToken);
         }
         
@@ -8998,7 +8879,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
             return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, callback, userState);
         }
         
@@ -9011,7 +8891,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
             return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, null, null);
         }
         
@@ -9025,7 +8904,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
             return this.InvokeOperationAsync<short>("ReturnsInt16_Online", parameters, true, cancellationToken);
         }
         
@@ -9040,7 +8918,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
             return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, callback, userState);
         }
         
@@ -9053,7 +8930,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
             return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, null, null);
         }
         
@@ -9067,7 +8943,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
             return this.InvokeOperationAsync<int>("ReturnsInt32_Online", parameters, true, cancellationToken);
         }
         
@@ -9082,7 +8957,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
             return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, callback, userState);
         }
         
@@ -9095,7 +8969,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
             return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, null, null);
         }
         
@@ -9109,7 +8982,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
             return this.InvokeOperationAsync<long>("ReturnsInt64_Online", parameters, true, cancellationToken);
         }
         
@@ -9124,7 +8996,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(global::System.Nullable<bool>), parameters, true, callback, userState);
         }
         
@@ -9137,7 +9008,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(global::System.Nullable<bool>), parameters, true, null, null);
         }
         
@@ -9151,7 +9021,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", parameters, true, cancellationToken);
         }
         
@@ -9166,7 +9035,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<byte>>("ReturnsNullableByte_Online", typeof(global::System.Nullable<byte>), parameters, true, callback, userState);
         }
         
@@ -9179,7 +9047,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<byte>>("ReturnsNullableByte_Online", typeof(global::System.Nullable<byte>), parameters, true, null, null);
         }
         
@@ -9193,7 +9060,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<byte>>("ReturnsNullableByte_Online", parameters, true, cancellationToken);
         }
         
@@ -9208,7 +9074,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<char>>("ReturnsNullableChar_Online", typeof(global::System.Nullable<char>), parameters, true, callback, userState);
         }
         
@@ -9221,7 +9086,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<char>>("ReturnsNullableChar_Online", typeof(global::System.Nullable<char>), parameters, true, null, null);
         }
         
@@ -9235,7 +9099,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<char>>("ReturnsNullableChar_Online", parameters, true, cancellationToken);
         }
         
@@ -9250,7 +9113,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", typeof(global::System.Nullable<global::System.DateTime>), parameters, true, callback, userState);
         }
         
@@ -9263,7 +9125,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", typeof(global::System.Nullable<global::System.DateTime>), parameters, true, null, null);
         }
         
@@ -9277,7 +9138,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", parameters, true, cancellationToken);
         }
         
@@ -9292,7 +9152,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(global::System.Nullable<global::System.DateTimeOffset>), parameters, true, callback, userState);
         }
         
@@ -9305,7 +9164,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(global::System.Nullable<global::System.DateTimeOffset>), parameters, true, null, null);
         }
         
@@ -9319,7 +9177,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken);
         }
         
@@ -9334,7 +9191,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(global::System.Nullable<decimal>), parameters, true, callback, userState);
         }
         
@@ -9347,7 +9203,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(global::System.Nullable<decimal>), parameters, true, null, null);
         }
         
@@ -9361,7 +9216,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", parameters, true, cancellationToken);
         }
         
@@ -9376,7 +9230,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<double>>("ReturnsNullableDouble_Online", typeof(global::System.Nullable<double>), parameters, true, callback, userState);
         }
         
@@ -9389,7 +9242,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<double>>("ReturnsNullableDouble_Online", typeof(global::System.Nullable<double>), parameters, true, null, null);
         }
         
@@ -9403,7 +9255,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<double>>("ReturnsNullableDouble_Online", parameters, true, cancellationToken);
         }
         
@@ -9418,7 +9269,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", typeof(global::System.Nullable<global::TestDomainServices.TestEnum>), parameters, true, callback, userState);
         }
         
@@ -9431,7 +9281,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", typeof(global::System.Nullable<global::TestDomainServices.TestEnum>), parameters, true, null, null);
         }
         
@@ -9445,7 +9294,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", parameters, true, cancellationToken);
         }
         
@@ -9460,7 +9308,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", typeof(global::System.Nullable<global::System.Guid>), parameters, true, callback, userState);
         }
         
@@ -9473,7 +9320,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", typeof(global::System.Nullable<global::System.Guid>), parameters, true, null, null);
         }
         
@@ -9487,7 +9333,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", parameters, true, cancellationToken);
         }
         
@@ -9502,7 +9347,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<short>>("ReturnsNullableInt16_Online", typeof(global::System.Nullable<short>), parameters, true, callback, userState);
         }
         
@@ -9515,7 +9359,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<short>>("ReturnsNullableInt16_Online", typeof(global::System.Nullable<short>), parameters, true, null, null);
         }
         
@@ -9529,7 +9372,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<short>>("ReturnsNullableInt16_Online", parameters, true, cancellationToken);
         }
         
@@ -9544,7 +9386,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<int>>("ReturnsNullableInt32_Online", typeof(global::System.Nullable<int>), parameters, true, callback, userState);
         }
         
@@ -9557,7 +9398,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<int>>("ReturnsNullableInt32_Online", typeof(global::System.Nullable<int>), parameters, true, null, null);
         }
         
@@ -9571,7 +9411,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<int>>("ReturnsNullableInt32_Online", parameters, true, cancellationToken);
         }
         
@@ -9586,7 +9425,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<long>>("ReturnsNullableInt64_Online", typeof(global::System.Nullable<long>), parameters, true, callback, userState);
         }
         
@@ -9599,7 +9437,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<long>>("ReturnsNullableInt64_Online", typeof(global::System.Nullable<long>), parameters, true, null, null);
         }
         
@@ -9613,7 +9450,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<long>>("ReturnsNullableInt64_Online", parameters, true, cancellationToken);
         }
         
@@ -9628,7 +9464,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(global::System.Nullable<sbyte>), parameters, true, callback, userState);
         }
         
@@ -9641,7 +9476,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(global::System.Nullable<sbyte>), parameters, true, null, null);
         }
         
@@ -9655,7 +9489,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", parameters, true, cancellationToken);
         }
         
@@ -9670,7 +9503,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<float>>("ReturnsNullableSingle_Online", typeof(global::System.Nullable<float>), parameters, true, callback, userState);
         }
         
@@ -9683,7 +9515,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<float>>("ReturnsNullableSingle_Online", typeof(global::System.Nullable<float>), parameters, true, null, null);
         }
         
@@ -9697,7 +9528,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<float>>("ReturnsNullableSingle_Online", parameters, true, cancellationToken);
         }
         
@@ -9712,7 +9542,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(global::System.Nullable<global::System.TimeSpan>), parameters, true, callback, userState);
         }
         
@@ -9725,7 +9554,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(global::System.Nullable<global::System.TimeSpan>), parameters, true, null, null);
         }
         
@@ -9739,7 +9567,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken);
         }
         
@@ -9754,7 +9581,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(global::System.Nullable<ushort>), parameters, true, callback, userState);
         }
         
@@ -9767,7 +9593,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(global::System.Nullable<ushort>), parameters, true, null, null);
         }
         
@@ -9781,7 +9606,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", parameters, true, cancellationToken);
         }
         
@@ -9796,7 +9620,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(global::System.Nullable<uint>), parameters, true, callback, userState);
         }
         
@@ -9809,7 +9632,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(global::System.Nullable<uint>), parameters, true, null, null);
         }
         
@@ -9823,7 +9645,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", parameters, true, cancellationToken);
         }
         
@@ -9838,7 +9659,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(global::System.Nullable<ulong>), parameters, true, callback, userState);
         }
         
@@ -9851,7 +9671,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
             return this.InvokeOperation<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(global::System.Nullable<ulong>), parameters, true, null, null);
         }
         
@@ -9865,7 +9684,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
             return this.InvokeOperationAsync<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", parameters, true, cancellationToken);
         }
         
@@ -9880,7 +9698,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
             return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, callback, userState);
         }
         
@@ -9893,7 +9710,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
             return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, null, null);
         }
         
@@ -9907,7 +9723,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
             return this.InvokeOperationAsync<sbyte>("ReturnsSByte_Online", parameters, true, cancellationToken);
         }
         
@@ -9922,7 +9737,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
             return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, callback, userState);
         }
         
@@ -9935,7 +9749,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
             return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, null, null);
         }
         
@@ -9949,7 +9762,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
             return this.InvokeOperationAsync<float>("ReturnsSingle_Online", parameters, true, cancellationToken);
         }
         
@@ -9964,7 +9776,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
             return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, callback, userState);
         }
         
@@ -9977,7 +9788,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
             return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, null, null);
         }
         
@@ -9991,7 +9801,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
             return this.InvokeOperationAsync<string>("ReturnsString_Online", parameters, true, cancellationToken);
         }
         
@@ -10006,7 +9815,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", typeof(global::System.Collections.Generic.IEnumerable<string>), parameters, true, callback, userState);
         }
         
@@ -10019,7 +9827,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", typeof(global::System.Collections.Generic.IEnumerable<string>), parameters, true, null, null);
         }
         
@@ -10033,7 +9840,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", parameters, true, cancellationToken);
         }
         
@@ -10048,7 +9854,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
             return this.InvokeOperation<global::System.TimeSpan>("ReturnsTimeSpan_Online", typeof(global::System.TimeSpan), parameters, true, callback, userState);
         }
         
@@ -10061,7 +9866,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
             return this.InvokeOperation<global::System.TimeSpan>("ReturnsTimeSpan_Online", typeof(global::System.TimeSpan), parameters, true, null, null);
         }
         
@@ -10075,7 +9879,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
             return this.InvokeOperationAsync<global::System.TimeSpan>("ReturnsTimeSpan_Online", parameters, true, cancellationToken);
         }
         
@@ -10090,7 +9893,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", typeof(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>), parameters, true, callback, userState);
         }
         
@@ -10103,7 +9905,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
             return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", typeof(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>), parameters, true, null, null);
         }
         
@@ -10117,7 +9918,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", parameters, true, cancellationToken);
         }
         
@@ -10132,7 +9932,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
             return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, callback, userState);
         }
         
@@ -10145,7 +9944,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
             return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, null, null);
         }
         
@@ -10159,7 +9957,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
             return this.InvokeOperationAsync<ushort>("ReturnsUInt16_Online", parameters, true, cancellationToken);
         }
         
@@ -10174,7 +9971,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
             return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, callback, userState);
         }
         
@@ -10187,7 +9983,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
             return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, null, null);
         }
         
@@ -10201,7 +9996,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
             return this.InvokeOperationAsync<uint>("ReturnsUInt32_Online", parameters, true, cancellationToken);
         }
         
@@ -10216,7 +10010,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
             return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, callback, userState);
         }
         
@@ -10229,7 +10022,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
             return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, null, null);
         }
         
@@ -10243,7 +10035,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
             return this.InvokeOperationAsync<ulong>("ReturnsUInt64_Online", parameters, true, cancellationToken);
         }
         
@@ -10258,7 +10049,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
             return this.InvokeOperation<global::System.Uri>("ReturnsUri_Online", typeof(global::System.Uri), parameters, true, callback, userState);
         }
         
@@ -10271,7 +10061,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
             return this.InvokeOperation<global::System.Uri>("ReturnsUri_Online", typeof(global::System.Uri), parameters, true, null, null);
         }
         
@@ -10285,7 +10074,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
             return this.InvokeOperationAsync<global::System.Uri>("ReturnsUri_Online", parameters, true, cancellationToken);
         }
         
@@ -10300,7 +10088,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
             return this.InvokeOperation<global::System.Xml.Linq.XElement>("ReturnsXElement", typeof(global::System.Xml.Linq.XElement), parameters, true, callback, userState);
         }
         
@@ -10313,7 +10100,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
             return this.InvokeOperation<global::System.Xml.Linq.XElement>("ReturnsXElement", typeof(global::System.Xml.Linq.XElement), parameters, true, null, null);
         }
         
@@ -10327,7 +10113,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
             return this.InvokeOperationAsync<global::System.Xml.Linq.XElement>("ReturnsXElement", parameters, true, cancellationToken);
         }
         
@@ -10342,7 +10127,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
             return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, callback, userState);
         }
         
@@ -10355,7 +10139,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
             return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, null, null);
         }
         
@@ -10369,7 +10152,6 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
             return this.InvokeOperationAsync<double>("RoundtripDouble", parameters, true, cancellationToken);
         }
         
@@ -10444,7 +10226,6 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
             return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -10515,7 +10296,6 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
             return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, null, null);
         }
         
@@ -10588,7 +10368,6 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
             return this.InvokeOperationAsync<bool>("TestNullable_Online", parameters, true, cancellationToken);
         }
         
@@ -10648,7 +10427,6 @@ namespace TestDomainServices
             parameters.Add("guids", guids);
             parameters.Add("ulongs", ulongs);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
             return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -10689,7 +10467,6 @@ namespace TestDomainServices
             parameters.Add("guids", guids);
             parameters.Add("ulongs", ulongs);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
             return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, null, null);
         }
         
@@ -10747,7 +10524,6 @@ namespace TestDomainServices
             parameters.Add("guids", guids);
             parameters.Add("ulongs", ulongs);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
             return this.InvokeOperationAsync<bool>("TestPredefined_Online", parameters, true, cancellationToken);
         }
         
@@ -10786,7 +10562,6 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
             return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -10823,7 +10598,6 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
             return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, null, null);
         }
         
@@ -10861,7 +10635,6 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
             return this.InvokeOperationAsync<bool>("TestPrimitive_Online", parameters, true, cancellationToken);
         }
         
@@ -10873,7 +10646,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation ThrowOnlineException(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("ThrowOnlineException", null);
             return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, callback, userState);
         }
         
@@ -10883,7 +10655,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation ThrowOnlineException()
         {
-            this.ValidateMethod("ThrowOnlineException", null);
             return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, null, null);
         }
         
@@ -10894,7 +10665,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> ThrowOnlineExceptionAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ThrowOnlineException", null);
             return this.InvokeOperationAsync("ThrowOnlineException", null, true, cancellationToken);
         }
         
@@ -10906,7 +10676,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation ThrowValidationException(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("ThrowValidationException", null);
             return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, callback, userState);
         }
         
@@ -10916,7 +10685,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation ThrowValidationException()
         {
-            this.ValidateMethod("ThrowValidationException", null);
             return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, null, null);
         }
         
@@ -10927,7 +10695,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> ThrowValidationExceptionAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ThrowValidationException", null);
             return this.InvokeOperationAsync("ThrowValidationException", null, true, cancellationToken);
         }
         
@@ -10993,7 +10760,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation VoidInvokeNoSideEffectsAndNoCaching(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
             return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, callback, userState);
         }
         
@@ -11003,7 +10769,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation VoidInvokeNoSideEffectsAndNoCaching()
         {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
             return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, null, null);
         }
         
@@ -11014,7 +10779,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> VoidInvokeNoSideEffectsAndNoCachingAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
             return this.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", null, false, cancellationToken);
         }
         
@@ -11026,7 +10790,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation VoidInvokeWithSideEffectsAndCaching(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
             return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, callback, userState);
         }
         
@@ -11036,7 +10799,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::OpenRiaServices.Client.InvokeOperation VoidInvokeWithSideEffectsAndCaching()
         {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
             return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, null, null);
         }
         
@@ -11047,7 +10809,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> VoidInvokeWithSideEffectsAndCachingAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
             return this.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", null, true, cancellationToken);
         }
         
@@ -12655,7 +12416,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValue"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.CalculatorValue> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.CalculatorValue>("GetEntities", null, false, true);
         }
         
@@ -12665,7 +12425,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CalculatorValueOldCodeGen"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen> GetEntitiesOldCodeGenQuery()
         {
-            this.ValidateMethod("GetEntitiesOldCodeGenQuery", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.CalculatorValueOldCodeGen>("GetEntitiesOldCodeGen", null, false, true);
         }
         
@@ -14713,7 +14472,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity2> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity2>("GetEntities", null, false, true);
         }
         
@@ -14830,7 +14588,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity1> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity1>("GetEntities", null, false, true);
         }
         
@@ -14982,7 +14739,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity3"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity3> GetEntities3Query()
         {
-            this.ValidateMethod("GetEntities3Query", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity3>("GetEntities3", null, false, true);
         }
         
@@ -14992,7 +14748,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity4"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity4> GetEntities4Query()
         {
-            this.ValidateMethod("GetEntities4Query", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity4>("GetEntities4", null, false, true);
         }
         
@@ -15002,7 +14757,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity5"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity5> GetEntities5Query()
         {
-            this.ValidateMethod("GetEntities5Query", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity5>("GetEntities5", null, false, true);
         }
         
@@ -15012,7 +14766,6 @@ namespace TestDomainServices.NamedUpdates
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity6"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.NamedUpdates.MockEntity6> GetEntities6Query()
         {
-            this.ValidateMethod("GetEntities6Query", null);
             return base.CreateQuery<global::TestDomainServices.NamedUpdates.MockEntity6>("GetEntities6", null, false, true);
         }
         

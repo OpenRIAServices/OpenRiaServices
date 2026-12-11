@@ -1389,7 +1389,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function FetchDs2Query() As EntityQuery(Of D)
-            Me.ValidateMethod("FetchDs2Query", Nothing)
             Return MyBase.CreateQuery(Of D)("FetchDs2", Nothing, false, true)
         End Function
         
@@ -1398,7 +1397,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function FindDs6Query() As EntityQuery(Of D)
-            Me.ValidateMethod("FindDs6Query", Nothing)
             Return MyBase.CreateQuery(Of D)("FindDs6", Nothing, false, true)
         End Function
         
@@ -1407,7 +1405,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function Get_ImagesQuery() As EntityQuery(Of D)
-            Me.ValidateMethod("Get_ImagesQuery", Nothing)
             Return MyBase.CreateQuery(Of D)("Get_Images", Nothing, false, true)
         End Function
         
@@ -1419,7 +1416,6 @@ Namespace TestDomainServices
         Public Function Get_Images_OfKindQuery(ByVal kind As Nullable(Of ImageKindEnum)) As EntityQuery(Of D)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("kind", kind)
-            Me.ValidateMethod("Get_Images_OfKindQuery", parameters)
             Return MyBase.CreateQuery(Of D)("Get_Images_OfKind", parameters, false, true)
         End Function
         
@@ -1428,7 +1424,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAsQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetAs", Nothing, false, false)
         End Function
         
@@ -1437,7 +1432,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAsWithSideEffectsQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAsWithSideEffectsQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetAsWithSideEffects", Nothing, true, false)
         End Function
         
@@ -1446,7 +1440,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetBsQuery() As EntityQuery(Of B)
-            Me.ValidateMethod("GetBsQuery", Nothing)
             Return MyBase.CreateQuery(Of B)("GetBs", Nothing, false, true)
         End Function
         
@@ -1455,7 +1448,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetCsQuery() As EntityQuery(Of C)
-            Me.ValidateMethod("GetCsQuery", Nothing)
             Return MyBase.CreateQuery(Of C)("GetCs", Nothing, false, true)
         End Function
         
@@ -1464,7 +1456,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SpecialDataTypes"/> entity instances.</returns>
         Public Function GetSpecialDataTypesQuery() As EntityQuery(Of SpecialDataTypes)
-            Me.ValidateMethod("GetSpecialDataTypesQuery", Nothing)
             Return MyBase.CreateQuery(Of SpecialDataTypes)("GetSpecialDataTypes", Nothing, false, true)
         End Function
         
@@ -1473,7 +1464,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntity_DataMemberBuddy"/> entity instances.</returns>
         Public Function GetTestEntity_DataMemberBuddysQuery() As EntityQuery(Of TestEntity_DataMemberBuddy)
-            Me.ValidateMethod("GetTestEntity_DataMemberBuddysQuery", Nothing)
             Return MyBase.CreateQuery(Of TestEntity_DataMemberBuddy)("GetTestEntity_DataMemberBuddys", Nothing, false, true)
         End Function
         
@@ -1482,7 +1472,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Turkishİ2"/> entity instances.</returns>
         Public Function GetTurkishİ2Query() As EntityQuery(Of Turkishİ2)
-            Me.ValidateMethod("GetTurkishİ2Query", Nothing)
             Return MyBase.CreateQuery(Of Turkishİ2)("GetTurkishİ2", Nothing, false, true)
         End Function
         
@@ -1491,7 +1480,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function GettyImagesQuery() As EntityQuery(Of D)
-            Me.ValidateMethod("GettyImagesQuery", Nothing)
             Return MyBase.CreateQuery(Of D)("GettyImages", Nothing, false, true)
         End Function
         
@@ -1500,7 +1488,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function QueryDs3Query() As EntityQuery(Of D)
-            Me.ValidateMethod("QueryDs3Query", Nothing)
             Return MyBase.CreateQuery(Of D)("QueryDs3", Nothing, false, true)
         End Function
         
@@ -1509,7 +1496,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RandomNameButStillAQueryQuery() As EntityQuery(Of D)
-            Me.ValidateMethod("RandomNameButStillAQueryQuery", Nothing)
             Return MyBase.CreateQuery(Of D)("RandomNameButStillAQuery", Nothing, false, true)
         End Function
         
@@ -1518,7 +1504,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RetrieveDs4Query() As EntityQuery(Of D)
-            Me.ValidateMethod("RetrieveDs4Query", Nothing)
             Return MyBase.CreateQuery(Of D)("RetrieveDs4", Nothing, false, true)
         End Function
         
@@ -1527,7 +1512,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function RetrieveDs5Query() As EntityQuery(Of D)
-            Me.ValidateMethod("RetrieveDs5Query", Nothing)
             Return MyBase.CreateQuery(Of D)("RetrieveDs5", Nothing, false, true)
         End Function
         
@@ -1536,7 +1520,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         Public Function SelectDs1Query() As EntityQuery(Of D)
-            Me.ValidateMethod("SelectDs1Query", Nothing)
             Return MyBase.CreateQuery(Of D)("SelectDs1", Nothing, false, true)
         End Function
         
@@ -1550,7 +1533,6 @@ Namespace TestDomainServices
         Public Overloads Function OnlineMethod(ByVal x As D, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperation("OnlineMethod", GetType(System.Void), parameters, true, callback, userState)
         End Function
         
@@ -1562,7 +1544,6 @@ Namespace TestDomainServices
         Public Overloads Function OnlineMethod(ByVal x As D) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperation("OnlineMethod", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1575,7 +1556,6 @@ Namespace TestDomainServices
         Public Function OnlineMethodAsync(ByVal x As D, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
             Return Me.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken)
         End Function
         

@@ -298,7 +298,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockCustomer"/> entity instances.</returns>
         Public Function GetCustomersQuery() As EntityQuery(Of MockCustomer)
-            Me.ValidateMethod("GetCustomersQuery", Nothing)
             Return MyBase.CreateQuery(Of MockCustomer)("GetCustomers", Nothing, false, true)
         End Function
         
@@ -307,7 +306,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockReport"/> entity instances.</returns>
         Public Function GetReportsQuery() As EntityQuery(Of MockReport)
-            Me.ValidateMethod("GetReportsQuery", Nothing)
             Return MyBase.CreateQuery(Of MockReport)("GetReports", Nothing, false, true)
         End Function
         

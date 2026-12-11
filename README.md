@@ -45,6 +45,7 @@ Some of the features are:
 
    
 **Documentation**:
+* Native AOT: regenerate clients to omit reflection-based validation for query and invoke methods without method or parameter validation attributes. Methods with validation attributes still require reflection metadata. Query and invoke calls do not recursively validate parameter objects; entity and complex-object validation is unchanged.
 * [HTTPS and client factory configuration](docs/ee707342.md): HTTPS is enabled by default; HTTP-only development endpoints require an explicit factory opt-out.
   Set `<OpenRiaClientGenerateTypeShapes>false</OpenRiaClientGenerateTypeShapes>` in the client project to skip the `[GenerateShape]` attribute. The default is `true` if project has set `IsTrimmable` or `IsAotCompatible`.
 * General [Documentation](https://openriaservices.gitbook.io/openriaservices/) is based on WCF RIA Services documentation and while not fully updated it is still relevant.

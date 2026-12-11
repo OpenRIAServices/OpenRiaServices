@@ -658,7 +658,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexTypeInheritance_EntityGrandparent"/> entity instances.</returns>
         Public Function GetStubQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexTypeInheritance_EntityGrandparent)
-            Me.ValidateMethod("GetStubQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexTypeInheritance_EntityGrandparent)("GetStub", Nothing, false, true)
         End Function
         
@@ -684,7 +683,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetHighestChild", GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child), parameters, true, callback, userState)
         End Function
         
@@ -698,7 +696,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetHighestChild", GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child), parameters, true, Nothing, Nothing)
         End Function
         
@@ -713,7 +710,6 @@ Namespace TestDomainServices
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetHighestChild", parameters, true, cancellationToken)
         End Function
         
@@ -727,7 +723,6 @@ Namespace TestDomainServices
         Public Overloads Function GetInheritedMember(ByVal child As Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetInheritedMember", GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child), parameters, true, callback, userState)
         End Function
         
@@ -739,7 +734,6 @@ Namespace TestDomainServices
         Public Overloads Function GetInheritedMember(ByVal child As Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetInheritedMember", GetType(Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child), parameters, true, Nothing, Nothing)
         End Function
         
@@ -752,7 +746,6 @@ Namespace TestDomainServices
         Public Function GetInheritedMemberAsync(ByVal child As Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.ComplexInheritance_Child)("GetInheritedMember", parameters, true, cancellationToken)
         End Function
         
@@ -860,7 +853,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function InvokeGetInvalidAddress(ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("InvokeGetInvalidAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), Nothing, true, callback, userState)
         End Function
         
@@ -869,7 +861,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function InvokeGetInvalidAddress() As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("InvokeGetInvalidAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -879,7 +870,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function InvokeGetInvalidAddressAsync(Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.RootNamespaceName.TestDomainServices.Address))
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.Address)("InvokeGetInvalidAddress", Nothing, true, cancellationToken)
         End Function
         
@@ -893,7 +883,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Global.RootNamespaceName.TestDomainServices.Address, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, callback, userState)
         End Function
         
@@ -905,7 +894,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Global.RootNamespaceName.TestDomainServices.Address) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -918,7 +906,6 @@ Namespace TestDomainServices
         Public Function RoundtripAddressAsync(ByVal address As Global.RootNamespaceName.TestDomainServices.Address, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.RootNamespaceName.TestDomainServices.Address))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", parameters, true, cancellationToken)
         End Function
         
@@ -932,7 +919,6 @@ Namespace TestDomainServices
         Public Overloads Function UpdateContact(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperation("UpdateContact", GetType(Global.System.Void), parameters, true, callback, userState)
         End Function
         
@@ -944,7 +930,6 @@ Namespace TestDomainServices
         Public Overloads Function UpdateContact(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo) As Global.OpenRiaServices.Client.InvokeOperation
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperation("UpdateContact", GetType(Global.System.Void), parameters, true, Nothing, Nothing)
         End Function
         
@@ -957,7 +942,6 @@ Namespace TestDomainServices
         Public Function UpdateContactAsync(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperationAsync("UpdateContact", parameters, true, cancellationToken)
         End Function
         
@@ -1062,7 +1046,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexType_Parent"/> entity instances.</returns>
         Public Function GetParentsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexType_Parent)
-            Me.ValidateMethod("GetParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexType_Parent)("GetParents", Nothing, false, true)
         End Function
         
@@ -1074,7 +1057,6 @@ Namespace TestDomainServices
         Public Function GetParentsByHomeAddressQuery(ByVal address As Global.RootNamespaceName.TestDomainServices.Address) As Global.OpenRiaServices.Client.EntityQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexType_Parent)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("GetParentsByHomeAddressQuery", parameters)
             Return MyBase.CreateQuery(Of Global.RootNamespaceName.TestDomainServices.ComplexType_Parent)("GetParentsByHomeAddress", parameters, false, true)
         End Function
         
@@ -1097,7 +1079,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnHomeAddress(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("ReturnHomeAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, callback, userState)
         End Function
         
@@ -1109,7 +1090,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnHomeAddress(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("ReturnHomeAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1122,7 +1102,6 @@ Namespace TestDomainServices
         Public Function ReturnHomeAddressAsync(ByVal contact As Global.RootNamespaceName.TestDomainServices.ContactInfo, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.RootNamespaceName.TestDomainServices.Address))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.Address)("ReturnHomeAddress", parameters, true, cancellationToken)
         End Function
         
@@ -1136,7 +1115,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Global.RootNamespaceName.TestDomainServices.Address, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, callback, userState)
         End Function
         
@@ -1148,7 +1126,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Global.RootNamespaceName.TestDomainServices.Address) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", GetType(Global.RootNamespaceName.TestDomainServices.Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1161,7 +1138,6 @@ Namespace TestDomainServices
         Public Function RoundtripAddressAsync(ByVal address As Global.RootNamespaceName.TestDomainServices.Address, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.RootNamespaceName.TestDomainServices.Address))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperationAsync(Of Global.RootNamespaceName.TestDomainServices.Address)("RoundtripAddress", parameters, true, cancellationToken)
         End Function
         

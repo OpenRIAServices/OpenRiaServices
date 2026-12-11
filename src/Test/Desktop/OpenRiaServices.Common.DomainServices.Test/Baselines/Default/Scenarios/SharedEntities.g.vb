@@ -728,7 +728,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityA"/> entity instances.</returns>
         Public Function GetAQuery() As EntityQuery(Of EntityA)
-            Me.ValidateMethod("GetAQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityA)("GetA", Nothing, false, true)
         End Function
         
@@ -737,7 +736,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityB"/> entity instances.</returns>
         Public Function GetBQuery() As EntityQuery(Of EntityB)
-            Me.ValidateMethod("GetBQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityB)("GetB", Nothing, false, true)
         End Function
         
@@ -746,7 +744,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityX"/> entity instances.</returns>
         Public Function GetXQuery() As EntityQuery(Of EntityX)
-            Me.ValidateMethod("GetXQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityX)("GetX", Nothing, false, true)
         End Function
         
@@ -755,7 +752,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityY"/> entity instances.</returns>
         Public Function GetYQuery() As EntityQuery(Of EntityY)
-            Me.ValidateMethod("GetYQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityY)("GetY", Nothing, false, true)
         End Function
         
@@ -904,7 +900,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityA"/> entity instances.</returns>
         Public Function GetAQuery() As EntityQuery(Of EntityA)
-            Me.ValidateMethod("GetAQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityA)("GetA", Nothing, false, true)
         End Function
         
@@ -913,7 +908,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityC"/> entity instances.</returns>
         Public Function GetCQuery() As EntityQuery(Of EntityC)
-            Me.ValidateMethod("GetCQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityC)("GetC", Nothing, false, true)
         End Function
         
@@ -922,7 +916,6 @@ Namespace SharedEntities
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityX"/> entity instances.</returns>
         Public Function GetXQuery() As EntityQuery(Of EntityX)
-            Me.ValidateMethod("GetXQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityX)("GetX", Nothing, false, true)
         End Function
         

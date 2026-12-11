@@ -125,7 +125,6 @@ Namespace TestNamespace
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="User1"/> entity instances.</returns>
         Public Function GetUserQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.RootNamespace.TestNamespace.User1)
-            Me.ValidateMethod("GetUserQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.RootNamespace.TestNamespace.User1)("GetUser", Nothing, false, false)
         End Function
         
@@ -143,7 +142,6 @@ Namespace TestNamespace
             parameters.Add("password", password)
             parameters.Add("isPersistent", isPersistent)
             parameters.Add("customData", customData)
-            Me.ValidateMethod("LoginQuery", parameters)
             Return MyBase.CreateQuery(Of Global.RootNamespace.TestNamespace.User1)("Login", parameters, true, false)
         End Function
         
@@ -152,7 +150,6 @@ Namespace TestNamespace
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="User1"/> entity instances.</returns>
         Public Function LogoutQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.RootNamespace.TestNamespace.User1)
-            Me.ValidateMethod("LogoutQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.RootNamespace.TestNamespace.User1)("Logout", Nothing, true, false)
         End Function
         

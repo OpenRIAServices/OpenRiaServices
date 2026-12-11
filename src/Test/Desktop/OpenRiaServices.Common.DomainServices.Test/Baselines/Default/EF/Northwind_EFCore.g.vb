@@ -2413,7 +2413,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         Public Function GetCategoriesQuery() As EntityQuery(Of Category)
-            Me.ValidateMethod("GetCategoriesQuery", Nothing)
             Return MyBase.CreateQuery(Of Category)("GetCategories", Nothing, false, true)
         End Function
         
@@ -2422,7 +2421,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         Public Function GetCustomersQuery() As EntityQuery(Of Customer)
-            Me.ValidateMethod("GetCustomersQuery", Nothing)
             Return MyBase.CreateQuery(Of Customer)("GetCustomers", Nothing, false, true)
         End Function
         
@@ -2431,7 +2429,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         Public Function GetOrderDetailsQuery() As EntityQuery(Of Order_Detail)
-            Me.ValidateMethod("GetOrderDetailsQuery", Nothing)
             Return MyBase.CreateQuery(Of Order_Detail)("GetOrderDetails", Nothing, false, true)
         End Function
         
@@ -2440,7 +2437,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         Public Function GetOrdersQuery() As EntityQuery(Of Order)
-            Me.ValidateMethod("GetOrdersQuery", Nothing)
             Return MyBase.CreateQuery(Of Order)("GetOrders", Nothing, false, true)
         End Function
         
@@ -2452,7 +2448,6 @@ Namespace TestDomainServices.EFCore
         Public Function GetProductByIdQuery(ByVal id As Integer) As EntityQuery(Of Product)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetProductByIdQuery", parameters)
             Return MyBase.CreateQuery(Of Product)("GetProductById", parameters, false, false)
         End Function
         
@@ -2461,7 +2456,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         Public Function GetProductInfosQuery() As EntityQuery(Of ProductInfo)
-            Me.ValidateMethod("GetProductInfosQuery", Nothing)
             Return MyBase.CreateQuery(Of ProductInfo)("GetProductInfos", Nothing, false, true)
         End Function
         
@@ -2470,7 +2464,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         Public Function GetProductsQuery() As EntityQuery(Of Product)
-            Me.ValidateMethod("GetProductsQuery", Nothing)
             Return MyBase.CreateQuery(Of Product)("GetProducts", Nothing, false, true)
         End Function
         
@@ -2482,7 +2475,6 @@ Namespace TestDomainServices.EFCore
         Public Function GetRegionByIdQuery(ByVal id As Integer) As EntityQuery(Of Region)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetRegionByIdQuery", parameters)
             Return MyBase.CreateQuery(Of Region)("GetRegionById", parameters, false, false)
         End Function
         
@@ -2491,7 +2483,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         Public Function GetRegionsQuery() As EntityQuery(Of Region)
-            Me.ValidateMethod("GetRegionsQuery", Nothing)
             Return MyBase.CreateQuery(Of Region)("GetRegions", Nothing, false, true)
         End Function
         

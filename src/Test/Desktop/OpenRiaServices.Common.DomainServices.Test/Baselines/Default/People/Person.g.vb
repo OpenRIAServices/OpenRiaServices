@@ -253,7 +253,6 @@ Namespace People
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Person"/> entity instances.</returns>
         Public Function GetPersonsQuery() As EntityQuery(Of Person)
-            Me.ValidateMethod("GetPersonsQuery", Nothing)
             Return MyBase.CreateQuery(Of Person)("GetPersons", Nothing, false, true)
         End Function
         
@@ -265,7 +264,6 @@ Namespace People
         Public Function GetPersonsByFavouriteDayQuery(ByVal favouriteDay As DateOnly) As EntityQuery(Of Person)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("favouriteDay", favouriteDay)
-            Me.ValidateMethod("GetPersonsByFavouriteDayQuery", parameters)
             Return MyBase.CreateQuery(Of Person)("GetPersonsByFavouriteDay", parameters, false, true)
         End Function
         
@@ -277,7 +275,6 @@ Namespace People
         Public Function GetPersonsByWeddingDayQuery(ByVal weddingDay As Nullable(Of DateOnly)) As EntityQuery(Of Person)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("weddingDay", weddingDay)
-            Me.ValidateMethod("GetPersonsByWeddingDayQuery", parameters)
             Return MyBase.CreateQuery(Of Person)("GetPersonsByWeddingDay", parameters, false, true)
         End Function
         
@@ -289,7 +286,6 @@ Namespace People
         Public Function GetWorkdayScheduleByEndTimeQuery(ByVal endTime As Nullable(Of TimeOnly)) As EntityQuery(Of WorkdaySchedule)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("endTime", endTime)
-            Me.ValidateMethod("GetWorkdayScheduleByEndTimeQuery", parameters)
             Return MyBase.CreateQuery(Of WorkdaySchedule)("GetWorkdayScheduleByEndTime", parameters, false, true)
         End Function
         
@@ -301,7 +297,6 @@ Namespace People
         Public Function GetWorkdayScheduleByStartTimeQuery(ByVal startTime As TimeOnly) As EntityQuery(Of WorkdaySchedule)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("startTime", startTime)
-            Me.ValidateMethod("GetWorkdayScheduleByStartTimeQuery", parameters)
             Return MyBase.CreateQuery(Of WorkdaySchedule)("GetWorkdayScheduleByStartTime", parameters, false, true)
         End Function
         
@@ -310,7 +305,6 @@ Namespace People
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="WorkdaySchedule"/> entity instances.</returns>
         Public Function GetWorkdaySchedulesQuery() As EntityQuery(Of WorkdaySchedule)
-            Me.ValidateMethod("GetWorkdaySchedulesQuery", Nothing)
             Return MyBase.CreateQuery(Of WorkdaySchedule)("GetWorkdaySchedules", Nothing, false, true)
         End Function
         
@@ -324,7 +318,6 @@ Namespace People
         Public Overloads Function GetEndTimeById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TimeOnly))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TimeOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TimeOnly))("GetEndTimeById", GetType(Nullable(Of TimeOnly)), parameters, true, callback, userState)
         End Function
         
@@ -336,7 +329,6 @@ Namespace People
         Public Overloads Function GetEndTimeById(ByVal id As Integer) As InvokeOperation(Of Nullable(Of TimeOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
             Return Me.InvokeOperation(Of Nullable(Of TimeOnly))("GetEndTimeById", GetType(Nullable(Of TimeOnly)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -349,7 +341,6 @@ Namespace People
         Public Function GetEndTimeByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TimeOnly)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of TimeOnly))("GetEndTimeById", parameters, true, cancellationToken)
         End Function
         
@@ -363,7 +354,6 @@ Namespace People
         Public Overloads Function GetFavouriteDayByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of DateOnly)), ByVal userState As Object) As InvokeOperation(Of DateOnly)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
             Return Me.InvokeOperation(Of DateOnly)("GetFavouriteDayByName", GetType(DateOnly), parameters, true, callback, userState)
         End Function
         
@@ -375,7 +365,6 @@ Namespace People
         Public Overloads Function GetFavouriteDayByName(ByVal name As String) As InvokeOperation(Of DateOnly)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
             Return Me.InvokeOperation(Of DateOnly)("GetFavouriteDayByName", GetType(DateOnly), parameters, true, Nothing, Nothing)
         End Function
         
@@ -388,7 +377,6 @@ Namespace People
         Public Function GetFavouriteDayByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
             Return Me.InvokeOperationAsync(Of DateOnly)("GetFavouriteDayByName", parameters, true, cancellationToken)
         End Function
         
@@ -402,7 +390,6 @@ Namespace People
         Public Overloads Function GetLunchBreakById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of LunchBreak)), ByVal userState As Object) As InvokeOperation(Of LunchBreak)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
             Return Me.InvokeOperation(Of LunchBreak)("GetLunchBreakById", GetType(LunchBreak), parameters, true, callback, userState)
         End Function
         
@@ -414,7 +401,6 @@ Namespace People
         Public Overloads Function GetLunchBreakById(ByVal id As Integer) As InvokeOperation(Of LunchBreak)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
             Return Me.InvokeOperation(Of LunchBreak)("GetLunchBreakById", GetType(LunchBreak), parameters, true, Nothing, Nothing)
         End Function
         
@@ -427,7 +413,6 @@ Namespace People
         Public Function GetLunchBreakByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of LunchBreak))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
             Return Me.InvokeOperationAsync(Of LunchBreak)("GetLunchBreakById", parameters, true, cancellationToken)
         End Function
         
@@ -441,7 +426,6 @@ Namespace People
         Public Overloads Function GetPersonLifespanByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of Lifespan)), ByVal userState As Object) As InvokeOperation(Of Lifespan)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
             Return Me.InvokeOperation(Of Lifespan)("GetPersonLifespanByName", GetType(Lifespan), parameters, true, callback, userState)
         End Function
         
@@ -453,7 +437,6 @@ Namespace People
         Public Overloads Function GetPersonLifespanByName(ByVal name As String) As InvokeOperation(Of Lifespan)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
             Return Me.InvokeOperation(Of Lifespan)("GetPersonLifespanByName", GetType(Lifespan), parameters, true, Nothing, Nothing)
         End Function
         
@@ -466,7 +449,6 @@ Namespace People
         Public Function GetPersonLifespanByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Lifespan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
             Return Me.InvokeOperationAsync(Of Lifespan)("GetPersonLifespanByName", parameters, true, cancellationToken)
         End Function
         
@@ -480,7 +462,6 @@ Namespace People
         Public Overloads Function GetStartTimeById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of TimeOnly)), ByVal userState As Object) As InvokeOperation(Of TimeOnly)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
             Return Me.InvokeOperation(Of TimeOnly)("GetStartTimeById", GetType(TimeOnly), parameters, true, callback, userState)
         End Function
         
@@ -492,7 +473,6 @@ Namespace People
         Public Overloads Function GetStartTimeById(ByVal id As Integer) As InvokeOperation(Of TimeOnly)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
             Return Me.InvokeOperation(Of TimeOnly)("GetStartTimeById", GetType(TimeOnly), parameters, true, Nothing, Nothing)
         End Function
         
@@ -505,7 +485,6 @@ Namespace People
         Public Function GetStartTimeByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TimeOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
             Return Me.InvokeOperationAsync(Of TimeOnly)("GetStartTimeById", parameters, true, cancellationToken)
         End Function
         
@@ -519,7 +498,6 @@ Namespace People
         Public Overloads Function GetWeddingDayByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateOnly))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateOnly))("GetWeddingDayByName", GetType(Nullable(Of DateOnly)), parameters, true, callback, userState)
         End Function
         
@@ -531,7 +509,6 @@ Namespace People
         Public Overloads Function GetWeddingDayByName(ByVal name As String) As InvokeOperation(Of Nullable(Of DateOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
             Return Me.InvokeOperation(Of Nullable(Of DateOnly))("GetWeddingDayByName", GetType(Nullable(Of DateOnly)), parameters, true, Nothing, Nothing)
         End Function
         
@@ -544,7 +521,6 @@ Namespace People
         Public Function GetWeddingDayByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateOnly)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateOnly))("GetWeddingDayByName", parameters, true, cancellationToken)
         End Function
         

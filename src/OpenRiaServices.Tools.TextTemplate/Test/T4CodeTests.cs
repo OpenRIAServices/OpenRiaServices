@@ -13,6 +13,15 @@ namespace OpenRiaServices.Tools.TextTemplate.Test
     public class T4CodeTests
     {
         [TestMethod]
+        public void T4CodeGen_SkipsUnattributedMethodValidation()
+        {
+            using var generator = new T4AssemblyGenerator(true, new[] { typeof(Cities.CityDomainService) });
+            string code = generator.GeneratedCode;
+            Assert.IsFalse(string.IsNullOrEmpty(code), generator.ConsoleLogger.Errors);
+            Assert.DoesNotContain("ValidateMethod(", code);
+        }
+
+        [TestMethod]
         public void T4CodeGenBasicTest()
         {
             Type[] domainServiceTypes = new Type[] {

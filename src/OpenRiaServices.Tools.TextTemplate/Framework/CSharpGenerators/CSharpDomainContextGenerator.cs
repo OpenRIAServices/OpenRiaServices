@@ -653,7 +653,8 @@ this.Write(");\r\n");
 
 		}
 	}
-	
+	if (OpenRiaServices.Tools.SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
+	{
 
 this.Write("this.ValidateMethod(\"");
 
@@ -666,6 +667,7 @@ this.Write(this.ToStringHelper.ToStringWithCulture(parameterDictionaryName));
 this.Write(");\r\n");
 
 
+	}
 	return parameterDictionaryName;
 }
 

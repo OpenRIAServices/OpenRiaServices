@@ -5074,7 +5074,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<global::NorthwindModel.Category>("GetCategories", null, false, true);
         }
         
@@ -5084,7 +5083,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<global::NorthwindModel.Customer>("GetCustomers", null, false, true);
         }
         
@@ -5094,7 +5092,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<global::NorthwindModel.Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -5104,7 +5101,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<global::NorthwindModel.Order>("GetOrders", null, false, true);
         }
         
@@ -5117,7 +5113,6 @@ namespace TestDomainServices.EF
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<global::NorthwindModel.Product>("GetProductById", parameters, false, false);
         }
         
@@ -5127,7 +5122,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<global::NorthwindModel.ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -5137,7 +5131,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<global::NorthwindModel.Product>("GetProducts", null, false, true);
         }
         
@@ -5150,7 +5143,6 @@ namespace TestDomainServices.EF
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<global::NorthwindModel.Region>("GetRegionById", parameters, false, false);
         }
         
@@ -5160,7 +5152,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::NorthwindModel.Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<global::NorthwindModel.Region>("GetRegions", null, false, true);
         }
         
@@ -5411,7 +5402,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Category>("GetCategories", null, false, true);
         }
         
@@ -5421,7 +5411,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Customer>("GetCustomers", null, false, true);
         }
         
@@ -5431,7 +5420,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -5441,7 +5429,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Order>("GetOrders", null, false, true);
         }
         
@@ -5454,7 +5441,6 @@ namespace TestDomainServices.EFCore
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<global::EFCoreModels.Northwind.Product>("GetProductById", parameters, false, false);
         }
         
@@ -5464,7 +5450,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -5474,7 +5459,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Product>("GetProducts", null, false, true);
         }
         
@@ -5487,7 +5471,6 @@ namespace TestDomainServices.EFCore
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<global::EFCoreModels.Northwind.Region>("GetRegionById", parameters, false, false);
         }
         
@@ -5497,7 +5480,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::EFCoreModels.Northwind.Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<global::EFCoreModels.Northwind.Region>("GetRegions", null, false, true);
         }
         

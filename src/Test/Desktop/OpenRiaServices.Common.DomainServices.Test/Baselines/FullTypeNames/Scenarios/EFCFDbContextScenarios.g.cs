@@ -2603,7 +2603,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Category>("GetCategories", null, false, true);
         }
         
@@ -2613,7 +2612,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Customer>("GetCustomers", null, false, true);
         }
         
@@ -2623,7 +2621,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -2633,7 +2630,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Order>("GetOrders", null, false, true);
         }
         
@@ -2646,7 +2642,6 @@ namespace TestDomainServices.EFCF
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<global::CodeFirstModels.Product>("GetProductById", parameters, false, false);
         }
         
@@ -2656,7 +2651,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<global::CodeFirstModels.ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -2666,7 +2660,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Product>("GetProducts", null, false, true);
         }
         
@@ -2679,7 +2672,6 @@ namespace TestDomainServices.EFCF
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<global::CodeFirstModels.Region>("GetRegionById", parameters, false, false);
         }
         
@@ -2689,7 +2681,6 @@ namespace TestDomainServices.EFCF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::CodeFirstModels.Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<global::CodeFirstModels.Region>("GetRegions", null, false, true);
         }
         

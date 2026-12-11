@@ -257,7 +257,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         Public Function EntityWithXElement_GetQuery() As EntityQuery(Of EntityWithXElement)
-            Me.ValidateMethod("EntityWithXElement_GetQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithXElement)("EntityWithXElement_Get", Nothing, false, true)
         End Function
         

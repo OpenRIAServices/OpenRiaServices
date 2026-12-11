@@ -97,7 +97,6 @@ Namespace TestDomainServices
         Public Function GetThrowingQuery(ByVal throwingQueryParam As Integer) As EntityQuery(Of AttributeThrowingEntity)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("throwingQueryParam", throwingQueryParam)
-            Me.ValidateMethod("GetThrowingQuery", parameters)
             Return MyBase.CreateQuery(Of AttributeThrowingEntity)("GetThrowing", parameters, false, true)
         End Function
         
@@ -128,7 +127,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeThrowing(ByVal throwingInvokeParam As Integer, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeThrowing", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -148,7 +146,6 @@ Namespace TestDomainServices
         Public Overloads Function InvokeThrowing(ByVal throwingInvokeParam As Integer) As InvokeOperation(Of Boolean)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeThrowing", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -169,7 +166,6 @@ Namespace TestDomainServices
         Public Function InvokeThrowingAsync(ByVal throwingInvokeParam As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeThrowing", parameters, true, cancellationToken)
         End Function
         

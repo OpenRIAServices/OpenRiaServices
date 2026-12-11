@@ -2,6 +2,7 @@
 
 ## Changed
 
+* Generated query and invoke methods skip reflection-based validation when neither the method nor its parameters have validation attributes, removing the need to preserve those methods for Native AOT.
 * Generated simpler service contracts with a single method per remote call instead of "Begin/End" APM contracts.
 * Allow PolyType source generation of method shapes. 
 * Generated C# service contracts now request full PolyType shapes for entity-set types that do not appear in contract methods, including composition children.

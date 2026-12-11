@@ -80,7 +80,6 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="DomainContext"/> entity instances.</returns>
         Public Function GetDataContextsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.DomainContext)
-            Me.ValidateMethod("GetDataContextsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.DomainContext)("GetDataContexts", Nothing, false, true)
         End Function
         
@@ -89,7 +88,6 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.Entity)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.Entity)("GetEntities", Nothing, false, true)
         End Function
         
@@ -332,7 +330,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetTEntity1Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity1)
-            Me.ValidateMethod("GetTEntity1Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity1)("GetTEntity1", Nothing, false, true)
         End Function
         
@@ -341,7 +338,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetTEntity2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2)
-            Me.ValidateMethod("GetTEntity2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2)("GetTEntity2", Nothing, false, true)
         End Function
         
@@ -450,7 +446,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetTEntity1Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1)
-            Me.ValidateMethod("GetTEntity1Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1)("GetTEntity1", Nothing, false, true)
         End Function
         
@@ -459,7 +454,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetTEntity2Query() As Global.OpenRiaServices.Client.EntityQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity2)
-            Me.ValidateMethod("GetTEntity2Query", Nothing)
             Return MyBase.CreateQuery(Of Global.TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity2)("GetTEntity2", Nothing, false, true)
         End Function
         

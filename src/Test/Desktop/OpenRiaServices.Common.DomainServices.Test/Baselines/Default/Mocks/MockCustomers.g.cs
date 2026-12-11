@@ -328,7 +328,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockCustomer"/> entity instances.</returns>
         public EntityQuery<MockCustomer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<MockCustomer>("GetCustomers", null, false, true);
         }
         
@@ -338,7 +337,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockReport"/> entity instances.</returns>
         public EntityQuery<MockReport> GetReportsQuery()
         {
-            this.ValidateMethod("GetReportsQuery", null);
             return base.CreateQuery<MockReport>("GetReports", null, false, true);
         }
         

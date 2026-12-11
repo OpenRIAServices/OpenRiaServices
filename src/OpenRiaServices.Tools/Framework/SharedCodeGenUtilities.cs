@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -14,6 +15,14 @@ namespace OpenRiaServices.Tools
     /// </summary>
     internal static partial class SharedCodeGenUtilities
     {
+        /// <summary>
+        /// Determines whether a query or invoke operation has method or parameter validation.
+        /// Parameter objects are not recursively validated by DomainContext.ValidateMethod.
+        /// </summary>
+        public static bool MethodRequiresValidation(DomainOperationEntry operation)
+            => operation.Attributes.OfType<ValidationAttribute>().Any()
+                || operation.Parameters.Any(parameter => parameter.Attributes.OfType<ValidationAttribute>().Any());
+
         /// <summary>Gets entity-set and entity-action parameter types not covered by generated contract method signatures.</summary>
         public static IEnumerable<Type> GetAssociatedShapeTypes(DomainServiceDescription description, Func<Type, Type> translateType)
         {
