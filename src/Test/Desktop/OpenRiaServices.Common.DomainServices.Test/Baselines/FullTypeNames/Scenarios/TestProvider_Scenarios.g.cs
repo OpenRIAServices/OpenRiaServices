@@ -7452,7 +7452,7 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("broiled", broiled);
             parameters.Add("cheese", cheese);
-            this.ValidateMethod("GetMixedTypes_BadAttributesQuery", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "GetMixedTypes_BadAttributesQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.MixedType>("GetMixedTypes_BadAttributes", parameters, false, true);
         }
         
@@ -7787,7 +7787,7 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("b", b);
-            this.ValidateMethod("QueryWithParamValidationQuery", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "QueryWithParamValidationQuery", parameters);
             return base.CreateQuery<global::TestDomainServices.A>("QueryWithParamValidation", parameters, false, true);
         }
         
@@ -7981,7 +7981,7 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters);
             return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, callback, userState);
         }
         
@@ -7996,7 +7996,7 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters);
             return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, null, null);
         }
         
@@ -8012,7 +8012,7 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "IncrementBid1ForABy", parameters);
             return this.InvokeOperationAsync<int>("IncrementBid1ForABy", parameters, true, cancellationToken);
         }
         
@@ -8031,7 +8031,7 @@ namespace TestDomainServices
             parameters.Add("a", a);
             parameters.Add("b", b);
             parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters);
             return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -8048,7 +8048,7 @@ namespace TestDomainServices
             parameters.Add("a", a);
             parameters.Add("b", b);
             parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters);
             return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, null, null);
         }
         
@@ -8066,7 +8066,7 @@ namespace TestDomainServices
             parameters.Add("a", a);
             parameters.Add("b", b);
             parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters);
             return this.InvokeOperationAsync<bool>("InvokeOperationWithParamValidation", parameters, true, cancellationToken);
         }
         
@@ -10713,7 +10713,7 @@ namespace TestDomainServices
             parameters.Add("str", str);
             parameters.Add("integer", integer);
             parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters);
             return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, callback, userState);
         }
         
@@ -10730,7 +10730,7 @@ namespace TestDomainServices
             parameters.Add("str", str);
             parameters.Add("integer", integer);
             parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters);
             return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, null, null);
         }
         
@@ -10748,7 +10748,7 @@ namespace TestDomainServices
             parameters.Add("str", str);
             parameters.Add("integer", integer);
             parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
+            this.ValidateMethod(typeof(global::TestDomainServices.TestProvider_Scenarios), "VariousParameterTypes", parameters);
             return this.InvokeOperationAsync<int>("VariousParameterTypes", parameters, true, cancellationToken);
         }
         

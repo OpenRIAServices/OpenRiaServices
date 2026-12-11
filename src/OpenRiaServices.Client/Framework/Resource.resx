@@ -300,4 +300,7 @@
   <data name="ValidationUtilities_MethodNotFound_ZeroParams" xml:space="preserve">
     <value>Method '{0}.{1}' accepting zero parameters could not be found.</value>
   </data>
+  <data name="DomainContext_ValidateMethod_InvalidDeclaringType" xml:space="preserve">
+    <value>The type '{0}' must be the type of this DomainContext or one of its base types.</value>
+  </data>
 </root>

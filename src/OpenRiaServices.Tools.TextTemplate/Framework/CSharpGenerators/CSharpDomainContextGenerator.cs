@@ -656,7 +656,11 @@ this.Write(");\r\n");
 	if (OpenRiaServices.Tools.SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
 	{
 
-this.Write("this.ValidateMethod(\"");
+this.Write("this.ValidateMethod(typeof(");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(this.DomainContextTypeName));
+
+this.Write("), \"");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(methodName));
 

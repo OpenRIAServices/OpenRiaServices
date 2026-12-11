@@ -6953,7 +6953,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("broiled", broiled)
             parameters.Add("cheese", cheese)
-            Me.ValidateMethod("GetMixedTypes_BadAttributesQuery", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "GetMixedTypes_BadAttributesQuery", parameters)
             Return MyBase.CreateQuery(Of MixedType)("GetMixedTypes_BadAttributes", parameters, false, true)
         End Function
         
@@ -7268,7 +7268,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("b", b)
-            Me.ValidateMethod("QueryWithParamValidationQuery", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "QueryWithParamValidationQuery", parameters)
             Return MyBase.CreateQuery(Of A)("QueryWithParamValidation", parameters, false, true)
         End Function
         
@@ -7448,7 +7448,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -7462,7 +7462,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7477,7 +7477,7 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "IncrementBid1ForABy", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForABy", parameters, true, cancellationToken)
         End Function
         
@@ -7495,7 +7495,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, callback, userState)
         End Function
         
@@ -7511,7 +7511,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
@@ -7528,7 +7528,7 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "InvokeOperationWithParamValidation", parameters)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeOperationWithParamValidation", parameters, true, cancellationToken)
         End Function
         
@@ -9997,7 +9997,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -10013,7 +10013,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -10030,7 +10030,7 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod(GetType(TestProvider_Scenarios), "VariousParameterTypes", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("VariousParameterTypes", parameters, true, cancellationToken)
         End Function
         

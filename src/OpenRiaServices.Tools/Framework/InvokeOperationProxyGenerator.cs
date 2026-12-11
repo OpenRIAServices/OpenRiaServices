@@ -319,7 +319,7 @@ namespace OpenRiaServices.Tools
                     break;
             }
 
-            // this.ValidateMethod("methodName", parameters);
+            // this.ValidateMethod(typeof(DomainContextType), "methodName", parameters);
             CodeExpression paramsExpr = new CodePrimitiveExpression(null);
             if (operationParameters.Count > 0)
             {
@@ -331,6 +331,7 @@ namespace OpenRiaServices.Tools
                     "ValidateMethod",
                     new CodeExpression[] 
                     {
+                        new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(this._proxyClass)),
                         new CodePrimitiveExpression(methodName), 
                         paramsExpr
                     }));

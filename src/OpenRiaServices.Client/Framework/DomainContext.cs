@@ -38,7 +38,7 @@ namespace OpenRiaServices.Client
         private EntityContainer? _entityContainer;
         private ValidationContext? _validationContext;
         private bool _isSubmitting;
-        private readonly Dictionary<string, bool> _requiresValidationMap = new Dictionary<string, bool>();
+        private readonly Dictionary<MethodInfo, bool> _requiresValidationMap = new Dictionary<MethodInfo, bool>();
         private readonly object _syncRoot = new object();
         private static IDomainClientFactory? s_domainClientFactory;
 
@@ -927,12 +927,46 @@ namespace OpenRiaServices.Client
         /// </summary>
         /// <param name="methodName">The method to validate.</param>
         /// <param name="parameters">The parameters to the method.</param>
+        /// <remarks>
+        /// This overload finds the method using reflection on the runtime type and is not trimming or AOT safe.
+        /// Use <see cref="ValidateMethod(Type, string, IDictionary{string, object?}?)"/> instead.
+        /// </remarks>
+#if NET
+        [RequiresUnreferencedCode("The method is found by name using reflection. Use the overload that takes the declaring DomainContext type.")]
+#endif
         protected void ValidateMethod(string methodName, IDictionary<string, object?>? parameters)
+        {
+            this.ValidateMethodCore(this.GetType(), methodName, parameters);
+        }
+
+        /// <summary>
+        /// Validates a method call. This overload is trimming and AOT safe.
+        /// </summary>
+        /// <param name="declaringType">The type that declares the public method, normally the generated <see cref="DomainContext"/> type.</param>
+        /// <param name="methodName">The method to validate.</param>
+        /// <param name="parameters">The parameters to the method.</param>
+        protected void ValidateMethod(
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type declaringType,
+            string methodName, IDictionary<string, object?>? parameters)
+        {
+            ArgumentNullException.ThrowIfNull(declaringType);
+            if (!declaringType.IsInstanceOfType(this))
+            {
+                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, Resource.DomainContext_ValidateMethod_InvalidDeclaringType, declaringType), nameof(declaringType));
+            }
+
+            this.ValidateMethodCore(declaringType, methodName, parameters);
+        }
+
+        private void ValidateMethodCore(
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type declaringType,
+            string methodName, IDictionary<string, object?>? parameters)
         {
             ArgumentException.ThrowIfNullOrEmpty(methodName);
 
             object?[] paramValues = parameters != null ? parameters.Values.ToArray() : Array.Empty<object>();
-            if (!this.MethodRequiresValidation(methodName, paramValues))
+            MethodInfo method = ValidationUtilities.GetMethod(declaringType, methodName, paramValues);
+            if (!this.MethodRequiresValidation(method))
             {
                 // method validation is expensive, so skip it if we can
                 return;
@@ -940,7 +974,7 @@ namespace OpenRiaServices.Client
 
             // validate the method call, including all parameters
             ValidationContext validationContext = ValidationUtilities.CreateValidationContext(this, this.ValidationContext);
-            ValidationUtilities.ValidateMethodCall(methodName, validationContext, paramValues);
+            ValidationUtilities.ValidateMethodCall(method, validationContext, paramValues, null, false);
         }
 
         /// <summary>
@@ -989,18 +1023,16 @@ namespace OpenRiaServices.Client
         /// Determines if the specified method on this DomainContext requires validation. Since
         /// validation is expensive, we want to skip it for methods not requiring it.
         /// </summary>
-        /// <param name="methodName">The method to check</param>
-        /// <param name="paramValues">The parameter values</param>
+        /// <param name="method">The method to check</param>
         /// <returns>True if the method requires validation, false otherwise.</returns>
-        private bool MethodRequiresValidation(string methodName, object?[] paramValues)
+        private bool MethodRequiresValidation(MethodInfo method)
         {
             lock(this._syncRoot)
             {
-                if (!this._requiresValidationMap.TryGetValue(methodName, out bool requiresValidation))
+                if (!this._requiresValidationMap.TryGetValue(method, out bool requiresValidation))
                 {
-                    MethodInfo method = ValidationUtilities.GetMethod(this, methodName, paramValues);
                     requiresValidation = ValidationUtilities.MethodRequiresValidation(method);
-                    this._requiresValidationMap[methodName] = requiresValidation;
+                    this._requiresValidationMap[method] = requiresValidation;
                 }
                 return requiresValidation;
             }

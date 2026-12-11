@@ -28,13 +28,15 @@ namespace OpenRiaServices.Tools.Test
             string code = TestHelper.GenerateCodeAssertSuccess(language,
                 new[] { typeof(MethodValidationDomainService) }, sharedCode);
 
-            static string Call(string method) => $"ValidateMethod\\(\"{method}\"";
+            static string Call(string method) => $"ValidateMethod\\((typeof|GetType)\\([\\w.:]*MethodValidationDomainContext\\), \"{method}\"";
 
             foreach (string method in new[] { "GetEntitiesQuery", "GetEntitiesByIdQuery", "Echo", "EchoEntity" })
             {
                 Assert.IsFalse(Regex.IsMatch(code, Call(method)), method);
             }
 
+            // Only the AOT safe overload, which passes the DomainContext type, should be generated.
+            Assert.IsFalse(Regex.IsMatch(code, "ValidateMethod\\(\""));
             Assert.AreEqual(1, Regex.Matches(code, Call("GetValidatedEntitiesQuery")).Count);
             Assert.AreEqual(1, Regex.Matches(code, Call("GetMethodValidatedEntitiesQuery")).Count);
             Assert.AreEqual(3, Regex.Matches(code, Call("ValidatedEcho")).Count);

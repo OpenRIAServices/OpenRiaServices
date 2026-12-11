@@ -11,6 +11,19 @@ Setup();
 
 CityDomainContext context = new CityDomainContext();
 
+Console.WriteLine("TEST: ValidateMethod");
+var methodValidationContext = new MethodValidationContext(context.DomainClient);
+methodValidationContext.Echo(5);
+try
+{
+    methodValidationContext.Echo(42);
+    throw new InvalidOperationException("Expected method validation to fail");
+}
+catch (System.ComponentModel.DataAnnotations.ValidationException ex)
+{
+    Console.WriteLine("Method validation failed as expected: " + ex.Message);
+}
+
 try
 {
     Console.WriteLine("TEST: LoadAsync");
@@ -101,4 +114,23 @@ static void Setup()
     // Some values seems to no be deserialized correctly when using the default serializer settings.
     // 
     // DomainContext.DomainClientFactory = new BinaryHttpDomainClientFactory(new Uri("http://localhost:5247/"), httpClientFactory);
+}
+
+/// <summary>
+/// Uses the same ValidateMethod call shape as generated code for operations with validation attributes.
+/// </summary>
+public sealed class MethodValidationContext : DomainContext
+{
+    public MethodValidationContext(DomainClient domainClient) : base(domainClient) { }
+
+    public void Echo([System.ComponentModel.DataAnnotations.Range(1, 10)] int value)
+    {
+        Dictionary<string, object> parameters = new Dictionary<string, object>();
+        parameters.Add("value", value);
+        this.ValidateMethod(typeof(MethodValidationContext), "Echo", parameters);
+    }
+
+    protected override EntityContainer CreateEntityContainer() => new EmptyEntityContainer();
+
+    private sealed class EmptyEntityContainer : EntityContainer { }
 }

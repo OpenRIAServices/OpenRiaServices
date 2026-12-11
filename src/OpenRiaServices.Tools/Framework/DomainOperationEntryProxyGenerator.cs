@@ -386,7 +386,7 @@ namespace OpenRiaServices.Tools
             // add argument for isComposable
             arguments.Add(new CodePrimitiveExpression(queryAttribute.IsComposable));
 
-            // this.ValidateMethod("methodName", parameters);
+            // this.ValidateMethod(typeof(DomainContextType), "methodName", parameters);
             CodeExpression paramsExpr = new CodePrimitiveExpression(null);
             if (domainOperationEntryParameters.Length > 0)
             {
@@ -398,6 +398,7 @@ namespace OpenRiaServices.Tools
                     "ValidateMethod",
                     new CodeExpression[] 
                     {
+                        new CodeTypeOfExpression(CodeGenUtilities.GetTypeReference(this._proxyClass)),
                         new CodePrimitiveExpression(queryMethodName), 
                         paramsExpr
                     }));

@@ -145,7 +145,7 @@ Dictionary<string, object> <#= parameterDictionaryName #> = new Dictionary<strin
 	if (OpenRiaServices.Tools.SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
 	{
 #>
-this.ValidateMethod("<#= methodName #>", <#= parameterDictionaryName #>);
+this.ValidateMethod(typeof(<#= this.DomainContextTypeName #>), "<#= methodName #>", <#= parameterDictionaryName #>);
 <#+
 	}
 	return parameterDictionaryName;

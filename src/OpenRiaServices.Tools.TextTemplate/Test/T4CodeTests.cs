@@ -22,6 +22,16 @@ namespace OpenRiaServices.Tools.TextTemplate.Test
         }
 
         [TestMethod]
+        public void T4CodeGen_MethodValidationPassesDomainContextType()
+        {
+            using var generator = new T4AssemblyGenerator(true, new[] { typeof(GlobalNamespaceTest.GlobalNamespaceTest_DomainService) });
+            string code = generator.GeneratedCode;
+            Assert.IsFalse(string.IsNullOrEmpty(code), generator.ConsoleLogger.Errors);
+            Assert.Contains("this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), \"InvokeReturn\", parameters);", code);
+            Assert.DoesNotContain("ValidateMethod(\"", code);
+        }
+
+        [TestMethod]
         public void T4CodeGenBasicTest()
         {
             Type[] domainServiceTypes = new Type[] {
