@@ -9,6 +9,8 @@ using System.Reflection;
 using PolyType;
 using PolyType.Abstractions;
 
+#nullable enable
+
 namespace OpenRiaServices.Client.Internal
 {
     /// <summary>
@@ -59,7 +61,7 @@ namespace OpenRiaServices.Client.Internal
 
             _customUpdateMethods = (from method in type.GetMethods(MemberBindingFlags)
                                     let attributes = method.GetCustomAttributes(typeof(EntityActionAttribute), false)
-                                    let attribute = (EntityActionAttribute)attributes.FirstOrDefault()
+                                    let attribute = (EntityActionAttribute?)attributes.FirstOrDefault()
                                     where attribute != null
                                     select attribute
                                    ).ToDictionary(cua => cua.Name, cua => cua);
@@ -71,7 +73,7 @@ namespace OpenRiaServices.Client.Internal
 
             // The type shape is only used to create strongly typed accessors, which members are data members
             // is still determined using reflection since non data members (such as associations) are needed as well
-            IObjectTypeShape objectTypeShape = GetObjectTypeShape(type);
+            IObjectTypeShape? objectTypeShape = GetObjectTypeShape(type);
 
             IEnumerable<PropertyInfo> properties = type.GetProperties(MemberBindingFlags)
                 .Where(p => p.GetIndexParameters().Length == 0)
@@ -154,12 +156,12 @@ namespace OpenRiaServices.Client.Internal
         /// <summary>
         /// Gets the object shape for <paramref name="type"/> from <see cref="TypeShapeProvider"/>, or <c>null</c> if not available.
         /// </summary>
-        internal static IObjectTypeShape GetObjectTypeShape(Type type)
+        internal static IObjectTypeShape? GetObjectTypeShape(Type type)
         {
             if (TypeShapeProvider is not { } typeShapeProvider)
                 return null;
 
-            ITypeShape typeShape = typeShapeProvider.GetTypeShape(type);
+            ITypeShape? typeShape = typeShapeProvider.GetTypeShape(type);
             if (typeShape is IUnionTypeShape union)
                 typeShape = union.BaseType;
 
@@ -170,7 +172,7 @@ namespace OpenRiaServices.Client.Internal
         /// Finds the property shape for <paramref name="property"/>, matching on CLR property name and type.
         /// </summary>
         /// <returns>The property shape, or <c>null</c> if not found.</returns>
-        internal static IPropertyShape FindPropertyShape(IObjectTypeShape objectTypeShape, PropertyInfo property)
+        internal static IPropertyShape? FindPropertyShape(IObjectTypeShape? objectTypeShape, PropertyInfo property)
         {
             if (objectTypeShape == null)
                 return null;
@@ -192,7 +194,7 @@ namespace OpenRiaServices.Client.Internal
         /// Get the <see cref="MetaMember"/> for the property with name <paramref name="memberName"/>
         /// or <c>null</c> if no member with the name exist.
         /// </summary>
-        public MetaMember this[string memberName]
+        public MetaMember? this[string memberName]
         {
             get
             {
@@ -209,9 +211,9 @@ namespace OpenRiaServices.Client.Internal
         /// </summary>
         /// <param name="name">The name.</param>
         /// <returns>the EntityActionAttribute for the custom method; or <c>null</c> if no method was found</returns>
-        public EntityActionAttribute GetEntityAction(string name)
+        public EntityActionAttribute? GetEntityAction(string name)
         {
-            EntityActionAttribute res;
+            EntityActionAttribute? res;
             _customUpdateMethods.TryGetValue(name, out res);
             return res;
         }
@@ -249,7 +251,7 @@ namespace OpenRiaServices.Client.Internal
         /// <summary>
         /// Gets the concurrency version member for this type. May be null.
         /// </summary>
-        public MetaMember VersionMember { get; }
+        public MetaMember? VersionMember { get; }
 
         /// <summary>
         /// Gets the collection of all members for this Type.

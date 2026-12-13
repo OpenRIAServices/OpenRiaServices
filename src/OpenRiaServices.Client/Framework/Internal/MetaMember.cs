@@ -8,6 +8,8 @@ using PolyType;
 using PolyType.Abstractions;
 using PolyType.ReflectionProvider;
 
+#nullable enable
+
 namespace OpenRiaServices.Client.Internal
 {
     /// <summary>
@@ -62,7 +64,7 @@ namespace OpenRiaServices.Client.Internal
             }
 #pragma warning restore CS0618 // Type or member is obsolete
 
-            EditableAttribute = (EditableAttribute)property.GetCustomAttributes(typeof(EditableAttribute), false).SingleOrDefault();
+            EditableAttribute = (EditableAttribute?)property.GetCustomAttributes(typeof(EditableAttribute), false).SingleOrDefault();
 
             IsRoundtripMember = CheckIfRoundtripMember(this, isRoundtripEntity);
             IsMergable = CheckIfMergeableMember(this);
@@ -78,7 +80,7 @@ namespace OpenRiaServices.Client.Internal
         /// The PolyType property shape for <paramref name="property"/> declared on <see cref="MetaType.Type"/>, or <c>null</c>.
         /// When specified, the member is created without using reflection to create generic types (AOT compatible).
         /// </param>
-        internal static MetaMember Create(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape propertyShape)
+        internal static MetaMember Create(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape? propertyShape)
         {
             if (propertyShape != null)
             {
@@ -128,7 +130,7 @@ namespace OpenRiaServices.Client.Internal
         /// Gets any <see cref="EditableAttribute"/> applied to the property, or <c>null</c>
         /// if no attribute is specified for the property
         /// </summary>
-        public EditableAttribute EditableAttribute { get; }
+        public EditableAttribute? EditableAttribute { get; }
 
         /// <summary>
         /// Gets the underlying <see cref="PropertyInfo"/> for the property which this 
@@ -146,7 +148,7 @@ namespace OpenRiaServices.Client.Internal
         /// Gets any <see cref="AssociationAttribute"/> applied to the property, or <c>null</c>
         /// if no attribute is specified for the property
         /// </summary>
-        public EntityAssociationAttribute AssociationAttribute { get; }
+        public EntityAssociationAttribute? AssociationAttribute { get; }
 
         /// <summary>
         /// Gets a value indicating whether this member is one of the supported values to send between 
@@ -205,14 +207,14 @@ namespace OpenRiaServices.Client.Internal
         /// </summary>
         /// <param name="instance">the instance from which the member should be accessed</param>
         /// <returns>the value of the property</returns>
-        public abstract object GetValue(object instance);
+        public abstract object? GetValue(object instance);
 
         /// <summary>
         /// Set the value of the member
         /// </summary>
         /// <param name="instance">the instance from which the member should be accessed</param>
         /// <param name="value">the value to set</param>
-        public abstract void SetValue(object instance, object value);
+        public abstract void SetValue(object instance, object? value);
 
         /// <summary>
         /// Gets accessor used to read this member without boxing.
@@ -238,14 +240,13 @@ namespace OpenRiaServices.Client.Internal
         {
             public static CreateMemberVisitor Instance { get; } = new CreateMemberVisitor();
 
-            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object state = null)
+            public override object VisitProperty<TDeclaringType, TPropertyType>(IPropertyShape<TDeclaringType, TPropertyType> propertyShape, object? state = null)
             {
-                var (metaType, property, isRoundtripEntity) = (CreateMemberState)state;
+                var (metaType, property, isRoundtripEntity) = (CreateMemberState)state!;
                 return new MetaMember<TDeclaringType, TPropertyType>(metaType, property, isRoundtripEntity, propertyShape);
             }
         }
 
-#nullable enable
         /// <summary>
         /// Defines an internal accessor for reading a value without boxing
         /// </summary>
@@ -284,9 +285,8 @@ namespace OpenRiaServices.Client.Internal
             /// <summary>
             /// Called with the strongly typed accessor
             /// </summary>
-            TResult Visit<TKey>(IValueAccessor<TKey> accessor) where TKey : notnull;
+            TResult Visit<TKey>(IValueAccessor<TKey> accessor);
         }
-#nullable restore
     }
 
     /// <summary>
@@ -306,12 +306,12 @@ namespace OpenRiaServices.Client.Internal
     /// <typeparam name="TProp">The property type</typeparam>
     internal sealed class MetaMember<TEntity, TProp> : MetaMember, MetaMember.IValueAccessor<TProp>
     {
-        private IPropertyShape<TEntity, TProp> _propertyShape;
-        private Getter<TEntity, TProp> _getter;
-        private Setter<TEntity, TProp> _setter;
-        private IValueAccessor _valueAccessor;
+        private IPropertyShape<TEntity, TProp>? _propertyShape;
+        private Getter<TEntity, TProp>? _getter;
+        private Setter<TEntity, TProp>? _setter;
+        private IValueAccessor? _valueAccessor;
 
-        internal MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape<TEntity, TProp> propertyShape)
+        internal MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape<TEntity, TProp>? propertyShape)
             : base(metaType, property, isRoundtripEntity)
         {
             Debug.Assert(metaType.Type == typeof(TEntity));
@@ -319,7 +319,7 @@ namespace OpenRiaServices.Client.Internal
         }
 
         /// <inheritdoc />
-        public override object GetValue(object instance) => GetTypedValue(instance);
+        public override object? GetValue(object instance) => GetTypedValue(instance);
 
         /// <summary>
         /// Get the value of the member without boxing.
@@ -333,7 +333,7 @@ namespace OpenRiaServices.Client.Internal
         }
 
         /// <inheritdoc />
-        public override void SetValue(object instance, object value) => SetTypedValue(instance, (TProp)value);
+        public override void SetValue(object instance, object? value) => SetTypedValue(instance, (TProp)value!);
 
         /// <summary>
         /// Set the value of the member without boxing.
@@ -360,7 +360,7 @@ namespace OpenRiaServices.Client.Internal
         /// Get the property shape, it is looked up again if no shape was available when the member was created
         /// since <see cref="MetaType.TypeShapeProvider"/> might have been set later.
         /// </summary>
-        private IPropertyShape<TEntity, TProp> GetPropertyShape()
+        private IPropertyShape<TEntity, TProp>? GetPropertyShape()
             => _propertyShape ??= MetaType.FindPropertyShape(MetaType.GetObjectTypeShape(typeof(TEntity)), Member) as IPropertyShape<TEntity, TProp>;
 
         private Getter<TEntity, TProp> InitializeGetter()
@@ -370,7 +370,7 @@ namespace OpenRiaServices.Client.Internal
                 return _getter = propertyShape.GetGetter();
             }
 
-            MethodInfo getMethod = Member.GetGetMethod();
+            MethodInfo? getMethod = Member.GetGetMethod();
             if (getMethod == null)
             {
                 // These should never propagate to the user
@@ -388,7 +388,7 @@ namespace OpenRiaServices.Client.Internal
                 return _setter = propertyShape.GetSetter();
             }
 
-            MethodInfo setMethod = Member.GetSetMethod();
+            MethodInfo? setMethod = Member.GetSetMethod();
             if (setMethod == null)
             {
                 // These should never propagate to the user
@@ -411,16 +411,16 @@ namespace OpenRiaServices.Client.Internal
                 // Fallback for when no type shape is available, this is not AOT compatible
                 ?? ReflectionTypeShapeProvider.Default.GetTypeShape<TProp>();
 
-            return (IValueAccessor)((IOptionalTypeShape)typeShape).Accept(OptionalValueAccessorVisitor.Instance, this);
+            return (IValueAccessor)((IOptionalTypeShape)typeShape).Accept(OptionalValueAccessorVisitor.Instance, this)!;
         }
 
         private sealed class OptionalValueAccessorVisitor : TypeShapeVisitor
         {
             public static OptionalValueAccessorVisitor Instance { get; } = new OptionalValueAccessorVisitor();
 
-            public override object VisitOptional<TOptional, TElement>(IOptionalTypeShape<TOptional, TElement> optionalShape, object state = null)
+            public override object VisitOptional<TOptional, TElement>(IOptionalTypeShape<TOptional, TElement> optionalShape, object? state)
             {
-                return new OptionalValueAccessor<TOptional, TElement>((MetaMember<TEntity, TOptional>)state, optionalShape.GetDeconstructor());
+                return new OptionalValueAccessor<TOptional, TElement>((MetaMember<TEntity, TOptional>)state!, optionalShape.GetDeconstructor());
             }
         }
 
@@ -433,7 +433,8 @@ namespace OpenRiaServices.Client.Internal
         {
             public bool TryGetValue(object instance, out TElement value) => deconstructor(member.GetTypedValue(instance), out value);
 
-            public TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor) => visitor.Visit(this);
+            public TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor)
+                => visitor.Visit(this);
         }
     }
 }

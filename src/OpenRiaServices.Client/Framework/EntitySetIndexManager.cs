@@ -563,7 +563,7 @@ namespace OpenRiaServices.Client
                 object?[] values = new object?[_targetMembers.Length];
                 for (int i = 0; i < _targetMembers.Length; i++)
                 {
-                    MetaMember sourceMember = sourceEntity.MetaType[association.ThisKeyMembers[i]];
+                    MetaMember? sourceMember = sourceEntity.MetaType[association.ThisKeyMembers[i]];
                     if (sourceMember == null)
                     {
                         entities = null;

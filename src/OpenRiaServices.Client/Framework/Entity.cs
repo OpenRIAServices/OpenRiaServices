@@ -1108,7 +1108,7 @@ namespace OpenRiaServices.Client
             {
                 // if the property is a complex type, we need to detach from any current
                 // instance and attach to the new instance
-                MetaMember metaMember = this.MetaType[propertyName];
+                MetaMember? metaMember = this.MetaType[propertyName];
                 if (metaMember != null && metaMember.IsComplex && !metaMember.IsCollection)
                 {
                     this.AttachComplexObjectInstance(metaMember);
