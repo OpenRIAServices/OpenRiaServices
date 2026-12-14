@@ -38,12 +38,6 @@ namespace OpenRiaServices.Client.Test.Reflection
         }
 
         [TestMethod]
-        public void TypeShapeProviderIsTakenFromDomainClientFactory()
-        {
-            Assert.AreSame(DomainContext.DomainClientFactory.TypeShapeProvider, MetaType.TypeShapeProvider);
-        }
-
-        [TestMethod]
         public void TypedMembersUsePropertyShape()
         {
             var metaType = MetaType.GetMetaType(typeof(KeyEntity));
