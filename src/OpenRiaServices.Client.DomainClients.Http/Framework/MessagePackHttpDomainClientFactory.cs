@@ -28,6 +28,13 @@ namespace OpenRiaServices.Client.DomainClients
         private readonly ConditionalWeakTable<ITypeShapeProvider, MessagePackSerializer> _baseSerializerCache = new();
         private readonly MessagePackSerializer _serializer;
         private readonly ITypeShapeProvider? _explicitTypeShapeProvider;
+        private readonly ITypeShapeProvider _typeShapeProvider;
+
+        /// <inheritdoc />
+        /// <remarks>
+        /// This is the provider specified in the constructor, or <see cref="ReflectionTypeShapeProvider"/> if no provider was specified.
+        /// </remarks>
+        public override ITypeShapeProvider TypeShapeProvider => _typeShapeProvider;
 
         /// <summary>
         /// Gets or sets the options used when creating the response <see cref="PipeReader" /> used for reading MessagePack responses.
@@ -70,16 +77,10 @@ namespace OpenRiaServices.Client.DomainClients
         {
         }
 
-        /// <inheritdoc />
-        /// <remarks>
-        /// This is the provider specified in the constructor, or <see cref="ReflectionTypeShapeProvider"/> if no provider was specified.
-        /// </remarks>
-        public override ITypeShapeProvider TypeShapeProvider { get; }
-
         private MessagePackHttpDomainClientFactory(Uri serverBaseUri, MessagePackSerializer? serializer, Func<Uri, HttpClient> httpClientFactory, ITypeShapeProvider typeShapeProvider)
             : base(serverBaseUri, httpClientFactory)
         {
-            TypeShapeProvider = typeShapeProvider;
+            _typeShapeProvider = typeShapeProvider;
             _serializer = serializer ?? new MessagePackSerializer();
         }
 
