@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using OpenRiaServices.Client.Internal;
-using static OpenRiaServices.Client.Internal.MetaMember;
+using PolyType;
+using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
 
 #nullable enable
 
@@ -158,7 +161,7 @@ namespace OpenRiaServices.Client
             if (keyMembers.Count == 1)
             {
                 string memberName = keyMembers[0];
-                MetaMember member = metaType[memberName];
+                MetaMember? member = metaType[memberName];
                 if (member == null)
                 {
                     index = null;
@@ -172,7 +175,7 @@ namespace OpenRiaServices.Client
                 MetaMember[] members = new MetaMember[keyMembers.Count];
                 for (int i = 0; i < keyMembers.Count; i++)
                 {
-                    MetaMember member = metaType[keyMembers[i]];
+                    MetaMember? member = metaType[keyMembers[i]];
                     if (member == null)
                     {
                         index = null;
@@ -280,12 +283,12 @@ namespace OpenRiaServices.Client
         private sealed class SingleValueIndex<TKey> : EntityAssociationIndex where TKey : notnull
         {
             private readonly string _memberName;
-            private readonly MetaMember.IValueAccessor<TKey> _keyAccessor;
+            private readonly KeyAccessor<TKey> _keyAccessor;
             private readonly Dictionary<TKey, List<Entity>> _entitiesByKey = new(EqualityComparer<TKey>.Default);
             private readonly Dictionary<Entity, SingleValueIndexKey<TKey>> _keysByEntity = new(ReferenceEqualityComparer<Entity>.Instance);
             private List<Entity>? _entitiesWithNullKey;
 
-            public SingleValueIndex(string memberName, MetaMember.IValueAccessor<TKey> keyAccessor)
+            public SingleValueIndex(string memberName, KeyAccessor<TKey> keyAccessor)
             {
                 _memberName = memberName;
                 _keyAccessor = keyAccessor;
@@ -360,9 +363,9 @@ namespace OpenRiaServices.Client
 
                 if (thisKeyMembes.Count == 1
                     && sourceEntity.MetaType[thisKeyMembes[0]] is MetaMember sourceMember
-                    && sourceMember.GetValueAccessor() is IValueAccessor<TKey> typedAccessor)
+                    && KeyAccessors.Get(sourceMember) is KeyAccessor<TKey> typedAccessor)
                 {
-                    entities = typedAccessor.TryGetValue(sourceEntity, out TKey key)
+                    entities = typedAccessor(sourceEntity, out TKey? key)
                         ? Lookup(key)
                         : LookupNull();
                     return true;
@@ -392,7 +395,7 @@ namespace OpenRiaServices.Client
 
             private SingleValueIndexKey<TKey> CreateKey(Entity entity)
             {
-                return _keyAccessor.TryGetValue(entity, out TKey key)
+                return _keyAccessor(entity, out TKey? key)
                     ? SingleValueIndexKey<TKey>.Create(key)
                     : SingleValueIndexKey<TKey>.Null;
             }
@@ -590,13 +593,102 @@ namespace OpenRiaServices.Client
             /// <returns>A factory compatible with <paramref name="member"/>.</returns>
             public static EntityAssociationIndex Create(MetaMember member)
             {
-                return member.GetValueAccessor().Accept(new SingleValueIndexFactory(member.Name));
+                return (EntityAssociationIndex)KeyAccessors.Create(member, SingleValueIndexFactory.Instance);
             }
 
-            private sealed class SingleValueIndexFactory(string memberName) : IValueAccessorVisitor<EntityAssociationIndex>
+            private sealed class SingleValueIndexFactory : IKeyAccessorFactory
             {
-                public EntityAssociationIndex Visit<TKey>(IValueAccessor<TKey> accessor) where TKey : notnull
-                    => new SingleValueIndex<TKey>(memberName, accessor);
+                public static SingleValueIndexFactory Instance { get; } = new SingleValueIndexFactory();
+
+                public object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull
+                    => new SingleValueIndex<TKey>(member.Name, keyAccessor);
+            }
+        }
+
+        /// <summary>
+        /// Reads a key value from an entity without boxing.
+        /// </summary>
+        /// <param name="entity">The entity to read the key from.</param>
+        /// <param name="key">When this method returns <c>true</c>, the non-null key value.</param>
+        /// <returns><c>true</c> when the entity has a non-null key value; otherwise, <c>false</c>.</returns>
+        private delegate bool KeyAccessor<TKey>(Entity entity, [MaybeNullWhen(false)] out TKey key);
+
+        /// <summary>
+        /// Creates a result (such as an index) from a strongly typed <see cref="KeyAccessor{TKey}"/>.
+        /// </summary>
+        private interface IKeyAccessorFactory
+        {
+            object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull;
+        }
+
+        /// <summary>
+        /// Creates <see cref="KeyAccessor{TKey}"/> for members without reflection.
+        /// The key type is the property type, except for <see cref="Nullable{T}"/> properties where it is the underlying type
+        /// so that nullable foreign keys can be used to lookup non nullable keys.
+        /// </summary>
+        private static class KeyAccessors
+        {
+            private static readonly ConcurrentDictionary<MetaMember, Delegate> s_keyAccessors = new();
+
+            /// <summary>
+            /// Gets the cached <see cref="KeyAccessor{TKey}"/> for <paramref name="member"/>.
+            /// </summary>
+            public static Delegate Get(MetaMember member)
+                => s_keyAccessors.GetOrAdd(member, static m => (Delegate)Create(m, ReturnKeyAccessor.Instance));
+
+            /// <summary>
+            /// Calls <paramref name="factory"/> with a <see cref="KeyAccessor{TKey}"/> for <paramref name="member"/>.
+            /// </summary>
+            public static object Create(MetaMember member, IKeyAccessorFactory factory)
+                => member.Accept(MemberVisitor.Instance, factory);
+
+            private sealed class ReturnKeyAccessor : IKeyAccessorFactory
+            {
+                public static ReturnKeyAccessor Instance { get; } = new ReturnKeyAccessor();
+
+                public object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull => keyAccessor;
+            }
+
+            private sealed class MemberVisitor : MetaMember.IMetaMemberVisitor<object>
+            {
+                public static MemberVisitor Instance { get; } = new MemberVisitor();
+
+                public object Visit<TEntity, TProp>(MetaMember<TEntity, TProp> member, object? state)
+                {
+                    var factory = (IKeyAccessorFactory)state!;
+                    if (Nullable.GetUnderlyingType(typeof(TProp)) is null)
+                    {
+#pragma warning disable CS8714 // Null values are never returned as keys, the accessor returns false instead
+                        return factory.Create<TProp>(member, (Entity entity, [MaybeNullWhen(false)] out TProp key) =>
+                        {
+                            key = member.GetTypedValue(entity);
+                            return key is not null;
+                        });
+#pragma warning restore CS8714
+                    }
+
+                    ITypeShape typeShape = (ITypeShape?)member.PropertyShape?.PropertyType
+                        // Fallback for members which are not part of the type shape, this is not AOT compatible
+                        ?? ReflectionTypeShapeProvider.Default.GetTypeShape<TProp>();
+
+                    return ((IOptionalTypeShape)typeShape).Accept(OptionalVisitor<TEntity>.Instance, (member, factory))!;
+                }
+            }
+
+            private sealed class OptionalVisitor<TEntity> : TypeShapeVisitor
+            {
+                public static OptionalVisitor<TEntity> Instance { get; } = new OptionalVisitor<TEntity>();
+
+                public override object? VisitOptional<TOptional, TElement>(IOptionalTypeShape<TOptional, TElement> optionalShape, object? state = null)
+                {
+                    var (member, factory) = ((MetaMember<TEntity, TOptional>, IKeyAccessorFactory))state!;
+                    OptionDeconstructor<TOptional, TElement> deconstructor = optionalShape.GetDeconstructor();
+
+#pragma warning disable CS8714 // Null values are never returned as keys, the accessor returns false instead
+                    return factory.Create<TElement>(member,
+                        (Entity entity, [MaybeNullWhen(false)] out TElement key) => deconstructor(member.GetTypedValue(entity), out key));
+#pragma warning restore CS8714
+                }
             }
         }
 

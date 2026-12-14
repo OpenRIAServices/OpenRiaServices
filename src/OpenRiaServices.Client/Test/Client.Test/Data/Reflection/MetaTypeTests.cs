@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -38,50 +38,46 @@ namespace OpenRiaServices.Client.Test.Reflection
         }
 
         [TestMethod]
-        public void TypedMembersWithoutTypeShapeProvider()
+        public void TypeShapeProviderIsTakenFromDomainClientFactory()
         {
-            VerifyTypedMembers(MetaType.GetMetaType(typeof(KeyEntity)));
+            Assert.AreSame(DomainContext.DomainClientFactory.TypeShapeProvider, MetaType.TypeShapeProvider);
         }
 
         [TestMethod]
-        public void TypedMembersUsingTypeShapeProvider()
+        public void TypedMembersUsePropertyShape()
         {
-            var previous = MetaType.TypeShapeProvider;
-            try
-            {
-                MetaType.TypeShapeProvider = PolyType.ReflectionProvider.ReflectionTypeShapeProvider.Default;
-                VerifyTypedMembers(MetaType.GetMetaType(typeof(KeyEntityWithShape)));
-            }
-            finally
-            {
-                MetaType.TypeShapeProvider = previous;
-            }
+            var metaType = MetaType.GetMetaType(typeof(KeyEntity));
+            var entity = new KeyEntity { Id = 3 };
+
+            var id = (MetaMember<KeyEntity, int>)metaType[nameof(KeyEntity.Id)];
+            Assert.IsNotNull(id.PropertyShape);
+            Assert.AreEqual(3, id.GetTypedValue(entity));
+            id.SetTypedValue(entity, 4);
+            Assert.AreEqual(4, entity.Id);
+
+            var parentId = (MetaMember<KeyEntity, int?>)metaType[nameof(KeyEntity.ParentId)];
+            Assert.IsNull(parentId.GetTypedValue(entity));
+            parentId.SetValue(entity, 5);
+            Assert.AreEqual(5, entity.ParentId);
         }
 
-        private static void VerifyTypedMembers(MetaType metaType)
+        /// <summary>
+        /// Members which are not part of the type shape (not a [DataMember] on a [DataContract] type) use reflection.
+        /// </summary>
+        [TestMethod]
+        public void TypedMembersWithoutPropertyShape()
         {
-            var entity = (KeyEntity)Activator.CreateInstance(metaType.Type);
-            entity.Id = 3;
+            var metaType = MetaType.GetMetaType(typeof(DataContractEntity));
+            var entity = new DataContractEntity { Id = 3, NotDataMember = "value" };
 
-            var id = metaType[nameof(KeyEntity.Id)];
-            Assert.IsInstanceOfType<MetaMember.IValueAccessor<int>>(id.GetValueAccessor());
-            Assert.AreSame<object>(id, id.GetValueAccessor(), "Non nullable members are their own accessor");
+            Assert.IsNotNull(((MetaMember<DataContractEntity, int>)metaType[nameof(DataContractEntity.Id)]).PropertyShape);
 
-            // Nullable members are accessed using the underlying type, so they can be used to lookup non nullable keys
-            var parentId = metaType[nameof(KeyEntity.ParentId)];
-            var parentIdAccessor = (MetaMember.IValueAccessor<int>)parentId.GetValueAccessor();
-            Assert.IsFalse(parentIdAccessor.TryGetValue(entity, out _));
-            parentId.SetValue(entity, 5);
-            Assert.IsTrue(parentIdAccessor.TryGetValue(entity, out int parentIdValue));
-            Assert.AreEqual(5, parentIdValue);
-
-            var name = (MetaMember.IValueAccessor<string>)metaType[nameof(KeyEntity.Name)].GetValueAccessor();
-            Assert.IsFalse(name.TryGetValue(entity, out _));
-            entity.Name = "name";
-            Assert.IsTrue(name.TryGetValue(entity, out string nameValue));
-            Assert.AreEqual("name", nameValue);
-
-            Assert.AreEqual(3, id.GetValue(entity));
+            var member = (MetaMember<DataContractEntity, string>)metaType[nameof(DataContractEntity.NotDataMember)];
+            Assert.IsNull(member.PropertyShape);
+            Assert.IsFalse(member.IsDataMember);
+            Assert.AreEqual("value", member.GetTypedValue(entity));
+            member.SetTypedValue(entity, "new");
+            Assert.AreEqual("new", entity.NotDataMember);
         }
 
         public class KeyEntity : Entity
@@ -94,10 +90,15 @@ namespace OpenRiaServices.Client.Test.Reflection
             public string Name { get; set; }
         }
 
-        public class KeyEntityWithShape : KeyEntity
+        [DataContract]
+        public class DataContractEntity : Entity
         {
-        }
+            [DataMember]
+            [System.ComponentModel.DataAnnotations.Key]
+            public int Id { get; set; }
 
+            public string NotDataMember { get; set; }
+        }
         public class EntityWithIgnoreProperty : Entity
         {
             public int Id { get; set; }

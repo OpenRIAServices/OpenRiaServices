@@ -1,4 +1,6 @@
 using System;
+using PolyType;
+using PolyType.ReflectionProvider;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Runtime.Serialization;
@@ -45,6 +47,10 @@ namespace OpenRiaServices.Client.DomainClients
             : base(serverBaseUri, httpClientFactory)
         {
         }
+
+        /// <inheritdoc />
+        /// <remarks>Data contract serialization uses reflection, so this is always <see cref="ReflectionTypeShapeProvider"/>.</remarks>
+        public override ITypeShapeProvider TypeShapeProvider => ReflectionTypeShapeProvider.Default;
 
         /// <inheritdoc />
         protected override DomainClient CreateDomainClientCore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri)

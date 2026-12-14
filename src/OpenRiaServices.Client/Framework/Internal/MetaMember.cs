@@ -6,7 +6,6 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using PolyType;
 using PolyType.Abstractions;
-using PolyType.ReflectionProvider;
 
 #nullable enable
 
@@ -84,7 +83,7 @@ namespace OpenRiaServices.Client.Internal
         {
             if (propertyShape != null)
             {
-                return (MetaMember)propertyShape.Accept(CreateMemberVisitor.Instance, new CreateMemberState(metaType, property, isRoundtripEntity));
+                return (MetaMember)propertyShape.Accept(CreateMemberVisitor.Instance, new CreateMemberState(metaType, property, isRoundtripEntity))!;
             }
 
             // Fallback for when no type shape is available, this is not AOT compatible
@@ -108,7 +107,7 @@ namespace OpenRiaServices.Client.Internal
             }
 
             return (MetaMember)Activator.CreateInstance(memberType, BindingFlags.Instance | BindingFlags.NonPublic, binder: null,
-                [metaType, property, isRoundtripEntity, null], culture: null);
+                [metaType, property, isRoundtripEntity, null], culture: null)!;
         }
 
         /// <summary>
@@ -217,12 +216,13 @@ namespace OpenRiaServices.Client.Internal
         public abstract void SetValue(object instance, object? value);
 
         /// <summary>
-        /// Gets accessor used to read this member without boxing.
-        /// For <see cref="Nullable{T}"/> members the accessor is an <see cref="IValueAccessor{TKey}"/> for the underlying type.
+        /// Calls <see cref="IMetaMemberVisitor{TResult}.Visit{TEntity, TProp}(MetaMember{TEntity, TProp}, object?)"/>
+        /// with the strongly typed <see cref="MetaMember{TEntity, TProp}"/>, without using reflection.
         /// </summary>
-        /// <returns>The accessor for this member.</returns>
-        internal abstract IValueAccessor GetValueAccessor();
-
+        /// <param name="visitor">The visitor to call.</param>
+        /// <param name="state">Optional state passed to the visitor.</param>
+        /// <returns>The result of the visitor.</returns>
+        internal abstract TResult Accept<TResult>(IMetaMemberVisitor<TResult> visitor, object? state = null);
         private static bool CheckIfMergeableMember(MetaMember metaMember)
         {
             return metaMember.IsDataMember && !metaMember.IsAssociationMember;
@@ -248,44 +248,14 @@ namespace OpenRiaServices.Client.Internal
         }
 
         /// <summary>
-        /// Defines an internal accessor for reading a value without boxing
+        /// Visitor used to access the strongly typed <see cref="MetaMember{TEntity, TProp}"/> without reflection.
         /// </summary>
-        /// <remarks>
-        /// Use <see cref="Accept{TResult}(IValueAccessorVisitor{TResult})"/> to get access to the strongly typed
-        /// <see cref="IValueAccessor{TKey}"/> without using reflection.
-        /// </remarks>
-        internal interface IValueAccessor
+        internal interface IMetaMemberVisitor<TResult>
         {
             /// <summary>
-            /// Calls <see cref="IValueAccessorVisitor{TResult}.Visit{TKey}(IValueAccessor{TKey})"/> with the strongly typed accessor.
+            /// Called with the strongly typed member.
             /// </summary>
-            TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor);
-        }
-
-        /// <summary>
-        /// Defines a strongly typed internal accessor for reading a single member value used as an index key.
-        /// </summary>
-        /// <typeparam name="TKey">The CLR type of the key value.</typeparam>
-        internal interface IValueAccessor<TKey> : IValueAccessor
-        {
-            /// <summary>
-            /// Attempts to read the member value from an entity instance as an index key.
-            /// </summary>
-            /// <param name="instance">The entity instance from which to read the member value.</param>
-            /// <param name="value">When this method returns <c>true</c>, the non-null key value</param>
-            /// <returns><c>true</c> when the member contains a non-null key value; otherwise, <c>false</c>.</returns>
-            bool TryGetValue(object instance, out TKey value);
-        }
-
-        /// <summary>
-        /// Visitor used to create generic types based on the key type of a <see cref="IValueAccessor"/> without reflection.
-        /// </summary>
-        internal interface IValueAccessorVisitor<TResult>
-        {
-            /// <summary>
-            /// Called with the strongly typed accessor
-            /// </summary>
-            TResult Visit<TKey>(IValueAccessor<TKey> accessor);
+            TResult Visit<TEntity, TProp>(MetaMember<TEntity, TProp> member, object? state);
         }
     }
 
@@ -295,8 +265,8 @@ namespace OpenRiaServices.Client.Internal
     /// with strongly typed access to the property.
     /// </summary>
     /// <remarks>
-    /// The PolyType getter and setter are used when a <see cref="MetaType.TypeShapeProvider"/> is configured,
-    /// otherwise delegates are created using reflection.
+    /// The PolyType getter and setter from <see cref="MetaType.TypeShapeProvider"/> are used when the property is part of the type shape,
+    /// otherwise (such as for associations) delegates are created using reflection.
     /// <para>
     /// <typeparamref name="TEntity"/> is always a reference type so the code is shared between all entity types,
     /// only value type properties result in separate code.
@@ -304,19 +274,22 @@ namespace OpenRiaServices.Client.Internal
     /// </remarks>
     /// <typeparam name="TEntity">The type of <see cref="MetaType"/></typeparam>
     /// <typeparam name="TProp">The property type</typeparam>
-    internal sealed class MetaMember<TEntity, TProp> : MetaMember, MetaMember.IValueAccessor<TProp>
+    internal sealed class MetaMember<TEntity, TProp> : MetaMember
     {
-        private IPropertyShape<TEntity, TProp>? _propertyShape;
         private Getter<TEntity, TProp>? _getter;
         private Setter<TEntity, TProp>? _setter;
-        private IValueAccessor? _valueAccessor;
 
         internal MetaMember(MetaType metaType, PropertyInfo property, bool isRoundtripEntity, IPropertyShape<TEntity, TProp>? propertyShape)
             : base(metaType, property, isRoundtripEntity)
         {
             Debug.Assert(metaType.Type == typeof(TEntity));
-            _propertyShape = propertyShape;
+            PropertyShape = propertyShape;
         }
+
+        /// <summary>
+        /// Gets the PolyType property shape, or <c>null</c> if the property is not part of the type shape.
+        /// </summary>
+        internal IPropertyShape<TEntity, TProp>? PropertyShape { get; }
 
         /// <inheritdoc />
         public override object? GetValue(object instance) => GetTypedValue(instance);
@@ -346,26 +319,11 @@ namespace OpenRiaServices.Client.Internal
             (_setter ?? InitializeSetter())(ref entity, value);
         }
 
-        internal override IValueAccessor GetValueAccessor() => _valueAccessor ??= CreateValueAccessor();
-
-        bool IValueAccessor<TProp>.TryGetValue(object instance, out TProp value)
-        {
-            value = GetTypedValue(instance);
-            return value != null;
-        }
-
-        TResult IValueAccessor.Accept<TResult>(IValueAccessorVisitor<TResult> visitor) => visitor.Visit(this);
-
-        /// <summary>
-        /// Get the property shape, it is looked up again if no shape was available when the member was created
-        /// since <see cref="MetaType.TypeShapeProvider"/> might have been set later.
-        /// </summary>
-        private IPropertyShape<TEntity, TProp>? GetPropertyShape()
-            => _propertyShape ??= MetaType.FindPropertyShape(MetaType.GetObjectTypeShape(typeof(TEntity)), Member) as IPropertyShape<TEntity, TProp>;
+        internal override TResult Accept<TResult>(IMetaMemberVisitor<TResult> visitor, object? state = null) => visitor.Visit(this, state);
 
         private Getter<TEntity, TProp> InitializeGetter()
         {
-            if (GetPropertyShape() is { HasGetter: true } propertyShape)
+            if (PropertyShape is { HasGetter: true } propertyShape)
             {
                 return _getter = propertyShape.GetGetter();
             }
@@ -383,7 +341,7 @@ namespace OpenRiaServices.Client.Internal
 
         private Setter<TEntity, TProp> InitializeSetter()
         {
-            if (GetPropertyShape() is { HasSetter: true } propertyShape)
+            if (PropertyShape is { HasSetter: true } propertyShape)
             {
                 return _setter = propertyShape.GetSetter();
             }
@@ -397,44 +355,6 @@ namespace OpenRiaServices.Client.Internal
 
             var setter = (Action<TEntity, TProp>)Delegate.CreateDelegate(typeof(Action<TEntity, TProp>), setMethod);
             return _setter = (ref TEntity entity, TProp value) => setter(entity, value);
-        }
-
-        private IValueAccessor CreateValueAccessor()
-        {
-            if (Nullable.GetUnderlyingType(typeof(TProp)) == null)
-            {
-                return this;
-            }
-
-            // Nullable<T> members are accessed as T, so that they can be used to lookup non nullable keys
-            ITypeShape typeShape = GetPropertyShape()?.PropertyType
-                // Fallback for when no type shape is available, this is not AOT compatible
-                ?? ReflectionTypeShapeProvider.Default.GetTypeShape<TProp>();
-
-            return (IValueAccessor)((IOptionalTypeShape)typeShape).Accept(OptionalValueAccessorVisitor.Instance, this)!;
-        }
-
-        private sealed class OptionalValueAccessorVisitor : TypeShapeVisitor
-        {
-            public static OptionalValueAccessorVisitor Instance { get; } = new OptionalValueAccessorVisitor();
-
-            public override object VisitOptional<TOptional, TElement>(IOptionalTypeShape<TOptional, TElement> optionalShape, object? state)
-            {
-                return new OptionalValueAccessor<TOptional, TElement>((MetaMember<TEntity, TOptional>)state!, optionalShape.GetDeconstructor());
-            }
-        }
-
-        /// <summary>
-        /// Implements <see cref="MetaMember.IValueAccessor{TKey}"/> for optional types such as <see cref="Nullable{T}"/>
-        /// where <typeparamref name="TElement"/> is the underlying type.
-        /// </summary>
-        private sealed class OptionalValueAccessor<TOptional, TElement>(MetaMember<TEntity, TOptional> member, OptionDeconstructor<TOptional, TElement> deconstructor)
-            : IValueAccessor<TElement>
-        {
-            public bool TryGetValue(object instance, out TElement value) => deconstructor(member.GetTypedValue(instance), out value);
-
-            public TResult Accept<TResult>(IValueAccessorVisitor<TResult> visitor)
-                => visitor.Visit(this);
         }
     }
 }

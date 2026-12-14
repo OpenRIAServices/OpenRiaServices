@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Diagnostics.CodeAnalysis;
+using PolyType;
 
 namespace OpenRiaServices.Client
 {
@@ -47,6 +48,11 @@ namespace OpenRiaServices.Client
         /// The default is <see langword="true"/>.
         /// </summary>
         public bool RequiresSecureEndpoint { get; init; } = true;
+
+        /// <inheritdoc />
+        #pragma warning disable CS3003 // PolyType is not CLS compliant
+        public abstract ITypeShapeProvider TypeShapeProvider { get; }
+        #pragma warning restore CS3003
 
         /// <summary>
         /// Entry point for creating a new <see cref="DomainClient" /> instance.

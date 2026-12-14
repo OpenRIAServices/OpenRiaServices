@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using PolyType;
 using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
 
 #nullable enable
 
@@ -28,10 +29,15 @@ namespace OpenRiaServices.Client.Internal
     public sealed class MetaType
     {
         /// <summary>
-        /// INTERNAL: NOT INTENDED FOR PUBLIC USE, CAN BE REMOVED WITHOUT NOTICE
+        /// Gets the type shape provider used to access properties, which is the <see cref="IDomainClientFactory.TypeShapeProvider"/>
+        /// of <see cref="DomainContext.DomainClientFactory"/>, or <see cref="ReflectionTypeShapeProvider"/> if no factory is set.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        public static PolyType.ITypeShapeProvider? TypeShapeProvider { get; set; }
+        /// <remarks>
+        /// The provider is read when a <see cref="MetaType"/> is created, so set <see cref="DomainContext.DomainClientFactory"/>
+        /// before any entity type is used.
+        /// </remarks>
+        internal static ITypeShapeProvider TypeShapeProvider
+            => DomainContext.DomainClientFactoryOrNull?.TypeShapeProvider ?? ReflectionTypeShapeProvider.Default;
 
         private static readonly ConcurrentDictionary<Type, MetaType> s_metaTypes = new();
         private readonly bool _requiresValidation;
@@ -156,12 +162,9 @@ namespace OpenRiaServices.Client.Internal
         /// <summary>
         /// Gets the object shape for <paramref name="type"/> from <see cref="TypeShapeProvider"/>, or <c>null</c> if not available.
         /// </summary>
-        internal static IObjectTypeShape? GetObjectTypeShape(Type type)
+        private static IObjectTypeShape? GetObjectTypeShape(Type type)
         {
-            if (TypeShapeProvider is not { } typeShapeProvider)
-                return null;
-
-            ITypeShape? typeShape = typeShapeProvider.GetTypeShape(type);
+            ITypeShape? typeShape = TypeShapeProvider.GetTypeShape(type);
             if (typeShape is IUnionTypeShape union)
                 typeShape = union.BaseType;
 
@@ -172,7 +175,7 @@ namespace OpenRiaServices.Client.Internal
         /// Finds the property shape for <paramref name="property"/>, matching on CLR property name and type.
         /// </summary>
         /// <returns>The property shape, or <c>null</c> if not found.</returns>
-        internal static IPropertyShape? FindPropertyShape(IObjectTypeShape? objectTypeShape, PropertyInfo property)
+        private static IPropertyShape? FindPropertyShape(IObjectTypeShape? objectTypeShape, PropertyInfo property)
         {
             if (objectTypeShape == null)
                 return null;
@@ -198,7 +201,7 @@ namespace OpenRiaServices.Client.Internal
         {
             get
             {
-                if (this._metaMembers.TryGetValue(memberName, out MetaMember mm))
+                if (this._metaMembers.TryGetValue(memberName, out MetaMember? mm))
                 {
                     return mm;
                 }
@@ -322,8 +325,7 @@ namespace OpenRiaServices.Client.Internal
 
             // Check metatype cache to se if we have already
             // determined if the type requires validation
-            MetaType metaType;
-            if (s_metaTypes.TryGetValue(type, out metaType))
+            if (s_metaTypes.TryGetValue(type, out MetaType? metaType))
             {
                 return metaType.RequiresValidation;
             }
