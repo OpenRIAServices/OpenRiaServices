@@ -666,10 +666,9 @@ namespace OpenRiaServices.Client
                         });
 #pragma warning restore CS8714
                     }
-
+                    
                     ITypeShape typeShape = (ITypeShape?)member.PropertyShape?.PropertyType
-                        // Fallback for members which are not part of the type shape, this is not AOT compatible
-                        ?? ReflectionTypeShapeProvider.Default.GetTypeShape<TProp>();
+                        ?? DomainContext.DomainClientFactory.TypeShapeProvider.GetTypeShapeOrThrow<TProp>();
 
                     return ((IOptionalTypeShape)typeShape).Accept(OptionalVisitor<TEntity>.Instance, (member, factory))!;
                 }

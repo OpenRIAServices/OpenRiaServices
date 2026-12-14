@@ -42,11 +42,6 @@ namespace OpenRiaServices.Client
         private readonly object _syncRoot = new object();
         private static IDomainClientFactory? s_domainClientFactory;
 
-        /// <summary>
-        /// Gets the <see cref="DomainClientFactory"/>, or <c>null</c> if not set.
-        /// </summary>
-        internal static IDomainClientFactory? DomainClientFactoryOrNull => s_domainClientFactory;
-
         private static TaskScheduler CurrrentSynchronizationContextTaskScheduler => SynchronizationContext.Current != null ? TaskScheduler.FromCurrentSynchronizationContext() : TaskScheduler.Default;
 
         /// <summary>

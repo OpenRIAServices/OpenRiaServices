@@ -37,7 +37,7 @@ namespace OpenRiaServices.Client.Internal
         /// before any entity type is used.
         /// </remarks>
         internal static ITypeShapeProvider TypeShapeProvider
-            => DomainContext.DomainClientFactoryOrNull?.TypeShapeProvider ?? ReflectionTypeShapeProvider.Default;
+            => DomainContext.DomainClientFactory.TypeShapeProvider;
 
         private static readonly ConcurrentDictionary<Type, MetaType> s_metaTypes = new();
         private readonly bool _requiresValidation;
