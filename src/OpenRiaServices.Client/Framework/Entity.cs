@@ -1259,7 +1259,7 @@ namespace OpenRiaServices.Client
                 throw new InvalidOperationException(Resource.Entity_ReadOnly);
             }
 
-            MetaMember metaMember = this.MetaType[propertyName];
+            MetaMember? metaMember = this.MetaType[propertyName];
             if (metaMember == null)
             {
                 throw new ArgumentException(
@@ -1892,7 +1892,7 @@ namespace OpenRiaServices.Client
 
                         foreach (var method in removedInvocations.ToArray())
                         {
-                            this._entity.InvokeActionCore(method, _entity.MetaType.GetEntityAction(method.Name));
+                            this._entity.InvokeActionCore(method, _entity.MetaType.GetEntityAction(method.Name)!);
                         }
                     }
                 }
