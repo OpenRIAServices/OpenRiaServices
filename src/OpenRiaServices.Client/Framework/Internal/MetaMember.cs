@@ -265,12 +265,8 @@ namespace OpenRiaServices.Client.Internal
     /// with strongly typed access to the property.
     /// </summary>
     /// <remarks>
-    /// The PolyType getter and setter from <see cref="MetaType.TypeShapeProvider"/> are used when the property is part of the type shape,
-    /// otherwise (such as for associations) delegates are created using reflection.
-    /// <para>
     /// <typeparamref name="TEntity"/> is always a reference type so the code is shared between all entity types,
     /// only value type properties result in separate code.
-    /// </para>
     /// </remarks>
     /// <typeparam name="TEntity">The type of <see cref="MetaType"/></typeparam>
     /// <typeparam name="TProp">The property type</typeparam>

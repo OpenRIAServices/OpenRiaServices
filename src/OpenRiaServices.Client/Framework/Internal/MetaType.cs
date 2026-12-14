@@ -28,17 +28,6 @@ namespace OpenRiaServices.Client.Internal
     [DebuggerDisplay("Type = {Type.Name}")]
     public sealed class MetaType
     {
-        /// <summary>
-        /// Gets the type shape provider used to access properties, which is the <see cref="IDomainClientFactory.TypeShapeProvider"/>
-        /// of <see cref="DomainContext.DomainClientFactory"/>, or <see cref="ReflectionTypeShapeProvider"/> if no factory is set.
-        /// </summary>
-        /// <remarks>
-        /// The provider is read when a <see cref="MetaType"/> is created, so set <see cref="DomainContext.DomainClientFactory"/>
-        /// before any entity type is used.
-        /// </remarks>
-        internal static ITypeShapeProvider TypeShapeProvider
-            => DomainContext.DomainClientFactory.TypeShapeProvider;
-
         private static readonly ConcurrentDictionary<Type, MetaType> s_metaTypes = new();
         private readonly bool _requiresValidation;
         private readonly bool _requiresObjectValidation;
@@ -48,6 +37,21 @@ namespace OpenRiaServices.Client.Internal
         private readonly ReadOnlyCollection<ValidationAttribute> _validationAttributes;
         private readonly Dictionary<string, EntityActionAttribute> _customUpdateMethods;
         private readonly MetaMember[] _associationMembers;
+
+        /// <remarks>
+        /// The provider is read when a <see cref="MetaType"/> is created, so set <see cref="DomainContext.DomainClientFactory"/>
+        /// before any entity type is used.
+        /// </remarks>
+        internal static ITypeShapeProvider? TypeShapeProvider
+        {
+            private get;
+            set
+            {
+                if (field != value)
+                    s_metaTypes.Clear();
+                field = value;
+            }
+        }
 
         /// <summary>
         /// Returns the MetaType for the specified Type.
@@ -164,7 +168,7 @@ namespace OpenRiaServices.Client.Internal
         /// </summary>
         private static IObjectTypeShape? GetObjectTypeShape(Type type)
         {
-            ITypeShape? typeShape = TypeShapeProvider.GetTypeShape(type);
+            ITypeShape? typeShape = TypeShapeProvider?.GetTypeShape(type);
             if (typeShape is IUnionTypeShape union)
                 typeShape = union.BaseType;
 
