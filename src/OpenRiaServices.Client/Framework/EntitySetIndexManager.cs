@@ -600,7 +600,7 @@ namespace OpenRiaServices.Client
             {
                 public static SingleValueIndexFactory Instance { get; } = new SingleValueIndexFactory();
 
-                public object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull
+                object IKeyAccessorFactory.Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor)
                     => new SingleValueIndex<TKey>(member.Name, keyAccessor);
             }
         }
@@ -656,7 +656,8 @@ namespace OpenRiaServices.Client
                 public object Visit<TEntity, TProp>(MetaMember<TEntity, TProp> member, object? state)
                 {
                     var factory = (IKeyAccessorFactory)state!;
-                    if (Nullable.GetUnderlyingType(typeof(TProp)) is null)
+                    Type? underlyingType = Nullable.GetUnderlyingType(typeof(TProp));
+                    if (underlyingType is null)
                     {
 #pragma warning disable CS8714 // Null values are never returned as keys, the accessor returns false instead
                         return factory.Create<TProp>(member, (Entity entity, [MaybeNullWhen(false)] out TProp key) =>
@@ -667,10 +668,29 @@ namespace OpenRiaServices.Client
 #pragma warning restore CS8714
                     }
 
-                    ITypeShape typeShape = (ITypeShape?)member.PropertyShape?.PropertyType
-                        ?? DomainContext.DomainClientFactory.TypeShapeProvider.GetTypeShapeOrThrow<TProp>();
+                    // Type is nullable
+                    if (member.PropertyShape is { } propertyShape)
+                    {
+                        return propertyShape.PropertyType.Accept(OptionalVisitor<TEntity>.Instance, (member, factory))!;
+                    }
 
-                    return ((IOptionalTypeShape)typeShape).Accept(OptionalVisitor<TEntity>.Instance, (member, factory))!;
+                    // Reflection fallback, not AOT safe
+                    return typeof(MemberVisitor).GetMethod(nameof(CreateFallbackOptional), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+                        .MakeGenericMethod(typeof(TEntity), underlyingType)
+                        .Invoke(null, new object?[] { member, factory })!;
+                }
+
+                static object CreateFallbackOptional<TEntity, TElement>(MetaMember<TEntity, Nullable<TElement>> member, object? state)
+                    where TElement : struct
+                {
+                    var factory = (IKeyAccessorFactory)state!;
+
+                    return factory.Create<TElement>(member, (Entity entity, [MaybeNullWhen(false)] out TElement key) =>
+                    {
+                        Nullable<TElement> value = member.GetTypedValue(entity);
+                        key = value.GetValueOrDefault();
+                        return value.HasValue;
+                    });
                 }
             }
 

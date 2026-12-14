@@ -47,7 +47,7 @@ namespace OpenRiaServices.Client.Internal
             private get;
             set
             {
-                if (field != value)
+                if (!object.ReferenceEquals(field, value))
                     s_metaTypes.Clear();
                 field = value;
             }

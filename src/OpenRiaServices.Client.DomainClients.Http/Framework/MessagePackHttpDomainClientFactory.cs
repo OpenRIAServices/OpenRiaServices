@@ -19,7 +19,7 @@ namespace OpenRiaServices.Client.DomainClients
     /// <summary>
     /// A <see cref="DomainClientFactory"/> that communicates with the server using MessagePack over HTTP.
     /// </summary>
-    public sealed class MessagePackHttpDomainClientFactory : HttpDomainClientFactory
+    public class MessagePackHttpDomainClientFactory : HttpDomainClientFactory
     {
         private readonly ConcurrentDictionary<Type, MessagePackSerializer> _serializerCache = new ConcurrentDictionary<Type, MessagePackSerializer>();
         // Cache serialisers one per type shape provider (most apps will only have one)

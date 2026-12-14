@@ -1,8 +1,11 @@
 ﻿using System.Collections.Specialized;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 using Cities;
 using EFCoreModels.Northwind;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenRiaServices.Client.Internal;
 using OpenRiaServices.Silverlight.Testing;
 
 namespace OpenRiaServices.Client.Test
@@ -11,6 +14,18 @@ namespace OpenRiaServices.Client.Test
     [TestClass]
     public partial class EntitySetTests : UnitTestBase
     {
+        [TestMethod]
+        public void NullableKeyWithoutPropertyShape_CreatesIdentityIndex()
+        {
+            EntitySet<NullableKeyWithoutDataMember> entitySet = CreateEntitySet<NullableKeyWithoutDataMember>();
+            var entity = new NullableKeyWithoutDataMember { Id = 42 };
+
+            var idMember = (MetaMember<NullableKeyWithoutDataMember, int?>)entity.MetaType[nameof(NullableKeyWithoutDataMember.Id)];
+            Assert.IsNull(idMember.PropertyShape);
+            Assert.AreSame(entity, entitySet.LoadEntity(entity));
+            Assert.AreSame(entity, entitySet.GetEntityByKey([42]));
+        }
+
         [TestMethod]
         public void InferredAddThenAttach_EntityCollection()
         {
@@ -68,6 +83,13 @@ namespace OpenRiaServices.Client.Test
             Assert.AreEqual(0, productRemoved);
             Assert.AreEqual(2, productPropertyChanged);
             Assert.AreEqual(1, productsCollectionChanged);
+        }
+
+        [DataContract]
+        private sealed class NullableKeyWithoutDataMember : Entity
+        {
+            [Key]
+            public int? Id { get; set; }
         }
 
         private static EntitySet<T> CreateEntitySet<T>() where T : Entity

@@ -1539,7 +1539,7 @@ namespace OpenRiaServices.Client
                 throw new ArgumentException(Resource.Entity_UndoInvokeOnlyForInvokedActions);
 
             // Will not be null since action was part of _customMethodInvocations, where only valid actions are added
-            EntityActionAttribute customUpdate = MetaType.GetEntityAction(action.Name);
+            EntityActionAttribute customUpdate = MetaType.GetEntityAction(action.Name)!;
             RaisePropertyChanged(customUpdate.CanInvokePropertyName);
 
             // If no additional invocations are recorded, then raise an update
