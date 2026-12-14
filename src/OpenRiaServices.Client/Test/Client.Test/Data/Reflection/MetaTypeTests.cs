@@ -4,6 +4,8 @@ using System.Linq;
 using System.Runtime.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenRiaServices.Client.Internal;
+using PolyType;
+using PolyType.ReflectionProvider;
 
 namespace OpenRiaServices.Client.Test.Reflection
 {
@@ -40,7 +42,7 @@ namespace OpenRiaServices.Client.Test.Reflection
         [TestMethod]
         public void TypedMembersUsePropertyShape()
         {
-            var metaType = MetaType.GetMetaType(typeof(KeyEntity));
+            var metaType = new MetaType(typeof(KeyEntity), ReflectionTypeShapeProvider.Default);
             var entity = new KeyEntity { Id = 3 };
 
             var id = (MetaMember<KeyEntity, int>)metaType[nameof(KeyEntity.Id)];
@@ -56,15 +58,25 @@ namespace OpenRiaServices.Client.Test.Reflection
         }
 
         /// <summary>
-        /// Members which are not part of the type shape (not a [DataMember] on a [DataContract] type) use reflection.
+        /// Members without a property shape use reflection, whether or not a type shape provider is available.
         /// </summary>
         [TestMethod]
         public void TypedMembersWithoutPropertyShape()
         {
-            var metaType = MetaType.GetMetaType(typeof(DataContractEntity));
+            AssertTypedMembersWithoutPropertyShape(typeShapeProvider: null, expectDataMemberShape: false);
+            AssertTypedMembersWithoutPropertyShape(ReflectionTypeShapeProvider.Default, expectDataMemberShape: true);
+        }
+
+        private static void AssertTypedMembersWithoutPropertyShape(ITypeShapeProvider? typeShapeProvider, bool expectDataMemberShape)
+        {
+            var metaType = new MetaType(typeof(DataContractEntity), typeShapeProvider);
             var entity = new DataContractEntity { Id = 3, NotDataMember = "value" };
 
-            Assert.IsNotNull(((MetaMember<DataContractEntity, int>)metaType[nameof(DataContractEntity.Id)]).PropertyShape);
+            var idMember = (MetaMember<DataContractEntity, int>)metaType[nameof(DataContractEntity.Id)];
+            Assert.AreEqual(expectDataMemberShape, idMember.PropertyShape is not null);
+            Assert.AreEqual(3, idMember.GetTypedValue(entity));
+            idMember.SetTypedValue(entity, 4);
+            Assert.AreEqual(4, entity.Id);
 
             var member = (MetaMember<DataContractEntity, string>)metaType[nameof(DataContractEntity.NotDataMember)];
             Assert.IsNull(member.PropertyShape);

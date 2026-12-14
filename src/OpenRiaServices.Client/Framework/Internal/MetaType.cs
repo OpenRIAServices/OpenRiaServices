@@ -62,10 +62,10 @@ namespace OpenRiaServices.Client.Internal
         {
             Debug.Assert(!TypeUtility.IsPredefinedType(type), "Should never attempt to create a MetaType for a base type.");
 
-            return s_metaTypes.GetOrAdd(type, static key => new MetaType(key));
+            return s_metaTypes.GetOrAdd(type, static key => new MetaType(key, TypeShapeProvider));
         }
 
-        private MetaType(Type type)
+        internal MetaType(Type type, ITypeShapeProvider? typeShapeProvider)
         {
             this.Type = type;
 
@@ -83,7 +83,7 @@ namespace OpenRiaServices.Client.Internal
 
             // The type shape is only used to create strongly typed accessors, which members are data members
             // is still determined using reflection since non data members (such as associations) are needed as well
-            IObjectTypeShape? objectTypeShape = GetObjectTypeShape(type);
+            IObjectTypeShape? objectTypeShape = GetObjectTypeShape(type, typeShapeProvider);
 
             IEnumerable<PropertyInfo> properties = type.GetProperties(MemberBindingFlags)
                 .Where(p => p.GetIndexParameters().Length == 0)
@@ -166,9 +166,9 @@ namespace OpenRiaServices.Client.Internal
         /// <summary>
         /// Gets the object shape for <paramref name="type"/> from <see cref="TypeShapeProvider"/>, or <c>null</c> if not available.
         /// </summary>
-        private static IObjectTypeShape? GetObjectTypeShape(Type type)
+        private static IObjectTypeShape? GetObjectTypeShape(Type type, ITypeShapeProvider? typeShapeProvider)
         {
-            ITypeShape? typeShape = TypeShapeProvider?.GetTypeShape(type);
+            ITypeShape? typeShape = typeShapeProvider?.GetTypeShape(type);
             if (typeShape is IUnionTypeShape union)
                 typeShape = union.BaseType;
 
