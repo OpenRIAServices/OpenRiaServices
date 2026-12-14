@@ -53,7 +53,7 @@ namespace OpenRiaServices.Client
             {
                 public static IdentityKeyIndexFactory Instance { get; } = new IdentityKeyIndexFactory();
 
-                public object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull
+                object IKeyAccessorFactory.Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor)
                     => new IdentityKeyIndex<TKey>(keyAccessor);
             }
         }

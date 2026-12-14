@@ -646,7 +646,7 @@ namespace OpenRiaServices.Client
             {
                 public static ReturnKeyAccessor Instance { get; } = new ReturnKeyAccessor();
 
-                public object Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) where TKey : notnull => keyAccessor;
+                object IKeyAccessorFactory.Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor) => keyAccessor;
             }
 
             private sealed class MemberVisitor : MetaMember.IMetaMemberVisitor<object>
@@ -666,7 +666,7 @@ namespace OpenRiaServices.Client
                         });
 #pragma warning restore CS8714
                     }
-                    
+
                     ITypeShape typeShape = (ITypeShape?)member.PropertyShape?.PropertyType
                         ?? DomainContext.DomainClientFactory.TypeShapeProvider.GetTypeShapeOrThrow<TProp>();
 
