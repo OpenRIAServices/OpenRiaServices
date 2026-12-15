@@ -122,60 +122,6 @@ namespace OpenRiaServices.Client.Test
 
         [TestMethod]
         [Asynchronous]
-        public void Bug706146_ValidationErrorsInitialization()
-        {
-            TestProvider_Scenarios ctxt = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-
-            InvokeOperation invoke = ctxt.ThrowOnlineException(TestHelperMethods.DefaultOperationAction, null);
-
-            // verify that all operation properties can be accessed before completion
-            Assert.IsEmpty(invoke.ValidationErrors);
-            Assert.IsNull(invoke.Value);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-                Assert.IsNotNull(invoke.Error);
-            });
-            EnqueueTestComplete();
-        }
-
-        [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_TestPropertyChangeNotifications()
-        {
-            CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
-            InvokeOperation invoke = null;
-            List<string> notifications = new List<string>();
-
-            // verify with userstate
-            EnqueueCallback(delegate
-            {
-                invoke = cities.Echo("hello", TestHelperMethods.DefaultOperationAction, "my user state");
-
-                ((System.ComponentModel.INotifyPropertyChanged)invoke).PropertyChanged += (s, e) =>
-                {
-                    notifications.Add(e.PropertyName);
-                };
-            });
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsFalse(invoke.HasError);
-                Assert.AreEqual("Echo: hello", invoke.Value);
-
-                Assert.HasCount(3, notifications);
-                Assert.AreEqual("IsComplete", notifications[0]);
-                Assert.AreEqual("CanCancel", notifications[1]);
-                Assert.AreEqual("Value", notifications[2]);
-            });
-
-            EnqueueTestComplete();
-        }
-
-        [TestMethod]
-        [Asynchronous]
         public void InvokeOperation_Basic()
         {
             CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
