@@ -82,6 +82,16 @@ namespace OpenRiaServices.Client.Test
             Assert.AreEqual("Res", res.Value);
         }
 
+        [TestMethod]
+        public async Task InvokeAsync_ReturnsValue()
+        {
+            Cities.CityDomainContext ctx = new Cities.CityDomainContext(new CitiesMockDomainClient());
+
+            var result = await ctx.EchoAsync("TestInvoke", TestContext.CancellationToken);
+
+            Assert.AreEqual("Echo: TestInvoke", result.Value);
+        }
+
         /// <summary>
         /// Test that ValidationErrors for invoke are properly returned.
         /// </summary>

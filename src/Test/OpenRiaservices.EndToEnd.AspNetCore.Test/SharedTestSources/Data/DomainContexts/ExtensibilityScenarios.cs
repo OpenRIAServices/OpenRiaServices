@@ -10,18 +10,11 @@ namespace Cities
 {
     public sealed partial class CityDomainContext : DomainContext
     {
-        internal bool InvokeOperationGenericCalled { get; set; }
         internal bool InvokeOperationAsyncGenericCalled { get; set; }
         internal bool LoadCalled { get; set; }
         internal bool LoadAsyncCalled { get; set; }
         internal bool SubmitChangesCalled { get; set; }
         internal bool SubmitChangesAsyncCalled { get; set; }
-
-        public override InvokeOperation<TValue> InvokeOperation<TValue>(string operationName, Type returnType, IDictionary<string, object> parameters, bool hasSideEffects, Action<InvokeOperation<TValue>> callback, object userState)
-        {
-            this.InvokeOperationGenericCalled = true;
-            return base.InvokeOperation<TValue>(operationName, returnType, parameters, hasSideEffects, callback, userState);
-        }
 
         public override LoadOperation<TEntity> Load<TEntity>(EntityQuery<TEntity> query, LoadBehavior loadBehavior, Action<LoadOperation<TEntity>> callback, object userState)
         {

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Silverlight.Testing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -13,76 +14,47 @@ namespace OpenRiaServices.Client.Test
     public class ServerSideAsyncTests : UnitTestBase
     {
         [TestMethod]
-        [Asynchronous]
         [Description("Invoke server side method returning Task<string>")]
-        public void Invoke_TaskAsyncReference()
+        public async Task Invoke_TaskAsyncReference()
         {
             var ctx = new ServerSideAsyncDomainContext(TestURIs.ServerSideAsync);
             const string message = "client";
             const string expected = "Hello client";
 
-            var invokeOp = ctx.Greet(message);
-
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
-            {
-                Assert.IsNull(invokeOp.Error);
-                Assert.AreEqual(expected, invokeOp.Value);
-            });
-            this.EnqueueTestComplete();
+            var result = await ctx.GreetAsync(message, CancellationToken.None);
+            Assert.AreEqual(expected, result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         [Description("Invoke server side method returning Task<int>")]
-        public void Invoke_TaskAsyncValue()
+        public async Task Invoke_TaskAsyncValue()
         {
             var ctx = new ServerSideAsyncDomainContext(TestURIs.ServerSideAsync);
             const int number = 42;
 
-            var invokeOp = ctx.AddOne(number);
-
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
-            {
-                Assert.IsNull(invokeOp.Error);
-                Assert.AreEqual(number+1, invokeOp.Value);
-            });
-            this.EnqueueTestComplete();
+            var result = await ctx.AddOneAsync(number, CancellationToken.None);
+            Assert.AreEqual(number + 1, result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         [Description("Invoke server side method returning Task<int?>")]
-        public void Invoke_TaskAsyncNullable()
+        public async Task Invoke_TaskAsyncNullable()
         {
             var ctx = new ServerSideAsyncDomainContext(TestURIs.ServerSideAsync);
             const int number = 42;
 
             // Check non-null return value
-            var invokeOp = ctx.AddNullableOne(number);
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
-            {
-                Assert.IsNull(invokeOp.Error);
-                Assert.AreEqual(number + 1, invokeOp.Value);
-            });
+            var invokeResult = await ctx.AddNullableOneAsync(number, CancellationToken.None);
+            Assert.AreEqual(number + 1, invokeResult.Value);
 
             // Check null return value
-            var invokeNullOp = ctx.AddNullableOne(null);
-            this.EnqueueCompletion(() => invokeNullOp);
-            this.EnqueueCallback(() =>
-            {
-                Assert.IsNull(invokeNullOp.Error);
-                Assert.IsNull(invokeNullOp.Value);
-            });
-            this.EnqueueTestComplete();
+            var invokeNullResult = await ctx.AddNullableOneAsync(null, CancellationToken.None);
+            Assert.IsNull(invokeNullResult.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         [Description("Invoke server side method returning void and ensure it waits")]
-        public void Invoke_TaskAsyncVoid()
+        public async Task Invoke_TaskAsyncVoid()
         {
             var ctx = new ServerSideAsyncDomainContext(TestURIs.ServerSideAsync);
             TimeSpan delay = TimeSpan.FromMilliseconds(200);
@@ -90,26 +62,12 @@ namespace OpenRiaServices.Client.Test
 
             // Check that we properly wait for "void-Tasks"
             DateTime start = DateTime.Now;
-            var invokeOp = ctx.SleepAndSetLastDelay(delay);
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
-            {
-                var actualDelay = (DateTime.Now - start);
+            await ctx.SleepAndSetLastDelayAsync(delay, CancellationToken.None);
+            var actualDelay = DateTime.Now - start;
+            Assert.IsGreaterThanOrEqualTo(minExpectedDelay, actualDelay, "Delay was less than expected");
 
-                Assert.IsNull(invokeOp.Error);
-                Assert.IsGreaterThanOrEqualTo(minExpectedDelay, actualDelay, "Delay was less than expected");
-
-                // Server store the last delay the last thing it does so we shold only get
-                // it if we actually waited for the Task to complete
-                var getDelayOp = ctx.GetLastDelay();
-                this.EnqueueCompletion(() => getDelayOp);
-                this.EnqueueCallback(() =>
-                {
-                    Assert.IsNull(getDelayOp.Error);
-                    Assert.AreEqual(delay, getDelayOp.Value, "Server should have had time to set the actual delay");
-                });
-                this.EnqueueTestComplete();
-            });
+            var getDelayResult = await ctx.GetLastDelayAsync(CancellationToken.None);
+            Assert.AreEqual(delay, getDelayResult.Value, "Server should have had time to set the actual delay");
         }
 
         [TestMethod]

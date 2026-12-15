@@ -533,15 +533,12 @@ namespace OpenRiaServices.Client.Test
             // Invoke service operation to clear out all static data
             // (we rely on static data for deleted cities so that it
             //  survives across queries)
-            InvokeOperation invoke = citiesContext.ResetData(null, null);
+            Task<InvokeResult> invoke = citiesContext.ResetDataAsync(System.Threading.CancellationToken.None);
 
             this.EnqueueCompletion(() => invoke);
             EnqueueCallback(delegate
             {
-                if (invoke.Error != null)
-                {
-                    Assert.Fail("Failed on invoke of ResetData: " + invoke.Error.Message);
-                }
+                invoke.GetAwaiter().GetResult();
             });
 
             EnqueueCallback(delegate

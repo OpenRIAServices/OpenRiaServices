@@ -156,20 +156,6 @@ namespace OpenRiaServices.Client.Test
                 Assert.IsTrue(this.CityDomainContext.SubmitChangesAsyncCalled);
             });
 
-            this.EnqueueCallback(() =>
-            {
-                this.CityDomainContext.Echo("hi", null, null);
-                Assert.IsTrue(this.CityDomainContext.InvokeOperationGenericCalled);
-                Assert.IsTrue(this.CityDomainContext.InvokeOperationAsyncGenericCalled);
-            });
-
-            this.EnqueueCallback(() =>
-            {
-                this.CityDomainContext.ResetData(null, null);
-                Assert.IsTrue(this.CityDomainContext.InvokeOperationGenericCalled);
-                Assert.IsTrue(this.CityDomainContext.InvokeOperationAsyncGenericCalled);
-            });
-
             this.EnqueueTestComplete();
         }
 
@@ -195,14 +181,12 @@ namespace OpenRiaServices.Client.Test
             this.EnqueueCallback(() =>
             {
                 this.CityDomainContext.EchoAsync("hi", TestContext.CancellationToken);
-                Assert.IsFalse(this.CityDomainContext.InvokeOperationGenericCalled);
                 Assert.IsTrue(this.CityDomainContext.InvokeOperationAsyncGenericCalled);
             });
 
             this.EnqueueCallback(() =>
             {
                 this.CityDomainContext.ResetDataAsync(TestContext.CancellationToken);
-                Assert.IsFalse(this.CityDomainContext.InvokeOperationGenericCalled);
                 Assert.IsTrue(this.CityDomainContext.InvokeOperationAsyncGenericCalled);
             });
 

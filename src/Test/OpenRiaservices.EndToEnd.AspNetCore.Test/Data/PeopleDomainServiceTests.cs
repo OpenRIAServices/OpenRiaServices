@@ -227,15 +227,9 @@ namespace OpenRiaServices.Client.Test
         public async Task InvokeOperationTest()
         {
             PeopleDomainContext domainContext = new PeopleDomainContext();
-            InvokeOperation invoke = domainContext.GetStartTimeById(1);
+            InvokeResult<TimeOnly> result = await domainContext.GetStartTimeByIdAsync(1, CancellationToken.None);
 
-            await invoke;
-
-            Assert.IsNull(invoke.Error);
-            Assert.AreEqual("GetStartTimeById", invoke.OperationName);
-            Assert.HasCount(1, invoke.Parameters);
-            Assert.AreEqual(1, invoke.Parameters["id"]);
-            Assert.AreEqual(new TimeOnly(8, 0), invoke.Value);
+            Assert.AreEqual(new TimeOnly(8, 0), result.Value);
         }
     }
 
