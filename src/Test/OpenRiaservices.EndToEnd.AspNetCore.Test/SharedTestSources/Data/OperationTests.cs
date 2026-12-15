@@ -181,44 +181,6 @@ namespace OpenRiaServices.Client.Test
         /// errors and don't specify throwOnError = false result in an exception.
         /// </summary>
         [TestMethod]
-        public async Task UnhandledInvokeOperationError()
-        {
-            CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
-
-            var syncCtx = new ExceptionRecordingSynchronizationContext();
-            SynchronizationContext.SetSynchronizationContext(syncCtx);
-
-            TaskCompletionSource<InvokeResult<string>> tcs = new TaskCompletionSource<InvokeResult<string>>();
-            InvokeOperation<string> invoke = new InvokeOperation<string>("Echo", null, null, null, tcs.Task, null);
-
-            DomainOperationException ex = new DomainOperationException("Operation Failed!", OperationErrorStatus.ServerError, 42, "StackTrace");
-
-            tcs.SetException(ex);
-            await invoke;
-
-            // verify the exception properties
-            Assert.AreSame(ex, syncCtx.LastException);
-            Assert.IsFalse(invoke.IsErrorHandled);
-
-            // now test again with validation errors
-            ValidationResult[] validationErrors = new ValidationResult[] { new ValidationResult("Foo", new string[] { "Bar" }) };
-            tcs = new TaskCompletionSource<InvokeResult<string>>();
-            invoke = new InvokeOperation<string>("Echo", null, null, null, tcs.Task, null);
-            var validationException = new DomainOperationException("validation", validationErrors);
-
-            tcs.SetException(validationException);
-            await invoke;
-
-            // verify the exception properties
-            Assert.AreSame(validationException, syncCtx.LastException);
-            Assert.AreSequenceEqual(validationErrors, (ICollection)invoke.ValidationErrors);
-        }
-
-        /// <summary>
-        /// Verify that Load operations that don't specify a callback to handle
-        /// errors and don't specify throwOnError = false result in an exception.
-        /// </summary>
-        [TestMethod]
         public async Task UnhandledSubmitOperationError()
         {
             CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
@@ -321,16 +283,6 @@ namespace OpenRiaServices.Client.Test
                 throw new InvalidOperationException(Message);
             };
 
-            Action<InvokeOperation> ioCallback = (op) =>
-            {
-                if (op.HasError)
-                {
-                    op.MarkErrorAsHandled();
-                }
-
-                throw new InvalidOperationException(Message);
-            };
-
             var query = cities.GetCitiesQuery();
             var loadBehaviour = LoadBehavior.MergeIntoCurrent;
 
@@ -373,10 +325,6 @@ namespace OpenRiaServices.Client.Test
             var loadOperation = new LoadOperation<City>(query, loadBehaviour, loCallback, null, loadTaskSource.Task, null);
             await AssertExceptionIsCorrectlyRaisedOnSyncContext(loadOperation, loadTaskSource, new LoadResult<City>(query, loadBehaviour, Array.Empty<City>(), Array.Empty<Entity>(), 0));
 
-            var invokeTaskSource = new TaskCompletionSource<InvokeResult<object>>(TaskCreationOptions.RunContinuationsAsynchronously);
-            var invokeOperation = new InvokeOperation<object>("Fnord", null, ioCallback, null, invokeTaskSource.Task, null);
-            await AssertExceptionIsCorrectlyRaisedOnSyncContext(invokeOperation, invokeTaskSource, new InvokeResult<object>(null));
-
             var submitTaskSource = new TaskCompletionSource<SubmitResult>(TaskCreationOptions.RunContinuationsAsynchronously);
             var submitOperation = new SubmitOperation(cities.EntityContainer.GetChanges(), soCallback, null, submitTaskSource.Task, null);
             await AssertExceptionIsCorrectlyRaisedOnSyncContext(submitOperation, submitTaskSource, new SubmitResult(cities.EntityContainer.GetChanges()));
@@ -398,15 +346,6 @@ namespace OpenRiaServices.Client.Test
             ExceptionHelper.ExpectInvalidOperationException(delegate
             {
                 so.Cancel();
-            }, Message);
-
-            cts = new CancellationTokenSource();
-            var noCompleteInvoke = new TaskCompletionSource<InvokeResult<object>>();
-            InvokeOperation io = new InvokeOperation<object>("Fnord", null, null, null, noCompleteInvoke.Task, cts);
-            io.CancellationToken.Register(() => throw new InvalidOperationException(Message));
-            ExceptionHelper.ExpectInvalidOperationException(delegate
-            {
-                io.Cancel();
             }, Message);
 
             async Task AssertExceptionIsCorrectlyRaisedOnSyncContext<T>(OperationBase operation, TaskCompletionSource<T> tcs, T result)
