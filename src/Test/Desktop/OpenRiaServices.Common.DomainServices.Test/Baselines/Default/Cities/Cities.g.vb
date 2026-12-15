@@ -728,69 +728,13 @@ Namespace Cities
         ''' Asynchronously invokes the 'Echo' method of the DomainService.
         ''' </summary>
         ''' <param name="msg">The value for the 'msg' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function Echo(ByVal msg As String, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
-            Return Me.InvokeOperation(Of String)("Echo", GetType(String), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'Echo' method of the DomainService.
-        ''' </summary>
-        ''' <param name="msg">The value for the 'msg' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function Echo(ByVal msg As String) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
-            Return Me.InvokeOperation(Of String)("Echo", GetType(String), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'Echo' method of the DomainService.
-        ''' </summary>
-        ''' <param name="msg">The value for the 'msg' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function EchoAsync(ByVal msg As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
-            Me.ValidateMethod("Echo", parameters)
+            Me.ValidateMethod("EchoAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("Echo", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'EchoWithDelay' method of the DomainService.
-        ''' </summary>
-        ''' <param name="msg">The value for the 'msg' parameter of this action.</param>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function EchoWithDelay(ByVal msg As String, ByVal delay As TimeSpan, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("msg", msg)
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
-            Return Me.InvokeOperation(Of String)("EchoWithDelay", GetType(String), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'EchoWithDelay' method of the DomainService.
-        ''' </summary>
-        ''' <param name="msg">The value for the 'msg' parameter of this action.</param>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function EchoWithDelay(ByVal msg As String, ByVal delay As TimeSpan) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("msg", msg)
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
-            Return Me.InvokeOperation(Of String)("EchoWithDelay", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -804,34 +748,8 @@ Namespace Cities
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("msg", msg)
             parameters.Add("delay", delay)
-            Me.ValidateMethod("EchoWithDelay", parameters)
+            Me.ValidateMethod("EchoWithDelayAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("EchoWithDelay", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetStateIfUser' method of the DomainService.
-        ''' </summary>
-        ''' <param name="city">The value for the 'city' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetStateIfUser(ByVal city As City, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
-            Return Me.InvokeOperation(Of String)("GetStateIfUser", GetType(String), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetStateIfUser' method of the DomainService.
-        ''' </summary>
-        ''' <param name="city">The value for the 'city' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetStateIfUser(ByVal city As City) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
-            Return Me.InvokeOperation(Of String)("GetStateIfUser", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -843,28 +761,8 @@ Namespace Cities
         Public Function GetStateIfUserAsync(ByVal city As City, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("city", city)
-            Me.ValidateMethod("GetStateIfUser", parameters)
+            Me.ValidateMethod("GetStateIfUserAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("GetStateIfUser", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ResetData' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ResetData(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ResetData", Nothing)
-            Return Me.InvokeOperation("ResetData", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ResetData' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ResetData() As InvokeOperation
-            Me.ValidateMethod("ResetData", Nothing)
-            Return Me.InvokeOperation("ResetData", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -873,28 +771,8 @@ Namespace Cities
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ResetDataAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ResetData", Nothing)
+            Me.ValidateMethod("ResetDataAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("ResetData", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'UsesCustomHost' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function UsesCustomHost(ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Me.ValidateMethod("UsesCustomHost", Nothing)
-            Return Me.InvokeOperation(Of Boolean)("UsesCustomHost", GetType(Boolean), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'UsesCustomHost' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function UsesCustomHost() As InvokeOperation(Of Boolean)
-            Me.ValidateMethod("UsesCustomHost", Nothing)
-            Return Me.InvokeOperation(Of Boolean)("UsesCustomHost", GetType(Boolean), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -903,7 +781,7 @@ Namespace Cities
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function UsesCustomHostAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
-            Me.ValidateMethod("UsesCustomHost", Nothing)
+            Me.ValidateMethod("UsesCustomHostAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("UsesCustomHost", Nothing, true, cancellationToken)
         End Function
         

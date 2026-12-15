@@ -24,15 +24,6 @@ namespace OpenRiaServices.Client
     {
         internal const int TotalCountUndefined = -1;
 
-        private static readonly MethodInfo s_invokeOperationAsync = typeof(DomainContext)
-                .GetMethod(nameof(InvokeOperationAsync), new Type[] {
-                    typeof(string),
-                    typeof(IDictionary<string, object>),
-                    typeof(bool),
-                    typeof(Type),
-                    typeof(CancellationToken)
-                })!;
-
         private int _activeLoadCount;
         private readonly DomainClient _domainClient;
         private EntityContainer? _entityContainer;
@@ -732,67 +723,6 @@ namespace OpenRiaServices.Client
         }
 
         /// <summary>
-        /// Initiates an Invoke operation.
-        /// </summary>
-        /// <typeparam name="TValue">The type of value that will be returned.</typeparam>
-        /// <param name="operationName">The name of the operation.</param>
-        /// <param name="returnType">The return Type of the operation.</param>
-        /// <param name="parameters">Optional parameters to the operation. Specify null
-        /// if the operation takes no parameters.</param>
-        /// <param name="hasSideEffects">True if the operation has side-effects, false otherwise.</param>
-        /// <param name="callback">Optional callback to be called when the operation completes.</param>
-        /// <param name="userState">Optional user state for the operation.</param>
-        /// <returns>The invoke operation.</returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual InvokeOperation<TValue> InvokeOperation<TValue>(string operationName, Type returnType, IDictionary<string, object?>? parameters, bool hasSideEffects, Action<InvokeOperation<TValue>>? callback, object? userState)
-        {
-            CancellationTokenSource? cts = DomainClient.SupportsCancellation ? new CancellationTokenSource() : null;
-
-            var invokeResult = InvokeOperationAsync<TValue>(operationName, parameters, hasSideEffects, returnType, cts?.Token ?? CancellationToken.None);
-
-            return new InvokeOperation<TValue>(operationName, parameters, callback, userState, invokeResult, cts);
-        }
-
-        /// <summary>
-        /// Invokes an invoke operation.
-        /// </summary>
-        /// <param name="operationName">The name of the operation.</param>
-        /// <param name="returnType">The return Type of the operation.</param>
-        /// <param name="parameters">Optional parameters to the operation. Specify null
-        /// if the operation takes no parameters.</param>
-        /// <param name="hasSideEffects">True if the operation has side-effects, false otherwise.</param>
-        /// <param name="callback">Optional callback to be called when the operation completes.</param>
-        /// <param name="userState">Optional user state for the operation.</param>
-        /// <returns>The invoke operation.</returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public InvokeOperation InvokeOperation(string operationName, Type returnType, IDictionary<string, object?>? parameters, bool hasSideEffects, Action<InvokeOperation>? callback, object? userState)
-        {
-            // We only expect void types for generated code
-            // Use InvokeOperation<object> return type for these
-            if (returnType == typeof(void) || returnType == typeof(object))
-            {
-                return InvokeOperation<object>(operationName, returnType, parameters, hasSideEffects, callback, userState);
-            }
-            else
-            {
-                try
-                {
-                    return (InvokeOperation)s_invokeOperationAsync
-                        .MakeGenericMethod(returnType)
-                        .Invoke(this, [operationName, returnType, parameters, hasSideEffects, callback, userState])!;
-                }
-                catch (TargetInvocationException tie)
-                {
-                    if (tie.InnerException != null)
-                    {
-                        throw tie.InnerException;
-                    }
-                    throw;
-                }
-            }
-        }
-
-        /// <summary>
         /// Invokes an invoke operation.
         /// </summary>
         /// <param name="operationName">The name of the operation.</param>
@@ -928,10 +858,21 @@ namespace OpenRiaServices.Client
         /// <param name="methodName">The method to validate.</param>
         /// <param name="parameters">The parameters to the method.</param>
         protected void ValidateMethod(string methodName, IDictionary<string, object?>? parameters)
+            => ValidateMethodCore(methodName, parameters != null ? parameters.Values.ToArray() : Array.Empty<object>());
+
+        /// <summary>
+        /// Validates a generated async invoke method call.
+        /// </summary>
+        /// <param name="methodName">The generated client method to validate.</param>
+        /// <param name="parameters">The parameters sent to the server.</param>
+        /// <param name="cancellationToken">The client method's final parameter, not sent to the server.</param>
+        protected void ValidateMethod(string methodName, IDictionary<string, object?>? parameters, CancellationToken cancellationToken)
+            => ValidateMethodCore(methodName, parameters != null ? [.. parameters.Values, cancellationToken] : [cancellationToken]);
+
+        private void ValidateMethodCore(string methodName, object?[] paramValues)
         {
             ArgumentException.ThrowIfNullOrEmpty(methodName);
 
-            object?[] paramValues = parameters != null ? parameters.Values.ToArray() : Array.Empty<object>();
             if (!this.MethodRequiresValidation(methodName, paramValues))
             {
                 // method validation is expensive, so skip it if we can

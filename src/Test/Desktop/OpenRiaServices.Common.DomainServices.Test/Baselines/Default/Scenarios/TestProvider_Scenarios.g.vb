@@ -7396,51 +7396,11 @@ Namespace TestDomainServices
         ''' <summary>
         ''' Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
         ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetCitiesWithCachingAndThrowInvoke(ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of CityWithCacheData))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
-            Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetCitiesWithCachingAndThrowInvoke() As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
-            Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        ''' </summary>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingAndThrowInvokeAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", Nothing)
+            Me.ValidateMethod("GetCitiesWithCachingAndThrowInvokeAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingAndThrowInvoke", Nothing, false, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetCitiesWithCachingInvoke(ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of CityWithCacheData))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
-            Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetCitiesWithCachingInvoke() As InvokeOperation(Of IEnumerable(Of CityWithCacheData))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
-            Return Me.InvokeOperation(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", GetType(IEnumerable(Of CityWithCacheData)), Nothing, false, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7449,34 +7409,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetCitiesWithCachingInvokeAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of CityWithCacheData)))
-            Me.ValidateMethod("GetCitiesWithCachingInvoke", Nothing)
+            Me.ValidateMethod("GetCitiesWithCachingInvokeAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of CityWithCacheData))("GetCitiesWithCachingInvoke", Nothing, false, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function IncrementBid1ForA(ByVal a As A, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
-            Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function IncrementBid1ForA(ByVal a As A) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
-            Return Me.InvokeOperation(Of Integer)("IncrementBid1ForA", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7488,38 +7422,8 @@ Namespace TestDomainServices
         Public Function IncrementBid1ForAAsync(ByVal a As A, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
-            Me.ValidateMethod("IncrementBid1ForA", parameters)
+            Me.ValidateMethod("IncrementBid1ForAAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForA", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <param name="delta">The value for the 'delta' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function IncrementBid1ForABy(ByVal a As A, <Range(5, 10)> ByVal delta As Integer, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
-            Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <param name="delta">The value for the 'delta' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function IncrementBid1ForABy(ByVal a As A, <Range(5, 10)> ByVal delta As Integer) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
-            Return Me.InvokeOperation(Of Integer)("IncrementBid1ForABy", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7533,42 +7437,8 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("a", a)
             parameters.Add("delta", delta)
-            Me.ValidateMethod("IncrementBid1ForABy", parameters)
+            Me.ValidateMethod("IncrementBid1ForAByAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("IncrementBid1ForABy", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOperationWithParamValidation(<Range(0, 10)> ByVal a As Integer, <StringLength(2)> ByVal b As String, ByVal entity As CityWithCacheData, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            parameters.Add("b", b)
-            parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
-            Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        ''' </summary>
-        ''' <param name="a">The value for the 'a' parameter of this action.</param>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOperationWithParamValidation(<Range(0, 10)> ByVal a As Integer, <StringLength(2)> ByVal b As String, ByVal entity As CityWithCacheData) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("a", a)
-            parameters.Add("b", b)
-            parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
-            Return Me.InvokeOperation(Of Boolean)("InvokeOperationWithParamValidation", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7584,34 +7454,8 @@ Namespace TestDomainServices
             parameters.Add("a", a)
             parameters.Add("b", b)
             parameters.Add("entity", entity)
-            Me.ValidateMethod("InvokeOperationWithParamValidation", parameters)
+            Me.ValidateMethod("InvokeOperationWithParamValidationAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeOperationWithParamValidation", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        ''' </summary>
-        ''' <param name="list">The value for the 'list' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        ''' </summary>
-        ''' <param name="list">The value for the 'list' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOpWithIEnumerableParam(ByVal list As IEnumerable(Of TestEntityForInvokeOperations)) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7623,34 +7467,8 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAsync(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TestEntityForInvokeOperations)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParam", parameters)
+            Me.ValidateMethod("InvokeOpWithIEnumerableParamAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        ''' </summary>
-        ''' <param name="list">The value for the 'list' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, false, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        ''' </summary>
-        ''' <param name="list">The value for the 'list' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOpWithIEnumerableParamAndNoSideEffects(ByVal list As IEnumerable(Of TestEntityForInvokeOperations)) As InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", GetType(IEnumerable(Of TestEntityForInvokeOperations)), parameters, false, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7662,28 +7480,8 @@ Namespace TestDomainServices
         Public Function InvokeOpWithIEnumerableParamAndNoSideEffectsAsync(ByVal list As IEnumerable(Of TestEntityForInvokeOperations), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TestEntityForInvokeOperations)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("list", list)
-            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters)
+            Me.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffectsAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TestEntityForInvokeOperations))("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function MethodRequiresAuthentication(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
-            Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function MethodRequiresAuthentication() As InvokeOperation
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
-            Return Me.InvokeOperation("MethodRequiresAuthentication", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7692,28 +7490,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function MethodRequiresAuthenticationAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("MethodRequiresAuthentication", Nothing)
+            Me.ValidateMethod("MethodRequiresAuthenticationAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("MethodRequiresAuthentication", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online(ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
-            Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnHttpMethodWithoutSideEffects_Online() As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
-            Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithoutSideEffects_Online", GetType(String), Nothing, false, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7722,28 +7500,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithoutSideEffects_OnlineAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", Nothing)
+            Me.ValidateMethod("ReturnHttpMethodWithoutSideEffects_OnlineAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithoutSideEffects_Online", Nothing, false, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnHttpMethodWithSideEffects_Online(ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
-            Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnHttpMethodWithSideEffects_Online() As InvokeOperation(Of String)
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
-            Return Me.InvokeOperation(Of String)("ReturnHttpMethodWithSideEffects_Online", GetType(String), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7752,34 +7510,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ReturnHttpMethodWithSideEffects_OnlineAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
-            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", Nothing)
+            Me.ValidateMethod("ReturnHttpMethodWithSideEffects_OnlineAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("ReturnHttpMethodWithSideEffects_Online", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte())), ByVal userState As Object) As InvokeOperation(Of Byte())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
-            Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsBinary_Online(ByVal value() As Byte) As InvokeOperation(Of Byte())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
-            Return Me.InvokeOperation(Of Byte())("ReturnsBinary_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7791,34 +7523,8 @@ Namespace TestDomainServices
         Public Function ReturnsBinary_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBinary_Online", parameters)
+            Me.ValidateMethod("ReturnsBinary_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsBinary_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsBoolean_Online(ByVal value As Boolean) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("ReturnsBoolean_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7830,34 +7536,8 @@ Namespace TestDomainServices
         Public Function ReturnsBoolean_OnlineAsync(ByVal value As Boolean, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsBoolean_Online", parameters)
+            Me.ValidateMethod("ReturnsBoolean_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("ReturnsBoolean_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsByte_Online(ByVal value As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte)), ByVal userState As Object) As InvokeOperation(Of Byte)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
-            Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsByte_Online(ByVal value As Byte) As InvokeOperation(Of Byte)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
-            Return Me.InvokeOperation(Of Byte)("ReturnsByte_Online", GetType(Byte), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7869,34 +7549,8 @@ Namespace TestDomainServices
         Public Function ReturnsByte_OnlineAsync(ByVal value As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByte_Online", parameters)
+            Me.ValidateMethod("ReturnsByte_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Byte)("ReturnsByte_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte, ByVal callback As Action(Of InvokeOperation(Of Byte())), ByVal userState As Object) As InvokeOperation(Of Byte())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
-            Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsByteArray_Online(ByVal value() As Byte) As InvokeOperation(Of Byte())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
-            Return Me.InvokeOperation(Of Byte())("ReturnsByteArray_Online", GetType(Byte()), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7908,34 +7562,8 @@ Namespace TestDomainServices
         Public Function ReturnsByteArray_OnlineAsync(ByVal value() As Byte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Byte()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsByteArray_Online", parameters)
+            Me.ValidateMethod("ReturnsByteArray_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Byte())("ReturnsByteArray_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsChar_Online(ByVal value As Char, ByVal callback As Action(Of InvokeOperation(Of Char)), ByVal userState As Object) As InvokeOperation(Of Char)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
-            Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsChar_Online(ByVal value As Char) As InvokeOperation(Of Char)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
-            Return Me.InvokeOperation(Of Char)("ReturnsChar_Online", GetType(Char), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7947,34 +7575,8 @@ Namespace TestDomainServices
         Public Function ReturnsChar_OnlineAsync(ByVal value As Char, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Char))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsChar_Online", parameters)
+            Me.ValidateMethod("ReturnsChar_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Char)("ReturnsChar_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTime_Online(ByVal value As DateTime, ByVal callback As Action(Of InvokeOperation(Of DateTime)), ByVal userState As Object) As InvokeOperation(Of DateTime)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
-            Return Me.InvokeOperation(Of DateTime)("ReturnsDateTime_Online", GetType(DateTime), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTime_Online(ByVal value As DateTime) As InvokeOperation(Of DateTime)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
-            Return Me.InvokeOperation(Of DateTime)("ReturnsDateTime_Online", GetType(DateTime), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -7986,34 +7588,8 @@ Namespace TestDomainServices
         Public Function ReturnsDateTime_OnlineAsync(ByVal value As DateTime, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTime))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTime_Online", parameters)
+            Me.ValidateMethod("ReturnsDateTime_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of DateTime)("ReturnsDateTime_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As DateTimeOffset, ByVal callback As Action(Of InvokeOperation(Of DateTimeOffset)), ByVal userState As Object) As InvokeOperation(Of DateTimeOffset)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
-            Return Me.InvokeOperation(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(DateTimeOffset), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimeOffset_Online(ByVal value As DateTimeOffset) As InvokeOperation(Of DateTimeOffset)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
-            Return Me.InvokeOperation(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", GetType(DateTimeOffset), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8025,34 +7601,8 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffset_OnlineAsync(ByVal value As DateTimeOffset, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTimeOffset))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffset_Online", parameters)
+            Me.ValidateMethod("ReturnsDateTimeOffset_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of DateTimeOffset)("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As DateTimeOffset, ByVal callback As Action(Of InvokeOperation(Of DateTimeOffset())), ByVal userState As Object) As InvokeOperation(Of DateTimeOffset())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
-            Return Me.InvokeOperation(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(DateTimeOffset()), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimeOffsets_Online(ByVal value() As DateTimeOffset) As InvokeOperation(Of DateTimeOffset())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
-            Return Me.InvokeOperation(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", GetType(DateTimeOffset()), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8064,34 +7614,8 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimeOffsets_OnlineAsync(ByVal value() As DateTimeOffset, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTimeOffset()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters)
+            Me.ValidateMethod("ReturnsDateTimeOffsets_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of DateTimeOffset())("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimes_Online(ByVal value() As DateTime, ByVal callback As Action(Of InvokeOperation(Of DateTime())), ByVal userState As Object) As InvokeOperation(Of DateTime())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
-            Return Me.InvokeOperation(Of DateTime())("ReturnsDateTimes_Online", GetType(DateTime()), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDateTimes_Online(ByVal value() As DateTime) As InvokeOperation(Of DateTime())
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
-            Return Me.InvokeOperation(Of DateTime())("ReturnsDateTimes_Online", GetType(DateTime()), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8103,34 +7627,8 @@ Namespace TestDomainServices
         Public Function ReturnsDateTimes_OnlineAsync(ByVal value() As DateTime, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateTime()))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDateTimes_Online", parameters)
+            Me.ValidateMethod("ReturnsDateTimes_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of DateTime())("ReturnsDateTimes_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal, ByVal callback As Action(Of InvokeOperation(Of Decimal)), ByVal userState As Object) As InvokeOperation(Of Decimal)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
-            Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDecimal_Online(ByVal value As Decimal) As InvokeOperation(Of Decimal)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
-            Return Me.InvokeOperation(Of Decimal)("ReturnsDecimal_Online", GetType(Decimal), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8142,34 +7640,8 @@ Namespace TestDomainServices
         Public Function ReturnsDecimal_OnlineAsync(ByVal value As Decimal, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Decimal))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDecimal_Online", parameters)
+            Me.ValidateMethod("ReturnsDecimal_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Decimal)("ReturnsDecimal_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDictionary(ByVal value As Dictionary(Of String, Integer), ByVal callback As Action(Of InvokeOperation(Of Dictionary(Of String, Integer))), ByVal userState As Object) As InvokeOperation(Of Dictionary(Of String, Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
-            Return Me.InvokeOperation(Of Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Dictionary(Of String, Integer)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDictionary(ByVal value As Dictionary(Of String, Integer)) As InvokeOperation(Of Dictionary(Of String, Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
-            Return Me.InvokeOperation(Of Dictionary(Of String, Integer))("ReturnsDictionary", GetType(Dictionary(Of String, Integer)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8181,34 +7653,8 @@ Namespace TestDomainServices
         Public Function ReturnsDictionaryAsync(ByVal value As Dictionary(Of String, Integer), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Dictionary(Of String, Integer)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDictionary", parameters)
+            Me.ValidateMethod("ReturnsDictionaryAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Dictionary(Of String, Integer))("ReturnsDictionary", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDouble_Online(ByVal value As Double, ByVal callback As Action(Of InvokeOperation(Of Double)), ByVal userState As Object) As InvokeOperation(Of Double)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
-            Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsDouble_Online(ByVal value As Double) As InvokeOperation(Of Double)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
-            Return Me.InvokeOperation(Of Double)("ReturnsDouble_Online", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8220,38 +7666,8 @@ Namespace TestDomainServices
         Public Function ReturnsDouble_OnlineAsync(ByVal value As Double, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsDouble_Online", parameters)
+            Me.ValidateMethod("ReturnsDouble_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Double)("ReturnsDouble_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEntity_Online(ByVal value As MixedType, ByVal id As String, ByVal callback As Action(Of InvokeOperation(Of MixedType)), ByVal userState As Object) As InvokeOperation(Of MixedType)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
-            Return Me.InvokeOperation(Of MixedType)("ReturnsEntity_Online", GetType(MixedType), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEntity_Online(ByVal value As MixedType, ByVal id As String) As InvokeOperation(Of MixedType)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
-            Return Me.InvokeOperation(Of MixedType)("ReturnsEntity_Online", GetType(MixedType), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8265,34 +7681,8 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
             parameters.Add("id", id)
-            Me.ValidateMethod("ReturnsEntity_Online", parameters)
+            Me.ValidateMethod("ReturnsEntity_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of MixedType)("ReturnsEntity_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer, ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of MixedType))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of MixedType))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", GetType(IEnumerable(Of MixedType)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEntityCollection_Online(ByVal value As Integer) As InvokeOperation(Of IEnumerable(Of MixedType))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", GetType(IEnumerable(Of MixedType)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8304,34 +7694,8 @@ Namespace TestDomainServices
         Public Function ReturnsEntityCollection_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of MixedType)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEntityCollection_Online", parameters)
+            Me.ValidateMethod("ReturnsEntityCollection_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of MixedType))("ReturnsEntityCollection_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEnum_Online(ByVal value As TestEnum, ByVal callback As Action(Of InvokeOperation(Of TestEnum)), ByVal userState As Object) As InvokeOperation(Of TestEnum)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
-            Return Me.InvokeOperation(Of TestEnum)("ReturnsEnum_Online", GetType(TestEnum), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsEnum_Online(ByVal value As TestEnum) As InvokeOperation(Of TestEnum)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
-            Return Me.InvokeOperation(Of TestEnum)("ReturnsEnum_Online", GetType(TestEnum), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8343,34 +7707,8 @@ Namespace TestDomainServices
         Public Function ReturnsEnum_OnlineAsync(ByVal value As TestEnum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TestEnum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsEnum_Online", parameters)
+            Me.ValidateMethod("ReturnsEnum_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of TestEnum)("ReturnsEnum_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsGuid_Online(ByVal value As Guid, ByVal callback As Action(Of InvokeOperation(Of Guid)), ByVal userState As Object) As InvokeOperation(Of Guid)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
-            Return Me.InvokeOperation(Of Guid)("ReturnsGuid_Online", GetType(Guid), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsGuid_Online(ByVal value As Guid) As InvokeOperation(Of Guid)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
-            Return Me.InvokeOperation(Of Guid)("ReturnsGuid_Online", GetType(Guid), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8382,34 +7720,8 @@ Namespace TestDomainServices
         Public Function ReturnsGuid_OnlineAsync(ByVal value As Guid, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Guid))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsGuid_Online", parameters)
+            Me.ValidateMethod("ReturnsGuid_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Guid)("ReturnsGuid_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt16_Online(ByVal value As Short, ByVal callback As Action(Of InvokeOperation(Of Short)), ByVal userState As Object) As InvokeOperation(Of Short)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt16_Online(ByVal value As Short) As InvokeOperation(Of Short)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Short)("ReturnsInt16_Online", GetType(Short), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8421,34 +7733,8 @@ Namespace TestDomainServices
         Public Function ReturnsInt16_OnlineAsync(ByVal value As Short, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Short))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt16_Online", parameters)
+            Me.ValidateMethod("ReturnsInt16_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Short)("ReturnsInt16_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt32_Online(ByVal value As Integer, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt32_Online(ByVal value As Integer) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Integer)("ReturnsInt32_Online", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8460,34 +7746,8 @@ Namespace TestDomainServices
         Public Function ReturnsInt32_OnlineAsync(ByVal value As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt32_Online", parameters)
+            Me.ValidateMethod("ReturnsInt32_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("ReturnsInt32_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt64_Online(ByVal value As Long, ByVal callback As Action(Of InvokeOperation(Of Long)), ByVal userState As Object) As InvokeOperation(Of Long)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsInt64_Online(ByVal value As Long) As InvokeOperation(Of Long)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Long)("ReturnsInt64_Online", GetType(Long), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8499,34 +7759,8 @@ Namespace TestDomainServices
         Public Function ReturnsInt64_OnlineAsync(ByVal value As Long, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Long))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsInt64_Online", parameters)
+            Me.ValidateMethod("ReturnsInt64_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Long)("ReturnsInt64_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Nullable(Of Boolean), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Boolean))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Boolean))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Nullable(Of Boolean)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableBoolean_Online(ByVal value As Nullable(Of Boolean)) As InvokeOperation(Of Nullable(Of Boolean))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", GetType(Nullable(Of Boolean)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8538,34 +7772,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableBoolean_OnlineAsync(ByVal value As Nullable(Of Boolean), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Boolean)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableBoolean_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableBoolean_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Boolean))("ReturnsNullableBoolean_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableByte_Online(ByVal value As Nullable(Of Byte), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Byte))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Byte))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Nullable(Of Byte)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableByte_Online(ByVal value As Nullable(Of Byte)) As InvokeOperation(Of Nullable(Of Byte))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Byte))("ReturnsNullableByte_Online", GetType(Nullable(Of Byte)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8577,34 +7785,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableByte_OnlineAsync(ByVal value As Nullable(Of Byte), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Byte)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableByte_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableByte_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Byte))("ReturnsNullableByte_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableChar_Online(ByVal value As Nullable(Of Char), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Char))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Char))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Nullable(Of Char)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableChar_Online(ByVal value As Nullable(Of Char)) As InvokeOperation(Of Nullable(Of Char))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Char))("ReturnsNullableChar_Online", GetType(Nullable(Of Char)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8616,34 +7798,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableChar_OnlineAsync(ByVal value As Nullable(Of Char), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Char)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableChar_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableChar_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Char))("ReturnsNullableChar_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Nullable(Of DateTime), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateTime))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateTime))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", GetType(Nullable(Of DateTime)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDateTime_Online(ByVal value As Nullable(Of DateTime)) As InvokeOperation(Of Nullable(Of DateTime))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", GetType(Nullable(Of DateTime)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8655,34 +7811,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTime_OnlineAsync(ByVal value As Nullable(Of DateTime), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateTime)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTime_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableDateTime_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateTime))("ReturnsNullableDateTime_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Nullable(Of DateTimeOffset), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateTimeOffset))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateTimeOffset))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Nullable(Of DateTimeOffset)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDateTimeOffset_Online(ByVal value As Nullable(Of DateTimeOffset)) As InvokeOperation(Of Nullable(Of DateTimeOffset))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", GetType(Nullable(Of DateTimeOffset)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8694,34 +7824,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDateTimeOffset_OnlineAsync(ByVal value As Nullable(Of DateTimeOffset), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateTimeOffset)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableDateTimeOffset_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateTimeOffset))("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Nullable(Of Decimal), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Decimal))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Decimal))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Nullable(Of Decimal)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDecimal_Online(ByVal value As Nullable(Of Decimal)) As InvokeOperation(Of Nullable(Of Decimal))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", GetType(Nullable(Of Decimal)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8733,34 +7837,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDecimal_OnlineAsync(ByVal value As Nullable(Of Decimal), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Decimal)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDecimal_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableDecimal_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Decimal))("ReturnsNullableDecimal_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Nullable(Of Double), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Double))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Double))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Nullable(Of Double)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableDouble_Online(ByVal value As Nullable(Of Double)) As InvokeOperation(Of Nullable(Of Double))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Double))("ReturnsNullableDouble_Online", GetType(Nullable(Of Double)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8772,34 +7850,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableDouble_OnlineAsync(ByVal value As Nullable(Of Double), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Double)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableDouble_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableDouble_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Double))("ReturnsNullableDouble_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Nullable(Of TestEnum), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TestEnum))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TestEnum))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", GetType(Nullable(Of TestEnum)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableEnum_Online(ByVal value As Nullable(Of TestEnum)) As InvokeOperation(Of Nullable(Of TestEnum))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", GetType(Nullable(Of TestEnum)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8811,34 +7863,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableEnum_OnlineAsync(ByVal value As Nullable(Of TestEnum), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TestEnum)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableEnum_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableEnum_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of TestEnum))("ReturnsNullableEnum_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Nullable(Of Guid), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Guid))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Guid))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", GetType(Nullable(Of Guid)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableGuid_Online(ByVal value As Nullable(Of Guid)) As InvokeOperation(Of Nullable(Of Guid))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", GetType(Nullable(Of Guid)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8850,34 +7876,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableGuid_OnlineAsync(ByVal value As Nullable(Of Guid), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Guid)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableGuid_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableGuid_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Guid))("ReturnsNullableGuid_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Nullable(Of Short), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Short))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Short))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Nullable(Of Short)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt16_Online(ByVal value As Nullable(Of Short)) As InvokeOperation(Of Nullable(Of Short))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Short))("ReturnsNullableInt16_Online", GetType(Nullable(Of Short)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8889,34 +7889,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt16_OnlineAsync(ByVal value As Nullable(Of Short), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Short)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt16_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableInt16_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Short))("ReturnsNullableInt16_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Nullable(Of Integer), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Integer))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Nullable(Of Integer)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt32_Online(ByVal value As Nullable(Of Integer)) As InvokeOperation(Of Nullable(Of Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", GetType(Nullable(Of Integer)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8928,34 +7902,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt32_OnlineAsync(ByVal value As Nullable(Of Integer), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Integer)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt32_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableInt32_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Integer))("ReturnsNullableInt32_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Nullable(Of Long), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Long))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Long))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Nullable(Of Long)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableInt64_Online(ByVal value As Nullable(Of Long)) As InvokeOperation(Of Nullable(Of Long))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Long))("ReturnsNullableInt64_Online", GetType(Nullable(Of Long)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -8967,34 +7915,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableInt64_OnlineAsync(ByVal value As Nullable(Of Long), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Long)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableInt64_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableInt64_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Long))("ReturnsNullableInt64_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Nullable(Of SByte), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of SByte))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of SByte))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Nullable(Of SByte)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableSByte_Online(ByVal value As Nullable(Of SByte)) As InvokeOperation(Of Nullable(Of SByte))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", GetType(Nullable(Of SByte)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9006,34 +7928,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSByte_OnlineAsync(ByVal value As Nullable(Of SByte), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of SByte)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSByte_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableSByte_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of SByte))("ReturnsNullableSByte_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Nullable(Of Single), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Single))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Single))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Nullable(Of Single)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableSingle_Online(ByVal value As Nullable(Of Single)) As InvokeOperation(Of Nullable(Of Single))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Single))("ReturnsNullableSingle_Online", GetType(Nullable(Of Single)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9045,34 +7941,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableSingle_OnlineAsync(ByVal value As Nullable(Of Single), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Single)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableSingle_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableSingle_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Single))("ReturnsNullableSingle_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Nullable(Of TimeSpan), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TimeSpan))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TimeSpan))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Nullable(Of TimeSpan)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableTimeSpan_Online(ByVal value As Nullable(Of TimeSpan)) As InvokeOperation(Of Nullable(Of TimeSpan))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", GetType(Nullable(Of TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9084,34 +7954,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableTimeSpan_OnlineAsync(ByVal value As Nullable(Of TimeSpan), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TimeSpan)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableTimeSpan_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of TimeSpan))("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Nullable(Of UShort), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of UShort))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of UShort))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Nullable(Of UShort)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt16_Online(ByVal value As Nullable(Of UShort)) As InvokeOperation(Of Nullable(Of UShort))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", GetType(Nullable(Of UShort)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9123,34 +7967,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt16_OnlineAsync(ByVal value As Nullable(Of UShort), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of UShort)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt16_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableUInt16_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of UShort))("ReturnsNullableUInt16_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Nullable(Of UInteger), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of UInteger))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of UInteger))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Nullable(Of UInteger)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt32_Online(ByVal value As Nullable(Of UInteger)) As InvokeOperation(Of Nullable(Of UInteger))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", GetType(Nullable(Of UInteger)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9162,34 +7980,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt32_OnlineAsync(ByVal value As Nullable(Of UInteger), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of UInteger)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt32_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableUInt32_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of UInteger))("ReturnsNullableUInt32_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Nullable(Of ULong), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of ULong))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of ULong))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Nullable(Of ULong)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsNullableUInt64_Online(ByVal value As Nullable(Of ULong)) As InvokeOperation(Of Nullable(Of ULong))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", GetType(Nullable(Of ULong)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9201,34 +7993,8 @@ Namespace TestDomainServices
         Public Function ReturnsNullableUInt64_OnlineAsync(ByVal value As Nullable(Of ULong), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of ULong)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsNullableUInt64_Online", parameters)
+            Me.ValidateMethod("ReturnsNullableUInt64_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of ULong))("ReturnsNullableUInt64_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsSByte_Online(ByVal value As SByte, ByVal callback As Action(Of InvokeOperation(Of SByte)), ByVal userState As Object) As InvokeOperation(Of SByte)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
-            Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsSByte_Online(ByVal value As SByte) As InvokeOperation(Of SByte)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
-            Return Me.InvokeOperation(Of SByte)("ReturnsSByte_Online", GetType(SByte), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9240,34 +8006,8 @@ Namespace TestDomainServices
         Public Function ReturnsSByte_OnlineAsync(ByVal value As SByte, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of SByte))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSByte_Online", parameters)
+            Me.ValidateMethod("ReturnsSByte_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of SByte)("ReturnsSByte_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsSingle_Online(ByVal value As Single, ByVal callback As Action(Of InvokeOperation(Of Single)), ByVal userState As Object) As InvokeOperation(Of Single)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
-            Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsSingle_Online(ByVal value As Single) As InvokeOperation(Of Single)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
-            Return Me.InvokeOperation(Of Single)("ReturnsSingle_Online", GetType(Single), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9279,34 +8019,8 @@ Namespace TestDomainServices
         Public Function ReturnsSingle_OnlineAsync(ByVal value As Single, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Single))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsSingle_Online", parameters)
+            Me.ValidateMethod("ReturnsSingle_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Single)("ReturnsSingle_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsString_Online(ByVal value As String, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
-            Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsString_Online(ByVal value As String) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
-            Return Me.InvokeOperation(Of String)("ReturnsString_Online", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9318,34 +8032,8 @@ Namespace TestDomainServices
         Public Function ReturnsString_OnlineAsync(ByVal value As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsString_Online", parameters)
+            Me.ValidateMethod("ReturnsString_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("ReturnsString_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsStrings_Online(ByVal value As IEnumerable(Of String), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of String))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of String))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of String))("ReturnsStrings_Online", GetType(IEnumerable(Of String)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsStrings_Online(ByVal value As IEnumerable(Of String)) As InvokeOperation(Of IEnumerable(Of String))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of String))("ReturnsStrings_Online", GetType(IEnumerable(Of String)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9357,34 +8045,8 @@ Namespace TestDomainServices
         Public Function ReturnsStrings_OnlineAsync(ByVal value As IEnumerable(Of String), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of String)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsStrings_Online", parameters)
+            Me.ValidateMethod("ReturnsStrings_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of String))("ReturnsStrings_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsTimeSpan_Online(ByVal value As TimeSpan, ByVal callback As Action(Of InvokeOperation(Of TimeSpan)), ByVal userState As Object) As InvokeOperation(Of TimeSpan)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
-            Return Me.InvokeOperation(Of TimeSpan)("ReturnsTimeSpan_Online", GetType(TimeSpan), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsTimeSpan_Online(ByVal value As TimeSpan) As InvokeOperation(Of TimeSpan)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
-            Return Me.InvokeOperation(Of TimeSpan)("ReturnsTimeSpan_Online", GetType(TimeSpan), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9396,34 +8058,8 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpan_OnlineAsync(ByVal value As TimeSpan, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TimeSpan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpan_Online", parameters)
+            Me.ValidateMethod("ReturnsTimeSpan_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of TimeSpan)("ReturnsTimeSpan_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsTimeSpans_Online(ByVal value As IEnumerable(Of TimeSpan), ByVal callback As Action(Of InvokeOperation(Of IEnumerable(Of TimeSpan))), ByVal userState As Object) As InvokeOperation(Of IEnumerable(Of TimeSpan))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", GetType(IEnumerable(Of TimeSpan)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsTimeSpans_Online(ByVal value As IEnumerable(Of TimeSpan)) As InvokeOperation(Of IEnumerable(Of TimeSpan))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
-            Return Me.InvokeOperation(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", GetType(IEnumerable(Of TimeSpan)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9435,34 +8071,8 @@ Namespace TestDomainServices
         Public Function ReturnsTimeSpans_OnlineAsync(ByVal value As IEnumerable(Of TimeSpan), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of IEnumerable(Of TimeSpan)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsTimeSpans_Online", parameters)
+            Me.ValidateMethod("ReturnsTimeSpans_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of IEnumerable(Of TimeSpan))("ReturnsTimeSpans_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort, ByVal callback As Action(Of InvokeOperation(Of UShort)), ByVal userState As Object) As InvokeOperation(Of UShort)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
-            Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt16_Online(ByVal value As UShort) As InvokeOperation(Of UShort)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
-            Return Me.InvokeOperation(Of UShort)("ReturnsUInt16_Online", GetType(UShort), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9474,34 +8084,8 @@ Namespace TestDomainServices
         Public Function ReturnsUInt16_OnlineAsync(ByVal value As UShort, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of UShort))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt16_Online", parameters)
+            Me.ValidateMethod("ReturnsUInt16_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of UShort)("ReturnsUInt16_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger, ByVal callback As Action(Of InvokeOperation(Of UInteger)), ByVal userState As Object) As InvokeOperation(Of UInteger)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
-            Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt32_Online(ByVal value As UInteger) As InvokeOperation(Of UInteger)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
-            Return Me.InvokeOperation(Of UInteger)("ReturnsUInt32_Online", GetType(UInteger), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9513,34 +8097,8 @@ Namespace TestDomainServices
         Public Function ReturnsUInt32_OnlineAsync(ByVal value As UInteger, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of UInteger))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt32_Online", parameters)
+            Me.ValidateMethod("ReturnsUInt32_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of UInteger)("ReturnsUInt32_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong, ByVal callback As Action(Of InvokeOperation(Of ULong)), ByVal userState As Object) As InvokeOperation(Of ULong)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
-            Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUInt64_Online(ByVal value As ULong) As InvokeOperation(Of ULong)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
-            Return Me.InvokeOperation(Of ULong)("ReturnsUInt64_Online", GetType(ULong), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9552,34 +8110,8 @@ Namespace TestDomainServices
         Public Function ReturnsUInt64_OnlineAsync(ByVal value As ULong, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of ULong))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUInt64_Online", parameters)
+            Me.ValidateMethod("ReturnsUInt64_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of ULong)("ReturnsUInt64_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUri_Online(ByVal value As Uri, ByVal callback As Action(Of InvokeOperation(Of Uri)), ByVal userState As Object) As InvokeOperation(Of Uri)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
-            Return Me.InvokeOperation(Of Uri)("ReturnsUri_Online", GetType(Uri), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsUri_Online(ByVal value As Uri) As InvokeOperation(Of Uri)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
-            Return Me.InvokeOperation(Of Uri)("ReturnsUri_Online", GetType(Uri), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9591,34 +8123,8 @@ Namespace TestDomainServices
         Public Function ReturnsUri_OnlineAsync(ByVal value As Uri, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Uri))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsUri_Online", parameters)
+            Me.ValidateMethod("ReturnsUri_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Uri)("ReturnsUri_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsXElement(ByVal value As XElement, ByVal callback As Action(Of InvokeOperation(Of XElement)), ByVal userState As Object) As InvokeOperation(Of XElement)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
-            Return Me.InvokeOperation(Of XElement)("ReturnsXElement", GetType(XElement), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        ''' </summary>
-        ''' <param name="value">The value for the 'value' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ReturnsXElement(ByVal value As XElement) As InvokeOperation(Of XElement)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
-            Return Me.InvokeOperation(Of XElement)("ReturnsXElement", GetType(XElement), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9630,34 +8136,8 @@ Namespace TestDomainServices
         Public Function ReturnsXElementAsync(ByVal value As XElement, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of XElement))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("value", value)
-            Me.ValidateMethod("ReturnsXElement", parameters)
+            Me.ValidateMethod("ReturnsXElementAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of XElement)("ReturnsXElement", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        ''' </summary>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function RoundtripDouble(ByVal d As Double, ByVal callback As Action(Of InvokeOperation(Of Double)), ByVal userState As Object) As InvokeOperation(Of Double)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
-            Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        ''' </summary>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function RoundtripDouble(ByVal d As Double) As InvokeOperation(Of Double)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
-            Return Me.InvokeOperation(Of Double)("RoundtripDouble", GetType(Double), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9669,152 +8149,8 @@ Namespace TestDomainServices
         Public Function RoundtripDoubleAsync(ByVal d As Double, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Double))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("d", d)
-            Me.ValidateMethod("RoundtripDouble", parameters)
+            Me.ValidateMethod("RoundtripDoubleAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Double)("RoundtripDouble", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="b1">The value for the 'b1' parameter of this action.</param>
-        ''' <param name="b2">The value for the 'b2' parameter of this action.</param>
-        ''' <param name="sb">The value for the 'sb' parameter of this action.</param>
-        ''' <param name="int16">The value for the 'int16' parameter of this action.</param>
-        ''' <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        ''' <param name="int32">The value for the 'int32' parameter of this action.</param>
-        ''' <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        ''' <param name="int64">The value for the 'int64' parameter of this action.</param>
-        ''' <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        ''' <param name="ch">The value for the 'ch' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <param name="dec">The value for the 'dec' parameter of this action.</param>
-        ''' <param name="dt">The value for the 'dt' parameter of this action.</param>
-        ''' <param name="ts">The value for the 'ts' parameter of this action.</param>
-        ''' <param name="g">The value for the 'g' parameter of this action.</param>
-        ''' <param name="en">The value for the 'en' parameter of this action.</param>
-        ''' <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        ''' <param name="dto">The value for the 'dto' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestNullable_Online( _
-                    ByVal entity As MixedType,  _
-                    ByVal b1 As Nullable(Of Boolean),  _
-                    ByVal b2 As Nullable(Of Byte),  _
-                    ByVal sb As Nullable(Of SByte),  _
-                    ByVal int16 As Nullable(Of Short),  _
-                    ByVal uint16 As Nullable(Of UShort),  _
-                    ByVal int32 As Nullable(Of Integer),  _
-                    ByVal uint32 As Nullable(Of UInteger),  _
-                    ByVal int64 As Nullable(Of Long),  _
-                    ByVal uint64 As Nullable(Of ULong),  _
-                    ByVal ch As Nullable(Of Char),  _
-                    ByVal d As Nullable(Of Double),  _
-                    ByVal s As Nullable(Of Single),  _
-                    ByVal dec As Nullable(Of Decimal),  _
-                    ByVal dt As Nullable(Of DateTime),  _
-                    ByVal ts As Nullable(Of TimeSpan),  _
-                    ByVal g As Nullable(Of Guid),  _
-                    ByVal en As Nullable(Of TestEnum),  _
-                    ByVal nullableTimeSpans As IEnumerable(Of Nullable(Of TimeSpan)),  _
-                    ByVal dto As Nullable(Of DateTimeOffset),  _
-                    ByVal callback As Action(Of InvokeOperation(Of Boolean)),  _
-                    ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("b1", b1)
-            parameters.Add("b2", b2)
-            parameters.Add("sb", sb)
-            parameters.Add("int16", int16)
-            parameters.Add("uint16", uint16)
-            parameters.Add("int32", int32)
-            parameters.Add("uint32", uint32)
-            parameters.Add("int64", int64)
-            parameters.Add("uint64", uint64)
-            parameters.Add("ch", ch)
-            parameters.Add("d", d)
-            parameters.Add("s", s)
-            parameters.Add("dec", dec)
-            parameters.Add("dt", dt)
-            parameters.Add("ts", ts)
-            parameters.Add("g", g)
-            parameters.Add("en", en)
-            parameters.Add("nullableTimeSpans", nullableTimeSpans)
-            parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="b1">The value for the 'b1' parameter of this action.</param>
-        ''' <param name="b2">The value for the 'b2' parameter of this action.</param>
-        ''' <param name="sb">The value for the 'sb' parameter of this action.</param>
-        ''' <param name="int16">The value for the 'int16' parameter of this action.</param>
-        ''' <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        ''' <param name="int32">The value for the 'int32' parameter of this action.</param>
-        ''' <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        ''' <param name="int64">The value for the 'int64' parameter of this action.</param>
-        ''' <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        ''' <param name="ch">The value for the 'ch' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <param name="dec">The value for the 'dec' parameter of this action.</param>
-        ''' <param name="dt">The value for the 'dt' parameter of this action.</param>
-        ''' <param name="ts">The value for the 'ts' parameter of this action.</param>
-        ''' <param name="g">The value for the 'g' parameter of this action.</param>
-        ''' <param name="en">The value for the 'en' parameter of this action.</param>
-        ''' <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        ''' <param name="dto">The value for the 'dto' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestNullable_Online( _
-                    ByVal entity As MixedType,  _
-                    ByVal b1 As Nullable(Of Boolean),  _
-                    ByVal b2 As Nullable(Of Byte),  _
-                    ByVal sb As Nullable(Of SByte),  _
-                    ByVal int16 As Nullable(Of Short),  _
-                    ByVal uint16 As Nullable(Of UShort),  _
-                    ByVal int32 As Nullable(Of Integer),  _
-                    ByVal uint32 As Nullable(Of UInteger),  _
-                    ByVal int64 As Nullable(Of Long),  _
-                    ByVal uint64 As Nullable(Of ULong),  _
-                    ByVal ch As Nullable(Of Char),  _
-                    ByVal d As Nullable(Of Double),  _
-                    ByVal s As Nullable(Of Single),  _
-                    ByVal dec As Nullable(Of Decimal),  _
-                    ByVal dt As Nullable(Of DateTime),  _
-                    ByVal ts As Nullable(Of TimeSpan),  _
-                    ByVal g As Nullable(Of Guid),  _
-                    ByVal en As Nullable(Of TestEnum),  _
-                    ByVal nullableTimeSpans As IEnumerable(Of Nullable(Of TimeSpan)),  _
-                    ByVal dto As Nullable(Of DateTimeOffset)) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("b1", b1)
-            parameters.Add("b2", b2)
-            parameters.Add("sb", sb)
-            parameters.Add("int16", int16)
-            parameters.Add("uint16", uint16)
-            parameters.Add("int32", int32)
-            parameters.Add("uint32", uint32)
-            parameters.Add("int64", int64)
-            parameters.Add("uint64", uint64)
-            parameters.Add("ch", ch)
-            parameters.Add("d", d)
-            parameters.Add("s", s)
-            parameters.Add("dec", dec)
-            parameters.Add("dt", dt)
-            parameters.Add("ts", ts)
-            parameters.Add("g", g)
-            parameters.Add("en", en)
-            parameters.Add("nullableTimeSpans", nullableTimeSpans)
-            parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestNullable_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -9885,107 +8221,8 @@ Namespace TestDomainServices
             parameters.Add("en", en)
             parameters.Add("nullableTimeSpans", nullableTimeSpans)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestNullable_Online", parameters)
+            Me.ValidateMethod("TestNullable_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("TestNullable_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="dt">The value for the 'dt' parameter of this action.</param>
-        ''' <param name="ts">The value for the 'ts' parameter of this action.</param>
-        ''' <param name="strings">The value for the 'strings' parameter of this action.</param>
-        ''' <param name="uri">The value for the 'uri' parameter of this action.</param>
-        ''' <param name="g">The value for the 'g' parameter of this action.</param>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <param name="x">The value for the 'x' parameter of this action.</param>
-        ''' <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        ''' <param name="en">The value for the 'en' parameter of this action.</param>
-        ''' <param name="guids">The value for the 'guids' parameter of this action.</param>
-        ''' <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        ''' <param name="dto">The value for the 'dto' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestPredefined_Online( _
-                    ByVal entity As MixedType,  _
-                    ByVal s As String,  _
-                    ByVal d As Decimal,  _
-                    ByVal dt As DateTime,  _
-                    ByVal ts As TimeSpan,  _
-                    ByVal strings As IEnumerable(Of String),  _
-                    ByVal uri As Uri,  _
-                    ByVal g As Guid,  _
-                    ByVal b() As Byte,  _
-                    ByVal x As XElement,  _
-                    ByVal bArray() As Byte,  _
-                    ByVal en As TestEnum,  _
-                    ByVal guids() As Guid,  _
-                    ByVal ulongs() As ULong,  _
-                    ByVal dto As DateTimeOffset,  _
-                    ByVal callback As Action(Of InvokeOperation(Of Boolean)),  _
-                    ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("s", s)
-            parameters.Add("d", d)
-            parameters.Add("dt", dt)
-            parameters.Add("ts", ts)
-            parameters.Add("strings", strings)
-            parameters.Add("uri", uri)
-            parameters.Add("g", g)
-            parameters.Add("b", b)
-            parameters.Add("x", x)
-            parameters.Add("bArray", bArray)
-            parameters.Add("en", en)
-            parameters.Add("guids", guids)
-            parameters.Add("ulongs", ulongs)
-            parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="dt">The value for the 'dt' parameter of this action.</param>
-        ''' <param name="ts">The value for the 'ts' parameter of this action.</param>
-        ''' <param name="strings">The value for the 'strings' parameter of this action.</param>
-        ''' <param name="uri">The value for the 'uri' parameter of this action.</param>
-        ''' <param name="g">The value for the 'g' parameter of this action.</param>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <param name="x">The value for the 'x' parameter of this action.</param>
-        ''' <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        ''' <param name="en">The value for the 'en' parameter of this action.</param>
-        ''' <param name="guids">The value for the 'guids' parameter of this action.</param>
-        ''' <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        ''' <param name="dto">The value for the 'dto' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestPredefined_Online(ByVal entity As MixedType, ByVal s As String, ByVal d As Decimal, ByVal dt As DateTime, ByVal ts As TimeSpan, ByVal strings As IEnumerable(Of String), ByVal uri As Uri, ByVal g As Guid, ByVal b() As Byte, ByVal x As XElement, ByVal bArray() As Byte, ByVal en As TestEnum, ByVal guids() As Guid, ByVal ulongs() As ULong, ByVal dto As DateTimeOffset) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("s", s)
-            parameters.Add("d", d)
-            parameters.Add("dt", dt)
-            parameters.Add("ts", ts)
-            parameters.Add("strings", strings)
-            parameters.Add("uri", uri)
-            parameters.Add("g", g)
-            parameters.Add("b", b)
-            parameters.Add("x", x)
-            parameters.Add("bArray", bArray)
-            parameters.Add("en", en)
-            parameters.Add("guids", guids)
-            parameters.Add("ulongs", ulongs)
-            parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestPredefined_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10041,82 +8278,8 @@ Namespace TestDomainServices
             parameters.Add("guids", guids)
             parameters.Add("ulongs", ulongs)
             parameters.Add("dto", dto)
-            Me.ValidateMethod("TestPredefined_Online", parameters)
+            Me.ValidateMethod("TestPredefined_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPredefined_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="b1">The value for the 'b1' parameter of this action.</param>
-        ''' <param name="b2">The value for the 'b2' parameter of this action.</param>
-        ''' <param name="sb">The value for the 'sb' parameter of this action.</param>
-        ''' <param name="int16">The value for the 'int16' parameter of this action.</param>
-        ''' <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        ''' <param name="int32">The value for the 'int32' parameter of this action.</param>
-        ''' <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        ''' <param name="int64">The value for the 'int64' parameter of this action.</param>
-        ''' <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        ''' <param name="ch">The value for the 'ch' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestPrimitive_Online(ByVal entity As MixedType, ByVal b1 As Boolean, ByVal b2 As Byte, ByVal sb As SByte, ByVal int16 As Short, ByVal uint16 As UShort, ByVal int32 As Integer, ByVal uint32 As UInteger, ByVal int64 As Long, ByVal uint64 As ULong, ByVal ch As Char, ByVal d As Double, ByVal s As Single, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("b1", b1)
-            parameters.Add("b2", b2)
-            parameters.Add("sb", sb)
-            parameters.Add("int16", int16)
-            parameters.Add("uint16", uint16)
-            parameters.Add("int32", int32)
-            parameters.Add("uint32", uint32)
-            parameters.Add("int64", int64)
-            parameters.Add("uint64", uint64)
-            parameters.Add("ch", ch)
-            parameters.Add("d", d)
-            parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        ''' </summary>
-        ''' <param name="entity">The value for the 'entity' parameter of this action.</param>
-        ''' <param name="b1">The value for the 'b1' parameter of this action.</param>
-        ''' <param name="b2">The value for the 'b2' parameter of this action.</param>
-        ''' <param name="sb">The value for the 'sb' parameter of this action.</param>
-        ''' <param name="int16">The value for the 'int16' parameter of this action.</param>
-        ''' <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        ''' <param name="int32">The value for the 'int32' parameter of this action.</param>
-        ''' <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        ''' <param name="int64">The value for the 'int64' parameter of this action.</param>
-        ''' <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        ''' <param name="ch">The value for the 'ch' parameter of this action.</param>
-        ''' <param name="d">The value for the 'd' parameter of this action.</param>
-        ''' <param name="s">The value for the 's' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function TestPrimitive_Online(ByVal entity As MixedType, ByVal b1 As Boolean, ByVal b2 As Byte, ByVal sb As SByte, ByVal int16 As Short, ByVal uint16 As UShort, ByVal int32 As Integer, ByVal uint32 As UInteger, ByVal int64 As Long, ByVal uint64 As ULong, ByVal ch As Char, ByVal d As Double, ByVal s As Single) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("entity", entity)
-            parameters.Add("b1", b1)
-            parameters.Add("b2", b2)
-            parameters.Add("sb", sb)
-            parameters.Add("int16", int16)
-            parameters.Add("uint16", uint16)
-            parameters.Add("int32", int32)
-            parameters.Add("uint32", uint32)
-            parameters.Add("int64", int64)
-            parameters.Add("uint64", uint64)
-            parameters.Add("ch", ch)
-            parameters.Add("d", d)
-            parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
-            Return Me.InvokeOperation(Of Boolean)("TestPrimitive_Online", GetType(Boolean), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10152,28 +8315,8 @@ Namespace TestDomainServices
             parameters.Add("ch", ch)
             parameters.Add("d", d)
             parameters.Add("s", s)
-            Me.ValidateMethod("TestPrimitive_Online", parameters)
+            Me.ValidateMethod("TestPrimitive_OnlineAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("TestPrimitive_Online", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ThrowOnlineException(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
-            Return Me.InvokeOperation("ThrowOnlineException", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ThrowOnlineException() As InvokeOperation
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
-            Return Me.InvokeOperation("ThrowOnlineException", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10182,28 +8325,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowOnlineExceptionAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ThrowOnlineException", Nothing)
+            Me.ValidateMethod("ThrowOnlineExceptionAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("ThrowOnlineException", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ThrowValidationException(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
-            Return Me.InvokeOperation("ThrowValidationException", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function ThrowValidationException() As InvokeOperation
-            Me.ValidateMethod("ThrowValidationException", Nothing)
-            Return Me.InvokeOperation("ThrowValidationException", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10212,42 +8335,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function ThrowValidationExceptionAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("ThrowValidationException", Nothing)
+            Me.ValidateMethod("ThrowValidationExceptionAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("ThrowValidationException", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        ''' </summary>
-        ''' <param name="str">The value for the 'str' parameter of this action.</param>
-        ''' <param name="integer">The value for the 'integer' parameter of this action.</param>
-        ''' <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VariousParameterTypes(<Required()> ByVal str As String, ByVal [integer] As Integer, ByVal [boolean] As Boolean, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("str", str)
-            parameters.Add("integer", [integer])
-            parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
-            Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        ''' </summary>
-        ''' <param name="str">The value for the 'str' parameter of this action.</param>
-        ''' <param name="integer">The value for the 'integer' parameter of this action.</param>
-        ''' <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VariousParameterTypes(<Required()> ByVal str As String, ByVal [integer] As Integer, ByVal [boolean] As Boolean) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("str", str)
-            parameters.Add("integer", [integer])
-            parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
-            Return Me.InvokeOperation(Of Integer)("VariousParameterTypes", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10263,28 +8352,8 @@ Namespace TestDomainServices
             parameters.Add("str", str)
             parameters.Add("integer", [integer])
             parameters.Add("boolean", [boolean])
-            Me.ValidateMethod("VariousParameterTypes", parameters)
+            Me.ValidateMethod("VariousParameterTypesAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("VariousParameterTypes", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
-            Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(System.Void), Nothing, false, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VoidInvokeNoSideEffectsAndNoCaching() As InvokeOperation
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
-            Return Me.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", GetType(System.Void), Nothing, false, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10293,28 +8362,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeNoSideEffectsAndNoCachingAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", Nothing)
+            Me.ValidateMethod("VoidInvokeNoSideEffectsAndNoCachingAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", Nothing, false, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VoidInvokeWithSideEffectsAndCaching(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
-            Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function VoidInvokeWithSideEffectsAndCaching() As InvokeOperation
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
-            Return Me.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -10323,7 +8372,7 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function VoidInvokeWithSideEffectsAndCachingAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", Nothing)
+            Me.ValidateMethod("VoidInvokeWithSideEffectsAndCachingAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", Nothing, true, cancellationToken)
         End Function
         

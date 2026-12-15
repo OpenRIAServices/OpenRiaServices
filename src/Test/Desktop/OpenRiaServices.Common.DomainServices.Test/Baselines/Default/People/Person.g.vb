@@ -318,65 +318,13 @@ Namespace People
         ''' Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
         ''' </summary>
         ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetEndTimeById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of Nullable(Of TimeOnly))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of TimeOnly))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TimeOnly))("GetEndTimeById", GetType(Nullable(Of TimeOnly)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetEndTimeById(ByVal id As Integer) As InvokeOperation(Of Nullable(Of TimeOnly))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of TimeOnly))("GetEndTimeById", GetType(Nullable(Of TimeOnly)), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetEndTimeByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of TimeOnly)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetEndTimeById", parameters)
+            Me.ValidateMethod("GetEndTimeByIdAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of TimeOnly))("GetEndTimeById", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetFavouriteDayByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetFavouriteDayByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of DateOnly)), ByVal userState As Object) As InvokeOperation(Of DateOnly)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
-            Return Me.InvokeOperation(Of DateOnly)("GetFavouriteDayByName", GetType(DateOnly), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetFavouriteDayByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetFavouriteDayByName(ByVal name As String) As InvokeOperation(Of DateOnly)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
-            Return Me.InvokeOperation(Of DateOnly)("GetFavouriteDayByName", GetType(DateOnly), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -388,34 +336,8 @@ Namespace People
         Public Function GetFavouriteDayByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of DateOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetFavouriteDayByName", parameters)
+            Me.ValidateMethod("GetFavouriteDayByNameAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of DateOnly)("GetFavouriteDayByName", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetLunchBreakById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetLunchBreakById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of LunchBreak)), ByVal userState As Object) As InvokeOperation(Of LunchBreak)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
-            Return Me.InvokeOperation(Of LunchBreak)("GetLunchBreakById", GetType(LunchBreak), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetLunchBreakById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetLunchBreakById(ByVal id As Integer) As InvokeOperation(Of LunchBreak)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
-            Return Me.InvokeOperation(Of LunchBreak)("GetLunchBreakById", GetType(LunchBreak), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -427,34 +349,8 @@ Namespace People
         Public Function GetLunchBreakByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of LunchBreak))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetLunchBreakById", parameters)
+            Me.ValidateMethod("GetLunchBreakByIdAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of LunchBreak)("GetLunchBreakById", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetPersonLifespanByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetPersonLifespanByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of Lifespan)), ByVal userState As Object) As InvokeOperation(Of Lifespan)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
-            Return Me.InvokeOperation(Of Lifespan)("GetPersonLifespanByName", GetType(Lifespan), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetPersonLifespanByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetPersonLifespanByName(ByVal name As String) As InvokeOperation(Of Lifespan)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
-            Return Me.InvokeOperation(Of Lifespan)("GetPersonLifespanByName", GetType(Lifespan), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -466,34 +362,8 @@ Namespace People
         Public Function GetPersonLifespanByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Lifespan))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetPersonLifespanByName", parameters)
+            Me.ValidateMethod("GetPersonLifespanByNameAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Lifespan)("GetPersonLifespanByName", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetStartTimeById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetStartTimeById(ByVal id As Integer, ByVal callback As Action(Of InvokeOperation(Of TimeOnly)), ByVal userState As Object) As InvokeOperation(Of TimeOnly)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
-            Return Me.InvokeOperation(Of TimeOnly)("GetStartTimeById", GetType(TimeOnly), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetStartTimeById' method of the DomainService.
-        ''' </summary>
-        ''' <param name="id">The value for the 'id' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetStartTimeById(ByVal id As Integer) As InvokeOperation(Of TimeOnly)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
-            Return Me.InvokeOperation(Of TimeOnly)("GetStartTimeById", GetType(TimeOnly), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -505,34 +375,8 @@ Namespace People
         Public Function GetStartTimeByIdAsync(ByVal id As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TimeOnly))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetStartTimeById", parameters)
+            Me.ValidateMethod("GetStartTimeByIdAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of TimeOnly)("GetStartTimeById", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetWeddingDayByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetWeddingDayByName(ByVal name As String, ByVal callback As Action(Of InvokeOperation(Of Nullable(Of DateOnly))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of DateOnly))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateOnly))("GetWeddingDayByName", GetType(Nullable(Of DateOnly)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetWeddingDayByName' method of the DomainService.
-        ''' </summary>
-        ''' <param name="name">The value for the 'name' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetWeddingDayByName(ByVal name As String) As InvokeOperation(Of Nullable(Of DateOnly))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of DateOnly))("GetWeddingDayByName", GetType(Nullable(Of DateOnly)), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -544,7 +388,7 @@ Namespace People
         Public Function GetWeddingDayByNameAsync(ByVal name As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of DateOnly)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("name", name)
-            Me.ValidateMethod("GetWeddingDayByName", parameters)
+            Me.ValidateMethod("GetWeddingDayByNameAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of DateOnly))("GetWeddingDayByName", parameters, true, cancellationToken)
         End Function
         

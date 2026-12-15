@@ -523,38 +523,12 @@ Namespace DataTests.Inheritance.EF
         ''' Asynchronously invokes the 'InvokeOnB' method of the DomainService.
         ''' </summary>
         ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOnB(ByVal b As B, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
-            Return Me.InvokeOperation(Of Integer)("InvokeOnB", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOnB' method of the DomainService.
-        ''' </summary>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeOnB(ByVal b As B) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
-            Return Me.InvokeOperation(Of Integer)("InvokeOnB", GetType(Integer), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeOnB' method of the DomainService.
-        ''' </summary>
-        ''' <param name="b">The value for the 'b' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function InvokeOnBAsync(ByVal b As B, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
+            Me.ValidateMethod("InvokeOnBAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("InvokeOnB", parameters, true, cancellationToken)
         End Function
         

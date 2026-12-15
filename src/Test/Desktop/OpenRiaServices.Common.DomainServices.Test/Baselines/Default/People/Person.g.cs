@@ -331,70 +331,14 @@ namespace People
         /// Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
         /// </summary>
         /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TimeOnly>> GetEndTimeById(int id, Action<InvokeOperation<Nullable<TimeOnly>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
-            return this.InvokeOperation<Nullable<TimeOnly>>("GetEndTimeById", typeof(Nullable<TimeOnly>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TimeOnly>> GetEndTimeById(int id)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
-            return this.InvokeOperation<Nullable<TimeOnly>>("GetEndTimeById", typeof(Nullable<TimeOnly>), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetEndTimeById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<Nullable<TimeOnly>>> GetEndTimeByIdAsync(int id, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetEndTimeById", parameters);
+            this.ValidateMethod("GetEndTimeByIdAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<TimeOnly>>("GetEndTimeById", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetFavouriteDayByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateOnly> GetFavouriteDayByName(string name, Action<InvokeOperation<DateOnly>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
-            return this.InvokeOperation<DateOnly>("GetFavouriteDayByName", typeof(DateOnly), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetFavouriteDayByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateOnly> GetFavouriteDayByName(string name)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
-            return this.InvokeOperation<DateOnly>("GetFavouriteDayByName", typeof(DateOnly), parameters, true, null, null);
         }
         
         /// <summary>
@@ -407,36 +351,8 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetFavouriteDayByName", parameters);
+            this.ValidateMethod("GetFavouriteDayByNameAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<DateOnly>("GetFavouriteDayByName", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetLunchBreakById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<LunchBreak> GetLunchBreakById(int id, Action<InvokeOperation<LunchBreak>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
-            return this.InvokeOperation<LunchBreak>("GetLunchBreakById", typeof(LunchBreak), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetLunchBreakById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<LunchBreak> GetLunchBreakById(int id)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
-            return this.InvokeOperation<LunchBreak>("GetLunchBreakById", typeof(LunchBreak), parameters, true, null, null);
         }
         
         /// <summary>
@@ -449,36 +365,8 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetLunchBreakById", parameters);
+            this.ValidateMethod("GetLunchBreakByIdAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<LunchBreak>("GetLunchBreakById", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetPersonLifespanByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Lifespan> GetPersonLifespanByName(string name, Action<InvokeOperation<Lifespan>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
-            return this.InvokeOperation<Lifespan>("GetPersonLifespanByName", typeof(Lifespan), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetPersonLifespanByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Lifespan> GetPersonLifespanByName(string name)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
-            return this.InvokeOperation<Lifespan>("GetPersonLifespanByName", typeof(Lifespan), parameters, true, null, null);
         }
         
         /// <summary>
@@ -491,36 +379,8 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetPersonLifespanByName", parameters);
+            this.ValidateMethod("GetPersonLifespanByNameAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Lifespan>("GetPersonLifespanByName", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetStartTimeById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeOnly> GetStartTimeById(int id, Action<InvokeOperation<TimeOnly>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
-            return this.InvokeOperation<TimeOnly>("GetStartTimeById", typeof(TimeOnly), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetStartTimeById' method of the DomainService.
-        /// </summary>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeOnly> GetStartTimeById(int id)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
-            return this.InvokeOperation<TimeOnly>("GetStartTimeById", typeof(TimeOnly), parameters, true, null, null);
         }
         
         /// <summary>
@@ -533,36 +393,8 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetStartTimeById", parameters);
+            this.ValidateMethod("GetStartTimeByIdAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<TimeOnly>("GetStartTimeById", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetWeddingDayByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateOnly>> GetWeddingDayByName(string name, Action<InvokeOperation<Nullable<DateOnly>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
-            return this.InvokeOperation<Nullable<DateOnly>>("GetWeddingDayByName", typeof(Nullable<DateOnly>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetWeddingDayByName' method of the DomainService.
-        /// </summary>
-        /// <param name="name">The value for the 'name' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateOnly>> GetWeddingDayByName(string name)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
-            return this.InvokeOperation<Nullable<DateOnly>>("GetWeddingDayByName", typeof(Nullable<DateOnly>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -575,7 +407,7 @@ namespace People
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("name", name);
-            this.ValidateMethod("GetWeddingDayByName", parameters);
+            this.ValidateMethod("GetWeddingDayByNameAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<DateOnly>>("GetWeddingDayByName", parameters, true, cancellationToken);
         }
         

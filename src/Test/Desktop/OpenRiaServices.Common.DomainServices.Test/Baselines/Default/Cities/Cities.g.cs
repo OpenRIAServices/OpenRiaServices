@@ -807,74 +807,14 @@ namespace Cities
         /// Asynchronously invokes the 'Echo' method of the DomainService.
         /// </summary>
         /// <param name="msg">The value for the 'msg' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> Echo(string msg, Action<InvokeOperation<string>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
-            return this.InvokeOperation<string>("Echo", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'Echo' method of the DomainService.
-        /// </summary>
-        /// <param name="msg">The value for the 'msg' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> Echo(string msg)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
-            return this.InvokeOperation<string>("Echo", typeof(string), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'Echo' method of the DomainService.
-        /// </summary>
-        /// <param name="msg">The value for the 'msg' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<string>> EchoAsync(string msg, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
-            this.ValidateMethod("Echo", parameters);
+            this.ValidateMethod("EchoAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("Echo", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'EchoWithDelay' method of the DomainService.
-        /// </summary>
-        /// <param name="msg">The value for the 'msg' parameter of this action.</param>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> EchoWithDelay(string msg, TimeSpan delay, Action<InvokeOperation<string>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("msg", msg);
-            parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
-            return this.InvokeOperation<string>("EchoWithDelay", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'EchoWithDelay' method of the DomainService.
-        /// </summary>
-        /// <param name="msg">The value for the 'msg' parameter of this action.</param>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> EchoWithDelay(string msg, TimeSpan delay)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("msg", msg);
-            parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
-            return this.InvokeOperation<string>("EchoWithDelay", typeof(string), parameters, true, null, null);
         }
         
         /// <summary>
@@ -889,36 +829,8 @@ namespace Cities
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("msg", msg);
             parameters.Add("delay", delay);
-            this.ValidateMethod("EchoWithDelay", parameters);
+            this.ValidateMethod("EchoWithDelayAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("EchoWithDelay", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetStateIfUser' method of the DomainService.
-        /// </summary>
-        /// <param name="city">The value for the 'city' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> GetStateIfUser(City city, Action<InvokeOperation<string>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
-            return this.InvokeOperation<string>("GetStateIfUser", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetStateIfUser' method of the DomainService.
-        /// </summary>
-        /// <param name="city">The value for the 'city' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> GetStateIfUser(City city)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
-            return this.InvokeOperation<string>("GetStateIfUser", typeof(string), parameters, true, null, null);
         }
         
         /// <summary>
@@ -931,30 +843,8 @@ namespace Cities
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("city", city);
-            this.ValidateMethod("GetStateIfUser", parameters);
+            this.ValidateMethod("GetStateIfUserAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("GetStateIfUser", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ResetData' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ResetData(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("ResetData", null);
-            return this.InvokeOperation("ResetData", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ResetData' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ResetData()
-        {
-            this.ValidateMethod("ResetData", null);
-            return this.InvokeOperation("ResetData", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -964,30 +854,8 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> ResetDataAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ResetData", null);
+            this.ValidateMethod("ResetDataAsync", null, cancellationToken);
             return this.InvokeOperationAsync("ResetData", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'UsesCustomHost' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> UsesCustomHost(Action<InvokeOperation<bool>> callback, object userState)
-        {
-            this.ValidateMethod("UsesCustomHost", null);
-            return this.InvokeOperation<bool>("UsesCustomHost", typeof(bool), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'UsesCustomHost' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> UsesCustomHost()
-        {
-            this.ValidateMethod("UsesCustomHost", null);
-            return this.InvokeOperation<bool>("UsesCustomHost", typeof(bool), null, true, null, null);
         }
         
         /// <summary>
@@ -997,7 +865,7 @@ namespace Cities
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<bool>> UsesCustomHostAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("UsesCustomHost", null);
+            this.ValidateMethod("UsesCustomHostAsync", null, cancellationToken);
             return this.InvokeOperationAsync<bool>("UsesCustomHost", null, true, cancellationToken);
         }
         

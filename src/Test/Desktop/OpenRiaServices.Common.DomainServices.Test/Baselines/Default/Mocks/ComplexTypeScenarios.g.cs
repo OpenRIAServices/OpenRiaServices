@@ -709,38 +709,6 @@ namespace TestDomainServices
         /// </summary>
         /// <param name="child">The value for the 'child' parameter of this action.</param>
         /// <param name="children">The value for the 'children' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ComplexInheritance_Child> GetHighestChild(ComplexInheritance_Child child, ComplexInheritance_Child[] children, Action<InvokeOperation<ComplexInheritance_Child>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("child", child);
-            parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
-            return this.InvokeOperation<ComplexInheritance_Child>("GetHighestChild", typeof(ComplexInheritance_Child), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetHighestChild' method of the DomainService.
-        /// </summary>
-        /// <param name="child">The value for the 'child' parameter of this action.</param>
-        /// <param name="children">The value for the 'children' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ComplexInheritance_Child> GetHighestChild(ComplexInheritance_Child child, ComplexInheritance_Child[] children)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("child", child);
-            parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
-            return this.InvokeOperation<ComplexInheritance_Child>("GetHighestChild", typeof(ComplexInheritance_Child), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetHighestChild' method of the DomainService.
-        /// </summary>
-        /// <param name="child">The value for the 'child' parameter of this action.</param>
-        /// <param name="children">The value for the 'children' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<ComplexInheritance_Child>> GetHighestChildAsync(ComplexInheritance_Child child, ComplexInheritance_Child[] children, CancellationToken cancellationToken = default(CancellationToken))
@@ -748,36 +716,8 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
             parameters.Add("children", children);
-            this.ValidateMethod("GetHighestChild", parameters);
+            this.ValidateMethod("GetHighestChildAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ComplexInheritance_Child>("GetHighestChild", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetInheritedMember' method of the DomainService.
-        /// </summary>
-        /// <param name="child">The value for the 'child' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ComplexInheritance_Child> GetInheritedMember(ComplexInheritance_Child child, Action<InvokeOperation<ComplexInheritance_Child>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
-            return this.InvokeOperation<ComplexInheritance_Child>("GetInheritedMember", typeof(ComplexInheritance_Child), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetInheritedMember' method of the DomainService.
-        /// </summary>
-        /// <param name="child">The value for the 'child' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ComplexInheritance_Child> GetInheritedMember(ComplexInheritance_Child child)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
-            return this.InvokeOperation<ComplexInheritance_Child>("GetInheritedMember", typeof(ComplexInheritance_Child), parameters, true, null, null);
         }
         
         /// <summary>
@@ -790,7 +730,7 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("child", child);
-            this.ValidateMethod("GetInheritedMember", parameters);
+            this.ValidateMethod("GetInheritedMemberAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ComplexInheritance_Child>("GetInheritedMember", parameters, true, cancellationToken);
         }
         
@@ -899,62 +839,12 @@ namespace TestDomainServices
         /// <summary>
         /// Asynchronously invokes the 'InvokeGetInvalidAddress' method of the DomainService.
         /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> InvokeGetInvalidAddress(Action<InvokeOperation<Address>> callback, object userState)
-        {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
-            return this.InvokeOperation<Address>("InvokeGetInvalidAddress", typeof(Address), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeGetInvalidAddress' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> InvokeGetInvalidAddress()
-        {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
-            return this.InvokeOperation<Address>("InvokeGetInvalidAddress", typeof(Address), null, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeGetInvalidAddress' method of the DomainService.
-        /// </summary>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<Address>> InvokeGetInvalidAddressAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("InvokeGetInvalidAddress", null);
+            this.ValidateMethod("InvokeGetInvalidAddressAsync", null, cancellationToken);
             return this.InvokeOperationAsync<Address>("InvokeGetInvalidAddress", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="address">The value for the 'address' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> RoundtripAddress(Address address, Action<InvokeOperation<Address>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
-            return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="address">The value for the 'address' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> RoundtripAddress(Address address)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
-            return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, null, null);
         }
         
         /// <summary>
@@ -967,36 +857,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
+            this.ValidateMethod("RoundtripAddressAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Address>("RoundtripAddress", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'UpdateContact' method of the DomainService.
-        /// </summary>
-        /// <param name="contact">The value for the 'contact' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation UpdateContact(ContactInfo contact, Action<InvokeOperation> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
-            return this.InvokeOperation("UpdateContact", typeof(void), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'UpdateContact' method of the DomainService.
-        /// </summary>
-        /// <param name="contact">The value for the 'contact' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation UpdateContact(ContactInfo contact)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
-            return this.InvokeOperation("UpdateContact", typeof(void), parameters, true, null, null);
         }
         
         /// <summary>
@@ -1009,7 +871,7 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("UpdateContact", parameters);
+            this.ValidateMethod("UpdateContactAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync("UpdateContact", parameters, true, cancellationToken);
         }
         
@@ -1153,70 +1015,14 @@ namespace TestDomainServices
         /// Asynchronously invokes the 'ReturnHomeAddress' method of the DomainService.
         /// </summary>
         /// <param name="contact">The value for the 'contact' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> ReturnHomeAddress(ContactInfo contact, Action<InvokeOperation<Address>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
-            return this.InvokeOperation<Address>("ReturnHomeAddress", typeof(Address), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHomeAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="contact">The value for the 'contact' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> ReturnHomeAddress(ContactInfo contact)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
-            return this.InvokeOperation<Address>("ReturnHomeAddress", typeof(Address), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHomeAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="contact">The value for the 'contact' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<Address>> ReturnHomeAddressAsync(ContactInfo contact, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("contact", contact);
-            this.ValidateMethod("ReturnHomeAddress", parameters);
+            this.ValidateMethod("ReturnHomeAddressAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Address>("ReturnHomeAddress", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="address">The value for the 'address' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> RoundtripAddress(Address address, Action<InvokeOperation<Address>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
-            return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripAddress' method of the DomainService.
-        /// </summary>
-        /// <param name="address">The value for the 'address' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Address> RoundtripAddress(Address address)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
-            return this.InvokeOperation<Address>("RoundtripAddress", typeof(Address), parameters, true, null, null);
         }
         
         /// <summary>
@@ -1229,7 +1035,7 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("address", address);
-            this.ValidateMethod("RoundtripAddress", parameters);
+            this.ValidateMethod("RoundtripAddressAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Address>("RoundtripAddress", parameters, true, cancellationToken);
         }
         

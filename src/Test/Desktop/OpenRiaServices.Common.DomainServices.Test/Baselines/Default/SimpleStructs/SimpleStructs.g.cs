@@ -92,70 +92,14 @@ namespace SimpleStructs
         /// Asynchronously invokes the 'RoundtripCompositeSimpleStruct' method of the DomainService.
         /// </summary>
         /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<CompositeSimpleStruct> RoundtripCompositeSimpleStruct(CompositeSimpleStruct value, Action<InvokeOperation<CompositeSimpleStruct>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
-            return this.InvokeOperation<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", typeof(CompositeSimpleStruct), parameters, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripCompositeSimpleStruct' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<CompositeSimpleStruct> RoundtripCompositeSimpleStruct(CompositeSimpleStruct value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
-            return this.InvokeOperation<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", typeof(CompositeSimpleStruct), parameters, false, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripCompositeSimpleStruct' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<CompositeSimpleStruct>> RoundtripCompositeSimpleStructAsync(CompositeSimpleStruct value, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripCompositeSimpleStruct", parameters);
+            this.ValidateMethod("RoundtripCompositeSimpleStructAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<CompositeSimpleStruct>("RoundtripCompositeSimpleStruct", parameters, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripCompositeSimpleStructCollection' method of the DomainService.
-        /// </summary>
-        /// <param name="values">The value for the 'values' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CompositeSimpleStruct>> RoundtripCompositeSimpleStructCollection(IEnumerable<CompositeSimpleStruct> values, Action<InvokeOperation<IEnumerable<CompositeSimpleStruct>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
-            return this.InvokeOperation<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", typeof(IEnumerable<CompositeSimpleStruct>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripCompositeSimpleStructCollection' method of the DomainService.
-        /// </summary>
-        /// <param name="values">The value for the 'values' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CompositeSimpleStruct>> RoundtripCompositeSimpleStructCollection(IEnumerable<CompositeSimpleStruct> values)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
-            return this.InvokeOperation<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", typeof(IEnumerable<CompositeSimpleStruct>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -168,36 +112,8 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripCompositeSimpleStructCollection", parameters);
+            this.ValidateMethod("RoundtripCompositeSimpleStructCollectionAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<CompositeSimpleStruct>>("RoundtripCompositeSimpleStructCollection", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripSimpleStruct' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<SimpleStruct> RoundtripSimpleStruct(SimpleStruct value, Action<InvokeOperation<SimpleStruct>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
-            return this.InvokeOperation<SimpleStruct>("RoundtripSimpleStruct", typeof(SimpleStruct), parameters, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripSimpleStruct' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<SimpleStruct> RoundtripSimpleStruct(SimpleStruct value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
-            return this.InvokeOperation<SimpleStruct>("RoundtripSimpleStruct", typeof(SimpleStruct), parameters, false, null, null);
         }
         
         /// <summary>
@@ -210,36 +126,8 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("RoundtripSimpleStruct", parameters);
+            this.ValidateMethod("RoundtripSimpleStructAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<SimpleStruct>("RoundtripSimpleStruct", parameters, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripSimpleStructCollection' method of the DomainService.
-        /// </summary>
-        /// <param name="values">The value for the 'values' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<SimpleStruct>> RoundtripSimpleStructCollection(IEnumerable<SimpleStruct> values, Action<InvokeOperation<IEnumerable<SimpleStruct>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
-            return this.InvokeOperation<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", typeof(IEnumerable<SimpleStruct>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripSimpleStructCollection' method of the DomainService.
-        /// </summary>
-        /// <param name="values">The value for the 'values' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<SimpleStruct>> RoundtripSimpleStructCollection(IEnumerable<SimpleStruct> values)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
-            return this.InvokeOperation<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", typeof(IEnumerable<SimpleStruct>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -252,7 +140,7 @@ namespace SimpleStructs
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("values", values);
-            this.ValidateMethod("RoundtripSimpleStructCollection", parameters);
+            this.ValidateMethod("RoundtripSimpleStructCollectionAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<SimpleStruct>>("RoundtripSimpleStructCollection", parameters, true, cancellationToken);
         }
         

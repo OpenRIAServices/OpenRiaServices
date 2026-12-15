@@ -108,22 +108,20 @@ namespace OpenRiaServices.Tools.TextTemplate.CSharpGenerators
             return entitySetOperationsEnumValue;
         }
 
-        internal string GetInvokeMethodReturnTypeName(DomainOperationEntry domainOperationEntry, InvokeKind invokeKind)
+        internal string GetInvokeMethodReturnTypeName(DomainOperationEntry domainOperationEntry)
         {
             Type returnType = CodeGenUtilities.TranslateType(domainOperationEntry.ReturnType);
-            string returnTypeString = (invokeKind == InvokeKind.Async) ? "InvokeResult" :  "InvokeOperation";
-            if (returnType != typeof(void))
+            if (returnType == typeof(void))
             {
-                if (!this.RegisterEnumTypeIfNecessary(returnType, domainOperationEntry))
-                {
-                    return String.Empty;
-                }
-                returnTypeString = returnTypeString + "<" + CodeGenUtilities.GetTypeName(returnType) + ">";
+                return "System.Threading.Tasks.Task<InvokeResult>";
             }
 
-            if (invokeKind == InvokeKind.Async)
-                returnTypeString = string.Format("System.Threading.Tasks.Task<{0}>", returnTypeString);
-            return returnTypeString;
+            if (!this.RegisterEnumTypeIfNecessary(returnType, domainOperationEntry))
+            {
+                return string.Empty;
+            }
+
+            return $"System.Threading.Tasks.Task<InvokeResult<{CodeGenUtilities.GetTypeName(returnType)}>>";
         }
 
         internal static string GetEndOperationReturnType(DomainOperationEntry operation)

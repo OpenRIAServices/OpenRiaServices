@@ -7934,56 +7934,12 @@ namespace TestDomainServices
         /// <summary>
         /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
         /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke(Action<InvokeOperation<IEnumerable<CityWithCacheData>>> callback, object userState)
-        {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
-            return this.InvokeOperation<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(IEnumerable<CityWithCacheData>), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke()
-        {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
-            return this.InvokeOperation<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(IEnumerable<CityWithCacheData>), null, false, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        /// </summary>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<IEnumerable<CityWithCacheData>>> GetCitiesWithCachingAndThrowInvokeAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
+            this.ValidateMethod("GetCitiesWithCachingAndThrowInvokeAsync", null, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CityWithCacheData>> GetCitiesWithCachingInvoke(Action<InvokeOperation<IEnumerable<CityWithCacheData>>> callback, object userState)
-        {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
-            return this.InvokeOperation<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(IEnumerable<CityWithCacheData>), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<CityWithCacheData>> GetCitiesWithCachingInvoke()
-        {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
-            return this.InvokeOperation<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(IEnumerable<CityWithCacheData>), null, false, null, null);
         }
         
         /// <summary>
@@ -7993,36 +7949,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<IEnumerable<CityWithCacheData>>> GetCitiesWithCachingInvokeAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
+            this.ValidateMethod("GetCitiesWithCachingInvokeAsync", null, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<CityWithCacheData>>("GetCitiesWithCachingInvoke", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> IncrementBid1ForA(A a, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> IncrementBid1ForA(A a)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8035,40 +7963,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
+            this.ValidateMethod("IncrementBid1ForAAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("IncrementBid1ForA", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="delta">The value for the 'delta' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> IncrementBid1ForABy(A a, [Range(5, 10)] int delta, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="delta">The value for the 'delta' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> IncrementBid1ForABy(A a, [Range(5, 10)] int delta)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8083,44 +7979,8 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
+            this.ValidateMethod("IncrementBid1ForAByAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("IncrementBid1ForABy", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> InvokeOperationWithParamValidation([Range(0, 10)] int a, [StringLength(2)] string b, CityWithCacheData entity, Action<InvokeOperation<bool>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("b", b);
-            parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
-            return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> InvokeOperationWithParamValidation([Range(0, 10)] int a, [StringLength(2)] string b, CityWithCacheData entity)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("b", b);
-            parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
-            return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8137,36 +7997,8 @@ namespace TestDomainServices
             parameters.Add("a", a);
             parameters.Add("b", b);
             parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
+            this.ValidateMethod("InvokeOperationWithParamValidationAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("InvokeOperationWithParamValidation", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParam(IEnumerable<TestEntityForInvokeOperations> list, Action<InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
-            return this.InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(IEnumerable<TestEntityForInvokeOperations>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParam(IEnumerable<TestEntityForInvokeOperations> list)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
-            return this.InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(IEnumerable<TestEntityForInvokeOperations>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8179,36 +8011,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
+            this.ValidateMethod("InvokeOpWithIEnumerableParamAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParamAndNoSideEffects(IEnumerable<TestEntityForInvokeOperations> list, Action<InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
-            return this.InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(IEnumerable<TestEntityForInvokeOperations>), parameters, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParamAndNoSideEffects(IEnumerable<TestEntityForInvokeOperations> list)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
-            return this.InvokeOperation<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(IEnumerable<TestEntityForInvokeOperations>), parameters, false, null, null);
         }
         
         /// <summary>
@@ -8221,30 +8025,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
+            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffectsAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation MethodRequiresAuthentication(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
-            return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation MethodRequiresAuthentication()
-        {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
-            return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -8254,30 +8036,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> MethodRequiresAuthenticationAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
+            this.ValidateMethod("MethodRequiresAuthenticationAsync", null, cancellationToken);
             return this.InvokeOperationAsync("MethodRequiresAuthentication", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online(Action<InvokeOperation<string>> callback, object userState)
-        {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online()
-        {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, null, null);
         }
         
         /// <summary>
@@ -8287,30 +8047,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<string>> ReturnHttpMethodWithoutSideEffects_OnlineAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
+            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_OnlineAsync", null, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithoutSideEffects_Online", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online(Action<InvokeOperation<string>> callback, object userState)
-        {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online()
-        {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, null, null);
         }
         
         /// <summary>
@@ -8320,36 +8058,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<string>> ReturnHttpMethodWithSideEffects_OnlineAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
+            this.ValidateMethod("ReturnHttpMethodWithSideEffects_OnlineAsync", null, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithSideEffects_Online", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte[]> ReturnsBinary_Online(byte[] value, Action<InvokeOperation<byte[]>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte[]> ReturnsBinary_Online(byte[] value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8362,36 +8072,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
+            this.ValidateMethod("ReturnsBinary_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte[]>("ReturnsBinary_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> ReturnsBoolean_Online(bool value, Action<InvokeOperation<bool>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
-            return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> ReturnsBoolean_Online(bool value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
-            return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8404,36 +8086,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
+            this.ValidateMethod("ReturnsBoolean_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("ReturnsBoolean_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte> ReturnsByte_Online(byte value, Action<InvokeOperation<byte>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
-            return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte> ReturnsByte_Online(byte value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
-            return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8446,36 +8100,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
+            this.ValidateMethod("ReturnsByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte>("ReturnsByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte[]> ReturnsByteArray_Online(byte[] value, Action<InvokeOperation<byte[]>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<byte[]> ReturnsByteArray_Online(byte[] value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8488,36 +8114,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
+            this.ValidateMethod("ReturnsByteArray_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte[]>("ReturnsByteArray_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<char> ReturnsChar_Online(char value, Action<InvokeOperation<char>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
-            return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<char> ReturnsChar_Online(char value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
-            return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8530,36 +8128,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
+            this.ValidateMethod("ReturnsChar_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<char>("ReturnsChar_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTime> ReturnsDateTime_Online(DateTime value, Action<InvokeOperation<DateTime>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
-            return this.InvokeOperation<DateTime>("ReturnsDateTime_Online", typeof(DateTime), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTime> ReturnsDateTime_Online(DateTime value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
-            return this.InvokeOperation<DateTime>("ReturnsDateTime_Online", typeof(DateTime), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8572,36 +8142,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
+            this.ValidateMethod("ReturnsDateTime_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<DateTime>("ReturnsDateTime_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTimeOffset> ReturnsDateTimeOffset_Online(DateTimeOffset value, Action<InvokeOperation<DateTimeOffset>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(DateTimeOffset), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTimeOffset> ReturnsDateTimeOffset_Online(DateTimeOffset value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(DateTimeOffset), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8614,36 +8156,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimeOffset_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<DateTimeOffset>("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTimeOffset[]> ReturnsDateTimeOffsets_Online(DateTimeOffset[] value, Action<InvokeOperation<DateTimeOffset[]>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
-            return this.InvokeOperation<DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(DateTimeOffset[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTimeOffset[]> ReturnsDateTimeOffsets_Online(DateTimeOffset[] value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
-            return this.InvokeOperation<DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(DateTimeOffset[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8656,36 +8170,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimeOffsets_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTime[]> ReturnsDateTimes_Online(DateTime[] value, Action<InvokeOperation<DateTime[]>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
-            return this.InvokeOperation<DateTime[]>("ReturnsDateTimes_Online", typeof(DateTime[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<DateTime[]> ReturnsDateTimes_Online(DateTime[] value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
-            return this.InvokeOperation<DateTime[]>("ReturnsDateTimes_Online", typeof(DateTime[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8698,36 +8184,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimes_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<DateTime[]>("ReturnsDateTimes_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<decimal> ReturnsDecimal_Online(decimal value, Action<InvokeOperation<decimal>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
-            return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<decimal> ReturnsDecimal_Online(decimal value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
-            return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8740,36 +8198,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
+            this.ValidateMethod("ReturnsDecimal_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<decimal>("ReturnsDecimal_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Dictionary<string, int>> ReturnsDictionary(Dictionary<string, int> value, Action<InvokeOperation<Dictionary<string, int>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
-            return this.InvokeOperation<Dictionary<string, int>>("ReturnsDictionary", typeof(Dictionary<string, int>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Dictionary<string, int>> ReturnsDictionary(Dictionary<string, int> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
-            return this.InvokeOperation<Dictionary<string, int>>("ReturnsDictionary", typeof(Dictionary<string, int>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8782,36 +8212,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
+            this.ValidateMethod("ReturnsDictionaryAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Dictionary<string, int>>("ReturnsDictionary", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<double> ReturnsDouble_Online(double value, Action<InvokeOperation<double>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
-            return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<double> ReturnsDouble_Online(double value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
-            return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8824,40 +8226,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
+            this.ValidateMethod("ReturnsDouble_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<double>("ReturnsDouble_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<MixedType> ReturnsEntity_Online(MixedType value, string id, Action<InvokeOperation<MixedType>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
-            return this.InvokeOperation<MixedType>("ReturnsEntity_Online", typeof(MixedType), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<MixedType> ReturnsEntity_Online(MixedType value, string id)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
-            return this.InvokeOperation<MixedType>("ReturnsEntity_Online", typeof(MixedType), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8872,36 +8242,8 @@ namespace TestDomainServices
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
             parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
+            this.ValidateMethod("ReturnsEntity_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<MixedType>("ReturnsEntity_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<MixedType>> ReturnsEntityCollection_Online(int value, Action<InvokeOperation<IEnumerable<MixedType>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
-            return this.InvokeOperation<IEnumerable<MixedType>>("ReturnsEntityCollection_Online", typeof(IEnumerable<MixedType>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<MixedType>> ReturnsEntityCollection_Online(int value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
-            return this.InvokeOperation<IEnumerable<MixedType>>("ReturnsEntityCollection_Online", typeof(IEnumerable<MixedType>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8914,36 +8256,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
+            this.ValidateMethod("ReturnsEntityCollection_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<MixedType>>("ReturnsEntityCollection_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TestEnum> ReturnsEnum_Online(TestEnum value, Action<InvokeOperation<TestEnum>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
-            return this.InvokeOperation<TestEnum>("ReturnsEnum_Online", typeof(TestEnum), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TestEnum> ReturnsEnum_Online(TestEnum value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
-            return this.InvokeOperation<TestEnum>("ReturnsEnum_Online", typeof(TestEnum), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8956,36 +8270,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
+            this.ValidateMethod("ReturnsEnum_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<TestEnum>("ReturnsEnum_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Guid> ReturnsGuid_Online(Guid value, Action<InvokeOperation<Guid>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
-            return this.InvokeOperation<Guid>("ReturnsGuid_Online", typeof(Guid), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Guid> ReturnsGuid_Online(Guid value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
-            return this.InvokeOperation<Guid>("ReturnsGuid_Online", typeof(Guid), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8998,36 +8284,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
+            this.ValidateMethod("ReturnsGuid_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Guid>("ReturnsGuid_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<short> ReturnsInt16_Online(short value, Action<InvokeOperation<short>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
-            return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<short> ReturnsInt16_Online(short value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
-            return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9040,36 +8298,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
+            this.ValidateMethod("ReturnsInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<short>("ReturnsInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> ReturnsInt32_Online(int value, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
-            return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> ReturnsInt32_Online(int value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
-            return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9082,36 +8312,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
+            this.ValidateMethod("ReturnsInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("ReturnsInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<long> ReturnsInt64_Online(long value, Action<InvokeOperation<long>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
-            return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<long> ReturnsInt64_Online(long value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
-            return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9124,36 +8326,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
+            this.ValidateMethod("ReturnsInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<long>("ReturnsInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<bool>> ReturnsNullableBoolean_Online(Nullable<bool> value, Action<InvokeOperation<Nullable<bool>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
-            return this.InvokeOperation<Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(Nullable<bool>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<bool>> ReturnsNullableBoolean_Online(Nullable<bool> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
-            return this.InvokeOperation<Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(Nullable<bool>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9166,36 +8340,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
+            this.ValidateMethod("ReturnsNullableBoolean_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<bool>>("ReturnsNullableBoolean_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<byte>> ReturnsNullableByte_Online(Nullable<byte> value, Action<InvokeOperation<Nullable<byte>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
-            return this.InvokeOperation<Nullable<byte>>("ReturnsNullableByte_Online", typeof(Nullable<byte>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<byte>> ReturnsNullableByte_Online(Nullable<byte> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
-            return this.InvokeOperation<Nullable<byte>>("ReturnsNullableByte_Online", typeof(Nullable<byte>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9208,36 +8354,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
+            this.ValidateMethod("ReturnsNullableByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<byte>>("ReturnsNullableByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<char>> ReturnsNullableChar_Online(Nullable<char> value, Action<InvokeOperation<Nullable<char>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
-            return this.InvokeOperation<Nullable<char>>("ReturnsNullableChar_Online", typeof(Nullable<char>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<char>> ReturnsNullableChar_Online(Nullable<char> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
-            return this.InvokeOperation<Nullable<char>>("ReturnsNullableChar_Online", typeof(Nullable<char>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9250,36 +8368,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
+            this.ValidateMethod("ReturnsNullableChar_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<char>>("ReturnsNullableChar_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateTime>> ReturnsNullableDateTime_Online(Nullable<DateTime> value, Action<InvokeOperation<Nullable<DateTime>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
-            return this.InvokeOperation<Nullable<DateTime>>("ReturnsNullableDateTime_Online", typeof(Nullable<DateTime>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateTime>> ReturnsNullableDateTime_Online(Nullable<DateTime> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
-            return this.InvokeOperation<Nullable<DateTime>>("ReturnsNullableDateTime_Online", typeof(Nullable<DateTime>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9292,36 +8382,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDateTime_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<DateTime>>("ReturnsNullableDateTime_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateTimeOffset>> ReturnsNullableDateTimeOffset_Online(Nullable<DateTimeOffset> value, Action<InvokeOperation<Nullable<DateTimeOffset>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<Nullable<DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(Nullable<DateTimeOffset>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<DateTimeOffset>> ReturnsNullableDateTimeOffset_Online(Nullable<DateTimeOffset> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<Nullable<DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(Nullable<DateTimeOffset>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9334,36 +8396,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDateTimeOffset_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<decimal>> ReturnsNullableDecimal_Online(Nullable<decimal> value, Action<InvokeOperation<Nullable<decimal>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
-            return this.InvokeOperation<Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(Nullable<decimal>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<decimal>> ReturnsNullableDecimal_Online(Nullable<decimal> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
-            return this.InvokeOperation<Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(Nullable<decimal>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9376,36 +8410,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDecimal_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<decimal>>("ReturnsNullableDecimal_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<double>> ReturnsNullableDouble_Online(Nullable<double> value, Action<InvokeOperation<Nullable<double>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
-            return this.InvokeOperation<Nullable<double>>("ReturnsNullableDouble_Online", typeof(Nullable<double>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<double>> ReturnsNullableDouble_Online(Nullable<double> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
-            return this.InvokeOperation<Nullable<double>>("ReturnsNullableDouble_Online", typeof(Nullable<double>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9418,36 +8424,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDouble_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<double>>("ReturnsNullableDouble_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TestEnum>> ReturnsNullableEnum_Online(Nullable<TestEnum> value, Action<InvokeOperation<Nullable<TestEnum>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
-            return this.InvokeOperation<Nullable<TestEnum>>("ReturnsNullableEnum_Online", typeof(Nullable<TestEnum>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TestEnum>> ReturnsNullableEnum_Online(Nullable<TestEnum> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
-            return this.InvokeOperation<Nullable<TestEnum>>("ReturnsNullableEnum_Online", typeof(Nullable<TestEnum>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9460,36 +8438,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
+            this.ValidateMethod("ReturnsNullableEnum_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<TestEnum>>("ReturnsNullableEnum_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<Guid>> ReturnsNullableGuid_Online(Nullable<Guid> value, Action<InvokeOperation<Nullable<Guid>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
-            return this.InvokeOperation<Nullable<Guid>>("ReturnsNullableGuid_Online", typeof(Nullable<Guid>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<Guid>> ReturnsNullableGuid_Online(Nullable<Guid> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
-            return this.InvokeOperation<Nullable<Guid>>("ReturnsNullableGuid_Online", typeof(Nullable<Guid>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9502,36 +8452,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
+            this.ValidateMethod("ReturnsNullableGuid_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<Guid>>("ReturnsNullableGuid_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<short>> ReturnsNullableInt16_Online(Nullable<short> value, Action<InvokeOperation<Nullable<short>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
-            return this.InvokeOperation<Nullable<short>>("ReturnsNullableInt16_Online", typeof(Nullable<short>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<short>> ReturnsNullableInt16_Online(Nullable<short> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
-            return this.InvokeOperation<Nullable<short>>("ReturnsNullableInt16_Online", typeof(Nullable<short>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9544,36 +8466,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<short>>("ReturnsNullableInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<int>> ReturnsNullableInt32_Online(Nullable<int> value, Action<InvokeOperation<Nullable<int>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
-            return this.InvokeOperation<Nullable<int>>("ReturnsNullableInt32_Online", typeof(Nullable<int>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<int>> ReturnsNullableInt32_Online(Nullable<int> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
-            return this.InvokeOperation<Nullable<int>>("ReturnsNullableInt32_Online", typeof(Nullable<int>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9586,36 +8480,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<int>>("ReturnsNullableInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<long>> ReturnsNullableInt64_Online(Nullable<long> value, Action<InvokeOperation<Nullable<long>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
-            return this.InvokeOperation<Nullable<long>>("ReturnsNullableInt64_Online", typeof(Nullable<long>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<long>> ReturnsNullableInt64_Online(Nullable<long> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
-            return this.InvokeOperation<Nullable<long>>("ReturnsNullableInt64_Online", typeof(Nullable<long>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9628,36 +8494,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<long>>("ReturnsNullableInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<sbyte>> ReturnsNullableSByte_Online(Nullable<sbyte> value, Action<InvokeOperation<Nullable<sbyte>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
-            return this.InvokeOperation<Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(Nullable<sbyte>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<sbyte>> ReturnsNullableSByte_Online(Nullable<sbyte> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
-            return this.InvokeOperation<Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(Nullable<sbyte>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9670,36 +8508,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
+            this.ValidateMethod("ReturnsNullableSByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<sbyte>>("ReturnsNullableSByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<float>> ReturnsNullableSingle_Online(Nullable<float> value, Action<InvokeOperation<Nullable<float>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
-            return this.InvokeOperation<Nullable<float>>("ReturnsNullableSingle_Online", typeof(Nullable<float>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<float>> ReturnsNullableSingle_Online(Nullable<float> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
-            return this.InvokeOperation<Nullable<float>>("ReturnsNullableSingle_Online", typeof(Nullable<float>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9712,36 +8522,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
+            this.ValidateMethod("ReturnsNullableSingle_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<float>>("ReturnsNullableSingle_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TimeSpan>> ReturnsNullableTimeSpan_Online(Nullable<TimeSpan> value, Action<InvokeOperation<Nullable<TimeSpan>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
-            return this.InvokeOperation<Nullable<TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(Nullable<TimeSpan>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<TimeSpan>> ReturnsNullableTimeSpan_Online(Nullable<TimeSpan> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
-            return this.InvokeOperation<Nullable<TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(Nullable<TimeSpan>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9754,36 +8536,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
+            this.ValidateMethod("ReturnsNullableTimeSpan_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<TimeSpan>>("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<ushort>> ReturnsNullableUInt16_Online(Nullable<ushort> value, Action<InvokeOperation<Nullable<ushort>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
-            return this.InvokeOperation<Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(Nullable<ushort>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<ushort>> ReturnsNullableUInt16_Online(Nullable<ushort> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
-            return this.InvokeOperation<Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(Nullable<ushort>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9796,36 +8550,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<ushort>>("ReturnsNullableUInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<uint>> ReturnsNullableUInt32_Online(Nullable<uint> value, Action<InvokeOperation<Nullable<uint>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
-            return this.InvokeOperation<Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(Nullable<uint>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<uint>> ReturnsNullableUInt32_Online(Nullable<uint> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
-            return this.InvokeOperation<Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(Nullable<uint>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9838,36 +8564,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<uint>>("ReturnsNullableUInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<ulong>> ReturnsNullableUInt64_Online(Nullable<ulong> value, Action<InvokeOperation<Nullable<ulong>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
-            return this.InvokeOperation<Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(Nullable<ulong>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<ulong>> ReturnsNullableUInt64_Online(Nullable<ulong> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
-            return this.InvokeOperation<Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(Nullable<ulong>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9880,36 +8578,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<ulong>>("ReturnsNullableUInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<sbyte> ReturnsSByte_Online(sbyte value, Action<InvokeOperation<sbyte>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
-            return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<sbyte> ReturnsSByte_Online(sbyte value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
-            return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9922,36 +8592,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
+            this.ValidateMethod("ReturnsSByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<sbyte>("ReturnsSByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<float> ReturnsSingle_Online(float value, Action<InvokeOperation<float>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
-            return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<float> ReturnsSingle_Online(float value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
-            return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9964,36 +8606,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
+            this.ValidateMethod("ReturnsSingle_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<float>("ReturnsSingle_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnsString_Online(string value, Action<InvokeOperation<string>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
-            return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> ReturnsString_Online(string value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
-            return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10006,36 +8620,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
+            this.ValidateMethod("ReturnsString_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnsString_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<string>> ReturnsStrings_Online(IEnumerable<string> value, Action<InvokeOperation<IEnumerable<string>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
-            return this.InvokeOperation<IEnumerable<string>>("ReturnsStrings_Online", typeof(IEnumerable<string>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<string>> ReturnsStrings_Online(IEnumerable<string> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
-            return this.InvokeOperation<IEnumerable<string>>("ReturnsStrings_Online", typeof(IEnumerable<string>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10048,36 +8634,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
+            this.ValidateMethod("ReturnsStrings_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<string>>("ReturnsStrings_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeSpan> ReturnsTimeSpan_Online(TimeSpan value, Action<InvokeOperation<TimeSpan>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
-            return this.InvokeOperation<TimeSpan>("ReturnsTimeSpan_Online", typeof(TimeSpan), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeSpan> ReturnsTimeSpan_Online(TimeSpan value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
-            return this.InvokeOperation<TimeSpan>("ReturnsTimeSpan_Online", typeof(TimeSpan), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10090,36 +8648,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
+            this.ValidateMethod("ReturnsTimeSpan_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<TimeSpan>("ReturnsTimeSpan_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TimeSpan>> ReturnsTimeSpans_Online(IEnumerable<TimeSpan> value, Action<InvokeOperation<IEnumerable<TimeSpan>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
-            return this.InvokeOperation<IEnumerable<TimeSpan>>("ReturnsTimeSpans_Online", typeof(IEnumerable<TimeSpan>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<IEnumerable<TimeSpan>> ReturnsTimeSpans_Online(IEnumerable<TimeSpan> value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
-            return this.InvokeOperation<IEnumerable<TimeSpan>>("ReturnsTimeSpans_Online", typeof(IEnumerable<TimeSpan>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10132,36 +8662,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
+            this.ValidateMethod("ReturnsTimeSpans_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<IEnumerable<TimeSpan>>("ReturnsTimeSpans_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ushort> ReturnsUInt16_Online(ushort value, Action<InvokeOperation<ushort>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
-            return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ushort> ReturnsUInt16_Online(ushort value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
-            return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10174,36 +8676,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
+            this.ValidateMethod("ReturnsUInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ushort>("ReturnsUInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<uint> ReturnsUInt32_Online(uint value, Action<InvokeOperation<uint>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
-            return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<uint> ReturnsUInt32_Online(uint value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
-            return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10216,36 +8690,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
+            this.ValidateMethod("ReturnsUInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<uint>("ReturnsUInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ulong> ReturnsUInt64_Online(ulong value, Action<InvokeOperation<ulong>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
-            return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<ulong> ReturnsUInt64_Online(ulong value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
-            return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10258,36 +8704,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
+            this.ValidateMethod("ReturnsUInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ulong>("ReturnsUInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Uri> ReturnsUri_Online(Uri value, Action<InvokeOperation<Uri>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
-            return this.InvokeOperation<Uri>("ReturnsUri_Online", typeof(Uri), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Uri> ReturnsUri_Online(Uri value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
-            return this.InvokeOperation<Uri>("ReturnsUri_Online", typeof(Uri), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10300,36 +8718,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
+            this.ValidateMethod("ReturnsUri_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Uri>("ReturnsUri_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<XElement> ReturnsXElement(XElement value, Action<InvokeOperation<XElement>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
-            return this.InvokeOperation<XElement>("ReturnsXElement", typeof(XElement), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<XElement> ReturnsXElement(XElement value)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
-            return this.InvokeOperation<XElement>("ReturnsXElement", typeof(XElement), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10342,36 +8732,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
+            this.ValidateMethod("ReturnsXElementAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<XElement>("ReturnsXElement", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        /// </summary>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<double> RoundtripDouble(double d, Action<InvokeOperation<double>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
-            return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        /// </summary>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<double> RoundtripDouble(double d)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
-            return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10384,154 +8746,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
+            this.ValidateMethod("RoundtripDoubleAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<double>("RoundtripDouble", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="dec">The value for the 'dec' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestNullable_Online(
-                    MixedType entity, 
-                    Nullable<bool> b1, 
-                    Nullable<byte> b2, 
-                    Nullable<sbyte> sb, 
-                    Nullable<short> int16, 
-                    Nullable<ushort> uint16, 
-                    Nullable<int> int32, 
-                    Nullable<uint> uint32, 
-                    Nullable<long> int64, 
-                    Nullable<ulong> uint64, 
-                    Nullable<char> ch, 
-                    Nullable<double> d, 
-                    Nullable<float> s, 
-                    Nullable<decimal> dec, 
-                    Nullable<DateTime> dt, 
-                    Nullable<TimeSpan> ts, 
-                    Nullable<Guid> g, 
-                    Nullable<TestEnum> en, 
-                    IEnumerable<Nullable<TimeSpan>> nullableTimeSpans, 
-                    Nullable<DateTimeOffset> dto, 
-                    Action<InvokeOperation<bool>> callback, 
-                    object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            parameters.Add("dec", dec);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("g", g);
-            parameters.Add("en", en);
-            parameters.Add("nullableTimeSpans", nullableTimeSpans);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
-            return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="dec">The value for the 'dec' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestNullable_Online(
-                    MixedType entity, 
-                    Nullable<bool> b1, 
-                    Nullable<byte> b2, 
-                    Nullable<sbyte> sb, 
-                    Nullable<short> int16, 
-                    Nullable<ushort> uint16, 
-                    Nullable<int> int32, 
-                    Nullable<uint> uint32, 
-                    Nullable<long> int64, 
-                    Nullable<ulong> uint64, 
-                    Nullable<char> ch, 
-                    Nullable<double> d, 
-                    Nullable<float> s, 
-                    Nullable<decimal> dec, 
-                    Nullable<DateTime> dt, 
-                    Nullable<TimeSpan> ts, 
-                    Nullable<Guid> g, 
-                    Nullable<TestEnum> en, 
-                    IEnumerable<Nullable<TimeSpan>> nullableTimeSpans, 
-                    Nullable<DateTimeOffset> dto)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            parameters.Add("dec", dec);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("g", g);
-            parameters.Add("en", en);
-            parameters.Add("nullableTimeSpans", nullableTimeSpans);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
-            return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10603,109 +8819,8 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
+            this.ValidateMethod("TestNullable_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestNullable_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="strings">The value for the 'strings' parameter of this action.</param>
-        /// <param name="uri">The value for the 'uri' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="guids">The value for the 'guids' parameter of this action.</param>
-        /// <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestPredefined_Online(
-                    MixedType entity, 
-                    string s, 
-                    decimal d, 
-                    DateTime dt, 
-                    TimeSpan ts, 
-                    IEnumerable<string> strings, 
-                    Uri uri, 
-                    Guid g, 
-                    byte[] b, 
-                    XElement x, 
-                    byte[] bArray, 
-                    TestEnum en, 
-                    Guid[] guids, 
-                    ulong[] ulongs, 
-                    DateTimeOffset dto, 
-                    Action<InvokeOperation<bool>> callback, 
-                    object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("s", s);
-            parameters.Add("d", d);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("strings", strings);
-            parameters.Add("uri", uri);
-            parameters.Add("g", g);
-            parameters.Add("b", b);
-            parameters.Add("x", x);
-            parameters.Add("bArray", bArray);
-            parameters.Add("en", en);
-            parameters.Add("guids", guids);
-            parameters.Add("ulongs", ulongs);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
-            return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="strings">The value for the 'strings' parameter of this action.</param>
-        /// <param name="uri">The value for the 'uri' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="guids">The value for the 'guids' parameter of this action.</param>
-        /// <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestPredefined_Online(MixedType entity, string s, decimal d, DateTime dt, TimeSpan ts, IEnumerable<string> strings, Uri uri, Guid g, byte[] b, XElement x, byte[] bArray, TestEnum en, Guid[] guids, ulong[] ulongs, DateTimeOffset dto)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("s", s);
-            parameters.Add("d", d);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("strings", strings);
-            parameters.Add("uri", uri);
-            parameters.Add("g", g);
-            parameters.Add("b", b);
-            parameters.Add("x", x);
-            parameters.Add("bArray", bArray);
-            parameters.Add("en", en);
-            parameters.Add("guids", guids);
-            parameters.Add("ulongs", ulongs);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
-            return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10762,84 +8877,8 @@ namespace TestDomainServices
             parameters.Add("guids", guids);
             parameters.Add("ulongs", ulongs);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
+            this.ValidateMethod("TestPredefined_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestPredefined_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestPrimitive_Online(MixedType entity, bool b1, byte b2, sbyte sb, short int16, ushort uint16, int int32, uint uint32, long int64, ulong uint64, char ch, double d, float s, Action<InvokeOperation<bool>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
-            return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<bool> TestPrimitive_Online(MixedType entity, bool b1, byte b2, sbyte sb, short int16, ushort uint16, int int32, uint uint32, long int64, ulong uint64, char ch, double d, float s)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
-            return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10876,30 +8915,8 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
+            this.ValidateMethod("TestPrimitive_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestPrimitive_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ThrowOnlineException(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("ThrowOnlineException", null);
-            return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ThrowOnlineException()
-        {
-            this.ValidateMethod("ThrowOnlineException", null);
-            return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -10909,30 +8926,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> ThrowOnlineExceptionAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ThrowOnlineException", null);
+            this.ValidateMethod("ThrowOnlineExceptionAsync", null, cancellationToken);
             return this.InvokeOperationAsync("ThrowOnlineException", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ThrowValidationException(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("ThrowValidationException", null);
-            return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation ThrowValidationException()
-        {
-            this.ValidateMethod("ThrowValidationException", null);
-            return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -10942,44 +8937,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> ThrowValidationExceptionAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("ThrowValidationException", null);
+            this.ValidateMethod("ThrowValidationExceptionAsync", null, cancellationToken);
             return this.InvokeOperationAsync("ThrowValidationException", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        /// </summary>
-        /// <param name="str">The value for the 'str' parameter of this action.</param>
-        /// <param name="integer">The value for the 'integer' parameter of this action.</param>
-        /// <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> VariousParameterTypes([Required()] string str, int integer, bool boolean, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("str", str);
-            parameters.Add("integer", integer);
-            parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
-            return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        /// </summary>
-        /// <param name="str">The value for the 'str' parameter of this action.</param>
-        /// <param name="integer">The value for the 'integer' parameter of this action.</param>
-        /// <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> VariousParameterTypes([Required()] string str, int integer, bool boolean)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("str", str);
-            parameters.Add("integer", integer);
-            parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
-            return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10996,30 +8955,8 @@ namespace TestDomainServices
             parameters.Add("str", str);
             parameters.Add("integer", integer);
             parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
+            this.ValidateMethod("VariousParameterTypesAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("VariousParameterTypes", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation VoidInvokeNoSideEffectsAndNoCaching(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
-            return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation VoidInvokeNoSideEffectsAndNoCaching()
-        {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
-            return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, null, null);
         }
         
         /// <summary>
@@ -11029,30 +8966,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> VoidInvokeNoSideEffectsAndNoCachingAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
+            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCachingAsync", null, cancellationToken);
             return this.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation VoidInvokeWithSideEffectsAndCaching(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
-            return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation VoidInvokeWithSideEffectsAndCaching()
-        {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
-            return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -11062,7 +8977,7 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> VoidInvokeWithSideEffectsAndCachingAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
+            this.ValidateMethod("VoidInvokeWithSideEffectsAndCachingAsync", null, cancellationToken);
             return this.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", null, true, cancellationToken);
         }
         

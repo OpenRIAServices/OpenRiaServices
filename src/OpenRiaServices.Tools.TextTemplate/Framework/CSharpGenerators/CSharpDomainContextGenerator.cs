@@ -440,48 +440,30 @@ protected virtual void GenerateInvokeOperations()
 {
 	foreach(DomainOperationEntry operation in this.DomainServiceDescription.DomainOperationEntries.Where(p => p.Operation == DomainOperation.Invoke).OrderBy(m => m.Name))
 	{
-		// Call methods taking a bool for backwards compatibility
-		this.GenerateInvokeOperation(operation, true);
-		this.GenerateInvokeOperation(operation, false);
-		this.GenerateInvokeOperation(operation, InvokeKind.Async);
+		this.GenerateInvokeOperation(operation);
 	}
-}
-
-/// <summary>
-/// Generates an invoke operation.
-/// </summary>
-/// <param name="domainOperationEntry">The invoke operation to be generated.</param>
-/// <param name="generateCallback">If set to true, causes callback to be generated on the method.</param>
-protected virtual void GenerateInvokeOperation(DomainOperationEntry domainOperationEntry, bool generateCallback)
-{
-	var invokeKind = generateCallback ? (InvokeKind.WithCallback) : (InvokeKind.WithoutCallback);
-	GenerateInvokeOperation(domainOperationEntry, invokeKind);
 }
 
 /// <summary>
 /// Generates an async invoke operation.
 /// </summary>
 /// <param name="domainOperationEntry">The invoke operation to be generated.</param>
-/// <param name="invokeKind">The type of invoke operation to be generated.</param>
-protected virtual void GenerateInvokeOperation(DomainOperationEntry domainOperationEntry, InvokeKind invokeKind)
-{	
-	this.GenerateInvokeOperationDeclaration(domainOperationEntry, invokeKind);
+protected virtual void GenerateInvokeOperation(DomainOperationEntry domainOperationEntry)
+{
+	string methodName = domainOperationEntry.Name + "Async";
+	this.GenerateInvokeOperationDeclaration(domainOperationEntry, methodName);
 
 	this.GenerateOpeningBrace();
-	this.GenerateInvokeMethodBody(domainOperationEntry, invokeKind);
+	string parameterDictionaryString = this.GenerateServiceOpMethodBody(domainOperationEntry, methodName, includeCancellationToken: true);
+	this.GenerateInvokeMethodReturn(domainOperationEntry, parameterDictionaryString);
 	this.GenerateClosingBrace();
 }
 
-private void GenerateInvokeOperationDeclaration(DomainOperationEntry domainOperationEntry, InvokeKind invokeKind)
+private void GenerateInvokeOperationDeclaration(DomainOperationEntry domainOperationEntry, string methodName)
 {
-	// First generate custom attributes for the qery method
 	IEnumerable<Attribute> methodAttributes = domainOperationEntry.Attributes.Cast<Attribute>();
 	this.GenerateAttributes(methodAttributes);
-	string invokeOperationReturnTypeName = this.GetInvokeMethodReturnTypeName(domainOperationEntry, invokeKind);
-	var name = domainOperationEntry.Name;
-
-	if(invokeKind == InvokeKind.Async)
-		name = name + "Async";
+	string invokeOperationReturnTypeName = this.GetInvokeMethodReturnTypeName(domainOperationEntry);
 
 this.Write("public ");
 
@@ -489,66 +471,26 @@ this.Write(this.ToStringHelper.ToStringWithCulture(invokeOperationReturnTypeName
 
 this.Write(" ");
 
-this.Write(this.ToStringHelper.ToStringWithCulture(name));
+this.Write(this.ToStringHelper.ToStringWithCulture(methodName));
 
 this.Write("(\r\n");
 
 
 	this.GenerateParameterDeclaration(domainOperationEntry.Parameters, true);
 
-	if(invokeKind == InvokeKind.WithCallback)
-	{
-		if(domainOperationEntry.Parameters.Count() > 0)
-		{
-			
-this.Write(", ");
-
-
-		}
-
-this.Write("Action<");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(invokeOperationReturnTypeName));
-
-this.Write("> callback, object userState\r\n");
-
-
-	}
-	else if(invokeKind == InvokeKind.Async)
-	{
-		if(domainOperationEntry.Parameters.Count() > 0)
-		{
-			
-this.Write(", ");
-
-
-		}
+this.Write(this.ToStringHelper.ToStringWithCulture(domainOperationEntry.Parameters.Count > 0 ? ", " : string.Empty));
 
 this.Write("System.Threading.CancellationToken cancellationToken = default (System.Threading." +
-        "CancellationToken)\r\n");
-
-
-	}
-
-this.Write(")\r\n");
+        "CancellationToken))\r\n");
 
 
 }
 
-private void GenerateInvokeMethodBody(DomainOperationEntry domainOperationEntry, InvokeKind invokeKind)
-{
-	string parameterDictionaryString = this.GenerateServiceOpMethodBody(domainOperationEntry, domainOperationEntry.Name);
-	this.GenerateInvokeMethodReturn(domainOperationEntry, parameterDictionaryString, invokeKind);
-}
-
-private void GenerateInvokeMethodReturn(DomainOperationEntry domainOperationEntry, string parameterDictionaryString, InvokeKind invokeKind)
+private void GenerateInvokeMethodReturn(DomainOperationEntry domainOperationEntry, string parameterDictionaryString)
 {
 	InvokeAttribute invokeAttribute = (InvokeAttribute)domainOperationEntry.OperationAttribute;
-	string returnTypeNameString = CodeGenUtilities.GetTypeName(CodeGenUtilities.TranslateType(domainOperationEntry.ReturnType));
-
-	if(invokeKind == InvokeKind.Async)
-	{
-		returnTypeNameString = (domainOperationEntry.ReturnType == typeof(void)) ? string.Empty : string.Format("<{0}>", returnTypeNameString);
+	string returnTypeNameString = domainOperationEntry.ReturnType == typeof(void) ? string.Empty :
+		string.Format("<{0}>", CodeGenUtilities.GetTypeName(CodeGenUtilities.TranslateType(domainOperationEntry.ReturnType)));
 
 this.Write("return this.InvokeOperationAsync");
 
@@ -569,53 +511,10 @@ this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetBooleanSt
 this.Write(", cancellationToken);\r\n");
 
 
-	}
-	else
-	{
-
-this.Write("return this.");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(this.GetInvokeMethodReturnTypeName(domainOperationEntry, invokeKind)));
-
-this.Write("(\"");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(domainOperationEntry.Name));
-
-this.Write("\", typeof(");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(returnTypeNameString));
-
-this.Write("), ");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(parameterDictionaryString));
-
-this.Write(", \r\n");
-
-this.Write(this.ToStringHelper.ToStringWithCulture(CodeGenUtilities.GetBooleanString(invokeAttribute.HasSideEffects, true)));
-
-this.Write(",\r\n");
-
-
-		if(invokeKind == InvokeKind.WithCallback)
-		{
-
-this.Write("callback, userState);\r\n");
-
-
-		}
-		else
-		{
-
-this.Write("null, null);\r\n");
-
-
-		}
-	}
-		
 }
 
 
-private string GenerateServiceOpMethodBody(DomainOperationEntry domainOperationEntry, string methodName)
+private string GenerateServiceOpMethodBody(DomainOperationEntry domainOperationEntry, string methodName, bool includeCancellationToken = false)
 {
 	string parameterDictionaryName = "null";
 	DomainOperationParameter[] domainOperationEntryParameters = domainOperationEntry.Parameters.ToArray();
@@ -662,6 +561,8 @@ this.Write(this.ToStringHelper.ToStringWithCulture(methodName));
 this.Write("\", ");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(parameterDictionaryName));
+
+this.Write(this.ToStringHelper.ToStringWithCulture(includeCancellationToken ? ", cancellationToken" : string.Empty));
 
 this.Write(");\r\n");
 

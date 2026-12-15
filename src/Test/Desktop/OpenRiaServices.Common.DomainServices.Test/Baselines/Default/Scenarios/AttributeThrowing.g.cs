@@ -117,50 +117,6 @@ namespace TestDomainServices
         /// Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
         /// </summary>
         /// <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        // The following attributes were not generated:
-        // 
-        // - An exception occurred generating the 'ThrowingInvokeMethodProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodAttribute'.
-        // 
-        // Unable to generate the following attributes for parameter 'throwingInvokeParam' due to the following errors:
-        // 
-        // - An exception occurred generating the 'ThrowingInvokeMethodParameterProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodParameterAttribute'.
-        // 
-        public InvokeOperation<bool> InvokeThrowing(int throwingInvokeParam, Action<InvokeOperation<bool>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
-            return this.InvokeOperation<bool>("InvokeThrowing", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
-        /// </summary>
-        /// <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        // The following attributes were not generated:
-        // 
-        // - An exception occurred generating the 'ThrowingInvokeMethodProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodAttribute'.
-        // 
-        // Unable to generate the following attributes for parameter 'throwingInvokeParam' due to the following errors:
-        // 
-        // - An exception occurred generating the 'ThrowingInvokeMethodParameterProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodParameterAttribute'.
-        // 
-        public InvokeOperation<bool> InvokeThrowing(int throwingInvokeParam)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
-            return this.InvokeOperation<bool>("InvokeThrowing", typeof(bool), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
-        /// </summary>
-        /// <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         // The following attributes were not generated:
@@ -175,7 +131,7 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
+            this.ValidateMethod("InvokeThrowingAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("InvokeThrowing", parameters, true, cancellationToken);
         }
         

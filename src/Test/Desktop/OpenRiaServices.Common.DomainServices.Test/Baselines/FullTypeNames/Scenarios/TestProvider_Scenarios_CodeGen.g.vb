@@ -1532,38 +1532,12 @@ Namespace TestDomainServices
         ''' Asynchronously invokes the 'OnlineMethod' method of the DomainService.
         ''' </summary>
         ''' <param name="x">The value for the 'x' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function OnlineMethod(ByVal x As Global.TestDomainServices.D, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
-            Return Me.InvokeOperation("OnlineMethod", GetType(Global.System.Void), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'OnlineMethod' method of the DomainService.
-        ''' </summary>
-        ''' <param name="x">The value for the 'x' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function OnlineMethod(ByVal x As Global.TestDomainServices.D) As Global.OpenRiaServices.Client.InvokeOperation
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
-            Return Me.InvokeOperation("OnlineMethod", GetType(Global.System.Void), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'OnlineMethod' method of the DomainService.
-        ''' </summary>
-        ''' <param name="x">The value for the 'x' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function OnlineMethodAsync(ByVal x As Global.TestDomainServices.D, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("x", x)
-            Me.ValidateMethod("OnlineMethod", parameters)
+            Me.ValidateMethod("OnlineMethodAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken)
         End Function
         

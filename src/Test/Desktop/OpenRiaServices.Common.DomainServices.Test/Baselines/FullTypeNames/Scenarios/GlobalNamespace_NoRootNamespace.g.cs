@@ -124,36 +124,6 @@ namespace GlobalNamespaceTest
         /// Asynchronously invokes the 'InvokeReturn' method of the DomainService.
         /// </summary>
         /// <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        [global::GlobalNamespaceTest_Attribute()]
-        public global::OpenRiaServices.Client.InvokeOperation<global::GlobalNamespaceTest_Enum> InvokeReturn([global::GlobalNamespaceTest_ValidationAttribute()] global::GlobalNamespaceTest_Enum enumParameter, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::GlobalNamespaceTest_Enum>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
-            return this.InvokeOperation<global::GlobalNamespaceTest_Enum>("InvokeReturn", typeof(global::GlobalNamespaceTest_Enum), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        /// </summary>
-        /// <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        [global::GlobalNamespaceTest_Attribute()]
-        public global::OpenRiaServices.Client.InvokeOperation<global::GlobalNamespaceTest_Enum> InvokeReturn([global::GlobalNamespaceTest_ValidationAttribute()] global::GlobalNamespaceTest_Enum enumParameter)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
-            return this.InvokeOperation<global::GlobalNamespaceTest_Enum>("InvokeReturn", typeof(global::GlobalNamespaceTest_Enum), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        /// </summary>
-        /// <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         [global::GlobalNamespaceTest_Attribute()]
@@ -161,38 +131,8 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod("InvokeReturnAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::GlobalNamespaceTest_Enum>("InvokeReturn", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        /// </summary>
-        /// <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        [global::GlobalNamespaceTest_Attribute()]
-        public global::OpenRiaServices.Client.InvokeOperation InvokeVoid([global::GlobalNamespaceTest_ValidationAttribute()] global::GlobalNamespaceTest_Enum enumParameter, global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
-            return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        /// </summary>
-        /// <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        [global::GlobalNamespaceTest_Attribute()]
-        public global::OpenRiaServices.Client.InvokeOperation InvokeVoid([global::GlobalNamespaceTest_ValidationAttribute()] global::GlobalNamespaceTest_Enum enumParameter)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
-            return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, null, null);
         }
         
         /// <summary>
@@ -206,7 +146,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod("InvokeVoidAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken);
         }
         

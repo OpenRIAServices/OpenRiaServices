@@ -131,70 +131,14 @@ Namespace GlobalNamespaceTest
         ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
         ''' </summary>
         ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <GlobalNamespaceTest_()>  _
-        Public Overloads Function InvokeReturn(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, ByVal callback As Action(Of InvokeOperation(Of GlobalNamespaceTest_Enum)), ByVal userState As Object) As InvokeOperation(Of GlobalNamespaceTest_Enum)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
-            Return Me.InvokeOperation(Of GlobalNamespaceTest_Enum)("InvokeReturn", GetType(GlobalNamespaceTest_Enum), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <GlobalNamespaceTest_()>  _
-        Public Overloads Function InvokeReturn(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum) As InvokeOperation(Of GlobalNamespaceTest_Enum)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
-            Return Me.InvokeOperation(Of GlobalNamespaceTest_Enum)("InvokeReturn", GetType(GlobalNamespaceTest_Enum), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         <GlobalNamespaceTest_()>  _
         Public Function InvokeReturnAsync(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of GlobalNamespaceTest_Enum))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
+            Me.ValidateMethod("InvokeReturnAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of GlobalNamespaceTest_Enum)("InvokeReturn", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <GlobalNamespaceTest_()>  _
-        Public Overloads Function InvokeVoid(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
-            Return Me.InvokeOperation("InvokeVoid", GetType(System.Void), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <GlobalNamespaceTest_()>  _
-        Public Overloads Function InvokeVoid(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
-            Return Me.InvokeOperation("InvokeVoid", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -207,7 +151,7 @@ Namespace GlobalNamespaceTest
         Public Function InvokeVoidAsync(<GlobalNamespaceTest_Validation()> ByVal enumParameter As GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
+            Me.ValidateMethod("InvokeVoidAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken)
         End Function
         

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.CodeDom;
-using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -40,10 +39,7 @@ namespace OpenRiaServices.Tools
         {
             foreach (DomainOperationEntry operation in this._domainServiceDescription.DomainOperationEntries.Where(p => p.Operation == DomainOperation.Invoke).OrderBy(m => m.Name))
             {
-                // generates 2 overloads for each invoke operation: one with a callback and one without
-                this.GenerateInvokeOperation(operation, InvokeKind.WithCallback);
-                this.GenerateInvokeOperation(operation, InvokeKind.WithoutCallback);
-                this.GenerateInvokeOperation(operation, InvokeKind.Async);
+                this.GenerateInvokeOperation(operation);
             }
         }
 
@@ -51,16 +47,15 @@ namespace OpenRiaServices.Tools
         /// Generates an invoke operation.
         /// </summary>
         /// <param name="domainOperationEntry">The invoke operation.</param>
-        /// <param name="invokeKind">the type of invoke method to generate.</param>
-        private void GenerateInvokeOperation(DomainOperationEntry domainOperationEntry, InvokeKind invokeKind)
+        private void GenerateInvokeOperation(DomainOperationEntry domainOperationEntry)
         {
-            // Determine the name of the generated invoke function
-            string methodName = domainOperationEntry.Name;
+            string operationName = domainOperationEntry.Name;
+            string methodName = operationName + "Async";
 
             // ----------------------------------------------------------------
             // Check for name conflicts
             // ----------------------------------------------------------------
-            if ((invokeKind ==  InvokeKind.WithCallback) && this._proxyClass.Members.Cast<CodeTypeMember>().Any(c => c.Name == methodName && c.GetType() != typeof(CodeMemberMethod)))
+            if (this._proxyClass.Members.Cast<CodeTypeMember>().Any(c => c.Name == methodName && c.GetType() != typeof(CodeMemberMethod)))
             {
                 this.ClientProxyGenerator.LogError(
                     string.Format(CultureInfo.CurrentCulture,
@@ -70,18 +65,9 @@ namespace OpenRiaServices.Tools
                 return;
             }
 
-            // ----------------------------------------------------------------
-            // InvokeResult<T> InvokeOperation(args);
-            //
-            // InvokeResult<T> InvokeOperation(args, callback, userState);
-            //
-            // Task<T> InvokeOperationAsync(args);
-            // ----------------------------------------------------------------
             CodeTypeReference operationReturnType = null;
             Type returnType = CodeGenUtilities.TranslateType(domainOperationEntry.ReturnType);
-            var methodReturnTypeName = (invokeKind == InvokeKind.Async) ? TypeConstants.InvokeResultTypeFullName: TypeConstants.InvokeOperationTypeFullName;
-
-            CodeTypeReference invokeOperationType = CodeGenUtilities.GetTypeReference(methodReturnTypeName, (string)this._proxyClass.UserData["Namespace"], false);
+            CodeTypeReference invokeResultType = CodeGenUtilities.GetTypeReference(TypeConstants.InvokeResultTypeFullName, (string)this._proxyClass.UserData["Namespace"], false);
             if (returnType != typeof(void))
             {
                 // If this is an enum type, we need to ensure it is either shared or
@@ -96,7 +82,7 @@ namespace OpenRiaServices.Tools
                     {
                         this.ClientProxyGenerator.LogError(string.Format(CultureInfo.CurrentCulture,
                                                                 Resource.ClientCodeGen_Domain_Op_Enum_Error,
-                                                                methodName,
+                                                                operationName,
                                                                 this._proxyClass.Name,
                                                                 enumType.FullName,
                                                                 errorMessage));
@@ -111,21 +97,15 @@ namespace OpenRiaServices.Tools
 
                 operationReturnType = CodeGenUtilities.GetTypeReference(returnType, this.ClientProxyGenerator, this._proxyClass);
                 operationReturnType.Options |= CodeTypeReferenceOptions.GenericTypeParameter;
-                invokeOperationType.TypeArguments.Add(operationReturnType);
-            }
-
-            // InvokeResults are wrapped in task (always)
-            if (invokeKind == InvokeKind.Async)
-            {
-                invokeOperationType = new CodeTypeReference(typeof(Task).FullName, invokeOperationType);
+                invokeResultType.TypeArguments.Add(operationReturnType);
             }
 
 
             CodeMemberMethod method = new CodeMemberMethod()
             {
                 Attributes = MemberAttributes.Public | MemberAttributes.Final,
-                Name =  (invokeKind == InvokeKind.Async) ? (methodName + "Async") : methodName,
-                ReturnType = invokeOperationType,
+                Name = methodName,
+                ReturnType = new CodeTypeReference(typeof(Task).FullName, invokeResultType),
             };
             this._proxyClass.Members.Add(method);
 
@@ -142,16 +122,7 @@ namespace OpenRiaServices.Tools
                 method.Comments.AddRange(CodeGenUtilities.GenerateParamCodeComment(parameter.Name, comment, this.ClientProxyGenerator.IsCSharp));
             }
 
-            // Conditionally add the callback and userState <param> doc comments
-            if (invokeKind == InvokeKind.WithCallback)
-            {
-                method.Comments.AddRange(CodeGenUtilities.GenerateParamCodeComment("callback", Resource.CodeGen_DomainContext_Invoke_Method_Callback_Parameter_Comment, this.ClientProxyGenerator.IsCSharp));
-                method.Comments.AddRange(CodeGenUtilities.GenerateParamCodeComment("userState", Resource.CodeGen_DomainContext_Invoke_Method_UserState_Parameter_Comment, this.ClientProxyGenerator.IsCSharp));
-            }
-            else if(invokeKind == InvokeKind.Async)
-            {
-                method.Comments.AddRange(CodeGenUtilities.GenerateParamCodeComment("cancellationToken", Resource.CodeGen_DomainContext_Invoke_Method_CancellationToken_Parameter_Comment, this.ClientProxyGenerator.IsCSharp)); 
-            }
+            method.Comments.AddRange(CodeGenUtilities.GenerateParamCodeComment("cancellationToken", Resource.CodeGen_DomainContext_Invoke_Method_CancellationToken_Parameter_Comment, this.ClientProxyGenerator.IsCSharp));
 
             // Generate <returns> doc comments
             method.Comments.AddRange(CodeGenUtilities.GenerateReturnsCodeComment(Resource.CodeGen_DomainContext_Invoke_Returns_Comment, this.ClientProxyGenerator.IsCSharp));
@@ -165,20 +136,6 @@ namespace OpenRiaServices.Tools
                 methodAttributes,
                 method.CustomAttributes,
                 method.Comments);
-
-            // ----------------------------------------------------------------
-            // generate invoke operation body:
-            //     return base.InvokeOperation<T>(methodName, typeof(T), parameters, hasSideEffects, callback, userState);
-            // or  return base.InvokeOperationAsync<T>(methodName, parameters, hasSideEffects);
-            // ----------------------------------------------------------------
-            List<CodeExpression> invokeParams = new List<CodeExpression>();
-            invokeParams.Add(new CodePrimitiveExpression(methodName));
-
-            // add the return Type parameter
-            if (invokeKind != InvokeKind.Async)
-                invokeParams.Add(new CodeTypeOfExpression(operationReturnType));
-
-            // add any operation parameters
 
             CodeVariableReferenceExpression paramsRef = new CodeVariableReferenceExpression("parameters");
             if (operationParameters.Count > 0)
@@ -256,92 +213,36 @@ namespace OpenRiaServices.Tools
                     new CodeVariableReferenceExpression(paramInfo.Name)));
             }
 
-            // add parameters if present
-            if (operationParameters.Count > 0)
+            var cancellationTokenType = CodeGenUtilities.GetTypeReference(typeof(CancellationToken), this.ClientProxyGenerator, this._proxyClass);
+            var cancellationTokenParameter = new CodeParameterDeclarationExpression(cancellationTokenType, "cancellationToken");
+            if (ClientProxyGenerator.IsCSharp)
             {
-                invokeParams.Add(paramsRef);
+                cancellationTokenParameter.Name = $"cancellationToken = default({cancellationTokenType.BaseType})";
+            }
+            else if (ClientProxyGenerator.IsVB)
+            {
+                // Suppress CodeDOM's parameter direction so we can write Optional before ByVal.
+                cancellationTokenParameter.Direction = (FieldDirection)0xff;
+                cancellationTokenParameter.Name = "Optional ByVal cancellationToken";
+                cancellationTokenParameter.Type = new CodeTypeReference(cancellationTokenType.BaseType + " = Nothing");
             }
             else
             {
-                invokeParams.Add(new CodePrimitiveExpression(null));
+                cancellationTokenParameter.CustomAttributes.Add(new CodeAttributeDeclaration(
+                    CodeGenUtilities.GetTypeReference(typeof(OptionalAttribute), this.ClientProxyGenerator, this._proxyClass)));
             }
+            method.Parameters.Add(cancellationTokenParameter);
 
-            InvokeAttribute invokeAttribute = (InvokeAttribute)domainOperationEntry.OperationAttribute;
-            invokeParams.Add(new CodePrimitiveExpression(invokeAttribute.HasSideEffects));
+            CodeExpression paramsExpr = operationParameters.Count > 0 ? paramsRef : new CodePrimitiveExpression(null);
+            var cancellationTokenRef = new CodeVariableReferenceExpression("cancellationToken");
+            method.Statements.Add(new CodeMethodInvokeExpression(new CodeThisReferenceExpression(),
+                "ValidateMethod", new CodePrimitiveExpression(methodName), paramsExpr, cancellationTokenRef));
 
-            switch (invokeKind)
-            {
-                case InvokeKind.WithCallback:
-                {
-                    CodeTypeReference callbackType = CodeGenUtilities.GetTypeReference(typeof(Action).FullName, (string)this._proxyClass.UserData["Namespace"], false);
-                    callbackType.TypeArguments.Add(invokeOperationType);
-
-                    // add callback method parameter
-                    method.Parameters.Add(new CodeParameterDeclarationExpression(callbackType, "callback"));
-                    invokeParams.Add(new CodeVariableReferenceExpression("callback"));
-
-                    // add the userState parameter to the end
-                    method.Parameters.Add(new CodeParameterDeclarationExpression(CodeGenUtilities.GetTypeReference(typeof(object), this.ClientProxyGenerator, this._proxyClass), "userState"));
-                    invokeParams.Add(new CodeVariableReferenceExpression("userState"));
-                }
-                    break;
-                case InvokeKind.WithoutCallback:
-                    invokeParams.Add(new CodePrimitiveExpression(null));
-                    invokeParams.Add(new CodePrimitiveExpression(null));
-                    break;
-                case InvokeKind.Async:
-                    var cancellationTokenType = CodeGenUtilities.GetTypeReference(typeof (CancellationToken), this.ClientProxyGenerator,this._proxyClass);
-                    var cancellationTokenParmeter = new CodeParameterDeclarationExpression(cancellationTokenType, "cancellationToken");
-
-                    // For C# add "  = default(CancellationToken)"
-                    // For VB add "Optional" ByVal .... = Nothing
-                    // otherwise fall back to adding [Optional] attribute, this is the same as adding "= default(CancellationToken)"
-                    if (ClientProxyGenerator.IsCSharp)
-                    {
-                        cancellationTokenParmeter.Name = string.Format("{0} = default({1})", cancellationTokenParmeter.Name, cancellationTokenType.BaseType);
-                    }
-                    else if (ClientProxyGenerator.IsVB) // VB
-                    {
-                        // Set an invalid field direction in order to have VB Code gen from generating 
-                        cancellationTokenParmeter.Direction = (FieldDirection)0xff;
-                        cancellationTokenParmeter.Name = "Optional ByVal " + cancellationTokenParmeter.Name;
-                        cancellationTokenParmeter.Type = new CodeTypeReference(cancellationTokenType.BaseType + " = Nothing");
-                    }
-                    else
-                    {
-                        // Add [Optional] attribute
-                        cancellationTokenParmeter.CustomAttributes.Add(new CodeAttributeDeclaration(
-                            CodeGenUtilities.GetTypeReference(typeof(OptionalAttribute), this.ClientProxyGenerator, this._proxyClass)));
-                    }
-
-                    method.Parameters.Add(cancellationTokenParmeter);
-                    invokeParams.Add(new CodeVariableReferenceExpression("cancellationToken"));
-                    break;
-            }
-
-            // this.ValidateMethod("methodName", parameters);
-            CodeExpression paramsExpr = new CodePrimitiveExpression(null);
-            if (operationParameters.Count > 0)
-            {
-                paramsExpr = paramsRef;
-            }
-            CodeExpressionStatement validateMethodCall = new CodeExpressionStatement(
-                new CodeMethodInvokeExpression(
-                    new CodeThisReferenceExpression(),
-                    "ValidateMethod",
-                    new CodeExpression[] 
-                    {
-                        new CodePrimitiveExpression(methodName), 
-                        paramsExpr
-                    }));
-
-            method.Statements.Add(validateMethodCall);
-
-            var invokeMethod = (invokeKind == InvokeKind.Async) ? "InvokeOperationAsync" : "InvokeOperation";
-            var typeParameters = (domainOperationEntry.ReturnType == typeof(void)) ? Array.Empty<CodeTypeReference>() : new[] { operationReturnType };
-            var invokeMethodReference = new CodeMethodReferenceExpression(new CodeThisReferenceExpression(), invokeMethod, typeParameters);
-
-            CodeExpression invokeCall = new CodeMethodInvokeExpression(invokeMethodReference, invokeParams.ToArray());
+            var typeParameters = operationReturnType == null ? Array.Empty<CodeTypeReference>() : new[] { operationReturnType };
+            var invokeMethodReference = new CodeMethodReferenceExpression(new CodeThisReferenceExpression(), "InvokeOperationAsync", typeParameters);
+            var invokeAttribute = (InvokeAttribute)domainOperationEntry.OperationAttribute;
+            CodeExpression invokeCall = new CodeMethodInvokeExpression(invokeMethodReference,
+                new CodePrimitiveExpression(operationName), paramsExpr, new CodePrimitiveExpression(invokeAttribute.HasSideEffects), cancellationTokenRef);
             method.Statements.Add(new CodeMethodReturnStatement(invokeCall));
         }
     }

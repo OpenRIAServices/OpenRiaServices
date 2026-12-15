@@ -357,70 +357,14 @@ namespace TestDomainServices
         /// Asynchronously invokes the 'AddNullableOne' method of the DomainService.
         /// </summary>
         /// <param name="number">The value for the 'number' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<int>> AddNullableOne(Nullable<int> number, Action<InvokeOperation<Nullable<int>>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
-            return this.InvokeOperation<Nullable<int>>("AddNullableOne", typeof(Nullable<int>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'AddNullableOne' method of the DomainService.
-        /// </summary>
-        /// <param name="number">The value for the 'number' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<Nullable<int>> AddNullableOne(Nullable<int> number)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
-            return this.InvokeOperation<Nullable<int>>("AddNullableOne", typeof(Nullable<int>), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'AddNullableOne' method of the DomainService.
-        /// </summary>
-        /// <param name="number">The value for the 'number' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<Nullable<int>>> AddNullableOneAsync(Nullable<int> number, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
+            this.ValidateMethod("AddNullableOneAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<Nullable<int>>("AddNullableOne", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'AddOne' method of the DomainService.
-        /// </summary>
-        /// <param name="number">The value for the 'number' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> AddOne(int number, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
-            return this.InvokeOperation<int>("AddOne", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'AddOne' method of the DomainService.
-        /// </summary>
-        /// <param name="number">The value for the 'number' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> AddOne(int number)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
-            return this.InvokeOperation<int>("AddOne", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -433,30 +377,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
+            this.ValidateMethod("AddOneAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("AddOne", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetLastDelay' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeSpan> GetLastDelay(Action<InvokeOperation<TimeSpan>> callback, object userState)
-        {
-            this.ValidateMethod("GetLastDelay", null);
-            return this.InvokeOperation<TimeSpan>("GetLastDelay", typeof(TimeSpan), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetLastDelay' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<TimeSpan> GetLastDelay()
-        {
-            this.ValidateMethod("GetLastDelay", null);
-            return this.InvokeOperation<TimeSpan>("GetLastDelay", typeof(TimeSpan), null, true, null, null);
         }
         
         /// <summary>
@@ -466,36 +388,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<TimeSpan>> GetLastDelayAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("GetLastDelay", null);
+            this.ValidateMethod("GetLastDelayAsync", null, cancellationToken);
             return this.InvokeOperationAsync<TimeSpan>("GetLastDelay", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'Greet' method of the DomainService.
-        /// </summary>
-        /// <param name="client">The value for the 'client' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> Greet(string client, Action<InvokeOperation<string>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
-            return this.InvokeOperation<string>("Greet", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'Greet' method of the DomainService.
-        /// </summary>
-        /// <param name="client">The value for the 'client' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<string> Greet(string client)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
-            return this.InvokeOperation<string>("Greet", typeof(string), parameters, true, null, null);
         }
         
         /// <summary>
@@ -508,30 +402,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
+            this.ValidateMethod("GreetAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("Greet", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeWithExceptionFirst' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation InvokeWithExceptionFirst(Action<InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
-            return this.InvokeOperation("InvokeWithExceptionFirst", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeWithExceptionFirst' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation InvokeWithExceptionFirst()
-        {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
-            return this.InvokeOperation("InvokeWithExceptionFirst", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -541,36 +413,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> InvokeWithExceptionFirstAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
+            this.ValidateMethod("InvokeWithExceptionFirstAsync", null, cancellationToken);
             return this.InvokeOperationAsync("InvokeWithExceptionFirst", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeWithExceptionTask' method of the DomainService.
-        /// </summary>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation InvokeWithExceptionTask(int delay, Action<InvokeOperation> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
-            return this.InvokeOperation("InvokeWithExceptionTask", typeof(void), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeWithExceptionTask' method of the DomainService.
-        /// </summary>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation InvokeWithExceptionTask(int delay)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
-            return this.InvokeOperation("InvokeWithExceptionTask", typeof(void), parameters, true, null, null);
         }
         
         /// <summary>
@@ -583,36 +427,8 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
+            this.ValidateMethod("InvokeWithExceptionTaskAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync("InvokeWithExceptionTask", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'SleepAndSetLastDelay' method of the DomainService.
-        /// </summary>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation SleepAndSetLastDelay(TimeSpan delay, Action<InvokeOperation> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
-            return this.InvokeOperation("SleepAndSetLastDelay", typeof(void), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'SleepAndSetLastDelay' method of the DomainService.
-        /// </summary>
-        /// <param name="delay">The value for the 'delay' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation SleepAndSetLastDelay(TimeSpan delay)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
-            return this.InvokeOperation("SleepAndSetLastDelay", typeof(void), parameters, true, null, null);
         }
         
         /// <summary>
@@ -625,7 +441,7 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
+            this.ValidateMethod("SleepAndSetLastDelayAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync("SleepAndSetLastDelay", parameters, true, cancellationToken);
         }
         
