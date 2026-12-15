@@ -5,6 +5,7 @@
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Linq;
+    using System.Threading;
     using OpenRiaServices.Client;
     using OpenRiaServices.Client.Authentication;
     using System.Windows;
@@ -21,6 +22,7 @@
         private RegistrationData registrationData = new RegistrationData();
         private UserRegistrationContext userRegistrationContext = new UserRegistrationContext();
         private TextBox userNameTextBox;
+        private CancellationTokenSource registrationCancellationTokenSource;
 
         /// <summary>
         /// Creates a new <see cref="RegistrationForm"/> instance.
@@ -101,18 +103,41 @@
         /// <summary>
         /// Submit the new registration.
         /// </summary>
-        private void RegisterButton_Click(object sender, RoutedEventArgs e)
+        private async void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
             // We need to force validation since we are not using the standard OK button from the DataForm.
             // Without ensuring the form is valid, we would get an exception invoking the operation if the entity is invalid.
             if (this.registerForm.ValidateItem())
             {
-                this.registrationData.CurrentOperation = this.userRegistrationContext.CreateUser(
-                    this.registrationData,
-                    this.registrationData.Password,
-                    this.RegistrationOperation_Completed, null);
+                CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+                this.registrationCancellationTokenSource = cancellationTokenSource;
+                this.registrationData.RegistrationTaskPending = true;
 
-                this.parentWindow.AddPendingOperation(this.registrationData.CurrentOperation);
+                try
+                {
+                    var result = await this.userRegistrationContext.CreateUserAsync(
+                        this.registrationData,
+                        this.registrationData.Password,
+                        cancellationTokenSource.Token);
+
+                    if (!cancellationTokenSource.IsCancellationRequested)
+                    {
+                        this.RegistrationOperation_Completed(result.Value);
+                    }
+                }
+                catch (OperationCanceledException) when (cancellationTokenSource.IsCancellationRequested)
+                {
+                }
+                catch (Exception error)
+                {
+                    ErrorWindow.CreateNew(error);
+                }
+                finally
+                {
+                    this.registrationData.RegistrationTaskPending = false;
+                    this.registrationCancellationTokenSource = null;
+                    cancellationTokenSource.Dispose();
+                }
             }
         }
 
@@ -121,32 +146,24 @@
         /// If there was an error, an <see cref="ErrorWindow"/> is displayed to the user.
         /// Otherwise, this triggers a login operation that will automatically log in the just registered user.
         /// </summary>
-        private void RegistrationOperation_Completed(InvokeOperation<CreateUserStatus> operation)
+        private void RegistrationOperation_Completed(CreateUserStatus status)
         {
-            if (!operation.IsCanceled)
+            if (status == CreateUserStatus.Success)
             {
-                if (operation.HasError)
-                {
-                    ErrorWindow.CreateNew(operation.Error);
-                    operation.MarkErrorAsHandled();
-                }
-                else if (operation.Value == CreateUserStatus.Success)
-                {
-                    this.registrationData.CurrentOperation = WebContext.Current.Authentication.Login(this.registrationData.ToLoginParameters(), this.LoginOperation_Completed, null);
-                    this.parentWindow.AddPendingOperation(this.registrationData.CurrentOperation);
-                }
-                else if (operation.Value == CreateUserStatus.DuplicateUserName)
-                {
-                    this.registrationData.ValidationErrors.Add(new ValidationResult(ErrorResources.CreateUserStatusDuplicateUserName, new string[] { "UserName" }));
-                }
-                else if (operation.Value == CreateUserStatus.DuplicateEmail)
-                {
-                    this.registrationData.ValidationErrors.Add(new ValidationResult(ErrorResources.CreateUserStatusDuplicateEmail, new string[] { "Email" }));
-                }
-                else
-                {
-                    ErrorWindow.CreateNew(ErrorResources.ErrorWindowGenericError);
-                }
+                this.registrationData.CurrentOperation = WebContext.Current.Authentication.Login(this.registrationData.ToLoginParameters(), this.LoginOperation_Completed, null);
+                this.parentWindow.AddPendingOperation(this.registrationData.CurrentOperation);
+            }
+            else if (status == CreateUserStatus.DuplicateUserName)
+            {
+                this.registrationData.ValidationErrors.Add(new ValidationResult(ErrorResources.CreateUserStatusDuplicateUserName, new string[] { "UserName" }));
+            }
+            else if (status == CreateUserStatus.DuplicateEmail)
+            {
+                this.registrationData.ValidationErrors.Add(new ValidationResult(ErrorResources.CreateUserStatusDuplicateEmail, new string[] { "Email" }));
+            }
+            else
+            {
+                ErrorWindow.CreateNew(ErrorResources.ErrorWindowGenericError);
             }
         }
 
@@ -188,7 +205,11 @@
         /// </summary>
         private void CancelButton_Click(object sender, EventArgs e)
         {
-            if (this.registrationData.CurrentOperation != null && this.registrationData.CurrentOperation.CanCancel)
+            if (this.registrationCancellationTokenSource != null)
+            {
+                this.registrationCancellationTokenSource.Cancel();
+            }
+            else if (this.registrationData.CurrentOperation != null && this.registrationData.CurrentOperation.CanCancel)
             {
                 this.registrationData.CurrentOperation.Cancel();
             }
@@ -196,6 +217,14 @@
             {
                 this.parentWindow.DialogResult = false;
             }
+        }
+
+        /// <summary>
+        /// Cancels an in-progress registration when the parent window is closing.
+        /// </summary>
+        internal void CancelPendingRegistration()
+        {
+            this.registrationCancellationTokenSource?.Cancel();
         }
 
         /// <summary>

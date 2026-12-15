@@ -12,6 +12,7 @@
     public partial class RegistrationData
     {
         private OperationBase currentOperation;
+        private bool registrationTaskPending;
 
         /// <summary>
         /// Gets or sets a function that returns the password.
@@ -104,6 +105,25 @@
         }
 
         /// <summary>
+        /// Gets or sets whether the registration task is still in progress.
+        /// </summary>
+        internal bool RegistrationTaskPending
+        {
+            get
+            {
+                return this.registrationTaskPending;
+            }
+            set
+            {
+                if (this.registrationTaskPending != value)
+                {
+                    this.registrationTaskPending = value;
+                    this.CurrentOperationChanged();
+                }
+            }
+        }
+
+        /// <summary>
         /// Gets a value indicating whether the user is presently being registered or logged in.
         /// </summary>
         [Display(AutoGenerateField = false)]
@@ -111,7 +131,7 @@
         {
             get
             {
-                return this.CurrentOperation != null && !this.CurrentOperation.IsComplete;
+                return this.RegistrationTaskPending || (this.CurrentOperation != null && !this.CurrentOperation.IsComplete);
             }
         }
 
