@@ -51,7 +51,7 @@ namespace OpenRiaServices.Client
 
         /// <inheritdoc />
         #pragma warning disable CS3003 // PolyType is not CLS compliant
-        public abstract ITypeShapeProvider TypeShapeProvider { get; }
+        protected internal virtual ITypeShapeProvider TypeShapeProvider => null!;
         #pragma warning restore CS3003
 
         /// <summary>

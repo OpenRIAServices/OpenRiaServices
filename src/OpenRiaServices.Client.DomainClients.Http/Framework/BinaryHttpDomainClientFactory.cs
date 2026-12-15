@@ -49,10 +49,6 @@ namespace OpenRiaServices.Client.DomainClients
         }
 
         /// <inheritdoc />
-        /// <remarks>Data contract serialization uses reflection, so this is always <see cref="ReflectionTypeShapeProvider"/>.</remarks>
-        public override ITypeShapeProvider TypeShapeProvider => ReflectionTypeShapeProvider.Default;
-
-        /// <inheritdoc />
         protected override DomainClient CreateDomainClientCore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] TService>(Uri serviceUri)
         {
             HttpClient httpClient = CreateHttpClient(serviceUri, BinaryHttpDomainClient.MediaType);

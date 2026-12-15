@@ -85,7 +85,7 @@ namespace OpenRiaServices.Client
             {
                 ArgumentNullException.ThrowIfNull(value);
                 s_domainClientFactory = value;
-                MetaType.TypeShapeProvider = value.TypeShapeProvider;
+                MetaType.TypeShapeProvider = (value as DomainClientFactory)?.TypeShapeProvider;
             }
         }
 

@@ -34,7 +34,7 @@ namespace OpenRiaServices.Client.DomainClients
         /// <remarks>
         /// This is the provider specified in the constructor, or <see cref="ReflectionTypeShapeProvider"/> if no provider was specified.
         /// </remarks>
-        public override ITypeShapeProvider TypeShapeProvider => _typeShapeProvider;
+        protected override ITypeShapeProvider TypeShapeProvider => _typeShapeProvider;
 
         /// <summary>
         /// Gets or sets the options used when creating the response <see cref="PipeReader" /> used for reading MessagePack responses.
