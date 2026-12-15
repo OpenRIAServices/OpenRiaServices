@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using Nerdbank.MessagePack;
 using OpenRiaServices.Client.DomainClients.MessagePack;
 using OpenRiaServices.Client.DomainClients.MessagePack.Converters;
-using OpenRiaServices.Client.Internal;
 using PolyType;
 using PolyType.Abstractions;
 using PolyType.ReflectionProvider;
@@ -29,7 +28,13 @@ namespace OpenRiaServices.Client.DomainClients
         private readonly ConditionalWeakTable<ITypeShapeProvider, MessagePackSerializer> _baseSerializerCache = new();
         private readonly MessagePackSerializer _serializer;
         private readonly ITypeShapeProvider? _explicitTypeShapeProvider;
-        private readonly Func<ITypeShapeProvider>? _fallbackTypeShapeProvider;
+        private readonly ITypeShapeProvider _typeShapeProvider;
+
+        /// <inheritdoc />
+        /// <remarks>
+        /// This is the provider specified in the constructor, or <see cref="ReflectionTypeShapeProvider"/> if no provider was specified.
+        /// </remarks>
+        protected override ITypeShapeProvider TypeShapeProvider => _typeShapeProvider;
 
         /// <summary>
         /// Gets or sets the options used when creating the response <see cref="PipeReader" /> used for reading MessagePack responses.
@@ -50,12 +55,9 @@ namespace OpenRiaServices.Client.DomainClients
         /// <param name="typeShapeProvider">The type shape provider to use for all service contracts, without automatic discovery.</param>
         /// <param name="serializer">Serializer settings used for serialization. If <see langword="null" />, a default serializer will be created.</param>
         public MessagePackHttpDomainClientFactory(Uri serverBaseUri, Func<Uri, HttpClient> httpClientFactory, ITypeShapeProvider typeShapeProvider, MessagePackSerializer? serializer = null)
-            : this(serverBaseUri, serializer, httpClientFactory)
+            : this(serverBaseUri, serializer, httpClientFactory, typeShapeProvider ?? throw new ArgumentNullException(nameof(typeShapeProvider)))
         {
-            ArgumentNullException.ThrowIfNull(typeShapeProvider);
             _explicitTypeShapeProvider = typeShapeProvider;
-
-            MetaType.TypeShapeProvider = typeShapeProvider;
         }
 
         /// <summary>
@@ -70,15 +72,15 @@ namespace OpenRiaServices.Client.DomainClients
         [RequiresDynamicCode("Use constructor with explicit TypeShapeProvider. This use PolyType Reflection provider which requires dynamic code.")]
 #endif
         public MessagePackHttpDomainClientFactory(Uri serverBaseUri, Func<Uri, HttpClient> httpClientFactory, MessagePackSerializer? serializer = null)
-            : this(serverBaseUri, serializer, httpClientFactory)
-        {
             // Keep the reflection provider off the explicit constructor's call path so it can be trimmed.
-            _fallbackTypeShapeProvider = static () => ReflectionTypeShapeProvider.Default;
+            : this(serverBaseUri, serializer, httpClientFactory, ReflectionTypeShapeProvider.Default)
+        {
         }
 
-        private MessagePackHttpDomainClientFactory(Uri serverBaseUri, MessagePackSerializer? serializer, Func<Uri, HttpClient> httpClientFactory)
+        private MessagePackHttpDomainClientFactory(Uri serverBaseUri, MessagePackSerializer? serializer, Func<Uri, HttpClient> httpClientFactory, ITypeShapeProvider typeShapeProvider)
             : base(serverBaseUri, httpClientFactory)
         {
+            _typeShapeProvider = typeShapeProvider;
             _serializer = serializer ?? new MessagePackSerializer();
         }
 
@@ -92,7 +94,7 @@ namespace OpenRiaServices.Client.DomainClients
         }
 
         private ITypeShapeProvider ResolveTypeShapeProvider<TService>()
-            => TypeShapeResolver.ResolveDynamic<TService>()?.Provider ?? _fallbackTypeShapeProvider!.Invoke();
+            => TypeShapeResolver.ResolveDynamic<TService>()?.Provider ?? TypeShapeProvider;
 
         private MessagePackSerializer CreateBaseSerializer(ITypeShapeProvider provider)
             => MessagePackUtility.ConfigureSerializer(_serializer,

@@ -25,12 +25,10 @@ namespace OpenRiaServices.Client
             {
                 if (keyMembers.Count == 1)
                 {
-                    MetaMember.IValueAccessor accessor = keyMembers[0].GetValueAccessor();
-                    Type indexType = typeof(IdentityKeyIndex<>).MakeGenericType(accessor.KeyType);
-                    return (IdentityKeyIndex)Activator.CreateInstance(indexType, [accessor])!;
+                    return (IdentityKeyIndex)KeyAccessors.Create(keyMembers[0], IdentityKeyIndexFactory.Instance);
                 }
 
-                return new IdentityKeyIndex<object>(IdentityValueAccessor.Instance);
+                return new IdentityKeyIndex<object>(TryGetIdentity);
             }
 
             public abstract bool TryGetValue(object identity, [NotNullWhen(true)] out Entity? entity);
@@ -40,28 +38,25 @@ namespace OpenRiaServices.Client
             public abstract void Update(Entity entity, string propertyName);
 
             /// <summary>
-            /// A value accessor that retrieves the identity of an entity using <see cref="Entity.GetIdentity()"/>.
+            /// Retrieves the identity of an entity using <see cref="Entity.GetIdentity()"/>.
             /// </summary>
-            private sealed class IdentityValueAccessor : MetaMember.IValueAccessor<object>
+            private static bool TryGetIdentity(Entity entity, [MaybeNullWhen(false)] out object identity)
             {
-                public static IdentityValueAccessor Instance { get; } = new IdentityValueAccessor();
+                identity = entity.GetIdentity();
+                return identity is not null;
+            }
 
-                Type MetaMember.IValueAccessor.KeyType => typeof(object);
+            /// <summary>
+            /// Creates a <see cref="IdentityKeyIndex{TKey}"/> for the key type of the accessor.
+            /// </summary>
+            private sealed class IdentityKeyIndexFactory : IKeyAccessorFactory
+            {
+                public static IdentityKeyIndexFactory Instance { get; } = new IdentityKeyIndexFactory();
 
-                bool MetaMember.IValueAccessor<object>.TryGetValue(object instance, out object value)
-                {
-                    object? identity = ((Entity)instance).GetIdentity();
-                    if (identity is not null)
-                    {
-                        value = identity;
-                        return true;
-                    }
-                    value = default!;
-                    return false;
-                }
+                object IKeyAccessorFactory.Create<TKey>(MetaMember member, KeyAccessor<TKey> keyAccessor)
+                    => new IdentityKeyIndex<TKey>(keyAccessor);
             }
         }
-
         /// <summary>
         /// Maintains bidirectional identity mappings using the identity's CLR type.
         /// </summary>
@@ -74,9 +69,9 @@ namespace OpenRiaServices.Client
         {
             private readonly Dictionary<TKey, Entity> _entities = new(EqualityComparer<TKey>.Default);
             private readonly Dictionary<Entity, TKey> _identitiesByEntity = new(ReferenceEqualityComparer<Entity>.Instance);
-            private readonly MetaMember.IValueAccessor<TKey> _identityAccessor;
+            private readonly KeyAccessor<TKey> _identityAccessor;
 
-            public IdentityKeyIndex(MetaMember.IValueAccessor<TKey> identityAccessor)
+            public IdentityKeyIndex(KeyAccessor<TKey> identityAccessor)
             {
                 _identityAccessor = identityAccessor;
             }
@@ -100,7 +95,7 @@ namespace OpenRiaServices.Client
 
             public override bool TryGetByIdentity(Entity identity, bool throwOnNull, [NotNullWhen(true)] out Entity? entity)
             {
-                if (_identityAccessor.TryGetValue(identity, out TKey? typedIdentity))
+                if (_identityAccessor(identity, out TKey? typedIdentity))
                 {
                     return _entities.TryGetValue(typedIdentity, out entity);
                 }
@@ -142,7 +137,7 @@ namespace OpenRiaServices.Client
             /// </remarks>
             public override void Update(Entity entity, string propertyName)
             {
-                if (!_identityAccessor.TryGetValue(entity, out TKey identity))
+                if (!_identityAccessor(entity, out TKey? identity))
                 {
                     Remove(entity);
                     return;
@@ -211,13 +206,14 @@ namespace OpenRiaServices.Client
             public override bool TryLookup<TEntity>(EntityAssociationAttribute association, Entity sourceEntity, out TEntity? entity)
                 where TEntity : class
             {
-                TKey identity;
+                TKey? identity;
                 var sourceMemberNames = association.ThisKeyMembers;
                 if (sourceMemberNames.Count == 1)
                 {
-                    MetaMember sourceMember = sourceEntity.MetaType[sourceMemberNames[0]];
-                    if ((sourceMember?.GetValueAccessor() is not MetaMember.IValueAccessor<TKey> accessor)
-                        || !accessor.TryGetValue(sourceEntity, out identity))
+                    MetaMember? sourceMember = sourceEntity.MetaType[sourceMemberNames[0]];
+                    if (sourceMember is null
+                        || KeyAccessors.Get(sourceMember) is not KeyAccessor<TKey> accessor
+                        || !accessor(sourceEntity, out identity))
                     {
                         entity = null;
                         return false;
@@ -234,7 +230,7 @@ namespace OpenRiaServices.Client
                     object[] keyValues = new object[sourceMemberNames.Count];
                     for (int i = 0; i < sourceMemberNames.Count; i++)
                     {
-                        MetaMember sourceMember = sourceEntity.MetaType[sourceMemberNames[i]];
+                        MetaMember? sourceMember = sourceEntity.MetaType[sourceMemberNames[i]];
                         object? keyValue = sourceMember?.GetValue(sourceEntity);
                         if (keyValue == null)
                         {
@@ -267,7 +263,7 @@ namespace OpenRiaServices.Client
             [System.Diagnostics.StackTraceHidden]
             private TKey GetIdentity(Entity entity)
             {
-                if (!_identityAccessor.TryGetValue(entity, out TKey key))
+                if (!_identityAccessor(entity, out TKey? key))
                 {
                     ThrowEntityKeyNullException(entity);
                 }

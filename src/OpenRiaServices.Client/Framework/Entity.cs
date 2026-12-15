@@ -1108,7 +1108,7 @@ namespace OpenRiaServices.Client
             {
                 // if the property is a complex type, we need to detach from any current
                 // instance and attach to the new instance
-                MetaMember metaMember = this.MetaType[propertyName];
+                MetaMember? metaMember = this.MetaType[propertyName];
                 if (metaMember != null && metaMember.IsComplex && !metaMember.IsCollection)
                 {
                     this.AttachComplexObjectInstance(metaMember);
@@ -1259,7 +1259,7 @@ namespace OpenRiaServices.Client
                 throw new InvalidOperationException(Resource.Entity_ReadOnly);
             }
 
-            MetaMember metaMember = this.MetaType[propertyName];
+            MetaMember? metaMember = this.MetaType[propertyName];
             if (metaMember == null)
             {
                 throw new ArgumentException(
@@ -1539,7 +1539,7 @@ namespace OpenRiaServices.Client
                 throw new ArgumentException(Resource.Entity_UndoInvokeOnlyForInvokedActions);
 
             // Will not be null since action was part of _customMethodInvocations, where only valid actions are added
-            EntityActionAttribute customUpdate = MetaType.GetEntityAction(action.Name);
+            EntityActionAttribute customUpdate = MetaType.GetEntityAction(action.Name)!;
             RaisePropertyChanged(customUpdate.CanInvokePropertyName);
 
             // If no additional invocations are recorded, then raise an update
@@ -1892,7 +1892,7 @@ namespace OpenRiaServices.Client
 
                         foreach (var method in removedInvocations.ToArray())
                         {
-                            this._entity.InvokeActionCore(method, _entity.MetaType.GetEntityAction(method.Name));
+                            this._entity.InvokeActionCore(method, _entity.MetaType.GetEntityAction(method.Name)!);
                         }
                     }
                 }

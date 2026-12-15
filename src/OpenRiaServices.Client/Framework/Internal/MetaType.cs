@@ -6,6 +6,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using PolyType;
+using PolyType.Abstractions;
+using PolyType.ReflectionProvider;
+
+#nullable enable
 
 namespace OpenRiaServices.Client.Internal
 {
@@ -23,12 +28,6 @@ namespace OpenRiaServices.Client.Internal
     [DebuggerDisplay("Type = {Type.Name}")]
     public sealed class MetaType
     {
-        /// <summary>
-        /// INTERNAL: NOT INTENDED FOR PUBLIC USE, CAN BE REMOVED WITHOUT NOTICE
-        /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        public static PolyType.ITypeShapeProvider? TypeShapeProvider { get; set; }
-
         private static readonly ConcurrentDictionary<Type, MetaType> s_metaTypes = new();
         private readonly bool _requiresValidation;
         private readonly bool _requiresObjectValidation;
@@ -39,6 +38,21 @@ namespace OpenRiaServices.Client.Internal
         private readonly Dictionary<string, EntityActionAttribute> _customUpdateMethods;
         private readonly MetaMember[] _associationMembers;
 
+        /// <remarks>
+        /// The provider is read when a <see cref="MetaType"/> is created, so set <see cref="DomainContext.DomainClientFactory"/>
+        /// before any entity type is used.
+        /// </remarks>
+        internal static ITypeShapeProvider? TypeShapeProvider
+        {
+            private get;
+            set
+            {
+                if (!object.ReferenceEquals(field, value))
+                    s_metaTypes.Clear();
+                field = value;
+            }
+        }
+
         /// <summary>
         /// Returns the MetaType for the specified Type.
         /// </summary>
@@ -48,16 +62,16 @@ namespace OpenRiaServices.Client.Internal
         {
             Debug.Assert(!TypeUtility.IsPredefinedType(type), "Should never attempt to create a MetaType for a base type.");
 
-            return s_metaTypes.GetOrAdd(type, static key => new MetaType(key));
+            return s_metaTypes.GetOrAdd(type, static key => new MetaType(key, TypeShapeProvider));
         }
 
-        private MetaType(Type type)
+        internal MetaType(Type type, ITypeShapeProvider? typeShapeProvider)
         {
             this.Type = type;
 
             _customUpdateMethods = (from method in type.GetMethods(MemberBindingFlags)
                                     let attributes = method.GetCustomAttributes(typeof(EntityActionAttribute), false)
-                                    let attribute = (EntityActionAttribute)attributes.FirstOrDefault()
+                                    let attribute = (EntityActionAttribute?)attributes.FirstOrDefault()
                                     where attribute != null
                                     select attribute
                                    ).ToDictionary(cua => cua.Name, cua => cua);
@@ -67,12 +81,16 @@ namespace OpenRiaServices.Client.Internal
             bool isRoundtripEntity = TypeUtility.IsAttributeDefined(type, typeof(RoundtripOriginalAttribute), true);
             bool hasOtherRoundtripMembers = false;
 
+            // The type shape is only used to create strongly typed accessors, which members are data members
+            // is still determined using reflection since non data members (such as associations) are needed as well
+            IObjectTypeShape? objectTypeShape = GetObjectTypeShape(type, typeShapeProvider);
+
             IEnumerable<PropertyInfo> properties = type.GetProperties(MemberBindingFlags)
                 .Where(p => p.GetIndexParameters().Length == 0)
                 .OrderBy(p => p.Name);
             foreach (PropertyInfo property in properties)
             {
-                MetaMember metaMember = new MetaMember(this, property, isRoundtripEntity);
+                MetaMember metaMember = MetaMember.Create(this, property, isRoundtripEntity, FindPropertyShape(objectTypeShape, property));
 
                 if (metaMember.IsComplex)
                     this.HasComplexMembers = true;
@@ -146,14 +164,48 @@ namespace OpenRiaServices.Client.Internal
         private const BindingFlags MemberBindingFlags = BindingFlags.Instance | BindingFlags.Public;
 
         /// <summary>
+        /// Gets the object shape for <paramref name="type"/> from <see cref="TypeShapeProvider"/>, or <c>null</c> if not available.
+        /// </summary>
+        private static IObjectTypeShape? GetObjectTypeShape(Type type, ITypeShapeProvider? typeShapeProvider)
+        {
+            ITypeShape? typeShape = typeShapeProvider?.GetTypeShape(type);
+            if (typeShape is IUnionTypeShape union)
+                typeShape = union.BaseType;
+
+            return typeShape as IObjectTypeShape;
+        }
+
+        /// <summary>
+        /// Finds the property shape for <paramref name="property"/>, matching on CLR property name and type.
+        /// </summary>
+        /// <returns>The property shape, or <c>null</c> if not found.</returns>
+        private static IPropertyShape? FindPropertyShape(IObjectTypeShape? objectTypeShape, PropertyInfo property)
+        {
+            if (objectTypeShape == null)
+                return null;
+
+            foreach (IPropertyShape propertyShape in objectTypeShape.Properties)
+            {
+                if (propertyShape.MemberInfo is PropertyInfo shapeProperty
+                    && shapeProperty.Name == property.Name
+                    && propertyShape.PropertyType.Type == property.PropertyType)
+                {
+                    return propertyShape;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// Get the <see cref="MetaMember"/> for the property with name <paramref name="memberName"/>
         /// or <c>null</c> if no member with the name exist.
         /// </summary>
-        public MetaMember this[string memberName]
+        public MetaMember? this[string memberName]
         {
             get
             {
-                if (this._metaMembers.TryGetValue(memberName, out MetaMember mm))
+                if (this._metaMembers.TryGetValue(memberName, out MetaMember? mm))
                 {
                     return mm;
                 }
@@ -166,9 +218,9 @@ namespace OpenRiaServices.Client.Internal
         /// </summary>
         /// <param name="name">The name.</param>
         /// <returns>the EntityActionAttribute for the custom method; or <c>null</c> if no method was found</returns>
-        public EntityActionAttribute GetEntityAction(string name)
+        public EntityActionAttribute? GetEntityAction(string name)
         {
-            EntityActionAttribute res;
+            EntityActionAttribute? res;
             _customUpdateMethods.TryGetValue(name, out res);
             return res;
         }
@@ -206,7 +258,7 @@ namespace OpenRiaServices.Client.Internal
         /// <summary>
         /// Gets the concurrency version member for this type. May be null.
         /// </summary>
-        public MetaMember VersionMember { get; }
+        public MetaMember? VersionMember { get; }
 
         /// <summary>
         /// Gets the collection of all members for this Type.
@@ -277,8 +329,7 @@ namespace OpenRiaServices.Client.Internal
 
             // Check metatype cache to se if we have already
             // determined if the type requires validation
-            MetaType metaType;
-            if (s_metaTypes.TryGetValue(type, out metaType))
+            if (s_metaTypes.TryGetValue(type, out MetaType? metaType))
             {
                 return metaType.RequiresValidation;
             }

@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using OpenRiaServices.Client.Internal;
 
 #nullable enable
 
@@ -84,6 +85,7 @@ namespace OpenRiaServices.Client
             {
                 ArgumentNullException.ThrowIfNull(value);
                 s_domainClientFactory = value;
+                MetaType.TypeShapeProvider = (value as DomainClientFactory)?.TypeShapeProvider;
             }
         }
 

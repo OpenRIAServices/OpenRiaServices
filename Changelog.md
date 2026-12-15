@@ -13,8 +13,12 @@
 * Server projects such as ASP.NET Core hosting opts in to runtime-native async on .NET 11. The .NET 10 build is unchanged.
 * Client works better with Trimming and has limited AOT support
 * The MessagePack HTTP client reads standard single-member response envelopes directly from the pipe. Native AOT clients only need generated shapes for operation payloads.
-* `MessagePackHttpDomainClientFactory` now discovers generated PolyType providers per service contract when no provider is supplied, using reflection for types without generated shapes. Supplying a generated provider explicitly lets the trimmer remove the factory's reflection fallback and enables AOT-safe metadata property access.
+* `MessagePackHttpDomainClientFactory` now discovers generated PolyType providers per service contract when no provider is supplied, using reflection for types without generated shapes.
+  Supplying a generated provider explicitly lets the trimmer remove the factory's reflection fallback.
+  Any explicitly set `ITypeShapeProvider` will be used for client metadata (`MetaType`/`MetaMember`) and EntitySet indexes, for getting/setting property values without boxing.
 * Client metadata now correctly honors `[DataMember]` on `[DataContract]` types.
+* The internal `MetaMember` class is now abstract. Each property uses a typed `MetaMember<TEntity, TProp>`, which reads and writes values without boxing. With a generated PolyType provider, client entity indexes are created without reflection (AOT safe).
+
 
 ## Removed
 
