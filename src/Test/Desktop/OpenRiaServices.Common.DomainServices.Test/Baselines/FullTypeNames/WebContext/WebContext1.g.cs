@@ -132,7 +132,6 @@ namespace RootNamespace.TestNamespace
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="User1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::RootNamespace.TestNamespace.User1> GetUserQuery()
         {
-            this.ValidateMethod("GetUserQuery", null);
             return base.CreateQuery<global::RootNamespace.TestNamespace.User1>("GetUser", null, false, false);
         }
         
@@ -151,7 +150,6 @@ namespace RootNamespace.TestNamespace
             parameters.Add("password", password);
             parameters.Add("isPersistent", isPersistent);
             parameters.Add("customData", customData);
-            this.ValidateMethod("LoginQuery", parameters);
             return base.CreateQuery<global::RootNamespace.TestNamespace.User1>("Login", parameters, true, false);
         }
         
@@ -161,7 +159,6 @@ namespace RootNamespace.TestNamespace
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="User1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::RootNamespace.TestNamespace.User1> LogoutQuery()
         {
-            this.ValidateMethod("LogoutQuery", null);
             return base.CreateQuery<global::RootNamespace.TestNamespace.User1>("Logout", null, true, false);
         }
         

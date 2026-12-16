@@ -652,6 +652,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("ChooseHighestStubOrChild", GetType(ComplexTypeInheritance_EntityGrandchild), GetType(ComplexInheritance_Child), GetType(ComplexInheritance_Child()))
             Me.OnCreated
         End Sub
         
@@ -669,7 +670,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexTypeInheritance_EntityGrandparent"/> entity instances.</returns>
         Public Function GetStubQuery() As EntityQuery(Of ComplexTypeInheritance_EntityGrandparent)
-            Me.ValidateMethod("GetStubQuery", Nothing)
             Return MyBase.CreateQuery(Of ComplexTypeInheritance_EntityGrandparent)("GetStub", Nothing, false, true)
         End Function
         
@@ -695,7 +695,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperation(Of ComplexInheritance_Child)("GetHighestChild", GetType(ComplexInheritance_Child), parameters, true, callback, userState)
         End Function
         
@@ -709,7 +708,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperation(Of ComplexInheritance_Child)("GetHighestChild", GetType(ComplexInheritance_Child), parameters, true, Nothing, Nothing)
         End Function
         
@@ -724,7 +722,6 @@ Namespace TestDomainServices
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
             parameters.Add("children", children)
-            Me.ValidateMethod("GetHighestChild", parameters)
             Return Me.InvokeOperationAsync(Of ComplexInheritance_Child)("GetHighestChild", parameters, true, cancellationToken)
         End Function
         
@@ -738,7 +735,6 @@ Namespace TestDomainServices
         Public Overloads Function GetInheritedMember(ByVal child As ComplexInheritance_Child, ByVal callback As Action(Of InvokeOperation(Of ComplexInheritance_Child)), ByVal userState As Object) As InvokeOperation(Of ComplexInheritance_Child)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperation(Of ComplexInheritance_Child)("GetInheritedMember", GetType(ComplexInheritance_Child), parameters, true, callback, userState)
         End Function
         
@@ -750,7 +746,6 @@ Namespace TestDomainServices
         Public Overloads Function GetInheritedMember(ByVal child As ComplexInheritance_Child) As InvokeOperation(Of ComplexInheritance_Child)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperation(Of ComplexInheritance_Child)("GetInheritedMember", GetType(ComplexInheritance_Child), parameters, true, Nothing, Nothing)
         End Function
         
@@ -763,7 +758,6 @@ Namespace TestDomainServices
         Public Function GetInheritedMemberAsync(ByVal child As ComplexInheritance_Child, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of ComplexInheritance_Child))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("child", child)
-            Me.ValidateMethod("GetInheritedMember", parameters)
             Return Me.InvokeOperationAsync(Of ComplexInheritance_Child)("GetInheritedMember", parameters, true, cancellationToken)
         End Function
         
@@ -871,7 +865,6 @@ Namespace TestDomainServices
         ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function InvokeGetInvalidAddress(ByVal callback As Action(Of InvokeOperation(Of Address)), ByVal userState As Object) As InvokeOperation(Of Address)
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperation(Of Address)("InvokeGetInvalidAddress", GetType(Address), Nothing, true, callback, userState)
         End Function
         
@@ -880,7 +873,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Overloads Function InvokeGetInvalidAddress() As InvokeOperation(Of Address)
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperation(Of Address)("InvokeGetInvalidAddress", GetType(Address), Nothing, true, Nothing, Nothing)
         End Function
         
@@ -890,7 +882,6 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function InvokeGetInvalidAddressAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Address))
-            Me.ValidateMethod("InvokeGetInvalidAddress", Nothing)
             Return Me.InvokeOperationAsync(Of Address)("InvokeGetInvalidAddress", Nothing, true, cancellationToken)
         End Function
         
@@ -904,7 +895,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Address, ByVal callback As Action(Of InvokeOperation(Of Address)), ByVal userState As Object) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Address)("RoundtripAddress", GetType(Address), parameters, true, callback, userState)
         End Function
         
@@ -916,7 +906,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Address) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Address)("RoundtripAddress", GetType(Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -929,7 +918,6 @@ Namespace TestDomainServices
         Public Function RoundtripAddressAsync(ByVal address As Address, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Address))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperationAsync(Of Address)("RoundtripAddress", parameters, true, cancellationToken)
         End Function
         
@@ -943,7 +931,6 @@ Namespace TestDomainServices
         Public Overloads Function UpdateContact(ByVal contact As ContactInfo, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperation("UpdateContact", GetType(System.Void), parameters, true, callback, userState)
         End Function
         
@@ -955,7 +942,6 @@ Namespace TestDomainServices
         Public Overloads Function UpdateContact(ByVal contact As ContactInfo) As InvokeOperation
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperation("UpdateContact", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
@@ -968,7 +954,6 @@ Namespace TestDomainServices
         Public Function UpdateContactAsync(ByVal contact As ContactInfo, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("UpdateContact", parameters)
             Return Me.InvokeOperationAsync("UpdateContact", parameters, true, cancellationToken)
         End Function
         
@@ -1056,6 +1041,7 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("TestAutoSync", GetType(ComplexType_Parent), GetType(Phone))
             Me.OnCreated
         End Sub
         
@@ -1073,7 +1059,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ComplexType_Parent"/> entity instances.</returns>
         Public Function GetParentsQuery() As EntityQuery(Of ComplexType_Parent)
-            Me.ValidateMethod("GetParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of ComplexType_Parent)("GetParents", Nothing, false, true)
         End Function
         
@@ -1085,7 +1070,6 @@ Namespace TestDomainServices
         Public Function GetParentsByHomeAddressQuery(ByVal address As Address) As EntityQuery(Of ComplexType_Parent)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("GetParentsByHomeAddressQuery", parameters)
             Return MyBase.CreateQuery(Of ComplexType_Parent)("GetParentsByHomeAddress", parameters, false, true)
         End Function
         
@@ -1108,7 +1092,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnHomeAddress(ByVal contact As ContactInfo, ByVal callback As Action(Of InvokeOperation(Of Address)), ByVal userState As Object) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperation(Of Address)("ReturnHomeAddress", GetType(Address), parameters, true, callback, userState)
         End Function
         
@@ -1120,7 +1103,6 @@ Namespace TestDomainServices
         Public Overloads Function ReturnHomeAddress(ByVal contact As ContactInfo) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperation(Of Address)("ReturnHomeAddress", GetType(Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1133,7 +1115,6 @@ Namespace TestDomainServices
         Public Function ReturnHomeAddressAsync(ByVal contact As ContactInfo, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Address))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("contact", contact)
-            Me.ValidateMethod("ReturnHomeAddress", parameters)
             Return Me.InvokeOperationAsync(Of Address)("ReturnHomeAddress", parameters, true, cancellationToken)
         End Function
         
@@ -1147,7 +1128,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Address, ByVal callback As Action(Of InvokeOperation(Of Address)), ByVal userState As Object) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Address)("RoundtripAddress", GetType(Address), parameters, true, callback, userState)
         End Function
         
@@ -1159,7 +1139,6 @@ Namespace TestDomainServices
         Public Overloads Function RoundtripAddress(ByVal address As Address) As InvokeOperation(Of Address)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperation(Of Address)("RoundtripAddress", GetType(Address), parameters, true, Nothing, Nothing)
         End Function
         
@@ -1172,7 +1151,6 @@ Namespace TestDomainServices
         Public Function RoundtripAddressAsync(ByVal address As Address, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Address))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("address", address)
-            Me.ValidateMethod("RoundtripAddress", parameters)
             Return Me.InvokeOperationAsync(Of Address)("RoundtripAddress", parameters, true, cancellationToken)
         End Function
         

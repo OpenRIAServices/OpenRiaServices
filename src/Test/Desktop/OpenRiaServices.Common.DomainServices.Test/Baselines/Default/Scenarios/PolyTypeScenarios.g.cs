@@ -110,7 +110,6 @@ namespace OpenRiaServices.Tools.Test
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Mock_CG_PolyType_Entity"/> entity instances.</returns>
         public EntityQuery<Mock_CG_PolyType_Entity> GetQuery()
         {
-            this.ValidateMethod("GetQuery", null);
             return base.CreateQuery<Mock_CG_PolyType_Entity>("Get", null, false, true);
         }
         

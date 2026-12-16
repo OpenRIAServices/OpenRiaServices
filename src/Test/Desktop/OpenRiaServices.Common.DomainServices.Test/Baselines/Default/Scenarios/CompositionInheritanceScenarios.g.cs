@@ -744,7 +744,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="AI_Detail"/> entity instances.</returns>
         public EntityQuery<AI_Detail> GetDetailsQuery()
         {
-            this.ValidateMethod("GetDetailsQuery", null);
             return base.CreateQuery<AI_Detail>("GetDetails", null, false, true);
         }
         
@@ -754,7 +753,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="AI_Master"/> entity instances.</returns>
         public EntityQuery<AI_Master> GetMastersQuery()
         {
-            this.ValidateMethod("GetMastersQuery", null);
             return base.CreateQuery<AI_Master>("GetMasters", null, false, true);
         }
         
@@ -1400,6 +1398,9 @@ namespace TestDomainServices
         public CompositionInheritanceScenarios(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomOp_AdoptedChild", typeof(CI_AdoptedChild));
+            base.RegisterEntityAction("CustomOp_Child", typeof(CI_Child));
+            base.RegisterEntityAction("CustomOp_Parent", typeof(CI_Parent));
             this.OnCreated();
         }
         
@@ -1420,7 +1421,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CI_Parent"/> entity instances.</returns>
         public EntityQuery<CI_Parent> GetParentsQuery()
         {
-            this.ValidateMethod("GetParentsQuery", null);
             return base.CreateQuery<CI_Parent>("GetParents", null, false, true);
         }
         

@@ -93,6 +93,7 @@ namespace GlobalNamespaceTest
         public GlobalNamespaceTest_DomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateEntity", typeof(GlobalNamespaceTest_Entity), typeof(GlobalNamespaceTest_Enum));
             this.OnCreated();
         }
         
@@ -114,7 +115,6 @@ namespace GlobalNamespaceTest
         [GlobalNamespaceTest_()]
         public EntityQuery<GlobalNamespaceTest_Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<GlobalNamespaceTest_Entity>("GetEntities", null, false, true);
         }
         
@@ -128,7 +128,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("ReadEntitiesQuery", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "ReadEntitiesQuery", parameters);
             return base.CreateQuery<GlobalNamespaceTest_Entity>("ReadEntities", parameters, false, true);
         }
         
@@ -154,7 +154,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperation<GlobalNamespaceTest_Enum>("InvokeReturn", typeof(GlobalNamespaceTest_Enum), parameters, true, callback, userState);
         }
         
@@ -168,7 +168,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperation<GlobalNamespaceTest_Enum>("InvokeReturn", typeof(GlobalNamespaceTest_Enum), parameters, true, null, null);
         }
         
@@ -183,7 +183,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperationAsync<GlobalNamespaceTest_Enum>("InvokeReturn", parameters, true, cancellationToken);
         }
         
@@ -199,7 +199,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, callback, userState);
         }
         
@@ -213,7 +213,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, null, null);
         }
         
@@ -228,7 +228,7 @@ namespace GlobalNamespaceTest
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken);
         }
         

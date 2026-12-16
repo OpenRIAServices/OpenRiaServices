@@ -670,7 +670,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="AI_Detail"/> entity instances.</returns>
         Public Function GetDetailsQuery() As EntityQuery(Of AI_Detail)
-            Me.ValidateMethod("GetDetailsQuery", Nothing)
             Return MyBase.CreateQuery(Of AI_Detail)("GetDetails", Nothing, false, true)
         End Function
         
@@ -679,7 +678,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="AI_Master"/> entity instances.</returns>
         Public Function GetMastersQuery() As EntityQuery(Of AI_Master)
-            Me.ValidateMethod("GetMastersQuery", Nothing)
             Return MyBase.CreateQuery(Of AI_Master)("GetMasters", Nothing, false, true)
         End Function
         
@@ -1284,6 +1282,9 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomOp_AdoptedChild", GetType(CI_AdoptedChild))
+            MyBase.RegisterEntityAction("CustomOp_Child", GetType(CI_Child))
+            MyBase.RegisterEntityAction("CustomOp_Parent", GetType(CI_Parent))
             Me.OnCreated
         End Sub
         
@@ -1301,7 +1302,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CI_Parent"/> entity instances.</returns>
         Public Function GetParentsQuery() As EntityQuery(Of CI_Parent)
-            Me.ValidateMethod("GetParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of CI_Parent)("GetParents", Nothing, false, true)
         End Function
         

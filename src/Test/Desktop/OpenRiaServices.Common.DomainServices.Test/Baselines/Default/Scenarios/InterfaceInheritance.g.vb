@@ -240,6 +240,8 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("EntityWithXElement_Custom_AttributeAggregation", GetType(EntityWithXElement))
+            MyBase.RegisterEntityAction("EntityWithXElement_Custom_AttributeOverrides", GetType(EntityWithXElement))
             Me.OnCreated
         End Sub
         
@@ -257,7 +259,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityWithXElement"/> entity instances.</returns>
         Public Function EntityWithXElement_GetQuery() As EntityQuery(Of EntityWithXElement)
-            Me.ValidateMethod("EntityWithXElement_GetQuery", Nothing)
             Return MyBase.CreateQuery(Of EntityWithXElement)("EntityWithXElement_Get", Nothing, false, true)
         End Function
         

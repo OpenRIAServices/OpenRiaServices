@@ -91,7 +91,6 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="DomainContext"/> entity instances.</returns>
         Public Function GetDataContextsQuery() As EntityQuery(Of DomainContext)
-            Me.ValidateMethod("GetDataContextsQuery", Nothing)
             Return MyBase.CreateQuery(Of DomainContext)("GetDataContexts", Nothing, false, true)
         End Function
         
@@ -100,7 +99,6 @@ Namespace TestDomainServices.TypeNameConflictResolution
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity"/> entity instances.</returns>
         Public Function GetEntitiesQuery() As EntityQuery(Of Entity)
-            Me.ValidateMethod("GetEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of Entity)("GetEntities", Nothing, false, true)
         End Function
         
@@ -343,7 +341,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetTEntity1Query() As EntityQuery(Of MockEntity1)
-            Me.ValidateMethod("GetTEntity1Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity1)("GetTEntity1", Nothing, false, true)
         End Function
         
@@ -352,7 +349,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetTEntity2Query() As EntityQuery(Of TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2)
-            Me.ValidateMethod("GetTEntity2Query", Nothing)
             Return MyBase.CreateQuery(Of TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2)("GetTEntity2", Nothing, false, true)
         End Function
         
@@ -461,7 +457,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         Public Function GetTEntity1Query() As EntityQuery(Of TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1)
-            Me.ValidateMethod("GetTEntity1Query", Nothing)
             Return MyBase.CreateQuery(Of TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1)("GetTEntity1", Nothing, false, true)
         End Function
         
@@ -470,7 +465,6 @@ Namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         Public Function GetTEntity2Query() As EntityQuery(Of MockEntity2)
-            Me.ValidateMethod("GetTEntity2Query", Nothing)
             Return MyBase.CreateQuery(Of MockEntity2)("GetTEntity2", Nothing, false, true)
         End Function
         

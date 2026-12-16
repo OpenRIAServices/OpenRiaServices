@@ -479,7 +479,6 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         Public Function GetAQuery() As EntityQuery(Of A)
-            Me.ValidateMethod("GetAQuery", Nothing)
             Return MyBase.CreateQuery(Of A)("GetA", Nothing, false, true)
         End Function
         
@@ -488,7 +487,6 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetBQuery() As EntityQuery(Of B)
-            Me.ValidateMethod("GetBQuery", Nothing)
             Return MyBase.CreateQuery(Of B)("GetB", Nothing, false, true)
         End Function
         
@@ -497,7 +495,6 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetCQuery() As EntityQuery(Of C)
-            Me.ValidateMethod("GetCQuery", Nothing)
             Return MyBase.CreateQuery(Of C)("GetC", Nothing, false, true)
         End Function
         
@@ -506,7 +503,6 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         Public Function GetOneBQuery() As EntityQuery(Of B)
-            Me.ValidateMethod("GetOneBQuery", Nothing)
             Return MyBase.CreateQuery(Of B)("GetOneB", Nothing, false, false)
         End Function
         
@@ -515,7 +511,6 @@ Namespace DataTests.Inheritance.EF
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         Public Function GetOneCQuery() As EntityQuery(Of C)
-            Me.ValidateMethod("GetOneCQuery", Nothing)
             Return MyBase.CreateQuery(Of C)("GetOneC", Nothing, false, false)
         End Function
         
@@ -529,7 +524,6 @@ Namespace DataTests.Inheritance.EF
         Public Overloads Function InvokeOnB(ByVal b As B, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
             Return Me.InvokeOperation(Of Integer)("InvokeOnB", GetType(Integer), parameters, true, callback, userState)
         End Function
         
@@ -541,7 +535,6 @@ Namespace DataTests.Inheritance.EF
         Public Overloads Function InvokeOnB(ByVal b As B) As InvokeOperation(Of Integer)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
             Return Me.InvokeOperation(Of Integer)("InvokeOnB", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
@@ -554,7 +547,6 @@ Namespace DataTests.Inheritance.EF
         Public Function InvokeOnBAsync(ByVal b As B, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("b", b)
-            Me.ValidateMethod("InvokeOnB", parameters)
             Return Me.InvokeOperationAsync(Of Integer)("InvokeOnB", parameters, true, cancellationToken)
         End Function
         

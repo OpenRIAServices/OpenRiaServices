@@ -445,6 +445,15 @@ namespace OpenRiaServices.Tools
             // <comments>...</comments>
             // public .ctor(DomainClient domainClient) : base(domainClient)]
             CodeConstructor proxyCtor = GenerateConstructor(proxyClass, ctorParams, baseParams, comments, true);
+            foreach (DomainOperationEntry action in this._domainServiceDescription.DomainOperationEntries
+                .Where(operation => operation.Operation == DomainOperation.Custom).OrderBy(operation => operation.Name))
+            {
+                var arguments = new List<CodeExpression> { new CodePrimitiveExpression(action.Name) };
+                arguments.AddRange(action.Parameters.Select(parameter => new CodeTypeOfExpression(
+                    CodeGenUtilities.GetTypeReference(CodeGenUtilities.TranslateType(parameter.ParameterType), this.ClientProxyGenerator, proxyClass))));
+                proxyCtor.Statements.Add(new CodeMethodInvokeExpression(
+                    new CodeBaseReferenceExpression(), "RegisterEntityAction", arguments.ToArray()));
+            }
             proxyCtor.Statements.Add(onCreatedExpression);
         }
 

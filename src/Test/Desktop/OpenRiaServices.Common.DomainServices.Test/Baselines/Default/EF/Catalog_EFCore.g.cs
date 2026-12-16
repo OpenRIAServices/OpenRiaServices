@@ -2585,7 +2585,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EmployeeInfo"/> entity instances.</returns>
         public EntityQuery<EmployeeInfo> GetEmployeeInfosQuery()
         {
-            this.ValidateMethod("GetEmployeeInfosQuery", null);
             return base.CreateQuery<EmployeeInfo>("GetEmployeeInfos", null, false, true);
         }
         
@@ -2595,7 +2594,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Employee"/> entity instances.</returns>
         public EntityQuery<Employee> GetEmployeesQuery()
         {
-            this.ValidateMethod("GetEmployeesQuery", null);
             return base.CreateQuery<Employee>("GetEmployees", null, false, true);
         }
         
@@ -2605,7 +2603,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public EntityQuery<Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<Product>("GetProducts", null, false, true);
         }
         
@@ -2618,7 +2615,6 @@ namespace TestDomainServices.EFCore
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("subCategoryID", subCategoryID);
-            this.ValidateMethod("GetProductsByCategoryQuery", parameters);
             return base.CreateQuery<Product>("GetProductsByCategory", parameters, false, true);
         }
         
@@ -2628,7 +2624,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public EntityQuery<Product> GetProductsWithCachingQuery()
         {
-            this.ValidateMethod("GetProductsWithCachingQuery", null);
             return base.CreateQuery<Product>("GetProductsWithCaching", null, false, true);
         }
         
@@ -2638,7 +2633,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public EntityQuery<Product> GetProductsWithCustomTotalCountQuery()
         {
-            this.ValidateMethod("GetProductsWithCustomTotalCountQuery", null);
             return base.CreateQuery<Product>("GetProductsWithCustomTotalCount", null, false, true);
         }
         
@@ -2648,7 +2642,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="PurchaseOrder"/> entity instances.</returns>
         public EntityQuery<PurchaseOrder> GetPurchaseOrdersQuery()
         {
-            this.ValidateMethod("GetPurchaseOrdersQuery", null);
             return base.CreateQuery<PurchaseOrder>("GetPurchaseOrders", null, false, true);
         }
         

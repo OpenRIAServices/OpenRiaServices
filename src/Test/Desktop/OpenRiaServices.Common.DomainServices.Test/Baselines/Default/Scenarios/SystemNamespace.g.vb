@@ -82,7 +82,6 @@ Namespace System
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemEntity"/> entity instances.</returns>
         Public Function GetSystemEntitiesQuery() As EntityQuery(Of SystemEntity)
-            Me.ValidateMethod("GetSystemEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of SystemEntity)("GetSystemEntities", Nothing, false, true)
         End Function
         
@@ -336,7 +335,6 @@ Namespace System.Subsystem
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SubsystemEntity"/> entity instances.</returns>
         Public Function GetSubsystemEntitiesQuery() As EntityQuery(Of SubsystemEntity)
-            Me.ValidateMethod("GetSubsystemEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of SubsystemEntity)("GetSubsystemEntities", Nothing, false, true)
         End Function
         
@@ -589,7 +587,6 @@ Namespace SystemExtensions
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemExtensionsEntity"/> entity instances.</returns>
         Public Function GetSystemExtensionsEntitiesQuery() As EntityQuery(Of SystemExtensionsEntity)
-            Me.ValidateMethod("GetSystemExtensionsEntitiesQuery", Nothing)
             Return MyBase.CreateQuery(Of SystemExtensionsEntity)("GetSystemExtensionsEntities", Nothing, false, true)
         End Function
         

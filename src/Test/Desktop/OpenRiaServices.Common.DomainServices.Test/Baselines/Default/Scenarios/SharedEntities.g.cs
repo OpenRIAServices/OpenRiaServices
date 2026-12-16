@@ -724,6 +724,7 @@ namespace SharedEntities
         public ExposeChildEntityDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateAThroughChild", typeof(EntityA));
             this.OnCreated();
         }
         
@@ -766,7 +767,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityA"/> entity instances.</returns>
         public EntityQuery<EntityA> GetAQuery()
         {
-            this.ValidateMethod("GetAQuery", null);
             return base.CreateQuery<EntityA>("GetA", null, false, true);
         }
         
@@ -776,7 +776,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityB"/> entity instances.</returns>
         public EntityQuery<EntityB> GetBQuery()
         {
-            this.ValidateMethod("GetBQuery", null);
             return base.CreateQuery<EntityB>("GetB", null, false, true);
         }
         
@@ -786,7 +785,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityX"/> entity instances.</returns>
         public EntityQuery<EntityX> GetXQuery()
         {
-            this.ValidateMethod("GetXQuery", null);
             return base.CreateQuery<EntityX>("GetX", null, false, true);
         }
         
@@ -796,7 +794,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityY"/> entity instances.</returns>
         public EntityQuery<EntityY> GetYQuery()
         {
-            this.ValidateMethod("GetYQuery", null);
             return base.CreateQuery<EntityY>("GetY", null, false, true);
         }
         
@@ -918,6 +915,7 @@ namespace SharedEntities
         public ExposeParentEntityDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateAThroughParent", typeof(EntityA));
             this.OnCreated();
         }
         
@@ -960,7 +958,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityA"/> entity instances.</returns>
         public EntityQuery<EntityA> GetAQuery()
         {
-            this.ValidateMethod("GetAQuery", null);
             return base.CreateQuery<EntityA>("GetA", null, false, true);
         }
         
@@ -970,7 +967,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityC"/> entity instances.</returns>
         public EntityQuery<EntityC> GetCQuery()
         {
-            this.ValidateMethod("GetCQuery", null);
             return base.CreateQuery<EntityC>("GetC", null, false, true);
         }
         
@@ -980,7 +976,6 @@ namespace SharedEntities
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="EntityX"/> entity instances.</returns>
         public EntityQuery<EntityX> GetXQuery()
         {
-            this.ValidateMethod("GetXQuery", null);
             return base.CreateQuery<EntityX>("GetX", null, false, true);
         }
         

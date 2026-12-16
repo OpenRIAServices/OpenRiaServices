@@ -2331,6 +2331,7 @@ Namespace TestDomainServices.DbCtx
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As Global.OpenRiaServices.Client.DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("DiscontinueProduct", GetType(Global.DbContextModels.Northwind.Product))
             Me.OnCreated
         End Sub
         
@@ -2402,7 +2403,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         Public Function GetCategoriesQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Category)
-            Me.ValidateMethod("GetCategoriesQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Category)("GetCategories", Nothing, false, true)
         End Function
         
@@ -2411,7 +2411,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         Public Function GetCustomersQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Customer)
-            Me.ValidateMethod("GetCustomersQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Customer)("GetCustomers", Nothing, false, true)
         End Function
         
@@ -2420,7 +2419,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         Public Function GetOrderDetailsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Order_Detail)
-            Me.ValidateMethod("GetOrderDetailsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Order_Detail)("GetOrderDetails", Nothing, false, true)
         End Function
         
@@ -2429,7 +2427,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         Public Function GetOrdersQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Order)
-            Me.ValidateMethod("GetOrdersQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Order)("GetOrders", Nothing, false, true)
         End Function
         
@@ -2441,7 +2438,6 @@ Namespace TestDomainServices.DbCtx
         Public Function GetProductByIdQuery(ByVal id As Integer) As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Product)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetProductByIdQuery", parameters)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Product)("GetProductById", parameters, false, false)
         End Function
         
@@ -2450,7 +2446,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         Public Function GetProductInfosQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.ProductInfo)
-            Me.ValidateMethod("GetProductInfosQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.ProductInfo)("GetProductInfos", Nothing, false, true)
         End Function
         
@@ -2459,7 +2454,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         Public Function GetProductsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Product)
-            Me.ValidateMethod("GetProductsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Product)("GetProducts", Nothing, false, true)
         End Function
         
@@ -2471,7 +2465,6 @@ Namespace TestDomainServices.DbCtx
         Public Function GetRegionByIdQuery(ByVal id As Integer) As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Region)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("id", id)
-            Me.ValidateMethod("GetRegionByIdQuery", parameters)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Region)("GetRegionById", parameters, false, false)
         End Function
         
@@ -2480,7 +2473,6 @@ Namespace TestDomainServices.DbCtx
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         Public Function GetRegionsQuery() As Global.OpenRiaServices.Client.EntityQuery(Of Global.DbContextModels.Northwind.Region)
-            Me.ValidateMethod("GetRegionsQuery", Nothing)
             Return MyBase.CreateQuery(Of Global.DbContextModels.Northwind.Region)("GetRegions", Nothing, false, true)
         End Function
         

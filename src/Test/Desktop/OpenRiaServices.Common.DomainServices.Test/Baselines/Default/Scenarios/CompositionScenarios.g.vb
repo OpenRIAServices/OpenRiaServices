@@ -468,6 +468,10 @@ Namespace TestDomainServices
         ''' <param name="domainClient">The DomainClient instance to use for this DomainContext.</param>
         Public Sub New(ByVal domainClient As DomainClient)
             MyBase.New(domainClient)
+            MyBase.RegisterEntityAction("CustomOp_Child", GetType(Child))
+            MyBase.RegisterEntityAction("CustomOp_GrandChild", GetType(GrandChild))
+            MyBase.RegisterEntityAction("CustomOp_GreatGrandChild", GetType(GreatGrandChild))
+            MyBase.RegisterEntityAction("CustomOp_Parent", GetType(Parent))
             Me.OnCreated
         End Sub
         
@@ -485,7 +489,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Parent"/> entity instances.</returns>
         Public Function GetParentsQuery() As EntityQuery(Of Parent)
-            Me.ValidateMethod("GetParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of Parent)("GetParents", Nothing, false, true)
         End Function
         
@@ -758,7 +761,6 @@ Namespace TestDomainServices
         Public Function GetChildrenQuery(ByVal parentID As Integer) As EntityQuery(Of CompositionScenarios_Child)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("parentID", parentID)
-            Me.ValidateMethod("GetChildrenQuery", parameters)
             Return MyBase.CreateQuery(Of CompositionScenarios_Child)("GetChildren", parameters, false, true)
         End Function
         
@@ -767,7 +769,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="CompositionScenarios_Parent"/> entity instances.</returns>
         Public Function GetParentsQuery() As EntityQuery(Of CompositionScenarios_Parent)
-            Me.ValidateMethod("GetParentsQuery", Nothing)
             Return MyBase.CreateQuery(Of CompositionScenarios_Parent)("GetParents", Nothing, false, true)
         End Function
         
@@ -776,7 +777,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SelfReferencingComposition_OneToMany"/> entity instances.</returns>
         Public Function GetSelfReferencingComposition_OneToManysQuery() As EntityQuery(Of SelfReferencingComposition_OneToMany)
-            Me.ValidateMethod("GetSelfReferencingComposition_OneToManysQuery", Nothing)
             Return MyBase.CreateQuery(Of SelfReferencingComposition_OneToMany)("GetSelfReferencingComposition_OneToManys", Nothing, false, true)
         End Function
         
@@ -785,7 +785,6 @@ Namespace TestDomainServices
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="SelfReferencingComposition"/> entity instances.</returns>
         Public Function GetSelfReferencingCompositionsQuery() As EntityQuery(Of SelfReferencingComposition)
-            Me.ValidateMethod("GetSelfReferencingCompositionsQuery", Nothing)
             Return MyBase.CreateQuery(Of SelfReferencingComposition)("GetSelfReferencingCompositions", Nothing, false, true)
         End Function
         

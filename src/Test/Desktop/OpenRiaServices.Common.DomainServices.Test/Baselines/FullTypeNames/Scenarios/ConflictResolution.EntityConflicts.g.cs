@@ -83,7 +83,6 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="DomainContext"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.DomainContext> GetDataContextsQuery()
         {
-            this.ValidateMethod("GetDataContextsQuery", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.DomainContext>("GetDataContexts", null, false, true);
         }
         
@@ -93,7 +92,6 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.Entity>("GetEntities", null, false, true);
         }
         
@@ -350,7 +348,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity1> GetTEntity1Query()
         {
-            this.ValidateMethod("GetTEntity1Query", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity1>("GetTEntity1", null, false, true);
         }
         
@@ -360,7 +357,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2> GetTEntity2Query()
         {
-            this.ValidateMethod("GetTEntity2Query", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2>("GetTEntity2", null, false, true);
         }
         
@@ -479,7 +475,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1> GetTEntity1Query()
         {
-            this.ValidateMethod("GetTEntity1Query", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1>("GetTEntity1", null, false, true);
         }
         
@@ -489,7 +484,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity2> GetTEntity2Query()
         {
-            this.ValidateMethod("GetTEntity2Query", null);
             return base.CreateQuery<global::TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace1.MockEntity2>("GetTEntity2", null, false, true);
         }
         

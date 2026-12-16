@@ -699,7 +699,6 @@ Namespace OpenRiaServices.Tools.Test
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Employee"/> entity instances.</returns>
         Public Function GetCustomersQuery() As EntityQuery(Of Employee)
-            Me.ValidateMethod("GetCustomersQuery", Nothing)
             Return MyBase.CreateQuery(Of Employee)("GetCustomers", Nothing, false, true)
         End Function
         

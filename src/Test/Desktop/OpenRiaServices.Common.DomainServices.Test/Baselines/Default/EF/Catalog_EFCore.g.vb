@@ -2408,7 +2408,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="EmployeeInfo"/> entity instances.</returns>
         Public Function GetEmployeeInfosQuery() As EntityQuery(Of EmployeeInfo)
-            Me.ValidateMethod("GetEmployeeInfosQuery", Nothing)
             Return MyBase.CreateQuery(Of EmployeeInfo)("GetEmployeeInfos", Nothing, false, true)
         End Function
         
@@ -2417,7 +2416,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Employee"/> entity instances.</returns>
         Public Function GetEmployeesQuery() As EntityQuery(Of Employee)
-            Me.ValidateMethod("GetEmployeesQuery", Nothing)
             Return MyBase.CreateQuery(Of Employee)("GetEmployees", Nothing, false, true)
         End Function
         
@@ -2426,7 +2424,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         Public Function GetProductsQuery() As EntityQuery(Of Product)
-            Me.ValidateMethod("GetProductsQuery", Nothing)
             Return MyBase.CreateQuery(Of Product)("GetProducts", Nothing, false, true)
         End Function
         
@@ -2438,7 +2435,6 @@ Namespace TestDomainServices.EFCore
         Public Function GetProductsByCategoryQuery(ByVal subCategoryID As Integer) As EntityQuery(Of Product)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("subCategoryID", subCategoryID)
-            Me.ValidateMethod("GetProductsByCategoryQuery", parameters)
             Return MyBase.CreateQuery(Of Product)("GetProductsByCategory", parameters, false, true)
         End Function
         
@@ -2447,7 +2443,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         Public Function GetProductsWithCachingQuery() As EntityQuery(Of Product)
-            Me.ValidateMethod("GetProductsWithCachingQuery", Nothing)
             Return MyBase.CreateQuery(Of Product)("GetProductsWithCaching", Nothing, false, true)
         End Function
         
@@ -2456,7 +2451,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         Public Function GetProductsWithCustomTotalCountQuery() As EntityQuery(Of Product)
-            Me.ValidateMethod("GetProductsWithCustomTotalCountQuery", Nothing)
             Return MyBase.CreateQuery(Of Product)("GetProductsWithCustomTotalCount", Nothing, false, true)
         End Function
         
@@ -2465,7 +2459,6 @@ Namespace TestDomainServices.EFCore
         ''' </summary>
         ''' <returns>An EntityQuery that can be loaded to retrieve <see cref="PurchaseOrder"/> entity instances.</returns>
         Public Function GetPurchaseOrdersQuery() As EntityQuery(Of PurchaseOrder)
-            Me.ValidateMethod("GetPurchaseOrdersQuery", Nothing)
             Return MyBase.CreateQuery(Of PurchaseOrder)("GetPurchaseOrders", Nothing, false, true)
         End Function
         

@@ -705,7 +705,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceB"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.InheritanceB> GetBsQuery()
         {
-            this.ValidateMethod("GetBsQuery", null);
             return base.CreateQuery<global::TestDomainServices.InheritanceB>("GetBs", null, false, true);
         }
         
@@ -715,7 +714,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceC"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.InheritanceC> GetCsQuery()
         {
-            this.ValidateMethod("GetCsQuery", null);
             return base.CreateQuery<global::TestDomainServices.InheritanceC>("GetCs", null, false, true);
         }
         
@@ -725,7 +723,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceT1"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::TestDomainServices.InheritanceT1> GetInheritanceT1sQuery()
         {
-            this.ValidateMethod("GetInheritanceT1sQuery", null);
             return base.CreateQuery<global::TestDomainServices.InheritanceT1>("GetInheritanceT1s", null, false, true);
         }
         

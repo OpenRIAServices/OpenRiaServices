@@ -131,7 +131,29 @@ this.Write(">(serviceUri))\r\n{\r\n\t\r\n}\r\n\r\npublic ");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(this.DomainContextTypeName));
 
-this.Write("(DomainClient domainClient) :\r\n\tbase(domainClient)\r\n{\r\n\tthis.OnCreated();\r\n}\r\n");
+this.Write("(DomainClient domainClient) :\r\n\tbase(domainClient)\r\n{\r\n");
+
+
+		foreach (DomainOperationEntry action in this.DomainServiceDescription.DomainOperationEntries
+			.Where(operation => operation.Operation == DomainOperation.Custom).OrderBy(operation => operation.Name))
+		{
+			string parameters = String.Join(", ", action.Parameters.Select(parameter =>
+				"typeof(" + CodeGenUtilities.GetTypeName(CodeGenUtilities.TranslateType(parameter.ParameterType)) + ")"));
+
+this.Write("\tbase.RegisterEntityAction(\"");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(action.Name));
+
+this.Write("\", ");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(parameters));
+
+this.Write(");\r\n");
+
+
+		}
+
+this.Write("\tthis.OnCreated();\r\n}\r\n");
 
 
 	}
@@ -653,9 +675,14 @@ this.Write(");\r\n");
 
 		}
 	}
-	
+	if (OpenRiaServices.Tools.SharedCodeGenUtilities.MethodRequiresValidation(domainOperationEntry))
+	{
 
-this.Write("this.ValidateMethod(\"");
+this.Write("this.ValidateMethod(typeof(");
+
+this.Write(this.ToStringHelper.ToStringWithCulture(this.DomainContextTypeName));
+
+this.Write("), \"");
 
 this.Write(this.ToStringHelper.ToStringWithCulture(methodName));
 
@@ -666,6 +693,7 @@ this.Write(this.ToStringHelper.ToStringWithCulture(parameterDictionaryName));
 this.Write(");\r\n");
 
 
+	}
 	return parameterDictionaryName;
 }
 

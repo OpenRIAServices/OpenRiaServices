@@ -72,7 +72,6 @@ namespace System
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemEntity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::System.SystemEntity> GetSystemEntitiesQuery()
         {
-            this.ValidateMethod("GetSystemEntitiesQuery", null);
             return base.CreateQuery<global::System.SystemEntity>("GetSystemEntities", null, false, true);
         }
         
@@ -340,7 +339,6 @@ namespace System.Subsystem
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SubsystemEntity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::System.Subsystem.SubsystemEntity> GetSubsystemEntitiesQuery()
         {
-            this.ValidateMethod("GetSubsystemEntitiesQuery", null);
             return base.CreateQuery<global::System.Subsystem.SubsystemEntity>("GetSubsystemEntities", null, false, true);
         }
         
@@ -607,7 +605,6 @@ namespace SystemExtensions
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SystemExtensionsEntity"/> entity instances.</returns>
         public global::OpenRiaServices.Client.EntityQuery<global::SystemExtensions.SystemExtensionsEntity> GetSystemExtensionsEntitiesQuery()
         {
-            this.ValidateMethod("GetSystemExtensionsEntitiesQuery", null);
             return base.CreateQuery<global::SystemExtensions.SystemExtensionsEntity>("GetSystemExtensionsEntities", null, false, true);
         }
         

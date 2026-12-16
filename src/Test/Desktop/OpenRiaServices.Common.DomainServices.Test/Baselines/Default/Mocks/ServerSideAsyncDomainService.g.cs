@@ -251,6 +251,7 @@ namespace TestDomainServices
         public ServerSideAsyncDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateRange", typeof(RangeItem));
             this.OnCreated();
         }
         
@@ -271,7 +272,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RangeItem"/> entity instances.</returns>
         public EntityQuery<RangeItem> GetQueryableRangeQuery()
         {
-            this.ValidateMethod("GetQueryableRangeQuery", null);
             return base.CreateQuery<RangeItem>("GetQueryableRange", null, false, true);
         }
         
@@ -281,7 +281,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RangeItem"/> entity instances.</returns>
         public EntityQuery<RangeItem> GetQueryableRangeWithExceptionFirstQuery()
         {
-            this.ValidateMethod("GetQueryableRangeWithExceptionFirstQuery", null);
             return base.CreateQuery<RangeItem>("GetQueryableRangeWithExceptionFirst", null, false, true);
         }
         
@@ -291,7 +290,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RangeItem"/> entity instances.</returns>
         public EntityQuery<RangeItem> GetQueryableRangeWithExceptionTaskQuery()
         {
-            this.ValidateMethod("GetQueryableRangeWithExceptionTaskQuery", null);
             return base.CreateQuery<RangeItem>("GetQueryableRangeWithExceptionTask", null, false, true);
         }
         
@@ -301,7 +299,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="RangeItem"/> entity instances.</returns>
         public EntityQuery<RangeItem> GetRangeQuery()
         {
-            this.ValidateMethod("GetRangeQuery", null);
             return base.CreateQuery<RangeItem>("GetRange", null, false, true);
         }
         
@@ -314,7 +311,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRangeByIdQuery", parameters);
             return base.CreateQuery<RangeItem>("GetRangeById", parameters, false, false);
         }
         
@@ -327,7 +323,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRangeByIdWithExceptionFirstQuery", parameters);
             return base.CreateQuery<RangeItem>("GetRangeByIdWithExceptionFirst", parameters, false, false);
         }
         
@@ -340,7 +335,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRangeByIdWithExceptionTaskQuery", parameters);
             return base.CreateQuery<RangeItem>("GetRangeByIdWithExceptionTask", parameters, false, false);
         }
         
@@ -364,7 +358,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
             return this.InvokeOperation<Nullable<int>>("AddNullableOne", typeof(Nullable<int>), parameters, true, callback, userState);
         }
         
@@ -377,7 +370,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
             return this.InvokeOperation<Nullable<int>>("AddNullableOne", typeof(Nullable<int>), parameters, true, null, null);
         }
         
@@ -391,7 +383,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddNullableOne", parameters);
             return this.InvokeOperationAsync<Nullable<int>>("AddNullableOne", parameters, true, cancellationToken);
         }
         
@@ -406,7 +397,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
             return this.InvokeOperation<int>("AddOne", typeof(int), parameters, true, callback, userState);
         }
         
@@ -419,7 +409,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
             return this.InvokeOperation<int>("AddOne", typeof(int), parameters, true, null, null);
         }
         
@@ -433,7 +422,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("number", number);
-            this.ValidateMethod("AddOne", parameters);
             return this.InvokeOperationAsync<int>("AddOne", parameters, true, cancellationToken);
         }
         
@@ -445,7 +433,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<TimeSpan> GetLastDelay(Action<InvokeOperation<TimeSpan>> callback, object userState)
         {
-            this.ValidateMethod("GetLastDelay", null);
             return this.InvokeOperation<TimeSpan>("GetLastDelay", typeof(TimeSpan), null, true, callback, userState);
         }
         
@@ -455,7 +442,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation<TimeSpan> GetLastDelay()
         {
-            this.ValidateMethod("GetLastDelay", null);
             return this.InvokeOperation<TimeSpan>("GetLastDelay", typeof(TimeSpan), null, true, null, null);
         }
         
@@ -466,7 +452,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<TimeSpan>> GetLastDelayAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("GetLastDelay", null);
             return this.InvokeOperationAsync<TimeSpan>("GetLastDelay", null, true, cancellationToken);
         }
         
@@ -481,7 +466,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
             return this.InvokeOperation<string>("Greet", typeof(string), parameters, true, callback, userState);
         }
         
@@ -494,7 +478,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
             return this.InvokeOperation<string>("Greet", typeof(string), parameters, true, null, null);
         }
         
@@ -508,7 +491,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("client", client);
-            this.ValidateMethod("Greet", parameters);
             return this.InvokeOperationAsync<string>("Greet", parameters, true, cancellationToken);
         }
         
@@ -520,7 +502,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation InvokeWithExceptionFirst(Action<InvokeOperation> callback, object userState)
         {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
             return this.InvokeOperation("InvokeWithExceptionFirst", typeof(void), null, true, callback, userState);
         }
         
@@ -530,7 +511,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public InvokeOperation InvokeWithExceptionFirst()
         {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
             return this.InvokeOperation("InvokeWithExceptionFirst", typeof(void), null, true, null, null);
         }
         
@@ -541,7 +521,6 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult> InvokeWithExceptionFirstAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.ValidateMethod("InvokeWithExceptionFirst", null);
             return this.InvokeOperationAsync("InvokeWithExceptionFirst", null, true, cancellationToken);
         }
         
@@ -556,7 +535,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
             return this.InvokeOperation("InvokeWithExceptionTask", typeof(void), parameters, true, callback, userState);
         }
         
@@ -569,7 +547,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
             return this.InvokeOperation("InvokeWithExceptionTask", typeof(void), parameters, true, null, null);
         }
         
@@ -583,7 +560,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("InvokeWithExceptionTask", parameters);
             return this.InvokeOperationAsync("InvokeWithExceptionTask", parameters, true, cancellationToken);
         }
         
@@ -598,7 +574,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
             return this.InvokeOperation("SleepAndSetLastDelay", typeof(void), parameters, true, callback, userState);
         }
         
@@ -611,7 +586,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
             return this.InvokeOperation("SleepAndSetLastDelay", typeof(void), parameters, true, null, null);
         }
         
@@ -625,7 +599,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("delay", delay);
-            this.ValidateMethod("SleepAndSetLastDelay", parameters);
             return this.InvokeOperationAsync("SleepAndSetLastDelay", parameters, true, cancellationToken);
         }
         

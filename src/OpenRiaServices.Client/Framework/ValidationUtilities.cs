@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -49,7 +50,20 @@ namespace OpenRiaServices.Client
         /// the specified parameters.</returns>
         internal static MethodInfo GetMethod(object instance, string methodName, object?[]? parameters)
         {
-            Type instanceType = instance.GetType();
+            return GetMethod(instance.GetType(), methodName, parameters);
+        }
+
+        /// <summary>
+        /// Gets a public method from <paramref name="instanceType"/> that matches the specified parameters.
+        /// </summary>
+        /// <param name="instanceType">Type that declares or inherits the method</param>
+        /// <param name="methodName">The name of the method to be called</param>
+        /// <param name="parameters">The parameter values to be passed to the method</param>
+        /// <returns>The matching <see cref="MethodInfo"/>.</returns>
+        internal static MethodInfo GetMethod(
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type instanceType,
+            string methodName, object?[]? parameters)
+        {
             MethodInfo[] candidates = instanceType.GetMethods()
                 .Where(m => m.Name == methodName && IsBindable(m, parameters))
                 .ToArray();
@@ -609,6 +623,21 @@ namespace OpenRiaServices.Client
             }
 
             MethodInfo method = GetMethod(validationContext.ObjectInstance, methodName, parameters);
+            return ValidateMethodCall(method, validationContext, parameters, validationResults, performTypeValidation);
+        }
+
+        internal static bool ValidateMethodCall(MethodInfo method,
+            ValidationContext validationContext, object[] parameters,
+            List<ValidationResult> validationResults, bool performTypeValidation)
+        {
+            ArgumentNullException.ThrowIfNull(method);
+            ArgumentNullException.ThrowIfNull(validationContext);
+
+            if (validationContext.ObjectInstance == null)
+            {
+                throw new ArgumentException(DataResource.ValidationUtilities_ContextInstance_CannotBeNull, nameof(validationContext));
+            }
+
             ValidationContext methodContext = CreateValidationContext(validationContext.ObjectInstance, validationContext);
             methodContext.MemberName = method.Name;
 

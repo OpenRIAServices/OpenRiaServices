@@ -68,6 +68,7 @@ namespace TestDomainServices
         public AttributeThrowingDomainContext(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("UpdateThrowing", typeof(AttributeThrowingEntity), typeof(int));
             this.OnCreated();
         }
         
@@ -99,7 +100,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("throwingQueryParam", throwingQueryParam);
-            this.ValidateMethod("GetThrowingQuery", parameters);
             return base.CreateQuery<AttributeThrowingEntity>("GetThrowing", parameters, false, true);
         }
         
@@ -132,7 +132,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
             return this.InvokeOperation<bool>("InvokeThrowing", typeof(bool), parameters, true, callback, userState);
         }
         
@@ -153,7 +152,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
             return this.InvokeOperation<bool>("InvokeThrowing", typeof(bool), parameters, true, null, null);
         }
         
@@ -175,7 +173,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("throwingInvokeParam", throwingInvokeParam);
-            this.ValidateMethod("InvokeThrowing", parameters);
             return this.InvokeOperationAsync<bool>("InvokeThrowing", parameters, true, cancellationToken);
         }
         

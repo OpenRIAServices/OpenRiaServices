@@ -1524,7 +1524,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> FetchDs2Query()
         {
-            this.ValidateMethod("FetchDs2Query", null);
             return base.CreateQuery<D>("FetchDs2", null, false, true);
         }
         
@@ -1534,7 +1533,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> FindDs6Query()
         {
-            this.ValidateMethod("FindDs6Query", null);
             return base.CreateQuery<D>("FindDs6", null, false, true);
         }
         
@@ -1544,7 +1542,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> Get_ImagesQuery()
         {
-            this.ValidateMethod("Get_ImagesQuery", null);
             return base.CreateQuery<D>("Get_Images", null, false, true);
         }
         
@@ -1557,7 +1554,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("kind", kind);
-            this.ValidateMethod("Get_Images_OfKindQuery", parameters);
             return base.CreateQuery<D>("Get_Images_OfKind", parameters, false, true);
         }
         
@@ -1567,7 +1563,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public EntityQuery<A> GetAsQuery()
         {
-            this.ValidateMethod("GetAsQuery", null);
             return base.CreateQuery<A>("GetAs", null, false, false);
         }
         
@@ -1577,7 +1572,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="A"/> entity instances.</returns>
         public EntityQuery<A> GetAsWithSideEffectsQuery()
         {
-            this.ValidateMethod("GetAsWithSideEffectsQuery", null);
             return base.CreateQuery<A>("GetAsWithSideEffects", null, true, false);
         }
         
@@ -1587,7 +1581,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="B"/> entity instances.</returns>
         public EntityQuery<B> GetBsQuery()
         {
-            this.ValidateMethod("GetBsQuery", null);
             return base.CreateQuery<B>("GetBs", null, false, true);
         }
         
@@ -1597,7 +1590,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="C"/> entity instances.</returns>
         public EntityQuery<C> GetCsQuery()
         {
-            this.ValidateMethod("GetCsQuery", null);
             return base.CreateQuery<C>("GetCs", null, false, true);
         }
         
@@ -1607,7 +1599,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SpecialDataTypes"/> entity instances.</returns>
         public EntityQuery<SpecialDataTypes> GetSpecialDataTypesQuery()
         {
-            this.ValidateMethod("GetSpecialDataTypesQuery", null);
             return base.CreateQuery<SpecialDataTypes>("GetSpecialDataTypes", null, false, true);
         }
         
@@ -1617,7 +1608,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="TestEntity_DataMemberBuddy"/> entity instances.</returns>
         public EntityQuery<TestEntity_DataMemberBuddy> GetTestEntity_DataMemberBuddysQuery()
         {
-            this.ValidateMethod("GetTestEntity_DataMemberBuddysQuery", null);
             return base.CreateQuery<TestEntity_DataMemberBuddy>("GetTestEntity_DataMemberBuddys", null, false, true);
         }
         
@@ -1627,7 +1617,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Turkishİ2"/> entity instances.</returns>
         public EntityQuery<Turkishİ2> GetTurkishİ2Query()
         {
-            this.ValidateMethod("GetTurkishİ2Query", null);
             return base.CreateQuery<Turkishİ2>("GetTurkishİ2", null, false, true);
         }
         
@@ -1637,7 +1626,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> GettyImagesQuery()
         {
-            this.ValidateMethod("GettyImagesQuery", null);
             return base.CreateQuery<D>("GettyImages", null, false, true);
         }
         
@@ -1647,7 +1635,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> QueryDs3Query()
         {
-            this.ValidateMethod("QueryDs3Query", null);
             return base.CreateQuery<D>("QueryDs3", null, false, true);
         }
         
@@ -1657,7 +1644,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> RandomNameButStillAQueryQuery()
         {
-            this.ValidateMethod("RandomNameButStillAQueryQuery", null);
             return base.CreateQuery<D>("RandomNameButStillAQuery", null, false, true);
         }
         
@@ -1667,7 +1653,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> RetrieveDs4Query()
         {
-            this.ValidateMethod("RetrieveDs4Query", null);
             return base.CreateQuery<D>("RetrieveDs4", null, false, true);
         }
         
@@ -1677,7 +1662,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> RetrieveDs5Query()
         {
-            this.ValidateMethod("RetrieveDs5Query", null);
             return base.CreateQuery<D>("RetrieveDs5", null, false, true);
         }
         
@@ -1687,7 +1671,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="D"/> entity instances.</returns>
         public EntityQuery<D> SelectDs1Query()
         {
-            this.ValidateMethod("SelectDs1Query", null);
             return base.CreateQuery<D>("SelectDs1", null, false, true);
         }
         
@@ -1702,7 +1685,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, callback, userState);
         }
         
@@ -1715,7 +1697,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, null, null);
         }
         
@@ -1729,7 +1710,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
             return this.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken);
         }
         

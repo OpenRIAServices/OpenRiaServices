@@ -608,5 +608,14 @@ namespace OpenRiaServices.Client {
                 return ResourceManager.GetString("ValidationUtilities_MethodNotFound_ZeroParams", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The type &apos;{0}&apos; must be the type of this DomainContext or one of its base types..
+        /// </summary>
+        internal static string DomainContext_ValidateMethod_InvalidDeclaringType {
+            get {
+                return ResourceManager.GetString("DomainContext_ValidateMethod_InvalidDeclaringType", resourceCulture);
+            }
+        }
     }
 }

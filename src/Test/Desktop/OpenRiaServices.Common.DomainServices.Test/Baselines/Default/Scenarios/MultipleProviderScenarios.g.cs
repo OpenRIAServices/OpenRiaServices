@@ -5019,6 +5019,7 @@ namespace TestDomainServices.EF
         public Northwind(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("DiscontinueProduct", typeof(Product));
             this.OnCreated();
         }
         
@@ -5105,7 +5106,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public EntityQuery<Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<Category>("GetCategories", null, false, true);
         }
         
@@ -5115,7 +5115,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public EntityQuery<Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<Customer>("GetCustomers", null, false, true);
         }
         
@@ -5125,7 +5124,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public EntityQuery<Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -5135,7 +5133,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public EntityQuery<Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<Order>("GetOrders", null, false, true);
         }
         
@@ -5148,7 +5145,6 @@ namespace TestDomainServices.EF
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<Product>("GetProductById", parameters, false, false);
         }
         
@@ -5158,7 +5154,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public EntityQuery<ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -5168,7 +5163,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public EntityQuery<Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<Product>("GetProducts", null, false, true);
         }
         
@@ -5181,7 +5175,6 @@ namespace TestDomainServices.EF
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<Region>("GetRegionById", parameters, false, false);
         }
         
@@ -5191,7 +5184,6 @@ namespace TestDomainServices.EF
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public EntityQuery<Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<Region>("GetRegions", null, false, true);
         }
         
@@ -5367,6 +5359,7 @@ namespace TestDomainServices.EFCore
         public Northwind(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("DiscontinueProduct", typeof(Product));
             this.OnCreated();
         }
         
@@ -5453,7 +5446,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Category"/> entity instances.</returns>
         public EntityQuery<Category> GetCategoriesQuery()
         {
-            this.ValidateMethod("GetCategoriesQuery", null);
             return base.CreateQuery<Category>("GetCategories", null, false, true);
         }
         
@@ -5463,7 +5455,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Customer"/> entity instances.</returns>
         public EntityQuery<Customer> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<Customer>("GetCustomers", null, false, true);
         }
         
@@ -5473,7 +5464,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order_Detail"/> entity instances.</returns>
         public EntityQuery<Order_Detail> GetOrderDetailsQuery()
         {
-            this.ValidateMethod("GetOrderDetailsQuery", null);
             return base.CreateQuery<Order_Detail>("GetOrderDetails", null, false, true);
         }
         
@@ -5483,7 +5473,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Order"/> entity instances.</returns>
         public EntityQuery<Order> GetOrdersQuery()
         {
-            this.ValidateMethod("GetOrdersQuery", null);
             return base.CreateQuery<Order>("GetOrders", null, false, true);
         }
         
@@ -5496,7 +5485,6 @@ namespace TestDomainServices.EFCore
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetProductByIdQuery", parameters);
             return base.CreateQuery<Product>("GetProductById", parameters, false, false);
         }
         
@@ -5506,7 +5494,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="ProductInfo"/> entity instances.</returns>
         public EntityQuery<ProductInfo> GetProductInfosQuery()
         {
-            this.ValidateMethod("GetProductInfosQuery", null);
             return base.CreateQuery<ProductInfo>("GetProductInfos", null, false, true);
         }
         
@@ -5516,7 +5503,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Product"/> entity instances.</returns>
         public EntityQuery<Product> GetProductsQuery()
         {
-            this.ValidateMethod("GetProductsQuery", null);
             return base.CreateQuery<Product>("GetProducts", null, false, true);
         }
         
@@ -5529,7 +5515,6 @@ namespace TestDomainServices.EFCore
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("id", id);
-            this.ValidateMethod("GetRegionByIdQuery", parameters);
             return base.CreateQuery<Region>("GetRegionById", parameters, false, false);
         }
         
@@ -5539,7 +5524,6 @@ namespace TestDomainServices.EFCore
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Region"/> entity instances.</returns>
         public EntityQuery<Region> GetRegionsQuery()
         {
-            this.ValidateMethod("GetRegionsQuery", null);
             return base.CreateQuery<Region>("GetRegions", null, false, true);
         }
         

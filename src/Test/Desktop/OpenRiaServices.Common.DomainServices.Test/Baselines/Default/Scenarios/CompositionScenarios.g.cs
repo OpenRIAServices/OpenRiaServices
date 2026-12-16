@@ -507,6 +507,10 @@ namespace TestDomainServices
         public CompositionScenarios_Explicit(DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomOp_Child", typeof(Child));
+            base.RegisterEntityAction("CustomOp_GrandChild", typeof(GrandChild));
+            base.RegisterEntityAction("CustomOp_GreatGrandChild", typeof(GreatGrandChild));
+            base.RegisterEntityAction("CustomOp_Parent", typeof(Parent));
             this.OnCreated();
         }
         
@@ -527,7 +531,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Parent"/> entity instances.</returns>
         public EntityQuery<Parent> GetParentsQuery()
         {
-            this.ValidateMethod("GetParentsQuery", null);
             return base.CreateQuery<Parent>("GetParents", null, false, true);
         }
         
@@ -824,7 +827,6 @@ namespace TestDomainServices
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("parentID", parentID);
-            this.ValidateMethod("GetChildrenQuery", parameters);
             return base.CreateQuery<CompositionScenarios_Child>("GetChildren", parameters, false, true);
         }
         
@@ -834,7 +836,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="CompositionScenarios_Parent"/> entity instances.</returns>
         public EntityQuery<CompositionScenarios_Parent> GetParentsQuery()
         {
-            this.ValidateMethod("GetParentsQuery", null);
             return base.CreateQuery<CompositionScenarios_Parent>("GetParents", null, false, true);
         }
         
@@ -844,7 +845,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SelfReferencingComposition_OneToMany"/> entity instances.</returns>
         public EntityQuery<SelfReferencingComposition_OneToMany> GetSelfReferencingComposition_OneToManysQuery()
         {
-            this.ValidateMethod("GetSelfReferencingComposition_OneToManysQuery", null);
             return base.CreateQuery<SelfReferencingComposition_OneToMany>("GetSelfReferencingComposition_OneToManys", null, false, true);
         }
         
@@ -854,7 +854,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="SelfReferencingComposition"/> entity instances.</returns>
         public EntityQuery<SelfReferencingComposition> GetSelfReferencingCompositionsQuery()
         {
-            this.ValidateMethod("GetSelfReferencingCompositionsQuery", null);
             return base.CreateQuery<SelfReferencingComposition>("GetSelfReferencingCompositions", null, false, true);
         }
         

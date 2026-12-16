@@ -94,7 +94,6 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="DomainContext"/> entity instances.</returns>
         public EntityQuery<DomainContext> GetDataContextsQuery()
         {
-            this.ValidateMethod("GetDataContextsQuery", null);
             return base.CreateQuery<DomainContext>("GetDataContexts", null, false, true);
         }
         
@@ -104,7 +103,6 @@ namespace TestDomainServices.TypeNameConflictResolution
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Entity"/> entity instances.</returns>
         public EntityQuery<Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<Entity>("GetEntities", null, false, true);
         }
         
@@ -372,7 +370,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         public EntityQuery<MockEntity1> GetTEntity1Query()
         {
-            this.ValidateMethod("GetTEntity1Query", null);
             return base.CreateQuery<MockEntity1>("GetTEntity1", null, false, true);
         }
         
@@ -382,7 +379,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         public EntityQuery<TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2> GetTEntity2Query()
         {
-            this.ValidateMethod("GetTEntity2Query", null);
             return base.CreateQuery<TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity2>("GetTEntity2", null, false, true);
         }
         
@@ -501,7 +497,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity1"/> entity instances.</returns>
         public EntityQuery<TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1> GetTEntity1Query()
         {
-            this.ValidateMethod("GetTEntity1Query", null);
             return base.CreateQuery<TestDomainServices.TypeNameConflictResolution.ExternalConflicts.Namespace2.MockEntity1>("GetTEntity1", null, false, true);
         }
         
@@ -511,7 +506,6 @@ namespace TestDomainServices.TypeNameConflictResolution.ExternalConflicts
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="MockEntity2"/> entity instances.</returns>
         public EntityQuery<MockEntity2> GetTEntity2Query()
         {
-            this.ValidateMethod("GetTEntity2Query", null);
             return base.CreateQuery<MockEntity2>("GetTEntity2", null, false, true);
         }
         

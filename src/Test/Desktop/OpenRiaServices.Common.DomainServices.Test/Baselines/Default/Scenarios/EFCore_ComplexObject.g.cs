@@ -749,7 +749,6 @@ namespace OpenRiaServices.Tools.Test
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="Employee"/> entity instances.</returns>
         public EntityQuery<Employee> GetCustomersQuery()
         {
-            this.ValidateMethod("GetCustomersQuery", null);
             return base.CreateQuery<Employee>("GetCustomers", null, false, true);
         }
         

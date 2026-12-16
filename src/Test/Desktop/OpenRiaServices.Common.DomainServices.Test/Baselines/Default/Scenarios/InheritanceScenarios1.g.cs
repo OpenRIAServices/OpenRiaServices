@@ -716,7 +716,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceB"/> entity instances.</returns>
         public EntityQuery<InheritanceB> GetBsQuery()
         {
-            this.ValidateMethod("GetBsQuery", null);
             return base.CreateQuery<InheritanceB>("GetBs", null, false, true);
         }
         
@@ -726,7 +725,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceC"/> entity instances.</returns>
         public EntityQuery<InheritanceC> GetCsQuery()
         {
-            this.ValidateMethod("GetCsQuery", null);
             return base.CreateQuery<InheritanceC>("GetCs", null, false, true);
         }
         
@@ -736,7 +734,6 @@ namespace TestDomainServices
         /// <returns>An EntityQuery that can be loaded to retrieve <see cref="InheritanceT1"/> entity instances.</returns>
         public EntityQuery<InheritanceT1> GetInheritanceT1sQuery()
         {
-            this.ValidateMethod("GetInheritanceT1sQuery", null);
             return base.CreateQuery<InheritanceT1>("GetInheritanceT1s", null, false, true);
         }
         

@@ -71,6 +71,7 @@ namespace GlobalNamespaceTest
         public GlobalNamespaceTest_DomainContext(global::OpenRiaServices.Client.DomainClient domainClient) : 
                 base(domainClient)
         {
+            base.RegisterEntityAction("CustomUpdateEntity", typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_Entity), typeof(global::GlobalNamespaceTest_Enum));
             this.OnCreated();
         }
         
@@ -92,7 +93,6 @@ namespace GlobalNamespaceTest
         [global::GlobalNamespaceTest_Attribute()]
         public global::OpenRiaServices.Client.EntityQuery<global::GlobalNamespaceTest.GlobalNamespaceTest_Entity> GetEntitiesQuery()
         {
-            this.ValidateMethod("GetEntitiesQuery", null);
             return base.CreateQuery<global::GlobalNamespaceTest.GlobalNamespaceTest_Entity>("GetEntities", null, false, true);
         }
         
@@ -106,7 +106,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("ReadEntitiesQuery", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "ReadEntitiesQuery", parameters);
             return base.CreateQuery<global::GlobalNamespaceTest.GlobalNamespaceTest_Entity>("ReadEntities", parameters, false, true);
         }
         
@@ -132,7 +132,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperation<global::GlobalNamespaceTest_Enum>("InvokeReturn", typeof(global::GlobalNamespaceTest_Enum), parameters, true, callback, userState);
         }
         
@@ -146,7 +146,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperation<global::GlobalNamespaceTest_Enum>("InvokeReturn", typeof(global::GlobalNamespaceTest_Enum), parameters, true, null, null);
         }
         
@@ -161,7 +161,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeReturn", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeReturn", parameters);
             return this.InvokeOperationAsync<global::GlobalNamespaceTest_Enum>("InvokeReturn", parameters, true, cancellationToken);
         }
         
@@ -177,7 +177,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, callback, userState);
         }
         
@@ -191,7 +191,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperation("InvokeVoid", typeof(void), parameters, true, null, null);
         }
         
@@ -206,7 +206,7 @@ namespace GlobalNamespaceTest
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("enumParameter", enumParameter);
-            this.ValidateMethod("InvokeVoid", parameters);
+            this.ValidateMethod(typeof(global::GlobalNamespaceTest.GlobalNamespaceTest_DomainContext), "InvokeVoid", parameters);
             return this.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken);
         }
         

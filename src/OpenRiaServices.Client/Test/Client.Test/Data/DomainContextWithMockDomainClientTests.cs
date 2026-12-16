@@ -22,6 +22,56 @@ namespace OpenRiaServices.Client.Test
     public class DomainContextWithMockDomainClientTests : UnitTestBase
     {
         [TestMethod]
+        [DataRow(typeof(string), "Zone1")]
+        [DataRow(typeof(string), null)]
+        public async Task Submit_RegisteredEntityAction_WithoutContextMethod(Type parameterType, string zoneName)
+        {
+            var context = new RegisteredActionContext(parameterType);
+            var city = new CityWithInfo { Name = "Redmond", StateName = "WA", CountyName = "King", Info = "Test" };
+            context.EntityContainer.GetEntitySet<City>().Attach(city);
+            city.AssignCityZone(zoneName);
+
+            await context.SubmitChangesAsync();
+
+            Assert.IsFalse(context.HasChanges);
+        }
+
+        [TestMethod]
+        [DataRow(null)]
+        [DataRow(typeof(int))]
+        public async Task Submit_EntityAction_RejectsMissingOrMismatchedSignature(Type parameterType)
+        {
+            var context = new RegisteredActionContext(parameterType);
+            var city = new City { Name = "Redmond", StateName = "WA", CountyName = "King" };
+            context.EntityContainer.GetEntitySet<City>().Attach(city);
+            city.AssignCityZone("Zone1");
+
+            var exception = await Assert.ThrowsExactlyAsync<InvalidOperationException>(
+                () => context.SubmitChangesAsync());
+
+            Assert.IsInstanceOfType<MissingMethodException>(exception.InnerException);
+        }
+
+        private sealed class RegisteredActionContext : DomainContext
+        {
+            public RegisteredActionContext(Type parameterType) : base(new CitiesMockDomainClient())
+            {
+                if (parameterType != null)
+                    RegisterEntityAction("AssignCityZone", typeof(City), parameterType);
+            }
+
+            protected override EntityContainer CreateEntityContainer() => new ActionEntityContainer();
+        }
+
+        private sealed class ActionEntityContainer : EntityContainer
+        {
+            public ActionEntityContainer()
+            {
+                CreateEntitySet<City>(EntitySetOperations.Edit);
+            }
+        }
+
+        [TestMethod]
         public void CancellationSupport()
         {
             var domainClient = new CitiesMockDomainClient();
