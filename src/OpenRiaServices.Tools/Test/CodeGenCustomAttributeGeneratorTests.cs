@@ -406,7 +406,7 @@ namespace OpenRiaServices.Tools.Test
                     CultureInfo.CurrentCulture,
                     Resource.ClientCodeGen_Attribute_ThrewException_CodeMethod,
                     expectedException.Message,
-                    AttributeThrowingDomainService.ThrowingInvokeMethod,
+                    AttributeThrowingDomainService.ThrowingInvokeMethod + "Async",
                     AttributeThrowingDomainService.DomainContextTypeName,
                     expectedException.InnerException.Message);
 
@@ -432,7 +432,7 @@ namespace OpenRiaServices.Tools.Test
                     Resource.ClientCodeGen_Attribute_ThrewException_CodeMethodParameter,
                     expectedException.Message,
                     AttributeThrowingDomainService.ThrowingInvokeMethodParameter,
-                    AttributeThrowingDomainService.ThrowingInvokeMethod,
+                    AttributeThrowingDomainService.ThrowingInvokeMethod + "Async",
                     AttributeThrowingDomainService.DomainContextTypeName,
                     expectedException.InnerException.Message);
 

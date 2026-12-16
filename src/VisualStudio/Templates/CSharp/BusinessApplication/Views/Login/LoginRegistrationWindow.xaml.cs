@@ -89,6 +89,8 @@
         /// </summary>
         private void LoginWindow_Closing(object sender, CancelEventArgs eventArgs)
         {
+            this.registrationForm.CancelPendingRegistration();
+
             foreach (OperationBase operation in this.possiblyPendingOperations)
             {
                 if (!operation.IsComplete)

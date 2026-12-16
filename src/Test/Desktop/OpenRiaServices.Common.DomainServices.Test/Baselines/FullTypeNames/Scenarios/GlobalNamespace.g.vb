@@ -120,70 +120,14 @@ Namespace GlobalNamespaceTest
         ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
         ''' </summary>
         ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <Global.GlobalNamespaceTest_Attribute()>  _
-        Public Overloads Function InvokeReturn(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation(Of Global.GlobalNamespaceTest_Enum)), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.GlobalNamespaceTest_Enum)
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
-            Return Me.InvokeOperation(Of Global.GlobalNamespaceTest_Enum)("InvokeReturn", GetType(Global.GlobalNamespaceTest_Enum), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <Global.GlobalNamespaceTest_Attribute()>  _
-        Public Overloads Function InvokeReturn(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum) As Global.OpenRiaServices.Client.InvokeOperation(Of Global.GlobalNamespaceTest_Enum)
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
-            Return Me.InvokeOperation(Of Global.GlobalNamespaceTest_Enum)("InvokeReturn", GetType(Global.GlobalNamespaceTest_Enum), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeReturn' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         <Global.GlobalNamespaceTest_Attribute()>  _
         Public Function InvokeReturnAsync(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult(Of Global.GlobalNamespaceTest_Enum))
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeReturn", parameters)
+            Me.ValidateMethod("InvokeReturnAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Global.GlobalNamespaceTest_Enum)("InvokeReturn", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <Global.GlobalNamespaceTest_Attribute()>  _
-        Public Overloads Function InvokeVoid(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum, ByVal callback As Global.System.Action(Of Global.OpenRiaServices.Client.InvokeOperation), ByVal userState As Object) As Global.OpenRiaServices.Client.InvokeOperation
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
-            Return Me.InvokeOperation("InvokeVoid", GetType(Global.System.Void), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeVoid' method of the DomainService.
-        ''' </summary>
-        ''' <param name="enumParameter">The value for the 'enumParameter' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        <Global.GlobalNamespaceTest_Attribute()>  _
-        Public Overloads Function InvokeVoid(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum) As Global.OpenRiaServices.Client.InvokeOperation
-            Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
-            parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
-            Return Me.InvokeOperation("InvokeVoid", GetType(Global.System.Void), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -196,7 +140,7 @@ Namespace GlobalNamespaceTest
         Public Function InvokeVoidAsync(<Global.GlobalNamespaceTest_ValidationAttribute()> ByVal enumParameter As Global.GlobalNamespaceTest_Enum, Optional ByVal cancellationToken As Global.System.Threading.CancellationToken = Nothing) As Global.System.Threading.Tasks.Task(Of Global.OpenRiaServices.Client.InvokeResult)
             Dim parameters As Global.System.Collections.Generic.Dictionary(Of String, Object) = New Global.System.Collections.Generic.Dictionary(Of String, Object)()
             parameters.Add("enumParameter", enumParameter)
-            Me.ValidateMethod("InvokeVoid", parameters)
+            Me.ValidateMethod("InvokeVoidAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync("InvokeVoid", parameters, true, cancellationToken)
         End Function
         

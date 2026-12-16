@@ -1682,41 +1682,13 @@ namespace TestDomainServices
         /// Asynchronously invokes the 'OnlineMethod' method of the DomainService.
         /// </summary>
         /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation OnlineMethod(global::TestDomainServices.D x, global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
-            return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'OnlineMethod' method of the DomainService.
-        /// </summary>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation OnlineMethod(global::TestDomainServices.D x)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
-            return this.InvokeOperation("OnlineMethod", typeof(void), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'OnlineMethod' method of the DomainService.
-        /// </summary>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> OnlineMethodAsync(global::TestDomainServices.D x, global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("x", x);
-            this.ValidateMethod("OnlineMethod", parameters);
+            this.ValidateMethod("OnlineMethodAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync("OnlineMethod", parameters, true, cancellationToken);
         }
         

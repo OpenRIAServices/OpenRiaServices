@@ -549,41 +549,13 @@ namespace DataTests.Inheritance.EF
         /// Asynchronously invokes the 'InvokeOnB' method of the DomainService.
         /// </summary>
         /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> InvokeOnB(B b, Action<InvokeOperation<int>> callback, object userState)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
-            return this.InvokeOperation<int>("InvokeOnB", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOnB' method of the DomainService.
-        /// </summary>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public InvokeOperation<int> InvokeOnB(B b)
-        {
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
-            parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
-            return this.InvokeOperation<int>("InvokeOnB", typeof(int), parameters, true, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOnB' method of the DomainService.
-        /// </summary>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public System.Threading.Tasks.Task<InvokeResult<int>> InvokeOnBAsync(B b, CancellationToken cancellationToken = default(CancellationToken))
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("b", b);
-            this.ValidateMethod("InvokeOnB", parameters);
+            this.ValidateMethod("InvokeOnBAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("InvokeOnB", parameters, true, cancellationToken);
         }
         

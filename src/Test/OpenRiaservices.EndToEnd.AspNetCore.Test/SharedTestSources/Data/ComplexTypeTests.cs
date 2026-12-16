@@ -62,14 +62,12 @@ namespace OpenRiaServices.Client.Test
             ComplexTypes_InvokeOperationsOnly ctxt = new ComplexTypes_InvokeOperationsOnly(new Uri(TestURIs.RootURI, "TestDomainServices-ComplexTypes_InvokeOperationsOnly.svc"));
 
             Address address = new Address { AddressLine1 = "47 South Wynn Rd.", City = "Oregon", State = "OH" };
-            InvokeOperation<Address> io = ctxt.RoundtripAddress(address);
+            Task<InvokeResult<Address>> io = ctxt.RoundtripAddressAsync(address, CancellationToken.None);
 
             this.EnqueueCompletion(() => io);
             EnqueueCallback(delegate
             {
-                TestHelperMethods.AssertOperationSuccess(io);
-
-                Address returnAddress = io.Value;
+                Address returnAddress = io.GetAwaiter().GetResult().Value;
                 Assert.IsTrue(DeepCompare(address, returnAddress));
             });
 
@@ -524,13 +522,12 @@ namespace OpenRiaServices.Client.Test
 
             ContactInfo contact = CreateContact();
 
-            InvokeOperation<Address> io = ctxt.ReturnHomeAddress(contact);
+            Task<InvokeResult<Address>> io = ctxt.ReturnHomeAddressAsync(contact, CancellationToken.None);
 
             this.EnqueueCompletion(() => io);
             EnqueueCallback(delegate
             {
-                Assert.IsFalse(io.HasError);
-                Address returnAddress = io.Value;
+                Address returnAddress = io.GetAwaiter().GetResult().Value;
                 Assert.IsTrue(DeepCompare(contact.HomeAddress, returnAddress));
             });
 
@@ -1770,7 +1767,7 @@ namespace OpenRiaServices.Client.Test
         public void ComplexType_InheritanceSerialization()
         {
             LoadOperation<ComplexTypeInheritance_EntityGrandparent> load = null;
-            InvokeOperation<ComplexInheritance_Child> invoke = null;
+            Task<InvokeResult<ComplexInheritance_Child>> invoke = null;
             // Whatever inheritance the server has, the client should not see it in generated code.
             EnsureNoInheritance(typeof(ComplexInheritance_Child));
 
@@ -1798,21 +1795,20 @@ namespace OpenRiaServices.Client.Test
                 Assert.AreEqual(20, grandchild.Child.Z2);
 
                 // test round trip of complex types
-                invoke = context.GetInheritedMember(new ComplexInheritance_Child()
+                invoke = context.GetInheritedMemberAsync(new ComplexInheritance_Child()
                 {
                     A1 = 100,
                     A2 = 101,
                     Z1 = 200,
                     Z2 = 201,
-                });
+                }, CancellationToken.None);
             });
 
             this.EnqueueCompletion(() => invoke);
 
             this.EnqueueCallback(delegate
             {
-                EnsureOperationNoError(invoke);
-                ComplexInheritance_Child returnedChild = invoke.Value;
+                ComplexInheritance_Child returnedChild = invoke.GetAwaiter().GetResult().Value;
                 Assert.AreEqual(101, returnedChild.A1);
                 Assert.AreEqual(102, returnedChild.A2);
                 Assert.AreEqual(201, returnedChild.Z1);
@@ -1832,7 +1828,7 @@ namespace OpenRiaServices.Client.Test
             ComplexTypes_DomainContext context = new ComplexTypes_DomainContext(TestURIs.ComplexTypes_DomainService);
             LoadOperation<ComplexTypeInheritance_EntityGrandparent> load = context.Load(context.GetStubQuery());
             SubmitOperation submit = null;
-            InvokeOperation<ComplexInheritance_Child> invoke = null;
+            Task<InvokeResult<ComplexInheritance_Child>> invoke = null;
 
             this.EnqueueCompletion(() => load);
 
@@ -1858,16 +1854,14 @@ namespace OpenRiaServices.Client.Test
                 // Invoke methods should succeed.
                 ComplexInheritance_Child child = GetComplexChildren(-1)[0];
                 ComplexInheritance_Child[] children = GetComplexChildren(-2);
-                invoke = context.GetHighestChild(child, children);
+                invoke = context.GetHighestChildAsync(child, children, CancellationToken.None);
             });
 
             this.EnqueueCompletion(() => invoke);
 
             this.EnqueueCallback(delegate
             {
-                EnsureOperationNoError(invoke);
-
-                ComplexInheritance_Child returnedChild = invoke.Value;
+                ComplexInheritance_Child returnedChild = invoke.GetAwaiter().GetResult().Value;
                 Assert.AreEqual(2000, returnedChild.A1);
                 Assert.AreEqual(2000, returnedChild.A2);
                 Assert.AreEqual(2000, returnedChild.Z1);

@@ -35,6 +35,7 @@ Some of the features are:
 * High-performance client-side relationship resolution with in-memory `EntitySet` indexes that avoid repeated full-set scans. See [Indexed association lookups](docs/indexed-association-lookups.md).
  * Saves you from having to duplicated lots of code on the server and client
    * Code generation which generates code for client (Model and API) based on server code
+   * Generated Invoke methods use `await context.OperationAsync(...)`. For operations that return a value, read `Value` on the awaited result.
    * Automatically handles DTO creation and mapping based on attributes or configuration
    * Allows sharing validation and other logic by using partial classes and automatic linking of files
 

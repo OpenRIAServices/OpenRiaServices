@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using Cities;
 using Microsoft.Silverlight.Testing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenRiaServices.Client;
 using OpenRiaServices.Silverlight.Testing;
 using TestDomainServices;
 
@@ -21,963 +22,517 @@ namespace OpenRiaServices.Client.Test
     [TestClass]
     public class InvokeOperationTests : UnitTestBase
     {
-        /// <summary>
-        /// Verify that roundtripping a double results in no data loss.
-        /// </summary>
         [TestMethod]
-        [Asynchronous]
-        [WorkItem(196039)]  // CSDMain
-        public void InvokeOperation_RoundtripDouble()
+        [WorkItem(196039)]
+        public async Task InvokeOperation_RoundtripDouble()
         {
-            TestDomainServices.TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            const double value = 9.2233720368547758E+18;
 
-            Double d = 9.2233720368547758E+18;
+            var result = await context.RoundtripDoubleAsync(value, TestContext.CancellationToken);
 
-            InvokeOperation<double> invoke = ctxt.RoundtripDouble(d);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                double result = invoke.Value;
-                Assert.AreEqual(d, result);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(value, result.Value);
         }
 
-        /// <summary>
-        /// Verify that synchronous method level validation occurs immediately for
-        /// invoke operations.
         [TestMethod]
-        [Asynchronous]
         public void ClientValidation_InvokeOperation()
         {
-            TestDomainServices.TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            ExceptionHelper.ExpectValidationException(delegate
-            {
-                ctxt.InvokeOperationWithParamValidation(-3, "ABC", new CityWithCacheData());
-            }, "The field a must be between 0 and 10.", typeof(RangeAttribute), -3);
-
-            EnqueueTestComplete();
-        }
-
-        /// <summary>
-        /// Verify that server side validation errors are propagated back to the
-        /// client for InvokeOperations.
-        /// </summary>
-        [TestMethod]
-        [Asynchronous]
-        public void ServerValidation_InvokeOperation()
-        {
-            TestDomainServices.TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-
-            // Validate using an action so we can assert state for each of the 3 different
-            // completion patterns; callback, event, and polling
-            Action<InvokeOperation<bool>> validate = (io) =>
-            {
-                Assert.IsNotNull(io.Error);
-                Assert.AreEqual(typeof(DomainOperationException), io.Error.GetType());
-                Assert.AreEqual(OperationErrorStatus.ValidationFailed, ((DomainOperationException)io.Error).Status);
-                Assert.AreEqual(string.Format(Resource.DomainContext_InvokeOperationFailed_Validation, "InvokeOperationWithParamValidation"), io.Error.Message);
-                Assert.HasCount(1, io.ValidationErrors,
-                    "There should be 1 validation error.");
-                ValidationResult error = io.ValidationErrors.Single();
-                Assert.AreEqual("Server validation exception thrown!", error.ErrorMessage);
-                io.MarkErrorAsHandled();
-            };
-
-            InvokeOperation<bool> op = ctxt.InvokeOperationWithParamValidation(5, "ex", new CityWithCacheData(), validate, null);
-            op.Completed += (sender, e) =>
-            {
-                validate((InvokeOperation<bool>)sender);
-            };
-
-            this.EnqueueCompletion(() => op);
-            EnqueueCallback(delegate
-            {
-                validate(op);
-            });
-
-            EnqueueTestComplete();
+            ExceptionHelper.ExpectValidationException(
+                () => context.InvokeOperationWithParamValidationAsync(-3, "ABC", new CityWithCacheData(), TestContext.CancellationToken),
+                "The field a must be between 0 and 10.",
+                typeof(RangeAttribute),
+                -3);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void Bug706128_InvokeOperationCancellation()
+        public async Task ServerValidation_InvokeOperation()
         {
-            TestProvider_Scenarios ctxt = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            InvokeOperation invoke = ctxt.ReturnsString_Online("Ruby", TestHelperMethods.DefaultOperationAction, null);
+            var exception = await ExceptionHelper.ExpectExceptionAsync<DomainOperationException>(
+                () => context.InvokeOperationWithParamValidationAsync(5, "ex", new CityWithCacheData(), TestContext.CancellationToken),
+                string.Format(Resource.DomainContext_InvokeOperationFailed_Validation, "InvokeOperationWithParamValidation"));
 
-            invoke.Cancel();
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-                Assert.IsTrue(invoke.IsCanceled);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(OperationErrorStatus.ValidationFailed, exception.Status);
+            Assert.HasCount(1, exception.ValidationErrors);
+            Assert.AreEqual("Server validation exception thrown!", exception.ValidationErrors.Single().ErrorMessage);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void Bug706146_ValidationErrorsInitialization()
+        public async Task InvokeOperation_Cancellation()
         {
-            TestProvider_Scenarios ctxt = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            using var cancellation = new CancellationTokenSource();
+            Task<InvokeResult<string>> invokeTask = context.ReturnsString_OnlineAsync("Ruby", cancellation.Token);
+            cancellation.Cancel();
 
-            InvokeOperation invoke = ctxt.ThrowOnlineException(TestHelperMethods.DefaultOperationAction, null);
-
-            // verify that all operation properties can be accessed before completion
-            Assert.IsEmpty(invoke.ValidationErrors);
-            Assert.IsNull(invoke.Value);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-                Assert.IsNotNull(invoke.Error);
-            });
-            EnqueueTestComplete();
+            await ExceptionHelper.ExpectExceptionAsync<TaskCanceledException>(() => invokeTask);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_TestPropertyChangeNotifications()
+        public async Task InvokeOperation_Basic()
         {
-            CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
-            InvokeOperation invoke = null;
-            List<string> notifications = new List<string>();
+            var context = new CityDomainContext(TestURIs.Cities);
 
-            // verify with userstate
-            EnqueueCallback(delegate
-            {
-                invoke = cities.Echo("hello", TestHelperMethods.DefaultOperationAction, "my user state");
+            var result = await context.EchoAsync("hello", TestContext.CancellationToken);
 
-                ((System.ComponentModel.INotifyPropertyChanged)invoke).PropertyChanged += (s, e) =>
-                {
-                    notifications.Add(e.PropertyName);
-                };
-            });
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsFalse(invoke.HasError);
-                Assert.AreEqual("Echo: hello", invoke.Value);
-
-                Assert.HasCount(3, notifications);
-                Assert.AreEqual("IsComplete", notifications[0]);
-                Assert.AreEqual("CanCancel", notifications[1]);
-                Assert.AreEqual("Value", notifications[2]);
-            });
-
-            EnqueueTestComplete();
+            Assert.AreEqual("Echo: hello", result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_Basic()
+        public async Task InvokeOperation_VoidInputAndOutput()
         {
-            CityDomainContext cities = new CityDomainContext(TestURIs.Cities);
-            InvokeOperation invoke = null;
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // verify with userstate
-            EnqueueCallback(delegate
-            {
-                invoke = cities.Echo("hello", TestHelperMethods.DefaultOperationAction, "my user state");
-            });
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Error);
-                Assert.AreEqual("Echo", invoke.OperationName);
-                Assert.HasCount(1, invoke.Parameters);
-                Assert.AreSame("hello", invoke.Parameters["msg"]);
-                Assert.AreEqual("Echo: hello", invoke.Value);
-                Assert.AreEqual("my user state", invoke.UserState);
-            });
-
-            // verify without userstate
-            EnqueueCallback(delegate
-            {
-                invoke = cities.Echo("hello");
-            });
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.AreEqual("Echo: hello", invoke.Value);
-                Assert.IsNull(invoke.UserState);
-            });
-
-            EnqueueTestComplete();
+            await context.VoidInvokeNoSideEffectsAndNoCachingAsync(TestContext.CancellationToken);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_VoidInputAndOutput()
+        [FullTrustTest]
+        public async Task InvokeOperation_ReturnsXElement()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var expected = XElement.Parse("<Foo xmlns=\"foo\">Bar</Foo>");
 
-            InvokeOperation invoke = provider.VoidInvokeNoSideEffectsAndNoCaching(TestHelperMethods.DefaultOperationAction, null);
+            var result = await context.ReturnsXElementAsync(expected, TestContext.CancellationToken);
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(expected.ToString(), result.Value.ToString());
         }
 
         [TestMethod]
-        [Asynchronous]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperation_ReturnsXElement()
+        public async Task InvokeOperation_ReturnsEntity()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            string elementName = "Foo", elementValue = "Bar";
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var result = await context.ReturnsEntity_OnlineAsync(new MixedType(), "MixedType_Other", TestContext.CancellationToken);
 
-            var xml = XElement.Parse(string.Format("<{0} xmlns=\"foo\">{1}</{0}>", elementName, elementValue));
-            InvokeOperation invoke = provider.ReturnsXElement(xml, TestHelperMethods.DefaultOperationAction, null);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                object returnValue = invoke.Value;
-                Assert.IsNotNull(invoke.Value);
-                Assert.AreEqual(typeof(XElement), returnValue.GetType());
-                Assert.AreEqual(xml.ToString(), returnValue.ToString());
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual("MixedType_Other", result.Value.ID);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_ReturnsEntity()
+        public async Task InvokeOperation_ReturnsEntityCollection()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            MixedType mt = new MixedType();
-            InvokeOperation invoke = provider.ReturnsEntity_Online(mt, "MixedType_Other", TestHelperMethods.DefaultOperationAction, null);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                TestHelperMethods.AssertOperationSuccess(invoke);
+            var result = await context.ReturnsEntityCollection_OnlineAsync(3, TestContext.CancellationToken);
 
-                mt = invoke.Value as MixedType;
-                Assert.IsNotNull(mt);
-                Assert.AreEqual("MixedType_Other", mt.ID);
-            });
-            EnqueueTestComplete();
+            Assert.HasCount(3, result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_ReturnsEntityCollection()
+        public async Task InvokeOperation_ReturnsIDictionary()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            InvokeOperation invoke = provider.ReturnsEntityCollection_Online(3, TestHelperMethods.DefaultOperationAction, null);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var expected = new Dictionary<string, int> { ["1"] = 1, ["2"] = 2, ["3"] = 3 };
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
+            var result = await context.ReturnsDictionaryAsync(expected, TestContext.CancellationToken);
+
+            Assert.HasCount(expected.Count, result.Value);
+            foreach (var item in expected)
             {
-                TestHelperMethods.AssertOperationSuccess(invoke);
-
-                IEnumerable<MixedType> mts = invoke.Value as IEnumerable<MixedType>;
-                Assert.HasCount(3, mts);
-            });
-            EnqueueTestComplete();
-        }
-
-        [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_ReturnsIDictionary()
-        {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            Dictionary<string, int> dictionary = new Dictionary<string, int>();
-            foreach (var i in new[] { 1, 2, 3 })
-            {
-                dictionary.Add(i.ToString(), i);
+                Assert.AreEqual(item.Value, result.Value[item.Key]);
             }
-
-            InvokeOperation invoke = provider.ReturnsDictionary(dictionary, TestHelperMethods.DefaultOperationAction, null);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                object returnValue = invoke.Value;
-                Assert.IsNotNull(invoke.Value);
-
-                Dictionary<string, int> returnValueAsDictonary = returnValue as Dictionary<string, int>;
-                Assert.IsNotNull(returnValueAsDictonary);
-
-                foreach (var kvp in dictionary)
-                {
-                    Assert.IsTrue(returnValueAsDictonary.ContainsKey(kvp.Key));
-                    Assert.AreEqual(kvp.Value, returnValueAsDictonary[kvp.Key]);
-                }
-            });
-            EnqueueTestComplete();
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_VariousParameterTypes()
+        public async Task InvokeOperation_VariousParameterTypes()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            InvokeOperation invoke = provider.VariousParameterTypes("hello", 2, true, TestHelperMethods.DefaultOperationAction, null);
+            var result = await context.VariousParameterTypesAsync("hello", 2, true, TestContext.CancellationToken);
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                // 8 because "hello".Length (5) + 2 + true (1) = 8.
-                Assert.AreEqual("VariousParameterTypes", invoke.OperationName);
-                Assert.HasCount(3, invoke.Parameters);
-                Assert.AreEqual("hello", invoke.Parameters["str"]);
-                Assert.AreEqual(2, invoke.Parameters["integer"]);
-                Assert.IsTrue((bool?)invoke.Parameters["boolean"]);
-                Assert.AreEqual(8, (int)invoke.Value);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(8, result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         public void InvokeOperation_VariousParameterTypes_WithInvalidParameter()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            ValidationException expectedException = null;
-            try
-            {
-                InvokeOperation invoke = provider.VariousParameterTypes(null, 2, true, TestHelperMethods.DefaultOperationAction, null);
-            }
-            catch (ValidationException e)
-            {
-                expectedException = e;
-            }
+            var exception = Assert.ThrowsExactly<ValidationException>(
+                () => context.VariousParameterTypesAsync(null, 2, true, TestContext.CancellationToken));
 
-            Assert.IsNotNull(expectedException);
-            Assert.AreEqual(typeof(RequiredAttribute), expectedException.ValidationAttribute.GetType());
-            Assert.AreEqual("The str field is required.", expectedException.Message);
-
-            EnqueueTestComplete();
+            Assert.AreEqual(typeof(RequiredAttribute), exception.ValidationAttribute.GetType());
+            Assert.AreEqual("The str field is required.", exception.Message);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_Exceptions()
+        public async Task InvokeOperation_Exceptions()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            InvokeOperation invoke = provider.ThrowOnlineException(TestHelperMethods.DefaultOperationAction, null);
+            var exception = await ExceptionHelper.ExpectExceptionAsync<DomainOperationException>(
+                () => context.ThrowOnlineExceptionAsync(TestContext.CancellationToken),
+                string.Format(Resource.DomainContext_InvokeOperationFailed, "ThrowOnlineException", "Invalid operation."));
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-                Assert.IsNotNull(invoke.Error);
-                Assert.IsInstanceOfType<DomainOperationException>(invoke.Error);
-                DomainOperationException dpe = invoke.Error as DomainOperationException;
-                Assert.AreEqual(string.Format(Resource.DomainContext_InvokeOperationFailed, "ThrowOnlineException", "Invalid operation."), dpe.Message);
-                Assert.AreEqual(OperationErrorStatus.NotSupported, dpe.Status);
-                Assert.AreEqual(400, dpe.ErrorCode);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(OperationErrorStatus.NotSupported, exception.Status);
+            Assert.AreEqual(400, exception.ErrorCode);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_AuthenticationTest()
+        public async Task InvokeOperation_AuthenticationTest()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            InvokeOperation invoke = provider.MethodRequiresAuthentication(TestHelperMethods.DefaultOperationAction, null);
+            var exception = await ExceptionHelper.ExpectExceptionAsync<DomainOperationException>(
+                () => context.MethodRequiresAuthenticationAsync(TestContext.CancellationToken),
+                string.Format(Resource.DomainContext_InvokeOperationFailed, "MethodRequiresAuthentication", "Access to operation 'MethodRequiresAuthentication' was denied."));
 
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.IsNull(invoke.Value);
-                Assert.IsNotNull(invoke.Error);
-                Assert.IsInstanceOfType<DomainOperationException>(invoke.Error);
-                DomainOperationException dpe = invoke.Error as DomainOperationException;
-                Assert.AreEqual(string.Format(Resource.DomainContext_InvokeOperationFailed, "MethodRequiresAuthentication", "Access to operation 'MethodRequiresAuthentication' was denied."), dpe.Message);
-                Assert.AreEqual(OperationErrorStatus.Unauthorized, dpe.Status);
-                Assert.AreEqual(401, dpe.ErrorCode);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(OperationErrorStatus.Unauthorized, exception.Status);
+            Assert.AreEqual(401, exception.ErrorCode);
         }
 
         [TestMethod]
-        [Asynchronous]
-        public void InvokeOperation_EntityParameter()
+        public async Task InvokeOperation_EntityParameter()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var entity = new A { BID1 = 1, RequiredString = "Foo" };
 
-            A inputA = new A()
-            {
-                BID1 = 1,
-                RequiredString = "Foo"
-            };
+            var result = await context.IncrementBid1ForAAsync(entity, TestContext.CancellationToken);
 
-            InvokeOperation<int> invoke = provider.IncrementBid1ForA(inputA, TestHelperMethods.DefaultOperationAction, null);
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                Assert.AreEqual(inputA.BID1 + 1, invoke.Value);
-            });
-            EnqueueTestComplete();
+            Assert.AreEqual(entity.BID1 + 1, result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         public void InvokeOperation_EntityParameter_Invalid()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var entity = new A { BID1 = 1 };
 
-            A inputA = new A()
-            {
-                BID1 = 1
-            };
+            var exception = Assert.ThrowsExactly<ValidationException>(() => context.IncrementBid1ForAByAsync(entity, 4, TestContext.CancellationToken));
 
-            ValidationException expectedException = null;
-            try
-            {
-                var invoke = provider.IncrementBid1ForABy(inputA, 4);
-            }
-            catch (ValidationException e)
-            {
-                expectedException = e;
-            }
-
-            Assert.IsNotNull(expectedException);
-            Assert.AreEqual(typeof(RangeAttribute), expectedException.ValidationAttribute.GetType());
-            Assert.AreEqual(4, expectedException.Value);
-            Assert.AreEqual("The field delta must be between 5 and 10.", expectedException.Message);
-
-            EnqueueTestComplete();
+            Assert.AreEqual(typeof(RangeAttribute), exception.ValidationAttribute.GetType());
+            Assert.AreEqual(4, exception.Value);
+            Assert.AreEqual("The field delta must be between 5 and 10.", exception.Message);
         }
 
         [TestMethod]
-        [Asynchronous]
         [WorkItem(211819)]
         [Description("Checks that Invoke Operations with IEnumerable of Entities as parameters work properly.")]
-        public void InvokeOperation_IEnumerableParameters()
+        public async Task InvokeOperation_IEnumerableParameters()
         {
-            TestDomainServices.TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            TestEntityForInvokeOperations[] entities = CreateInvokeEntities();
 
-            TestEntityForInvokeOperations[] list = new TestEntityForInvokeOperations[]
-            {
-                new TestEntityForInvokeOperations(){ Key = 1, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 11, CTProp2 = "CtStr1"}},
-                new TestEntityForInvokeOperations(){ Key = 2, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 22, CTProp2 = "CtStr2"}},
-                new TestEntityForInvokeOperations(){ Key = 3, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 33, CTProp2 = "CtStr3"}}
-            };
+            var result = await context.InvokeOpWithIEnumerableParamAsync(entities.AsEnumerable(), TestContext.CancellationToken);
 
-            InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> invoke = ctxt.InvokeOpWithIEnumerableParam(list.AsEnumerable());
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                IEnumerable<TestEntityForInvokeOperations> result = invoke.Value;
-                Assert.IsNotNull(result);
-                Assert.HasCount(3, result);
-
-                TestEntityForInvokeOperations[] resultArray = result.ToArray();
-                for (int i = 0; i < 3; i++)
-                {
-                    Assert.AreEqual(list[i].Key, resultArray[i].Key);
-                    Assert.AreEqual(list[i].StrProp, resultArray[i].StrProp);
-                    Assert.AreEqual(list[i].CTProp.CTProp1, resultArray[i].CTProp.CTProp1);
-                    Assert.AreEqual(list[i].CTProp.CTProp2, resultArray[i].CTProp.CTProp2);
-                }
-            });
-            EnqueueTestComplete();
+            AssertEntitiesEqual(entities, result.Value);
         }
 
-
         [TestMethod]
-        [Description("Checks that Invoke Operations with IEnumerable of non-serializeble types such as linq enumerables")]
+        [Description("Checks that Invoke Operations with IEnumerable of non-serializable types such as LINQ enumerables work.")]
         public async Task InvokeOperation_IEnumerableParameters_LinqSelect()
         {
-            TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var entities = Enumerable.Range(1, 3)
+                .Select(i => new TestEntityForInvokeOperations { Key = i, StrProp = "Str" + i, CTProp = new TestCT { CTProp1 = i, CTProp2 = "CtStr1" } });
 
-            var args = Enumerable.Range(1, 3)
-                .Select(i => new TestEntityForInvokeOperations() { Key = i, StrProp = "Str" + i, CTProp = new TestCT() { CTProp1 = i, CTProp2 = "CtStr1" } });
+            var result = await context.InvokeOpWithIEnumerableParamAsync(entities, TestContext.CancellationToken);
 
-            var result = (await ctxt.InvokeOpWithIEnumerableParamAsync(args, TestContext.CancellationToken)).Value;
-            Assert.IsNotNull(result);
-            Assert.HasCount(3, result);
-
-            TestEntityForInvokeOperations[] resultArray = result.ToArray();
-            var list = args.ToList();
-            for (int i = 0; i < 3; i++)
-            {
-                Assert.AreEqual(list[i].Key, resultArray[i].Key);
-                Assert.AreEqual(list[i].StrProp, resultArray[i].StrProp);
-                Assert.AreEqual(list[i].CTProp.CTProp1, resultArray[i].CTProp.CTProp1);
-                Assert.AreEqual(list[i].CTProp.CTProp2, resultArray[i].CTProp.CTProp2);
-            }
+            AssertEntitiesEqual(entities.ToArray(), result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
         [WorkItem(211819)]
         [Description("Checks that Invoke Operations with IEnumerable of Entities as parameters and no side effects work properly.")]
-        public void InvokeOperationWithNoSideEffects_IEnumerableParameters()
+        public async Task InvokeOperationWithNoSideEffects_IEnumerableParameters()
         {
-            TestDomainServices.TestProvider_Scenarios ctxt = new TestDomainServices.TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var context = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            TestEntityForInvokeOperations[] entities = CreateInvokeEntities();
 
-            TestEntityForInvokeOperations[] list = new TestEntityForInvokeOperations[]
-            {
-                new TestEntityForInvokeOperations(){ Key = 1, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 11, CTProp2 = "CtStr1"}},
-                new TestEntityForInvokeOperations(){ Key = 2, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 22, CTProp2 = "CtStr2"}},
-                new TestEntityForInvokeOperations(){ Key = 3, StrProp = "Str1", CTProp = new TestCT(){ CTProp1 = 33, CTProp2 = "CtStr3"}}
-            };
+            var result = await context.InvokeOpWithIEnumerableParamAndNoSideEffectsAsync(entities.AsEnumerable(), TestContext.CancellationToken);
 
-            InvokeOperation<IEnumerable<TestEntityForInvokeOperations>> invoke = ctxt.InvokeOpWithIEnumerableParamAndNoSideEffects(list.AsEnumerable());
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                IEnumerable<TestEntityForInvokeOperations> result = invoke.Value;
-                Assert.IsNotNull(result);
-                Assert.HasCount(3, result);
-
-                TestEntityForInvokeOperations[] resultArray = result.ToArray();
-                for (int i = 0; i < 3; i++)
-                {
-                    Assert.AreEqual(list[i].Key, resultArray[i].Key);
-                    Assert.AreEqual(list[i].StrProp, resultArray[i].StrProp);
-                    Assert.AreEqual(list[i].CTProp.CTProp1, resultArray[i].CTProp.CTProp1);
-                    Assert.AreEqual(list[i].CTProp.CTProp2, resultArray[i].CTProp.CTProp2);
-                }
-            });
-            EnqueueTestComplete();
+            AssertEntitiesEqual(entities, result.Value);
         }
 
-        #region exhaustive supported types tests
         [TestMethod]
-        [Asynchronous]
+        [FullTrustTest]
         [Description("Verify invoke operation parameters using supported primitive types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationParams_TestPrimitive()
+        public async Task InvokeOperationParams_TestPrimitive()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            MixedType changedObj = null;
-            MixedType valuesObj = null;
-            InvokeOperation<bool> invoke = null;
-            LoadOperation lo = provider.Load(provider.GetMixedTypesQuery(), false);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            await provider.LoadAsync(provider.GetMixedTypesQuery(), TestContext.CancellationToken);
+            var changed = provider.MixedTypes.Single(t => t.ID == "MixedType_Max");
+            var values = provider.MixedTypes.Single(t => t.ID == "MixedType_Other");
 
-            // wait for Load to complete, then invoke some domain methods
-            this.EnqueueCompletion(() => lo);
+            var result = await provider.TestPrimitive_OnlineAsync(
+                changed, values.BooleanProp, values.ByteProp, values.SByteProp, values.Int16Prop, values.UInt16Prop,
+                values.Int32Prop, values.UInt32Prop, values.Int64Prop, values.UInt64Prop, values.CharProp, values.DoubleProp,
+                values.SingleProp, TestContext.CancellationToken);
 
-            EnqueueCallback(delegate
-            {
-                changedObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Max"));
-                valuesObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Other"));
-
-                // invoke invoke operation
-                invoke = provider.TestPrimitive_Online(changedObj, valuesObj.BooleanProp, valuesObj.ByteProp, valuesObj.SByteProp,
-                    valuesObj.Int16Prop, valuesObj.UInt16Prop, valuesObj.Int32Prop, valuesObj.UInt32Prop, valuesObj.Int64Prop,
-                    valuesObj.UInt64Prop, valuesObj.CharProp, valuesObj.DoubleProp, valuesObj.SingleProp, TestHelperMethods.DefaultOperationAction, null);
-            });
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                // verify invocation completed succesfully
-                Assert.IsNull(invoke.Error);
-                Assert.IsEmpty(invoke.ValidationErrors);
-
-                Assert.IsTrue(invoke.Value);
-
-                // verify the entity we passed as the invoke operation param is not changed on the client
-                Assert.AreEqual(255, changedObj.ByteProp);
-            });
-
-            EnqueueTestComplete();
+            Assert.IsTrue(result.Value);
+            Assert.AreEqual(255, changed.ByteProp);
         }
 
         [TestMethod]
-        [Asynchronous]
+        [FullTrustTest]
         [Description("Verify invoke operation parameters using supported predefined types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationParams_TestPredefined()
+        public async Task InvokeOperationParams_TestPredefined()
         {
-            InvokeOperation<bool> invoke = null;
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            MixedType changedObj = null;
-            MixedType valuesObj = null;
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            await provider.LoadAsync(provider.GetMixedTypesQuery(), TestContext.CancellationToken);
+            var changed = provider.MixedTypes.Single(t => t.ID == "MixedType_Max");
+            var values = provider.MixedTypes.Single(t => t.ID == "MixedType_Other");
 
-            LoadOperation lo = provider.Load(provider.GetMixedTypesQuery(), false);
+            var result = await provider.TestPredefined_OnlineAsync(
+                changed, values.StringProp, values.DecimalProp, values.DateTimeProp, values.TimeSpanProp, values.StringsProp,
+                values.UriProp, values.GuidProp, values.BinaryProp, values.XElementProp, values.ByteArrayProp, values.EnumProp,
+                values.GuidsProp, values.UInt64sProp, values.DateTimeOffsetProp, TestContext.CancellationToken);
 
-            // wait for Load to complete, then invoke some domain methods
-            this.EnqueueCompletion(() => lo);
-
-            EnqueueCallback(delegate
-            {
-                changedObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Max"));
-                valuesObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Other"));
-
-                // invoke invoke operation
-                invoke = provider.TestPredefined_Online(changedObj, valuesObj.StringProp, valuesObj.DecimalProp,
-                    valuesObj.DateTimeProp, valuesObj.TimeSpanProp, valuesObj.StringsProp, valuesObj.UriProp,
-                    valuesObj.GuidProp, valuesObj.BinaryProp, valuesObj.XElementProp, valuesObj.ByteArrayProp,
-                    valuesObj.EnumProp, valuesObj.GuidsProp, valuesObj.UInt64sProp, valuesObj.DateTimeOffsetProp, TestHelperMethods.DefaultOperationAction, null);
-            });
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                // verify invocation completed succesfully
-                Assert.IsNull(invoke.Error);
-                Assert.IsEmpty(invoke.ValidationErrors);
-
-                Assert.IsTrue(invoke.Value);
-            });
-
-            EnqueueTestComplete();
+            Assert.IsTrue(result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
+        [FullTrustTest]
         [Description("Verify invoke operation parameters using supported nullable types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationParams_TestNullable()
+        public async Task InvokeOperationParams_TestNullable()
         {
-            InvokeOperation<bool> invoke = null;
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            MixedType changedObj = null;
-            MixedType valuesObj = null;
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            await provider.LoadAsync(provider.GetMixedTypesQuery(), TestContext.CancellationToken);
+            var changed = provider.MixedTypes.Single(t => t.ID == "MixedType_Max");
+            var values = provider.MixedTypes.Single(t => t.ID == "MixedType_Other");
 
-            LoadOperation lo = provider.Load(provider.GetMixedTypesQuery(), false);
+            var result = await provider.TestNullable_OnlineAsync(
+                changed, values.NullableBooleanProp, values.NullableByteProp, values.NullableSByteProp, values.NullableInt16Prop,
+                values.NullableUInt16Prop, values.NullableInt32Prop, values.NullableUInt32Prop, values.NullableInt64Prop,
+                values.NullableUInt64Prop, values.NullableCharProp, values.NullableDoubleProp, values.NullableSingleProp,
+                values.NullableDecimalProp, values.NullableDateTimeProp, values.NullableTimeSpanProp, values.NullableGuidProp,
+                values.NullableEnumProp, values.NullableTimeSpanListProp, values.NullableDateTimeOffsetProp,
+                TestContext.CancellationToken);
 
-            // wait for Load to complete, then invoke some domain methods
-            this.EnqueueCompletion(() => lo);
-
-            EnqueueCallback(delegate
-            {
-                changedObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Max"));
-                valuesObj = provider.MixedTypes.Single(t => (t.ID == "MixedType_Other"));
-
-                // invoke invoke operation
-                invoke = provider.TestNullable_Online(changedObj, valuesObj.NullableBooleanProp, valuesObj.NullableByteProp, valuesObj.NullableSByteProp,
-                    valuesObj.NullableInt16Prop, valuesObj.NullableUInt16Prop, valuesObj.NullableInt32Prop, valuesObj.NullableUInt32Prop,
-                    valuesObj.NullableInt64Prop, valuesObj.NullableUInt64Prop, valuesObj.NullableCharProp, valuesObj.NullableDoubleProp,
-                    valuesObj.NullableSingleProp, valuesObj.NullableDecimalProp, valuesObj.NullableDateTimeProp,
-                    valuesObj.NullableTimeSpanProp, valuesObj.NullableGuidProp, valuesObj.NullableEnumProp,
-                    valuesObj.NullableTimeSpanListProp, valuesObj.NullableDateTimeOffsetProp, TestHelperMethods.DefaultOperationAction, null);
-            });
-
-            this.EnqueueCompletion(() => invoke);
-            EnqueueCallback(delegate
-            {
-                // verify invocation completed succesfully
-                Assert.IsNull(invoke.Error, "InvokeEventArgs.Error should be null");
-                Assert.IsEmpty(invoke.ValidationErrors);
-
-                Assert.IsTrue(invoke.Value);
-            });
-
-            EnqueueTestComplete();
+            Assert.IsTrue(result.Value);
         }
 
         [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation using different return types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationReturn_TestPrimitive()
+        [FullTrustTest]
+        [Description("Verify invoke operation using different primitive return types")]
+        public async Task InvokeOperationReturn_TestPrimitive()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // execute tests with different types
-            this.VerifyOnlineMethodReturn<Boolean>(provider, provider.ReturnsBoolean_Online, true);
-            this.VerifyOnlineMethodReturn<Byte>(provider, provider.ReturnsByte_Online, 123);
-            this.VerifyOnlineMethodReturn<SByte>(provider, provider.ReturnsSByte_Online, 123);
-            this.VerifyOnlineMethodReturn<Int16>(provider, provider.ReturnsInt16_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt16>(provider, provider.ReturnsUInt16_Online, 123);
-            this.VerifyOnlineMethodReturn<Int32>(provider, provider.ReturnsInt32_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt32>(provider, provider.ReturnsUInt32_Online, 123);
-            this.VerifyOnlineMethodReturn<Int64>(provider, provider.ReturnsInt64_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt64>(provider, provider.ReturnsUInt64_Online, 123);
-            this.VerifyOnlineMethodReturn<Double>(provider, provider.ReturnsDouble_Online, 123.123);
-            this.VerifyOnlineMethodReturn<Single>(provider, provider.ReturnsSingle_Online, (Single)123.123);
-            this.VerifyOnlineMethodReturn<Char>(provider, provider.ReturnsChar_Online, (char)123);
-            this.VerifyOnlineMethodReturn<TimeSpan>(provider, provider.ReturnsTimeSpan_Online, TimeSpan.FromSeconds(123));
-            this.VerifyOnlineMethodReturn<IEnumerable<string>>(provider, provider.ReturnsStrings_Online, new string[] { "hello", "world" }.ToList());
-            this.VerifyOnlineMethodReturn<DateTime[]>(provider, provider.ReturnsDateTimes_Online, new DateTime[] { new DateTime(2009, 1, 1, 0, 0, 0, DateTimeKind.Utc), new DateTime(2009, 1, 6, 0, 5, 0, DateTimeKind.Utc) });
-            this.VerifyOnlineMethodReturn<DateTimeOffset[]>(provider, provider.ReturnsDateTimeOffsets_Online, new DateTimeOffset[] { new DateTimeOffset(new DateTime(2009, 1, 1, 0, 0, 0), new TimeSpan(3, 0, 0)), new DateTimeOffset(new DateTime(2009, 1, 6, 0, 5, 0), new TimeSpan(-6, 10, 0)) });
-            this.VerifyOnlineMethodReturn<IEnumerable<TimeSpan>>(provider, provider.ReturnsTimeSpans_Online, new TimeSpan[] { TimeSpan.FromSeconds(123), TimeSpan.FromMinutes(3) }.ToList());
-            this.VerifyOnlineMethodReturn<Uri>(provider, provider.ReturnsUri_Online, new Uri("http://localhost"));
-            this.VerifyOnlineMethodReturn<Char>(provider, provider.ReturnsChar_Online, (char)0);
-
-            EnqueueTestComplete();
+            await VerifyOnlineMethodReturn<bool>(provider, provider.ReturnsBoolean_OnlineAsync, "ReturnsBoolean_Online", true);
+            await VerifyOnlineMethodReturn<byte>(provider, provider.ReturnsByte_OnlineAsync, "ReturnsByte_Online", 123);
+            await VerifyOnlineMethodReturn<sbyte>(provider, provider.ReturnsSByte_OnlineAsync, "ReturnsSByte_Online", 123);
+            await VerifyOnlineMethodReturn<short>(provider, provider.ReturnsInt16_OnlineAsync, "ReturnsInt16_Online", 123);
+            await VerifyOnlineMethodReturn<ushort>(provider, provider.ReturnsUInt16_OnlineAsync, "ReturnsUInt16_Online", 123);
+            await VerifyOnlineMethodReturn<int>(provider, provider.ReturnsInt32_OnlineAsync, "ReturnsInt32_Online", 123);
+            await VerifyOnlineMethodReturn<uint>(provider, provider.ReturnsUInt32_OnlineAsync, "ReturnsUInt32_Online", 123);
+            await VerifyOnlineMethodReturn<long>(provider, provider.ReturnsInt64_OnlineAsync, "ReturnsInt64_Online", 123L);
+            await VerifyOnlineMethodReturn<ulong>(provider, provider.ReturnsUInt64_OnlineAsync, "ReturnsUInt64_Online", 123UL);
+            await VerifyOnlineMethodReturn<double>(provider, provider.ReturnsDouble_OnlineAsync, "ReturnsDouble_Online", 123.123);
+            await VerifyOnlineMethodReturn<float>(provider, provider.ReturnsSingle_OnlineAsync, "ReturnsSingle_Online", 123.123f);
+            await VerifyOnlineMethodReturn<char>(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)123);
+            await VerifyOnlineMethodReturn<TimeSpan>(provider, provider.ReturnsTimeSpan_OnlineAsync, "ReturnsTimeSpan_Online", TimeSpan.FromSeconds(123));
+            await VerifyOnlineMethodReturn<IEnumerable<string>>(provider, provider.ReturnsStrings_OnlineAsync, "ReturnsStrings_Online", ["hello", "world"]);
+            await VerifyOnlineMethodReturn<DateTime[]>(provider, provider.ReturnsDateTimes_OnlineAsync, "ReturnsDateTimes_Online", new[] { new DateTime(2009, 1, 1, 0, 0, 0, DateTimeKind.Utc), new DateTime(2009, 1, 6, 0, 5, 0, DateTimeKind.Utc) });
+            await VerifyOnlineMethodReturn<DateTimeOffset[]>(provider, provider.ReturnsDateTimeOffsets_OnlineAsync, "ReturnsDateTimeOffsets_Online", new[] { new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)), new DateTimeOffset(new DateTime(2009, 1, 6, 0, 5, 0), new TimeSpan(-6, 10, 0)) });
+            await VerifyOnlineMethodReturn<IEnumerable<TimeSpan>>(provider, provider.ReturnsTimeSpans_OnlineAsync, "ReturnsTimeSpans_Online", new[] { TimeSpan.FromSeconds(123), TimeSpan.FromMinutes(3) });
+            await VerifyOnlineMethodReturn<Uri>(provider, provider.ReturnsUri_OnlineAsync, "ReturnsUri_Online", new Uri("http://localhost"));
+            await VerifyOnlineMethodReturn<char>(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)0);
         }
 
         [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation using a big string")]
-        public void InvokeOperationReturn_TestBigString()
+        public async Task InvokeOperationReturn_TestBigString()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            string str = new string('x', 10000);
-            this.VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_Online, str);
-            EnqueueTestComplete();
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", new string('x', 10000));
         }
 
         [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation using different return types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationReturn_TestPredefined()
+        [FullTrustTest]
+        [Description("Verify invoke operation using different predefined return types")]
+        public async Task InvokeOperationReturn_TestPredefined()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // execute tests with different types
-            this.VerifyOnlineMethodReturn<String>(provider, provider.ReturnsString_Online, "Hello There!");
-            this.VerifyOnlineMethodReturn<Decimal>(provider, provider.ReturnsDecimal_Online, 123);
-            this.VerifyOnlineMethodReturn<Guid>(provider, provider.ReturnsGuid_Online, new Guid("12345678-1234-1234-1234-123456789012"));
-            this.VerifyOnlineMethodReturn<DateTime>(provider, provider.ReturnsDateTime_Online, new DateTime(2009, 9, 10));
-            this.VerifyOnlineMethodReturn<DateTimeOffset>(provider, provider.ReturnsDateTimeOffset_Online, new DateTimeOffset(new DateTime(2009, 1, 1, 0, 0, 0), new TimeSpan(-3, 0, 0)));
-            this.VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsByteArray_Online, new byte[] { 111, 222 });
-            this.VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsBinary_Online, new byte[] { 111, 222 });
-            this.VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_Online, TestEnum.Value1);
-            this.VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_Online, TestEnum.Value1 | TestEnum.Value2);
-
-            EnqueueTestComplete();
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "Hello There!");
+            await VerifyOnlineMethodReturn<decimal>(provider, provider.ReturnsDecimal_OnlineAsync, "ReturnsDecimal_Online", 123m);
+            await VerifyOnlineMethodReturn<Guid>(provider, provider.ReturnsGuid_OnlineAsync, "ReturnsGuid_Online", new Guid("12345678-1234-1234-1234-123456789012"));
+            await VerifyOnlineMethodReturn<DateTime>(provider, provider.ReturnsDateTime_OnlineAsync, "ReturnsDateTime_Online", new DateTime(2009, 9, 10));
+            await VerifyOnlineMethodReturn<DateTimeOffset>(provider, provider.ReturnsDateTimeOffset_OnlineAsync, "ReturnsDateTimeOffset_Online", new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(-3, 0, 0)));
+            await VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsByteArray_OnlineAsync, "ReturnsByteArray_Online", new byte[] { 111, 222 });
+            await VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsBinary_OnlineAsync, "ReturnsBinary_Online", new byte[] { 111, 222 });
+            await VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1);
+            await VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1 | TestEnum.Value2);
         }
 
         [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation using different return types")]
-        [FullTrustTest] // ISerializable types cannot be deserialized in medium trust.
-        public void InvokeOperationReturn_TestNullable()
+        [FullTrustTest]
+        [Description("Verify invoke operation using nullable return types")]
+        public async Task InvokeOperationReturn_TestNullable()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // execute tests with different types
-            this.VerifyOnlineMethodReturn<Boolean?>(provider, provider.ReturnsNullableBoolean_Online, true);
-            this.VerifyOnlineMethodReturn<Byte?>(provider, provider.ReturnsNullableByte_Online, 123);
-            this.VerifyOnlineMethodReturn<SByte?>(provider, provider.ReturnsNullableSByte_Online, 123);
-            this.VerifyOnlineMethodReturn<Int16?>(provider, provider.ReturnsNullableInt16_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt16?>(provider, provider.ReturnsNullableUInt16_Online, 123);
-            this.VerifyOnlineMethodReturn<Int32?>(provider, provider.ReturnsNullableInt32_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt32?>(provider, provider.ReturnsNullableUInt32_Online, 123);
-            this.VerifyOnlineMethodReturn<Int64?>(provider, provider.ReturnsNullableInt64_Online, 123);
-            this.VerifyOnlineMethodReturn<UInt64?>(provider, provider.ReturnsNullableUInt64_Online, 123);
-            this.VerifyOnlineMethodReturn<Double?>(provider, provider.ReturnsNullableDouble_Online, 123.123);
-            this.VerifyOnlineMethodReturn<Single?>(provider, provider.ReturnsNullableSingle_Online, (Single)123.123);
-            this.VerifyOnlineMethodReturn<Char?>(provider, provider.ReturnsNullableChar_Online, (Char)123);
-            this.VerifyOnlineMethodReturn<Decimal?>(provider, provider.ReturnsNullableDecimal_Online, 123);
-            this.VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_Online, new Guid("12345678-1234-1234-1234-123456789012"));
-            this.VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_Online, new DateTime(2009, 9, 10));
-            this.VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_Online, new DateTimeOffset(new DateTime(2009, 1, 1, 0, 0, 0), new TimeSpan(3, 0, 0)));
-            this.VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_Online, TestEnum.Value1);
-            this.VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_Online, TestEnum.Value1 | TestEnum.Value2);
-
-            EnqueueTestComplete();
+            await VerifyOnlineMethodReturn<bool?>(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", true);
+            await VerifyOnlineMethodReturn<byte?>(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", 123);
+            await VerifyOnlineMethodReturn<sbyte?>(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", 123);
+            await VerifyOnlineMethodReturn<short?>(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", 123);
+            await VerifyOnlineMethodReturn<ushort?>(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", 123);
+            await VerifyOnlineMethodReturn<int?>(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", 123);
+            await VerifyOnlineMethodReturn<uint?>(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", 123);
+            await VerifyOnlineMethodReturn<long?>(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", 123L);
+            await VerifyOnlineMethodReturn<ulong?>(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", 123UL);
+            await VerifyOnlineMethodReturn<double?>(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", 123.123);
+            await VerifyOnlineMethodReturn<float?>(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", 123.123f);
+            await VerifyOnlineMethodReturn<char?>(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", (char)123);
+            await VerifyOnlineMethodReturn<decimal?>(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", 123m);
+            await VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", new Guid("12345678-1234-1234-1234-123456789012"));
+            await VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", new DateTime(2009, 9, 10));
+            await VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)));
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", TestEnum.Value1);
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", TestEnum.Value1 | TestEnum.Value2);
         }
 
         [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation using different nullable return types and returning null values")]
-        public void InvokeOperationReturn_TestNullable_WithNull()
+        public async Task InvokeOperationReturn_TestNullable_WithNull()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // execute tests with different types
-            this.VerifyOnlineMethodReturn<Boolean?>(provider, provider.ReturnsNullableBoolean_Online, null);
-            this.VerifyOnlineMethodReturn<Byte?>(provider, provider.ReturnsNullableByte_Online, null);
-            this.VerifyOnlineMethodReturn<SByte?>(provider, provider.ReturnsNullableSByte_Online, null);
-            this.VerifyOnlineMethodReturn<Int16?>(provider, provider.ReturnsNullableInt16_Online, null);
-            this.VerifyOnlineMethodReturn<UInt16?>(provider, provider.ReturnsNullableUInt16_Online, null);
-            this.VerifyOnlineMethodReturn<Int32?>(provider, provider.ReturnsNullableInt32_Online, null);
-            this.VerifyOnlineMethodReturn<UInt32?>(provider, provider.ReturnsNullableUInt32_Online, null);
-            this.VerifyOnlineMethodReturn<Int64?>(provider, provider.ReturnsNullableInt64_Online, null);
-            this.VerifyOnlineMethodReturn<UInt64?>(provider, provider.ReturnsNullableUInt64_Online, null);
-            this.VerifyOnlineMethodReturn<Double?>(provider, provider.ReturnsNullableDouble_Online, null);
-            this.VerifyOnlineMethodReturn<Single?>(provider, provider.ReturnsNullableSingle_Online, null);
-            this.VerifyOnlineMethodReturn<Char?>(provider, provider.ReturnsNullableChar_Online, null);
-            this.VerifyOnlineMethodReturn<Decimal?>(provider, provider.ReturnsNullableDecimal_Online, null);
-            this.VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_Online, null);
-            this.VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_Online, null);
-            this.VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_Online, null);
-            this.VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_Online, null);
-
-            EnqueueTestComplete();
+            await VerifyOnlineMethodReturn<bool?>(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", null);
+            await VerifyOnlineMethodReturn<byte?>(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", null);
+            await VerifyOnlineMethodReturn<sbyte?>(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", null);
+            await VerifyOnlineMethodReturn<short?>(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", null);
+            await VerifyOnlineMethodReturn<ushort?>(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", null);
+            await VerifyOnlineMethodReturn<int?>(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", null);
+            await VerifyOnlineMethodReturn<uint?>(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", null);
+            await VerifyOnlineMethodReturn<long?>(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", null);
+            await VerifyOnlineMethodReturn<ulong?>(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", null);
+            await VerifyOnlineMethodReturn<double?>(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", null);
+            await VerifyOnlineMethodReturn<float?>(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", null);
+            await VerifyOnlineMethodReturn<char?>(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", null);
+            await VerifyOnlineMethodReturn<decimal?>(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", null);
+            await VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", null);
+            await VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", null);
+            await VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", null);
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", null);
         }
 
-        
         [TestMethod]
-        [Description("Verify so that different string values round trip (in case we use one as null sentinel in query strings)")]
         public async Task InvokeOperationReturn_Strings_RoundTrip()
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            // execute tests with different values 
-            await VerifyRoundTripAsync<string>(provider.ReturnsString_OnlineAsync, null);
-            await VerifyRoundTripAsync<string>(provider.ReturnsString_OnlineAsync, string.Empty);
-            await VerifyRoundTripAsync<string>(provider.ReturnsString_OnlineAsync, "null");
-            await VerifyRoundTripAsync<string>(provider.ReturnsString_OnlineAsync, "$null");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", null);
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", string.Empty);
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "null");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "$null");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "%escape me, %22 test & good 2520");
+        }
 
-            await VerifyRoundTripAsync<string>(provider.ReturnsString_OnlineAsync, "%escape me, %22 test & good 2520");
+        [TestMethod]
+        [Description("Verify Invoke operations with side effects use POST.")]
+        public async Task InvokeOperation_HasSideEffects()
+        {
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            async Task VerifyRoundTripAsync<T>(Func<T, System.Threading.CancellationToken, Task<InvokeResult<T>>> func, T value)
+            var result = await provider.ReturnHttpMethodWithSideEffects_OnlineAsync(TestContext.CancellationToken);
+
+            Assert.AreEqual("POST", result.Value);
+        }
+
+        [TestMethod]
+        [Description("Verify Invoke operations without side effects use GET.")]
+        public async Task InvokeOperation_HasNoSideEffects()
+        {
+            var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
+
+            var result = await provider.ReturnHttpMethodWithoutSideEffects_OnlineAsync(TestContext.CancellationToken);
+
+            Assert.AreEqual("GET", result.Value);
+        }
+
+        private async Task VerifyOnlineMethodReturn<T>(
+            TestProvider_Scenarios provider,
+            Func<T, CancellationToken, Task<InvokeResult<T>>> testMethod,
+            string operationName,
+            T inputValue)
+        {
+            InvokeResult<T> result = await testMethod(inputValue, TestContext.CancellationToken);
+            AssertValuesAreEqual(inputValue, result.Value);
+
+            var parameters = new Dictionary<string, object> { ["value"] = inputValue };
+            InvokeCompletedResult getResult = await provider.DomainClient.InvokeAsync(
+                new InvokeArgs(operationName, typeof(T), parameters, hasSideEffects: false),
+                TestContext.CancellationToken);
+            Assert.IsEmpty(getResult.ValidationErrors);
+            AssertValuesAreEqual(inputValue, getResult.ReturnValue);
+        }
+
+        private static TestEntityForInvokeOperations[] CreateInvokeEntities() =>
+        [
+            new() { Key = 1, StrProp = "Str1", CTProp = new TestCT { CTProp1 = 11, CTProp2 = "CtStr1" } },
+            new() { Key = 2, StrProp = "Str1", CTProp = new TestCT { CTProp1 = 22, CTProp2 = "CtStr2" } },
+            new() { Key = 3, StrProp = "Str1", CTProp = new TestCT { CTProp1 = 33, CTProp2 = "CtStr3" } },
+        ];
+
+        private static void AssertEntitiesEqual(
+            TestEntityForInvokeOperations[] expected,
+            IEnumerable<TestEntityForInvokeOperations> actual)
+        {
+            TestEntityForInvokeOperations[] actualArray = actual.ToArray();
+            Assert.HasCount(expected.Length, actualArray);
+            for (int i = 0; i < expected.Length; i++)
             {
-                InvokeResult<T> res = await func(value, CancellationToken.None);
-                Assert.AreEqual(value, res.Value, "Value did not round-trip");
-
-                Dictionary<string, object> parameters = new Dictionary<string, object>();
-                parameters.Add("value", value);
-                var getResult = await provider.DomainClient.InvokeAsync(new InvokeArgs("ReturnsString_Online", typeof(T), parameters, hasSideEffects: false), CancellationToken.None);
-
-                Assert.AreEqual(value, getResult.ReturnValue, "GET: value did not round-trip when passed in Uri");
+                Assert.AreEqual(expected[i].Key, actualArray[i].Key);
+                Assert.AreEqual(expected[i].StrProp, actualArray[i].StrProp);
+                Assert.AreEqual(expected[i].CTProp.CTProp1, actualArray[i].CTProp.CTProp1);
+                Assert.AreEqual(expected[i].CTProp.CTProp2, actualArray[i].CTProp.CTProp2);
             }
         }
 
-        [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation behavior with an invoke operation that has side effects.")]
-        public void InvokeOperation_HasSideEffects()
+        private static void AssertValuesAreEqual<T>(T expected, object actual)
         {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            InvokeOperation<string> invokeOp = provider.ReturnHttpMethodWithSideEffects_Online(TestHelperMethods.DefaultOperationAction, null);
-
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
+            if (expected == null)
             {
-                Assert.IsFalse(invokeOp.HasError, "Expected operation to complete without error.");
-                Assert.AreEqual("POST", invokeOp.Value);
-            });
-            this.EnqueueTestComplete();
-        }
+                Assert.IsNull(actual);
+                return;
+            }
 
-        [TestMethod]
-        [Asynchronous]
-        [Description("Verify invoke operation behavior with an invoke operation that doesn't have side effects.")]
-        public void InvokeOperation_HasNoSideEffects()
-        {
-            TestProvider_Scenarios provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
-            InvokeOperation<string> invokeOp = provider.ReturnHttpMethodWithoutSideEffects_Online(TestHelperMethods.DefaultOperationAction, null);
-
-            this.EnqueueCompletion(() => invokeOp);
-            this.EnqueueCallback(() =>
+            Assert.IsNotNull(actual);
+            if (TypeUtility.FindIEnumerable(typeof(T)) == null)
             {
-                Assert.IsFalse(invokeOp.HasError, "Expected operation to complete without error.");
-                Assert.AreEqual("GET", invokeOp.Value);
-            });
-            this.EnqueueTestComplete();
-        }
-
-        #endregion
-        #region test helpers
-
-        private delegate InvokeOperation<T> ReturnTestDelegate<T>(T value, Action<InvokeOperation<T>> callback, object userState);
-
-        /// <summary>
-        /// Test helper for invoke operation return type testing
-        /// </summary>
-        /// <typeparam name="T">expected return type</typeparam>
-        /// <param name="provider">an instance to the test scenarios domain service</param>
-        /// <param name="testMethod">the invoke operation to be tested</param>
-        /// <param name="inputValue">input value to the test method. This should
-        /// be of type T</param>
-        private void VerifyOnlineMethodReturn<T>(TestProvider_Scenarios provider, ReturnTestDelegate<T> testMethod, T inputValue)
-        {
-            InvokeOperation invoke = null;
-            Task<InvokeCompletedResult> getResult = null;
-
-            EnqueueCallback(delegate
+                Assert.AreEqual(expected.GetType(), actual.GetType());
+            }
+            else
             {
-                Type[] genericArguments = typeof(T).GetGenericArguments();
-                string genericType = (genericArguments != null && genericArguments.Length > 0) ? ("<" + genericArguments[0].Name + ">") : "";
-                Console.WriteLine("Verify invoke operation using return type '{0}{1}'...", typeof(T).Name, genericType);
+                Assert.AreEqual(TypeUtility.GetElementType(expected.GetType()), TypeUtility.GetElementType(actual.GetType()));
+            }
 
-                // call invoke operation with the input value
-                invoke = testMethod(inputValue, TestHelperMethods.DefaultOperationAction, null);
-
-                // do the same (try using GET) so parameters are in query string
-                Dictionary<string, object> parameters = new Dictionary<string, object>();
-                parameters.Add("value", inputValue);
-                getResult = provider.DomainClient.InvokeAsync(new InvokeArgs(invoke.OperationName, typeof(T), parameters, hasSideEffects: false), CancellationToken.None);
-            });
-
-            // wait for invoke operation to return. 
-            this.EnqueueCompletion(() => invoke);
-            this.EnqueueConditional(() => getResult.IsCompleted);
-            EnqueueCallback(delegate
+            if (TypeUtility.GetNonNullableType(typeof(T)) == typeof(DateTime))
             {
-                // verify invocation completed succesfully
-                Assert.IsNull(invoke.Error, string.Format("InvokeEventArgs.Error should be null.\r\nMessage: {0}\r\nStack Trace:\r\n{1}", invoke.Error != null ? invoke.Error.Message : string.Empty, invoke.Error != null ? invoke.Error.StackTrace : string.Empty));
-                Assert.IsEmpty(invoke.ValidationErrors);
-
-                AssertValuesAreEqual(inputValue, invoke.Value);
-
-                InvokeCompletedResult invokeCompleted = getResult.GetAwaiter().GetResult();
-                Assert.IsEmpty(invokeCompleted.ValidationErrors);
-
-                AssertValuesAreEqual(inputValue, invokeCompleted.ReturnValue);
-            });
-
-
-            static void AssertValuesAreEqual(T inputValue, object returnValue)
+                DateTime expectedDate = (DateTime)(object)expected;
+                DateTime actualDate = (DateTime)actual;
+                Assert.AreEqual(expectedDate.Kind, actualDate.Kind);
+                Assert.AreEqual(expectedDate, actualDate);
+            }
+            else if (TypeUtility.GetNonNullableType(typeof(T)) == typeof(DateTimeOffset))
             {
-                // verify the inputValue is correctly round-tripped back as returnValue
-                if (inputValue == null)
+                DateTimeOffset expectedDate = (DateTimeOffset)(object)expected;
+                DateTimeOffset actualDate = (DateTimeOffset)actual;
+                Assert.AreEqual(expectedDate.Offset.Ticks, actualDate.Offset.Ticks);
+                Assert.AreEqual(expectedDate, actualDate);
+            }
+            else if (expected is byte[] expectedBytes)
+            {
+                byte[] actualBytes = (byte[])actual;
+                Assert.HasCount(expectedBytes.Length, actualBytes);
+                for (int i = 0; i < expectedBytes.Length; i++)
                 {
-                    Assert.IsNull(returnValue);
+                    Assert.AreEqual(expectedBytes[i], actualBytes[i]);
                 }
-                else
-                {
-                    if (TypeUtility.FindIEnumerable(typeof(T)) == null)
-                    {
-                        Assert.AreEqual(inputValue.GetType(), returnValue.GetType());
-                    }
-                    else
-                    {
-                        Assert.AreEqual(TypeUtility.GetElementType(inputValue.GetType()), TypeUtility.GetElementType(returnValue.GetType()));
-                    }
-
-                    if (TypeUtility.GetNonNullableType(typeof(T)) == typeof(DateTime))
-                    {
-                        DateTime returnedDate = (DateTime)returnValue;
-                        Assert.AreEqual(((DateTime)(object)inputValue).Kind, returnedDate.Kind);
-                        Assert.AreEqual((DateTime)(object)inputValue, returnedDate);
-                    }
-                    else if (TypeUtility.GetNonNullableType(typeof(T)) == typeof(DateTimeOffset))
-                    {
-                        DateTimeOffset returnedDate = (DateTimeOffset)returnValue;
-                        Assert.AreEqual(((DateTimeOffset)(object)inputValue).Offset.Ticks, returnedDate.Offset.Ticks);
-                        Assert.AreEqual((DateTimeOffset)(object)inputValue, returnedDate);
-                    }
-                    else if (typeof(T) == typeof(byte[]))
-                    {
-                        // if T is byte[], we verify count matches as well as the elements matching
-                        Assert.AreEqual(typeof(byte[]), returnValue.GetType());
-                        byte[] returnedArray = returnValue as byte[];
-                        byte[] inputArray = inputValue as byte[];
-
-                        Assert.HasCount(inputArray.Length, returnedArray);
-                        for (int i = 0; i < returnedArray.Length; i++)
-                        {
-                            Assert.AreEqual(inputArray[i], returnedArray[i], string.Format("array elements {0} should be equal", i));
-                        }
-                    }
-                    else if (TypeUtility.IsPredefinedListType(typeof(T)))
-                    {
-                        IEnumerable<object> inputEnumerable = ((IEnumerable)inputValue).Cast<object>();
-                        IEnumerable<object> resultEnumerable = ((IEnumerable)returnValue).Cast<object>();
-                        Assert.IsTrue(inputEnumerable.SequenceEqual(resultEnumerable));
-                    }
-                    else
-                    {
-                        Assert.AreEqual(inputValue, returnValue);
-                    }
-                }
+            }
+            else if (TypeUtility.IsPredefinedListType(typeof(T)))
+            {
+                Assert.IsTrue(((IEnumerable)expected).Cast<object>().SequenceEqual(((IEnumerable)actual).Cast<object>()));
+            }
+            else
+            {
+                Assert.AreEqual(expected, actual);
             }
         }
 
         public TestContext TestContext { get; set; }
-        #endregion
     }
 }

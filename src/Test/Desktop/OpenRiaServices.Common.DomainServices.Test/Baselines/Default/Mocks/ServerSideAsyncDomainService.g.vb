@@ -340,65 +340,13 @@ Namespace TestDomainServices
         ''' Asynchronously invokes the 'AddNullableOne' method of the DomainService.
         ''' </summary>
         ''' <param name="number">The value for the 'number' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function AddNullableOne(ByVal number As Nullable(Of Integer), ByVal callback As Action(Of InvokeOperation(Of Nullable(Of Integer))), ByVal userState As Object) As InvokeOperation(Of Nullable(Of Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("number", number)
-            Me.ValidateMethod("AddNullableOne", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Integer))("AddNullableOne", GetType(Nullable(Of Integer)), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'AddNullableOne' method of the DomainService.
-        ''' </summary>
-        ''' <param name="number">The value for the 'number' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function AddNullableOne(ByVal number As Nullable(Of Integer)) As InvokeOperation(Of Nullable(Of Integer))
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("number", number)
-            Me.ValidateMethod("AddNullableOne", parameters)
-            Return Me.InvokeOperation(Of Nullable(Of Integer))("AddNullableOne", GetType(Nullable(Of Integer)), parameters, true, Nothing, Nothing)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'AddNullableOne' method of the DomainService.
-        ''' </summary>
-        ''' <param name="number">The value for the 'number' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function AddNullableOneAsync(ByVal number As Nullable(Of Integer), Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Nullable(Of Integer)))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("number", number)
-            Me.ValidateMethod("AddNullableOne", parameters)
+            Me.ValidateMethod("AddNullableOneAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Nullable(Of Integer))("AddNullableOne", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'AddOne' method of the DomainService.
-        ''' </summary>
-        ''' <param name="number">The value for the 'number' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function AddOne(ByVal number As Integer, ByVal callback As Action(Of InvokeOperation(Of Integer)), ByVal userState As Object) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("number", number)
-            Me.ValidateMethod("AddOne", parameters)
-            Return Me.InvokeOperation(Of Integer)("AddOne", GetType(Integer), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'AddOne' method of the DomainService.
-        ''' </summary>
-        ''' <param name="number">The value for the 'number' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function AddOne(ByVal number As Integer) As InvokeOperation(Of Integer)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("number", number)
-            Me.ValidateMethod("AddOne", parameters)
-            Return Me.InvokeOperation(Of Integer)("AddOne", GetType(Integer), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -410,28 +358,8 @@ Namespace TestDomainServices
         Public Function AddOneAsync(ByVal number As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Integer))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("number", number)
-            Me.ValidateMethod("AddOne", parameters)
+            Me.ValidateMethod("AddOneAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Integer)("AddOne", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetLastDelay' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetLastDelay(ByVal callback As Action(Of InvokeOperation(Of TimeSpan)), ByVal userState As Object) As InvokeOperation(Of TimeSpan)
-            Me.ValidateMethod("GetLastDelay", Nothing)
-            Return Me.InvokeOperation(Of TimeSpan)("GetLastDelay", GetType(TimeSpan), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'GetLastDelay' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function GetLastDelay() As InvokeOperation(Of TimeSpan)
-            Me.ValidateMethod("GetLastDelay", Nothing)
-            Return Me.InvokeOperation(Of TimeSpan)("GetLastDelay", GetType(TimeSpan), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -440,34 +368,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function GetLastDelayAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of TimeSpan))
-            Me.ValidateMethod("GetLastDelay", Nothing)
+            Me.ValidateMethod("GetLastDelayAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync(Of TimeSpan)("GetLastDelay", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'Greet' method of the DomainService.
-        ''' </summary>
-        ''' <param name="client">The value for the 'client' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function Greet(ByVal client As String, ByVal callback As Action(Of InvokeOperation(Of String)), ByVal userState As Object) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("client", client)
-            Me.ValidateMethod("Greet", parameters)
-            Return Me.InvokeOperation(Of String)("Greet", GetType(String), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'Greet' method of the DomainService.
-        ''' </summary>
-        ''' <param name="client">The value for the 'client' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function Greet(ByVal client As String) As InvokeOperation(Of String)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("client", client)
-            Me.ValidateMethod("Greet", parameters)
-            Return Me.InvokeOperation(Of String)("Greet", GetType(String), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -479,28 +381,8 @@ Namespace TestDomainServices
         Public Function GreetAsync(ByVal client As String, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of String))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("client", client)
-            Me.ValidateMethod("Greet", parameters)
+            Me.ValidateMethod("GreetAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of String)("Greet", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeWithExceptionFirst' method of the DomainService.
-        ''' </summary>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeWithExceptionFirst(ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Me.ValidateMethod("InvokeWithExceptionFirst", Nothing)
-            Return Me.InvokeOperation("InvokeWithExceptionFirst", GetType(System.Void), Nothing, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeWithExceptionFirst' method of the DomainService.
-        ''' </summary>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeWithExceptionFirst() As InvokeOperation
-            Me.ValidateMethod("InvokeWithExceptionFirst", Nothing)
-            Return Me.InvokeOperation("InvokeWithExceptionFirst", GetType(System.Void), Nothing, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -509,34 +391,8 @@ Namespace TestDomainServices
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function InvokeWithExceptionFirstAsync(Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
-            Me.ValidateMethod("InvokeWithExceptionFirst", Nothing)
+            Me.ValidateMethod("InvokeWithExceptionFirstAsync", Nothing, cancellationToken)
             Return Me.InvokeOperationAsync("InvokeWithExceptionFirst", Nothing, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeWithExceptionTask' method of the DomainService.
-        ''' </summary>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeWithExceptionTask(ByVal delay As Integer, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("InvokeWithExceptionTask", parameters)
-            Return Me.InvokeOperation("InvokeWithExceptionTask", GetType(System.Void), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeWithExceptionTask' method of the DomainService.
-        ''' </summary>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeWithExceptionTask(ByVal delay As Integer) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("InvokeWithExceptionTask", parameters)
-            Return Me.InvokeOperation("InvokeWithExceptionTask", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -548,34 +404,8 @@ Namespace TestDomainServices
         Public Function InvokeWithExceptionTaskAsync(ByVal delay As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("delay", delay)
-            Me.ValidateMethod("InvokeWithExceptionTask", parameters)
+            Me.ValidateMethod("InvokeWithExceptionTaskAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync("InvokeWithExceptionTask", parameters, true, cancellationToken)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'SleepAndSetLastDelay' method of the DomainService.
-        ''' </summary>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function SleepAndSetLastDelay(ByVal delay As TimeSpan, ByVal callback As Action(Of InvokeOperation), ByVal userState As Object) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("SleepAndSetLastDelay", parameters)
-            Return Me.InvokeOperation("SleepAndSetLastDelay", GetType(System.Void), parameters, true, callback, userState)
-        End Function
-        
-        ''' <summary>
-        ''' Asynchronously invokes the 'SleepAndSetLastDelay' method of the DomainService.
-        ''' </summary>
-        ''' <param name="delay">The value for the 'delay' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function SleepAndSetLastDelay(ByVal delay As TimeSpan) As InvokeOperation
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("delay", delay)
-            Me.ValidateMethod("SleepAndSetLastDelay", parameters)
-            Return Me.InvokeOperation("SleepAndSetLastDelay", GetType(System.Void), parameters, true, Nothing, Nothing)
         End Function
         
         ''' <summary>
@@ -587,7 +417,7 @@ Namespace TestDomainServices
         Public Function SleepAndSetLastDelayAsync(ByVal delay As TimeSpan, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult)
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("delay", delay)
-            Me.ValidateMethod("SleepAndSetLastDelay", parameters)
+            Me.ValidateMethod("SleepAndSetLastDelayAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync("SleepAndSetLastDelay", parameters, true, cancellationToken)
         End Function
         

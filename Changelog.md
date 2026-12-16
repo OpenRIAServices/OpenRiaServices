@@ -22,6 +22,7 @@
 
 ## Removed
 
+* Generated client Invoke operations now expose only `...Async` methods. Use `await` instead of `InvokeOperation` callbacks and pass a `CancellationToken` to cancel. Regenerate existing clients when upgrading.
 * Removed `EnableClientAccessAttribute.RequiresSecureEndpoint`. Enforce HTTPS in the web host instead.
 * Removed WCF hosting and .NET Framework server support. Server libraries and tests now target modern .NET; .NET Framework remains supported for client libraries and tests.
 * Removed obsolete Silverlight conditional code and simplified framework guards outside files shared with .NET Framework projects.

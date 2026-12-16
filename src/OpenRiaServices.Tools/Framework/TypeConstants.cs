@@ -8,14 +8,6 @@
     internal static class TypeConstants
     {
         /// <summary>
-        /// The 'OpenRiaServices.Client.InvokeOperation' type name.
-        /// </summary>
-        /// <remarks>
-        /// Used during code generation.
-        /// </remarks>
-        public const string InvokeOperationTypeFullName = "OpenRiaServices.Client.InvokeOperation";
-
-        /// <summary>
         /// The 'OpenRiaServices.Client.InvokeResult' type name.
         /// </summary>
         /// <remarks>

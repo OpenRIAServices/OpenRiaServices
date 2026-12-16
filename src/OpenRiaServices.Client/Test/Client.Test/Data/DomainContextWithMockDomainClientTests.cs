@@ -40,52 +40,6 @@ namespace OpenRiaServices.Client.Test
         }
 
         /// <summary>
-        /// Test that query processing works using a mock DomainClient.
-        /// </summary>
-        [TestMethod]
-        public async Task Invoke()
-        {
-            Cities.CityDomainContext ctx = new Cities.CityDomainContext(new CitiesMockDomainClient());
-            string myState = "Test User State";
-
-            InvokeOperation invoke = ctx.Echo("TestInvoke", TestHelperMethods.DefaultOperationAction, myState);
-
-            await invoke;
-
-            Assert.IsNull(invoke.Error);
-            Assert.AreSame(myState, invoke.UserState);
-            Assert.AreEqual("Echo: TestInvoke", invoke.Value);
-        }
-
-        /// <summary>
-        /// Test that ValidationErrors for invoke are properly returned.
-        /// </summary>
-        [TestMethod]
-        public async Task Invoke_ValidationErrors()
-        {
-            var mockDomainClient = new CitiesMockDomainClient();
-            ValidationResult[] validationErrors = new ValidationResult[] { new ValidationResult("Foo", new string[] { "Bar" }) };
-            mockDomainClient.InvokeCompletedResult = Task.FromResult(new InvokeCompletedResult(null, validationErrors));
-            Cities.CityDomainContext ctx = new Cities.CityDomainContext(mockDomainClient);
-            string myState = "Test User State";
-
-            InvokeOperation invoke = ctx.Echo("TestInvoke", TestHelperMethods.DefaultOperationAction, myState);
-
-            await invoke;
-
-            Assert.IsNotNull(invoke.Error);
-            Assert.AreSame(myState, invoke.UserState);
-
-            Assert.AreSequenceEqual(validationErrors, (ICollection)invoke.ValidationErrors);
-
-            // verify the exception properties
-            var ex = (DomainOperationException)invoke.Error;
-            Assert.AreEqual(OperationErrorStatus.ValidationFailed, ex.Status);
-            Assert.AreSequenceEqual(validationErrors, (ICollection)ex.ValidationErrors);
-            Assert.AreEqual(string.Format(Resource.DomainContext_InvokeOperationFailed_Validation, "Echo"), ex.Message);
-        }
-
-        /// <summary>
         /// Test case where DomainClient do cancel on cancellation request
         /// </summary>
         [TestMethod]
@@ -126,6 +80,16 @@ namespace OpenRiaServices.Client.Test
 
             var res = await invokeTask;
             Assert.AreEqual("Res", res.Value);
+        }
+
+        [TestMethod]
+        public async Task InvokeAsync_ReturnsValue()
+        {
+            Cities.CityDomainContext ctx = new Cities.CityDomainContext(new CitiesMockDomainClient());
+
+            var result = await ctx.EchoAsync("TestInvoke", TestContext.CancellationToken);
+
+            Assert.AreEqual("Echo: TestInvoke", result.Value);
         }
 
         /// <summary>

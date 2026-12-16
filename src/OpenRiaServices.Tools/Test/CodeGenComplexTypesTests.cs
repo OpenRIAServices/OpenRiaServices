@@ -22,10 +22,8 @@ namespace OpenRiaServices.Tools.Test
 
             string[] codeContains = new string[]
             {
-                "public InvokeOperation Invoke1(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType, Action<InvokeOperation> callback, object userState)",
-                "public InvokeOperation Invoke1(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType)",
-                "public InvokeOperation Invoke2(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType, Action<InvokeOperation> callback, object userState)",
-                "public InvokeOperation Invoke2(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType)",
+                "public System.Threading.Tasks.Task<InvokeResult> Invoke1Async(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType, CancellationToken cancellationToken = default(CancellationToken))",
+                "public System.Threading.Tasks.Task<InvokeResult> Invoke2Async(ComplexCodeGen_SharedComplexType_SharedComplexTypes_CT complexType, CancellationToken cancellationToken = default(CancellationToken))",
             };
 
             // compiling is enough validation that the type does not appear twice
@@ -162,14 +160,10 @@ namespace OpenRiaServices.Tools.Test
                 "public void UpdateHomeAddress(ComplexType_Parent parent, Address newAddress)",
 
                 // invokes
-                "public InvokeOperation AppendMoreAddresses(IEnumerable<Address> addresses, Action<InvokeOperation> callback, object userState)",
-                "public InvokeOperation AppendMoreAddresses(IEnumerable<Address> addresses)",
-                "public InvokeOperation Bar(IEnumerable<Address> addresses, Action<InvokeOperation> callback, object userState)",
-                "public InvokeOperation Bar(IEnumerable<Address> addresses)",
-                "public InvokeOperation<IEnumerable<Address>> Foo(ContactInfo contact, Action<InvokeOperation<IEnumerable<Address>>> callback, object userState)",
-                "public InvokeOperation<IEnumerable<Address>> Foo(ContactInfo contact)",
-                "public InvokeOperation<IEnumerable<Phone>> GetAllPhoneNumbers(ContactInfo contact, Action<InvokeOperation<IEnumerable<Phone>>> callback, object userState)",
-                "public InvokeOperation<IEnumerable<Phone>> GetAllPhoneNumbers(ContactInfo contact)",
+                "public System.Threading.Tasks.Task<InvokeResult> AppendMoreAddressesAsync(IEnumerable<Address> addresses, CancellationToken cancellationToken = default(CancellationToken))",
+                "public System.Threading.Tasks.Task<InvokeResult> BarAsync(IEnumerable<Address> addresses, CancellationToken cancellationToken = default(CancellationToken))",
+                "public System.Threading.Tasks.Task<InvokeResult<IEnumerable<Address>>> FooAsync(ContactInfo contact, CancellationToken cancellationToken = default(CancellationToken))",
+                "public System.Threading.Tasks.Task<InvokeResult<IEnumerable<Phone>>> GetAllPhoneNumbersAsync(ContactInfo contact, CancellationToken cancellationToken = default(CancellationToken))",
             };
 
             CodeGenHelper.BaseSuccessTest(domainServices, codeContains, null);

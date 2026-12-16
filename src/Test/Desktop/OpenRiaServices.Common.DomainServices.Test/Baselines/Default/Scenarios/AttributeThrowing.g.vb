@@ -122,54 +122,12 @@ Namespace TestDomainServices
         ''' Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
         ''' </summary>
         ''' <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
-        ''' <param name="callback">Callback to invoke when the operation completes.</param>
-        ''' <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeThrowing(ByVal throwingInvokeParam As Integer, ByVal callback As Action(Of InvokeOperation(Of Boolean)), ByVal userState As Object) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
-            Return Me.InvokeOperation(Of Boolean)("InvokeThrowing", GetType(Boolean), parameters, true, callback, userState)
-        End Function
-        
-        'The following attributes were not generated:
-        '
-        '- An exception occurred generating the 'ThrowingInvokeMethodProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodAttribute'.
-        '
-        'Unable to generate the following attributes for parameter 'throwingInvokeParam' due to the following errors:
-        '
-        '- An exception occurred generating the 'ThrowingInvokeMethodParameterProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodParameterAttribute'.
-        '
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
-        ''' </summary>
-        ''' <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
-        ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        Public Overloads Function InvokeThrowing(ByVal throwingInvokeParam As Integer) As InvokeOperation(Of Boolean)
-            Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
-            parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
-            Return Me.InvokeOperation(Of Boolean)("InvokeThrowing", GetType(Boolean), parameters, true, Nothing, Nothing)
-        End Function
-        
-        'The following attributes were not generated:
-        '
-        '- An exception occurred generating the 'ThrowingInvokeMethodProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodAttribute'.
-        '
-        'Unable to generate the following attributes for parameter 'throwingInvokeParam' due to the following errors:
-        '
-        '- An exception occurred generating the 'ThrowingInvokeMethodParameterProperty' property on attribute of type 'TestDomainServices.ThrowingInvokeMethodParameterAttribute'.
-        '
-        ''' <summary>
-        ''' Asynchronously invokes the 'InvokeThrowing' method of the DomainService.
-        ''' </summary>
-        ''' <param name="throwingInvokeParam">The value for the 'throwingInvokeParam' parameter of this action.</param>
         ''' <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         ''' <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         Public Function InvokeThrowingAsync(ByVal throwingInvokeParam As Integer, Optional ByVal cancellationToken As CancellationToken = Nothing) As System.Threading.Tasks.Task(Of InvokeResult(Of Boolean))
             Dim parameters As Dictionary(Of String, Object) = New Dictionary(Of String, Object)()
             parameters.Add("throwingInvokeParam", throwingInvokeParam)
-            Me.ValidateMethod("InvokeThrowing", parameters)
+            Me.ValidateMethod("InvokeThrowingAsync", parameters, cancellationToken)
             Return Me.InvokeOperationAsync(Of Boolean)("InvokeThrowing", parameters, true, cancellationToken)
         End Function
         

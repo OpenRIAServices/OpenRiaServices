@@ -642,16 +642,9 @@ namespace OpenRiaServices.Tools.Test
         [Description("Create client proxies and verifies DomainService member name conflicts are reported correctly.")]
         public void TestClientCodeGen_ConflictResolution_OnlineMethods()
         {
-            ConsoleLogger logger = new ConsoleLogger();
-            string generatedCode = TestHelper.GenerateCode("C#", typeof(OnlineMethodConflict), logger);
+            string generatedCode = TestHelper.GenerateCodeAssertSuccess("C#", typeof(OnlineMethodConflict));
 
-            // Verify the task failed
-            string error = string.Format(Resource.ClientCodeGen_NamingCollision_MemberAlreadyExists, "OnlineMethodConflict", "Entities");
-            TestHelper.AssertCodeGenFailure(generatedCode, logger, error);
-
-            // Validate error list
-            Assert.HasCount(1, logger.ErrorMessages);
-            Assert.IsEmpty(logger.WarningMessages);
+            TestHelper.AssertGeneratedCodeContains(generatedCode, "EntitiesAsync(");
         }
 
         [TestMethod]

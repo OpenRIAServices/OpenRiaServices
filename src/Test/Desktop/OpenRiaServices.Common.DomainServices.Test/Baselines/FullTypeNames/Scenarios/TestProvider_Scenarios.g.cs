@@ -7919,56 +7919,12 @@ namespace TestDomainServices
         /// <summary>
         /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
         /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> callback, object userState)
-        {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingAndThrowInvoke()
-        {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, null, null);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingAndThrowInvoke' method of the DomainService.
-        /// </summary>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the work</param>
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> GetCitiesWithCachingAndThrowInvokeAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingAndThrowInvoke", null);
+            this.ValidateMethod("GetCitiesWithCachingAndThrowInvokeAsync", null, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingAndThrowInvoke", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingInvoke(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> callback, object userState)
-        {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'GetCitiesWithCachingInvoke' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>> GetCitiesWithCachingInvoke()
-        {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>), null, false, null, null);
         }
         
         /// <summary>
@@ -7978,36 +7934,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>> GetCitiesWithCachingInvokeAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("GetCitiesWithCachingInvoke", null);
+            this.ValidateMethod("GetCitiesWithCachingInvokeAsync", null, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.CityWithCacheData>>("GetCitiesWithCachingInvoke", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> IncrementBid1ForA(global::TestDomainServices.A a, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<int>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForA' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> IncrementBid1ForA(global::TestDomainServices.A a)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForA", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8020,40 +7948,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
-            this.ValidateMethod("IncrementBid1ForA", parameters);
+            this.ValidateMethod("IncrementBid1ForAAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("IncrementBid1ForA", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="delta">The value for the 'delta' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> IncrementBid1ForABy(global::TestDomainServices.A a, [global::System.ComponentModel.DataAnnotations.RangeAttribute(5, 10)] int delta, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<int>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'IncrementBid1ForABy' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="delta">The value for the 'delta' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> IncrementBid1ForABy(global::TestDomainServices.A a, [global::System.ComponentModel.DataAnnotations.RangeAttribute(5, 10)] int delta)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
-            return this.InvokeOperation<int>("IncrementBid1ForABy", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8068,44 +7964,8 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("a", a);
             parameters.Add("delta", delta);
-            this.ValidateMethod("IncrementBid1ForABy", parameters);
+            this.ValidateMethod("IncrementBid1ForAByAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("IncrementBid1ForABy", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> InvokeOperationWithParamValidation([global::System.ComponentModel.DataAnnotations.RangeAttribute(0, 10)] int a, [global::System.ComponentModel.DataAnnotations.StringLengthAttribute(2)] string b, global::TestDomainServices.CityWithCacheData entity, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<bool>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("b", b);
-            parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
-            return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOperationWithParamValidation' method of the DomainService.
-        /// </summary>
-        /// <param name="a">The value for the 'a' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> InvokeOperationWithParamValidation([global::System.ComponentModel.DataAnnotations.RangeAttribute(0, 10)] int a, [global::System.ComponentModel.DataAnnotations.StringLengthAttribute(2)] string b, global::TestDomainServices.CityWithCacheData entity)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("a", a);
-            parameters.Add("b", b);
-            parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
-            return this.InvokeOperation<bool>("InvokeOperationWithParamValidation", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8122,36 +7982,8 @@ namespace TestDomainServices
             parameters.Add("a", a);
             parameters.Add("b", b);
             parameters.Add("entity", entity);
-            this.ValidateMethod("InvokeOperationWithParamValidation", parameters);
+            this.ValidateMethod("InvokeOperationWithParamValidationAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("InvokeOperationWithParamValidation", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParam(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations> list, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParam' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParam(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations> list)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8164,36 +7996,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParam", parameters);
+            this.ValidateMethod("InvokeOpWithIEnumerableParamAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParam", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParamAndNoSideEffects(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations> list, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'InvokeOpWithIEnumerableParamAndNoSideEffects' method of the DomainService.
-        /// </summary>
-        /// <param name="list">The value for the 'list' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>> InvokeOpWithIEnumerableParamAndNoSideEffects(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations> list)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>), parameters, false, null, null);
         }
         
         /// <summary>
@@ -8206,30 +8010,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("list", list);
-            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters);
+            this.ValidateMethod("InvokeOpWithIEnumerableParamAndNoSideEffectsAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.TestEntityForInvokeOperations>>("InvokeOpWithIEnumerableParamAndNoSideEffects", parameters, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation MethodRequiresAuthentication(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
-            return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'MethodRequiresAuthentication' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation MethodRequiresAuthentication()
-        {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
-            return this.InvokeOperation("MethodRequiresAuthentication", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -8239,30 +8021,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> MethodRequiresAuthenticationAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("MethodRequiresAuthentication", null);
+            this.ValidateMethod("MethodRequiresAuthenticationAsync", null, cancellationToken);
             return this.InvokeOperationAsync("MethodRequiresAuthentication", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<string>> callback, object userState)
-        {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithoutSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithoutSideEffects_Online()
-        {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithoutSideEffects_Online", typeof(string), null, false, null, null);
         }
         
         /// <summary>
@@ -8272,30 +8032,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<string>> ReturnHttpMethodWithoutSideEffects_OnlineAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_Online", null);
+            this.ValidateMethod("ReturnHttpMethodWithoutSideEffects_OnlineAsync", null, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithoutSideEffects_Online", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online(global::System.Action<global::OpenRiaServices.Client.InvokeOperation<string>> callback, object userState)
-        {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnHttpMethodWithSideEffects_Online' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnHttpMethodWithSideEffects_Online()
-        {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
-            return this.InvokeOperation<string>("ReturnHttpMethodWithSideEffects_Online", typeof(string), null, true, null, null);
         }
         
         /// <summary>
@@ -8305,36 +8043,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult<string>> ReturnHttpMethodWithSideEffects_OnlineAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ReturnHttpMethodWithSideEffects_Online", null);
+            this.ValidateMethod("ReturnHttpMethodWithSideEffects_OnlineAsync", null, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnHttpMethodWithSideEffects_Online", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte[]> ReturnsBinary_Online(byte[] value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<byte[]>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBinary_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte[]> ReturnsBinary_Online(byte[] value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsBinary_Online", typeof(byte[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8347,36 +8057,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBinary_Online", parameters);
+            this.ValidateMethod("ReturnsBinary_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte[]>("ReturnsBinary_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> ReturnsBoolean_Online(bool value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<bool>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
-            return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> ReturnsBoolean_Online(bool value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
-            return this.InvokeOperation<bool>("ReturnsBoolean_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8389,36 +8071,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsBoolean_Online", parameters);
+            this.ValidateMethod("ReturnsBoolean_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("ReturnsBoolean_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte> ReturnsByte_Online(byte value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<byte>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
-            return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte> ReturnsByte_Online(byte value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
-            return this.InvokeOperation<byte>("ReturnsByte_Online", typeof(byte), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8431,36 +8085,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByte_Online", parameters);
+            this.ValidateMethod("ReturnsByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte>("ReturnsByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte[]> ReturnsByteArray_Online(byte[] value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<byte[]>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsByteArray_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<byte[]> ReturnsByteArray_Online(byte[] value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
-            return this.InvokeOperation<byte[]>("ReturnsByteArray_Online", typeof(byte[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8473,36 +8099,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsByteArray_Online", parameters);
+            this.ValidateMethod("ReturnsByteArray_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<byte[]>("ReturnsByteArray_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<char> ReturnsChar_Online(char value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<char>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
-            return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<char> ReturnsChar_Online(char value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
-            return this.InvokeOperation<char>("ReturnsChar_Online", typeof(char), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8515,36 +8113,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsChar_Online", parameters);
+            this.ValidateMethod("ReturnsChar_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<char>("ReturnsChar_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime> ReturnsDateTime_Online(global::System.DateTime value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
-            return this.InvokeOperation<global::System.DateTime>("ReturnsDateTime_Online", typeof(global::System.DateTime), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime> ReturnsDateTime_Online(global::System.DateTime value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
-            return this.InvokeOperation<global::System.DateTime>("ReturnsDateTime_Online", typeof(global::System.DateTime), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8557,36 +8127,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTime_Online", parameters);
+            this.ValidateMethod("ReturnsDateTime_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.DateTime>("ReturnsDateTime_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset> ReturnsDateTimeOffset_Online(global::System.DateTimeOffset value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(global::System.DateTimeOffset), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset> ReturnsDateTimeOffset_Online(global::System.DateTimeOffset value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", typeof(global::System.DateTimeOffset), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8599,36 +8141,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffset_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimeOffset_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.DateTimeOffset>("ReturnsDateTimeOffset_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset[]> ReturnsDateTimeOffsets_Online(global::System.DateTimeOffset[] value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset[]>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
-            return this.InvokeOperation<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(global::System.DateTimeOffset[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimeOffsets_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTimeOffset[]> ReturnsDateTimeOffsets_Online(global::System.DateTimeOffset[] value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
-            return this.InvokeOperation<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", typeof(global::System.DateTimeOffset[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8641,36 +8155,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimeOffsets_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimeOffsets_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.DateTimeOffset[]>("ReturnsDateTimeOffsets_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime[]> ReturnsDateTimes_Online(global::System.DateTime[] value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime[]>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
-            return this.InvokeOperation<global::System.DateTime[]>("ReturnsDateTimes_Online", typeof(global::System.DateTime[]), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDateTimes_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.DateTime[]> ReturnsDateTimes_Online(global::System.DateTime[] value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
-            return this.InvokeOperation<global::System.DateTime[]>("ReturnsDateTimes_Online", typeof(global::System.DateTime[]), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8683,36 +8169,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDateTimes_Online", parameters);
+            this.ValidateMethod("ReturnsDateTimes_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.DateTime[]>("ReturnsDateTimes_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<decimal> ReturnsDecimal_Online(decimal value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<decimal>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
-            return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<decimal> ReturnsDecimal_Online(decimal value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
-            return this.InvokeOperation<decimal>("ReturnsDecimal_Online", typeof(decimal), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8725,36 +8183,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDecimal_Online", parameters);
+            this.ValidateMethod("ReturnsDecimal_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<decimal>("ReturnsDecimal_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>> ReturnsDictionary(global::System.Collections.Generic.Dictionary<string, int> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", typeof(global::System.Collections.Generic.Dictionary<string, int>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDictionary' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>> ReturnsDictionary(global::System.Collections.Generic.Dictionary<string, int> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", typeof(global::System.Collections.Generic.Dictionary<string, int>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8767,36 +8197,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDictionary", parameters);
+            this.ValidateMethod("ReturnsDictionaryAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.Dictionary<string, int>>("ReturnsDictionary", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<double> ReturnsDouble_Online(double value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<double>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
-            return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<double> ReturnsDouble_Online(double value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
-            return this.InvokeOperation<double>("ReturnsDouble_Online", typeof(double), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8809,40 +8211,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsDouble_Online", parameters);
+            this.ValidateMethod("ReturnsDouble_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<double>("ReturnsDouble_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.MixedType> ReturnsEntity_Online(global::TestDomainServices.MixedType value, string id, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.MixedType>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
-            return this.InvokeOperation<global::TestDomainServices.MixedType>("ReturnsEntity_Online", typeof(global::TestDomainServices.MixedType), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntity_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="id">The value for the 'id' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.MixedType> ReturnsEntity_Online(global::TestDomainServices.MixedType value, string id)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
-            return this.InvokeOperation<global::TestDomainServices.MixedType>("ReturnsEntity_Online", typeof(global::TestDomainServices.MixedType), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8857,36 +8227,8 @@ namespace TestDomainServices
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
             parameters.Add("id", id);
-            this.ValidateMethod("ReturnsEntity_Online", parameters);
+            this.ValidateMethod("ReturnsEntity_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::TestDomainServices.MixedType>("ReturnsEntity_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>> ReturnsEntityCollection_Online(int value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEntityCollection_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>> ReturnsEntityCollection_Online(int value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", typeof(global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8899,36 +8241,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEntityCollection_Online", parameters);
+            this.ValidateMethod("ReturnsEntityCollection_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::TestDomainServices.MixedType>>("ReturnsEntityCollection_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.TestEnum> ReturnsEnum_Online(global::TestDomainServices.TestEnum value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.TestEnum>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
-            return this.InvokeOperation<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", typeof(global::TestDomainServices.TestEnum), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::TestDomainServices.TestEnum> ReturnsEnum_Online(global::TestDomainServices.TestEnum value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
-            return this.InvokeOperation<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", typeof(global::TestDomainServices.TestEnum), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8941,36 +8255,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsEnum_Online", parameters);
+            this.ValidateMethod("ReturnsEnum_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::TestDomainServices.TestEnum>("ReturnsEnum_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Guid> ReturnsGuid_Online(global::System.Guid value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Guid>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
-            return this.InvokeOperation<global::System.Guid>("ReturnsGuid_Online", typeof(global::System.Guid), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Guid> ReturnsGuid_Online(global::System.Guid value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
-            return this.InvokeOperation<global::System.Guid>("ReturnsGuid_Online", typeof(global::System.Guid), parameters, true, null, null);
         }
         
         /// <summary>
@@ -8983,36 +8269,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsGuid_Online", parameters);
+            this.ValidateMethod("ReturnsGuid_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Guid>("ReturnsGuid_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<short> ReturnsInt16_Online(short value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<short>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
-            return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<short> ReturnsInt16_Online(short value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
-            return this.InvokeOperation<short>("ReturnsInt16_Online", typeof(short), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9025,36 +8283,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt16_Online", parameters);
+            this.ValidateMethod("ReturnsInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<short>("ReturnsInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> ReturnsInt32_Online(int value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<int>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
-            return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> ReturnsInt32_Online(int value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
-            return this.InvokeOperation<int>("ReturnsInt32_Online", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9067,36 +8297,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt32_Online", parameters);
+            this.ValidateMethod("ReturnsInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("ReturnsInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<long> ReturnsInt64_Online(long value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<long>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
-            return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<long> ReturnsInt64_Online(long value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
-            return this.InvokeOperation<long>("ReturnsInt64_Online", typeof(long), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9109,36 +8311,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsInt64_Online", parameters);
+            this.ValidateMethod("ReturnsInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<long>("ReturnsInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<bool>> ReturnsNullableBoolean_Online(global::System.Nullable<bool> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<bool>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(global::System.Nullable<bool>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableBoolean_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<bool>> ReturnsNullableBoolean_Online(global::System.Nullable<bool> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", typeof(global::System.Nullable<bool>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9151,36 +8325,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableBoolean_Online", parameters);
+            this.ValidateMethod("ReturnsNullableBoolean_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<bool>>("ReturnsNullableBoolean_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<byte>> ReturnsNullableByte_Online(global::System.Nullable<byte> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<byte>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<byte>>("ReturnsNullableByte_Online", typeof(global::System.Nullable<byte>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<byte>> ReturnsNullableByte_Online(global::System.Nullable<byte> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<byte>>("ReturnsNullableByte_Online", typeof(global::System.Nullable<byte>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9193,36 +8339,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableByte_Online", parameters);
+            this.ValidateMethod("ReturnsNullableByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<byte>>("ReturnsNullableByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<char>> ReturnsNullableChar_Online(global::System.Nullable<char> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<char>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<char>>("ReturnsNullableChar_Online", typeof(global::System.Nullable<char>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableChar_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<char>> ReturnsNullableChar_Online(global::System.Nullable<char> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<char>>("ReturnsNullableChar_Online", typeof(global::System.Nullable<char>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9235,36 +8353,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableChar_Online", parameters);
+            this.ValidateMethod("ReturnsNullableChar_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<char>>("ReturnsNullableChar_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTime>> ReturnsNullableDateTime_Online(global::System.Nullable<global::System.DateTime> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTime>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", typeof(global::System.Nullable<global::System.DateTime>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTime_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTime>> ReturnsNullableDateTime_Online(global::System.Nullable<global::System.DateTime> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", typeof(global::System.Nullable<global::System.DateTime>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9277,36 +8367,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTime_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDateTime_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.DateTime>>("ReturnsNullableDateTime_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>> ReturnsNullableDateTimeOffset_Online(global::System.Nullable<global::System.DateTimeOffset> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(global::System.Nullable<global::System.DateTimeOffset>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDateTimeOffset_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>> ReturnsNullableDateTimeOffset_Online(global::System.Nullable<global::System.DateTimeOffset> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", typeof(global::System.Nullable<global::System.DateTimeOffset>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9319,36 +8381,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDateTimeOffset_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDateTimeOffset_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.DateTimeOffset>>("ReturnsNullableDateTimeOffset_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<decimal>> ReturnsNullableDecimal_Online(global::System.Nullable<decimal> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<decimal>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(global::System.Nullable<decimal>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDecimal_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<decimal>> ReturnsNullableDecimal_Online(global::System.Nullable<decimal> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", typeof(global::System.Nullable<decimal>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9361,36 +8395,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDecimal_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDecimal_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<decimal>>("ReturnsNullableDecimal_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<double>> ReturnsNullableDouble_Online(global::System.Nullable<double> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<double>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<double>>("ReturnsNullableDouble_Online", typeof(global::System.Nullable<double>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableDouble_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<double>> ReturnsNullableDouble_Online(global::System.Nullable<double> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<double>>("ReturnsNullableDouble_Online", typeof(global::System.Nullable<double>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9403,36 +8409,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableDouble_Online", parameters);
+            this.ValidateMethod("ReturnsNullableDouble_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<double>>("ReturnsNullableDouble_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>> ReturnsNullableEnum_Online(global::System.Nullable<global::TestDomainServices.TestEnum> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", typeof(global::System.Nullable<global::TestDomainServices.TestEnum>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableEnum_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>> ReturnsNullableEnum_Online(global::System.Nullable<global::TestDomainServices.TestEnum> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", typeof(global::System.Nullable<global::TestDomainServices.TestEnum>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9445,36 +8423,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableEnum_Online", parameters);
+            this.ValidateMethod("ReturnsNullableEnum_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<global::TestDomainServices.TestEnum>>("ReturnsNullableEnum_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.Guid>> ReturnsNullableGuid_Online(global::System.Nullable<global::System.Guid> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.Guid>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", typeof(global::System.Nullable<global::System.Guid>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableGuid_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.Guid>> ReturnsNullableGuid_Online(global::System.Nullable<global::System.Guid> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", typeof(global::System.Nullable<global::System.Guid>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9487,36 +8437,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableGuid_Online", parameters);
+            this.ValidateMethod("ReturnsNullableGuid_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.Guid>>("ReturnsNullableGuid_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<short>> ReturnsNullableInt16_Online(global::System.Nullable<short> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<short>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<short>>("ReturnsNullableInt16_Online", typeof(global::System.Nullable<short>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<short>> ReturnsNullableInt16_Online(global::System.Nullable<short> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<short>>("ReturnsNullableInt16_Online", typeof(global::System.Nullable<short>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9529,36 +8451,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt16_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<short>>("ReturnsNullableInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<int>> ReturnsNullableInt32_Online(global::System.Nullable<int> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<int>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<int>>("ReturnsNullableInt32_Online", typeof(global::System.Nullable<int>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<int>> ReturnsNullableInt32_Online(global::System.Nullable<int> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<int>>("ReturnsNullableInt32_Online", typeof(global::System.Nullable<int>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9571,36 +8465,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt32_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<int>>("ReturnsNullableInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<long>> ReturnsNullableInt64_Online(global::System.Nullable<long> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<long>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<long>>("ReturnsNullableInt64_Online", typeof(global::System.Nullable<long>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<long>> ReturnsNullableInt64_Online(global::System.Nullable<long> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<long>>("ReturnsNullableInt64_Online", typeof(global::System.Nullable<long>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9613,36 +8479,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableInt64_Online", parameters);
+            this.ValidateMethod("ReturnsNullableInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<long>>("ReturnsNullableInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<sbyte>> ReturnsNullableSByte_Online(global::System.Nullable<sbyte> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<sbyte>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(global::System.Nullable<sbyte>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<sbyte>> ReturnsNullableSByte_Online(global::System.Nullable<sbyte> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", typeof(global::System.Nullable<sbyte>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9655,36 +8493,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSByte_Online", parameters);
+            this.ValidateMethod("ReturnsNullableSByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<sbyte>>("ReturnsNullableSByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<float>> ReturnsNullableSingle_Online(global::System.Nullable<float> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<float>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<float>>("ReturnsNullableSingle_Online", typeof(global::System.Nullable<float>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<float>> ReturnsNullableSingle_Online(global::System.Nullable<float> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<float>>("ReturnsNullableSingle_Online", typeof(global::System.Nullable<float>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9697,36 +8507,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableSingle_Online", parameters);
+            this.ValidateMethod("ReturnsNullableSingle_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<float>>("ReturnsNullableSingle_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.TimeSpan>> ReturnsNullableTimeSpan_Online(global::System.Nullable<global::System.TimeSpan> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.TimeSpan>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(global::System.Nullable<global::System.TimeSpan>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<global::System.TimeSpan>> ReturnsNullableTimeSpan_Online(global::System.Nullable<global::System.TimeSpan> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", typeof(global::System.Nullable<global::System.TimeSpan>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9739,36 +8521,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableTimeSpan_Online", parameters);
+            this.ValidateMethod("ReturnsNullableTimeSpan_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<global::System.TimeSpan>>("ReturnsNullableTimeSpan_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ushort>> ReturnsNullableUInt16_Online(global::System.Nullable<ushort> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ushort>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(global::System.Nullable<ushort>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ushort>> ReturnsNullableUInt16_Online(global::System.Nullable<ushort> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", typeof(global::System.Nullable<ushort>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9781,36 +8535,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt16_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<ushort>>("ReturnsNullableUInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<uint>> ReturnsNullableUInt32_Online(global::System.Nullable<uint> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<uint>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(global::System.Nullable<uint>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<uint>> ReturnsNullableUInt32_Online(global::System.Nullable<uint> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", typeof(global::System.Nullable<uint>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9823,36 +8549,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt32_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<uint>>("ReturnsNullableUInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ulong>> ReturnsNullableUInt64_Online(global::System.Nullable<ulong> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ulong>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(global::System.Nullable<ulong>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsNullableUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Nullable<ulong>> ReturnsNullableUInt64_Online(global::System.Nullable<ulong> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
-            return this.InvokeOperation<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", typeof(global::System.Nullable<ulong>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9865,36 +8563,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsNullableUInt64_Online", parameters);
+            this.ValidateMethod("ReturnsNullableUInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Nullable<ulong>>("ReturnsNullableUInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<sbyte> ReturnsSByte_Online(sbyte value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<sbyte>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
-            return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSByte_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<sbyte> ReturnsSByte_Online(sbyte value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
-            return this.InvokeOperation<sbyte>("ReturnsSByte_Online", typeof(sbyte), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9907,36 +8577,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSByte_Online", parameters);
+            this.ValidateMethod("ReturnsSByte_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<sbyte>("ReturnsSByte_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<float> ReturnsSingle_Online(float value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<float>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
-            return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsSingle_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<float> ReturnsSingle_Online(float value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
-            return this.InvokeOperation<float>("ReturnsSingle_Online", typeof(float), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9949,36 +8591,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsSingle_Online", parameters);
+            this.ValidateMethod("ReturnsSingle_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<float>("ReturnsSingle_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnsString_Online(string value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<string>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
-            return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsString_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<string> ReturnsString_Online(string value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
-            return this.InvokeOperation<string>("ReturnsString_Online", typeof(string), parameters, true, null, null);
         }
         
         /// <summary>
@@ -9991,36 +8605,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsString_Online", parameters);
+            this.ValidateMethod("ReturnsString_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<string>("ReturnsString_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>> ReturnsStrings_Online(global::System.Collections.Generic.IEnumerable<string> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", typeof(global::System.Collections.Generic.IEnumerable<string>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsStrings_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>> ReturnsStrings_Online(global::System.Collections.Generic.IEnumerable<string> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", typeof(global::System.Collections.Generic.IEnumerable<string>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10033,36 +8619,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsStrings_Online", parameters);
+            this.ValidateMethod("ReturnsStrings_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<string>>("ReturnsStrings_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.TimeSpan> ReturnsTimeSpan_Online(global::System.TimeSpan value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.TimeSpan>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
-            return this.InvokeOperation<global::System.TimeSpan>("ReturnsTimeSpan_Online", typeof(global::System.TimeSpan), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpan_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.TimeSpan> ReturnsTimeSpan_Online(global::System.TimeSpan value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
-            return this.InvokeOperation<global::System.TimeSpan>("ReturnsTimeSpan_Online", typeof(global::System.TimeSpan), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10075,36 +8633,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpan_Online", parameters);
+            this.ValidateMethod("ReturnsTimeSpan_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.TimeSpan>("ReturnsTimeSpan_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>> ReturnsTimeSpans_Online(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan> value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", typeof(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsTimeSpans_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>> ReturnsTimeSpans_Online(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan> value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
-            return this.InvokeOperation<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", typeof(global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10117,36 +8647,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsTimeSpans_Online", parameters);
+            this.ValidateMethod("ReturnsTimeSpans_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Collections.Generic.IEnumerable<global::System.TimeSpan>>("ReturnsTimeSpans_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<ushort> ReturnsUInt16_Online(ushort value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<ushort>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
-            return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt16_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<ushort> ReturnsUInt16_Online(ushort value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
-            return this.InvokeOperation<ushort>("ReturnsUInt16_Online", typeof(ushort), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10159,36 +8661,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt16_Online", parameters);
+            this.ValidateMethod("ReturnsUInt16_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ushort>("ReturnsUInt16_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<uint> ReturnsUInt32_Online(uint value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<uint>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
-            return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt32_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<uint> ReturnsUInt32_Online(uint value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
-            return this.InvokeOperation<uint>("ReturnsUInt32_Online", typeof(uint), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10201,36 +8675,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt32_Online", parameters);
+            this.ValidateMethod("ReturnsUInt32_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<uint>("ReturnsUInt32_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<ulong> ReturnsUInt64_Online(ulong value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<ulong>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
-            return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUInt64_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<ulong> ReturnsUInt64_Online(ulong value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
-            return this.InvokeOperation<ulong>("ReturnsUInt64_Online", typeof(ulong), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10243,36 +8689,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUInt64_Online", parameters);
+            this.ValidateMethod("ReturnsUInt64_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<ulong>("ReturnsUInt64_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Uri> ReturnsUri_Online(global::System.Uri value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Uri>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
-            return this.InvokeOperation<global::System.Uri>("ReturnsUri_Online", typeof(global::System.Uri), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsUri_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Uri> ReturnsUri_Online(global::System.Uri value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
-            return this.InvokeOperation<global::System.Uri>("ReturnsUri_Online", typeof(global::System.Uri), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10285,36 +8703,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsUri_Online", parameters);
+            this.ValidateMethod("ReturnsUri_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Uri>("ReturnsUri_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Xml.Linq.XElement> ReturnsXElement(global::System.Xml.Linq.XElement value, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<global::System.Xml.Linq.XElement>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
-            return this.InvokeOperation<global::System.Xml.Linq.XElement>("ReturnsXElement", typeof(global::System.Xml.Linq.XElement), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ReturnsXElement' method of the DomainService.
-        /// </summary>
-        /// <param name="value">The value for the 'value' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<global::System.Xml.Linq.XElement> ReturnsXElement(global::System.Xml.Linq.XElement value)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
-            return this.InvokeOperation<global::System.Xml.Linq.XElement>("ReturnsXElement", typeof(global::System.Xml.Linq.XElement), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10327,36 +8717,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("value", value);
-            this.ValidateMethod("ReturnsXElement", parameters);
+            this.ValidateMethod("ReturnsXElementAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<global::System.Xml.Linq.XElement>("ReturnsXElement", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        /// </summary>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<double> RoundtripDouble(double d, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<double>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
-            return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'RoundtripDouble' method of the DomainService.
-        /// </summary>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<double> RoundtripDouble(double d)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
-            return this.InvokeOperation<double>("RoundtripDouble", typeof(double), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10369,154 +8731,8 @@ namespace TestDomainServices
         {
             global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
             parameters.Add("d", d);
-            this.ValidateMethod("RoundtripDouble", parameters);
+            this.ValidateMethod("RoundtripDoubleAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<double>("RoundtripDouble", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="dec">The value for the 'dec' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestNullable_Online(
-                    global::TestDomainServices.MixedType entity, 
-                    global::System.Nullable<bool> b1, 
-                    global::System.Nullable<byte> b2, 
-                    global::System.Nullable<sbyte> sb, 
-                    global::System.Nullable<short> int16, 
-                    global::System.Nullable<ushort> uint16, 
-                    global::System.Nullable<int> int32, 
-                    global::System.Nullable<uint> uint32, 
-                    global::System.Nullable<long> int64, 
-                    global::System.Nullable<ulong> uint64, 
-                    global::System.Nullable<char> ch, 
-                    global::System.Nullable<double> d, 
-                    global::System.Nullable<float> s, 
-                    global::System.Nullable<decimal> dec, 
-                    global::System.Nullable<global::System.DateTime> dt, 
-                    global::System.Nullable<global::System.TimeSpan> ts, 
-                    global::System.Nullable<global::System.Guid> g, 
-                    global::System.Nullable<global::TestDomainServices.TestEnum> en, 
-                    global::System.Collections.Generic.IEnumerable<global::System.Nullable<global::System.TimeSpan>> nullableTimeSpans, 
-                    global::System.Nullable<global::System.DateTimeOffset> dto, 
-                    global::System.Action<global::OpenRiaServices.Client.InvokeOperation<bool>> callback, 
-                    object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            parameters.Add("dec", dec);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("g", g);
-            parameters.Add("en", en);
-            parameters.Add("nullableTimeSpans", nullableTimeSpans);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
-            return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestNullable_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="dec">The value for the 'dec' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="nullableTimeSpans">The value for the 'nullableTimeSpans' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestNullable_Online(
-                    global::TestDomainServices.MixedType entity, 
-                    global::System.Nullable<bool> b1, 
-                    global::System.Nullable<byte> b2, 
-                    global::System.Nullable<sbyte> sb, 
-                    global::System.Nullable<short> int16, 
-                    global::System.Nullable<ushort> uint16, 
-                    global::System.Nullable<int> int32, 
-                    global::System.Nullable<uint> uint32, 
-                    global::System.Nullable<long> int64, 
-                    global::System.Nullable<ulong> uint64, 
-                    global::System.Nullable<char> ch, 
-                    global::System.Nullable<double> d, 
-                    global::System.Nullable<float> s, 
-                    global::System.Nullable<decimal> dec, 
-                    global::System.Nullable<global::System.DateTime> dt, 
-                    global::System.Nullable<global::System.TimeSpan> ts, 
-                    global::System.Nullable<global::System.Guid> g, 
-                    global::System.Nullable<global::TestDomainServices.TestEnum> en, 
-                    global::System.Collections.Generic.IEnumerable<global::System.Nullable<global::System.TimeSpan>> nullableTimeSpans, 
-                    global::System.Nullable<global::System.DateTimeOffset> dto)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            parameters.Add("dec", dec);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("g", g);
-            parameters.Add("en", en);
-            parameters.Add("nullableTimeSpans", nullableTimeSpans);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
-            return this.InvokeOperation<bool>("TestNullable_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10588,109 +8804,8 @@ namespace TestDomainServices
             parameters.Add("en", en);
             parameters.Add("nullableTimeSpans", nullableTimeSpans);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestNullable_Online", parameters);
+            this.ValidateMethod("TestNullable_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestNullable_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="strings">The value for the 'strings' parameter of this action.</param>
-        /// <param name="uri">The value for the 'uri' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="guids">The value for the 'guids' parameter of this action.</param>
-        /// <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestPredefined_Online(
-                    global::TestDomainServices.MixedType entity, 
-                    string s, 
-                    decimal d, 
-                    global::System.DateTime dt, 
-                    global::System.TimeSpan ts, 
-                    global::System.Collections.Generic.IEnumerable<string> strings, 
-                    global::System.Uri uri, 
-                    global::System.Guid g, 
-                    byte[] b, 
-                    global::System.Xml.Linq.XElement x, 
-                    byte[] bArray, 
-                    global::TestDomainServices.TestEnum en, 
-                    global::System.Guid[] guids, 
-                    ulong[] ulongs, 
-                    global::System.DateTimeOffset dto, 
-                    global::System.Action<global::OpenRiaServices.Client.InvokeOperation<bool>> callback, 
-                    object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("s", s);
-            parameters.Add("d", d);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("strings", strings);
-            parameters.Add("uri", uri);
-            parameters.Add("g", g);
-            parameters.Add("b", b);
-            parameters.Add("x", x);
-            parameters.Add("bArray", bArray);
-            parameters.Add("en", en);
-            parameters.Add("guids", guids);
-            parameters.Add("ulongs", ulongs);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
-            return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPredefined_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="dt">The value for the 'dt' parameter of this action.</param>
-        /// <param name="ts">The value for the 'ts' parameter of this action.</param>
-        /// <param name="strings">The value for the 'strings' parameter of this action.</param>
-        /// <param name="uri">The value for the 'uri' parameter of this action.</param>
-        /// <param name="g">The value for the 'g' parameter of this action.</param>
-        /// <param name="b">The value for the 'b' parameter of this action.</param>
-        /// <param name="x">The value for the 'x' parameter of this action.</param>
-        /// <param name="bArray">The value for the 'bArray' parameter of this action.</param>
-        /// <param name="en">The value for the 'en' parameter of this action.</param>
-        /// <param name="guids">The value for the 'guids' parameter of this action.</param>
-        /// <param name="ulongs">The value for the 'ulongs' parameter of this action.</param>
-        /// <param name="dto">The value for the 'dto' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestPredefined_Online(global::TestDomainServices.MixedType entity, string s, decimal d, global::System.DateTime dt, global::System.TimeSpan ts, global::System.Collections.Generic.IEnumerable<string> strings, global::System.Uri uri, global::System.Guid g, byte[] b, global::System.Xml.Linq.XElement x, byte[] bArray, global::TestDomainServices.TestEnum en, global::System.Guid[] guids, ulong[] ulongs, global::System.DateTimeOffset dto)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("s", s);
-            parameters.Add("d", d);
-            parameters.Add("dt", dt);
-            parameters.Add("ts", ts);
-            parameters.Add("strings", strings);
-            parameters.Add("uri", uri);
-            parameters.Add("g", g);
-            parameters.Add("b", b);
-            parameters.Add("x", x);
-            parameters.Add("bArray", bArray);
-            parameters.Add("en", en);
-            parameters.Add("guids", guids);
-            parameters.Add("ulongs", ulongs);
-            parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
-            return this.InvokeOperation<bool>("TestPredefined_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10747,84 +8862,8 @@ namespace TestDomainServices
             parameters.Add("guids", guids);
             parameters.Add("ulongs", ulongs);
             parameters.Add("dto", dto);
-            this.ValidateMethod("TestPredefined_Online", parameters);
+            this.ValidateMethod("TestPredefined_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestPredefined_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestPrimitive_Online(global::TestDomainServices.MixedType entity, bool b1, byte b2, sbyte sb, short int16, ushort uint16, int int32, uint uint32, long int64, ulong uint64, char ch, double d, float s, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<bool>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
-            return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'TestPrimitive_Online' method of the DomainService.
-        /// </summary>
-        /// <param name="entity">The value for the 'entity' parameter of this action.</param>
-        /// <param name="b1">The value for the 'b1' parameter of this action.</param>
-        /// <param name="b2">The value for the 'b2' parameter of this action.</param>
-        /// <param name="sb">The value for the 'sb' parameter of this action.</param>
-        /// <param name="int16">The value for the 'int16' parameter of this action.</param>
-        /// <param name="uint16">The value for the 'uint16' parameter of this action.</param>
-        /// <param name="int32">The value for the 'int32' parameter of this action.</param>
-        /// <param name="uint32">The value for the 'uint32' parameter of this action.</param>
-        /// <param name="int64">The value for the 'int64' parameter of this action.</param>
-        /// <param name="uint64">The value for the 'uint64' parameter of this action.</param>
-        /// <param name="ch">The value for the 'ch' parameter of this action.</param>
-        /// <param name="d">The value for the 'd' parameter of this action.</param>
-        /// <param name="s">The value for the 's' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<bool> TestPrimitive_Online(global::TestDomainServices.MixedType entity, bool b1, byte b2, sbyte sb, short int16, ushort uint16, int int32, uint uint32, long int64, ulong uint64, char ch, double d, float s)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("entity", entity);
-            parameters.Add("b1", b1);
-            parameters.Add("b2", b2);
-            parameters.Add("sb", sb);
-            parameters.Add("int16", int16);
-            parameters.Add("uint16", uint16);
-            parameters.Add("int32", int32);
-            parameters.Add("uint32", uint32);
-            parameters.Add("int64", int64);
-            parameters.Add("uint64", uint64);
-            parameters.Add("ch", ch);
-            parameters.Add("d", d);
-            parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
-            return this.InvokeOperation<bool>("TestPrimitive_Online", typeof(bool), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10861,30 +8900,8 @@ namespace TestDomainServices
             parameters.Add("ch", ch);
             parameters.Add("d", d);
             parameters.Add("s", s);
-            this.ValidateMethod("TestPrimitive_Online", parameters);
+            this.ValidateMethod("TestPrimitive_OnlineAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<bool>("TestPrimitive_Online", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation ThrowOnlineException(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("ThrowOnlineException", null);
-            return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowOnlineException' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation ThrowOnlineException()
-        {
-            this.ValidateMethod("ThrowOnlineException", null);
-            return this.InvokeOperation("ThrowOnlineException", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -10894,30 +8911,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> ThrowOnlineExceptionAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ThrowOnlineException", null);
+            this.ValidateMethod("ThrowOnlineExceptionAsync", null, cancellationToken);
             return this.InvokeOperationAsync("ThrowOnlineException", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation ThrowValidationException(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("ThrowValidationException", null);
-            return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'ThrowValidationException' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation ThrowValidationException()
-        {
-            this.ValidateMethod("ThrowValidationException", null);
-            return this.InvokeOperation("ThrowValidationException", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -10927,44 +8922,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> ThrowValidationExceptionAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("ThrowValidationException", null);
+            this.ValidateMethod("ThrowValidationExceptionAsync", null, cancellationToken);
             return this.InvokeOperationAsync("ThrowValidationException", null, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        /// </summary>
-        /// <param name="str">The value for the 'str' parameter of this action.</param>
-        /// <param name="integer">The value for the 'integer' parameter of this action.</param>
-        /// <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> VariousParameterTypes([global::System.ComponentModel.DataAnnotations.RequiredAttribute()] string str, int integer, bool boolean, global::System.Action<global::OpenRiaServices.Client.InvokeOperation<int>> callback, object userState)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("str", str);
-            parameters.Add("integer", integer);
-            parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
-            return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VariousParameterTypes' method of the DomainService.
-        /// </summary>
-        /// <param name="str">The value for the 'str' parameter of this action.</param>
-        /// <param name="integer">The value for the 'integer' parameter of this action.</param>
-        /// <param name="boolean">The value for the 'boolean' parameter of this action.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation<int> VariousParameterTypes([global::System.ComponentModel.DataAnnotations.RequiredAttribute()] string str, int integer, bool boolean)
-        {
-            global::System.Collections.Generic.Dictionary<string, object> parameters = new global::System.Collections.Generic.Dictionary<string, object>();
-            parameters.Add("str", str);
-            parameters.Add("integer", integer);
-            parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
-            return this.InvokeOperation<int>("VariousParameterTypes", typeof(int), parameters, true, null, null);
         }
         
         /// <summary>
@@ -10981,30 +8940,8 @@ namespace TestDomainServices
             parameters.Add("str", str);
             parameters.Add("integer", integer);
             parameters.Add("boolean", boolean);
-            this.ValidateMethod("VariousParameterTypes", parameters);
+            this.ValidateMethod("VariousParameterTypesAsync", parameters, cancellationToken);
             return this.InvokeOperationAsync<int>("VariousParameterTypes", parameters, true, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation VoidInvokeNoSideEffectsAndNoCaching(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
-            return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeNoSideEffectsAndNoCaching' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation VoidInvokeNoSideEffectsAndNoCaching()
-        {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
-            return this.InvokeOperation("VoidInvokeNoSideEffectsAndNoCaching", typeof(void), null, false, null, null);
         }
         
         /// <summary>
@@ -11014,30 +8951,8 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> VoidInvokeNoSideEffectsAndNoCachingAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCaching", null);
+            this.ValidateMethod("VoidInvokeNoSideEffectsAndNoCachingAsync", null, cancellationToken);
             return this.InvokeOperationAsync("VoidInvokeNoSideEffectsAndNoCaching", null, false, cancellationToken);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        /// </summary>
-        /// <param name="callback">Callback to invoke when the operation completes.</param>
-        /// <param name="userState">Value to pass to the callback.  It can be <c>null</c>.</param>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation VoidInvokeWithSideEffectsAndCaching(global::System.Action<global::OpenRiaServices.Client.InvokeOperation> callback, object userState)
-        {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
-            return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, callback, userState);
-        }
-        
-        /// <summary>
-        /// Asynchronously invokes the 'VoidInvokeWithSideEffectsAndCaching' method of the DomainService.
-        /// </summary>
-        /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
-        public global::OpenRiaServices.Client.InvokeOperation VoidInvokeWithSideEffectsAndCaching()
-        {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
-            return this.InvokeOperation("VoidInvokeWithSideEffectsAndCaching", typeof(void), null, true, null, null);
         }
         
         /// <summary>
@@ -11047,7 +8962,7 @@ namespace TestDomainServices
         /// <returns>An operation instance that can be used to manage the asynchronous request.</returns>
         public global::System.Threading.Tasks.Task<global::OpenRiaServices.Client.InvokeResult> VoidInvokeWithSideEffectsAndCachingAsync(global::System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            this.ValidateMethod("VoidInvokeWithSideEffectsAndCaching", null);
+            this.ValidateMethod("VoidInvokeWithSideEffectsAndCachingAsync", null, cancellationToken);
             return this.InvokeOperationAsync("VoidInvokeWithSideEffectsAndCaching", null, true, cancellationToken);
         }
         

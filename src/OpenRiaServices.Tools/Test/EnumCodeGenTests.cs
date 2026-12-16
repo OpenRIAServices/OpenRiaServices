@@ -211,19 +211,31 @@ namespace OpenRiaServices.Tools.Test
             Type invokeEnumArgType = this.ValidateGeneratedEnum(typeof(InvokeEnumArg), asmGen);
 
             // Should have generated our invoke signature
-            methodInfo = domainContextType.GetMethod("EnumServiceOp", new Type[] { invokeEnumArgType });
+            methodInfo = domainContextType.GetMethod("EnumServiceOpAsync");
             Assert.IsNotNull(methodInfo, "Expected service op for EnumServiceOp");
+            ParameterInfo[] invokeParameters = methodInfo.GetParameters();
+            Assert.HasCount(2, invokeParameters, "Expected enum argument and cancellation token");
+            this.ValidateGeneratedEnumReference(invokeEnumArgType, invokeParameters[0].ParameterType, /* expectNullable */ false);
+            Assert.AreEqual("CancellationToken", invokeParameters[1].ParameterType.Name);
             Type returnType = methodInfo.ReturnType;
             Assert.IsTrue(returnType.IsGenericType, "Expected EnumServiceOp return type to be generic");
-            Type genericType = returnType.GetGenericArguments()[0];
+            Type invokeResultType = returnType.GetGenericArguments()[0];
+            Assert.IsTrue(invokeResultType.IsGenericType, "Expected EnumServiceOp to return InvokeResult<T>");
+            Type genericType = invokeResultType.GetGenericArguments()[0];
             Assert.AreEqual(invokeEnumRetType, genericType, "Expected EnumServiceOp<T> generic return type to be enum type");
 
             // Should have generated our nullable enum invoke signature
-            methodInfo = domainContextType.GetMethod("EnumServiceOpNullable", new Type[] { invokeEnumArgType });
+            methodInfo = domainContextType.GetMethod("EnumServiceOpNullableAsync");
             Assert.IsNotNull(methodInfo, "Expected service op for EnumServiceOpNullable");
+            invokeParameters = methodInfo.GetParameters();
+            Assert.HasCount(2, invokeParameters, "Expected enum argument and cancellation token");
+            this.ValidateGeneratedEnumReference(invokeEnumArgType, invokeParameters[0].ParameterType, /* expectNullable */ true);
+            Assert.AreEqual("CancellationToken", invokeParameters[1].ParameterType.Name);
             returnType = methodInfo.ReturnType;
             Assert.IsTrue(returnType.IsGenericType, "Expected EnumServiceOp return type to be generic");
-            genericType = returnType.GetGenericArguments()[0];
+            invokeResultType = returnType.GetGenericArguments()[0];
+            Assert.IsTrue(invokeResultType.IsGenericType, "Expected EnumServiceOpNullable to return InvokeResult<T>");
+            genericType = invokeResultType.GetGenericArguments()[0];
             this.ValidateGeneratedEnumReference(invokeEnumRetType, genericType, /* expectNullable */ true);
         }
 
