@@ -128,7 +128,7 @@ namespace OpenRiaServices.Client.Test
 
             var result = await context.ReturnsDictionaryAsync(expected, TestContext.CancellationToken);
 
-            Assert.AreEqual(expected.Count, result.Value.Count);
+            Assert.HasCount(expected.Count, result.Value);
             foreach (var item in expected)
             {
                 Assert.AreEqual(item.Value, result.Value[item.Key]);
@@ -311,25 +311,25 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsBoolean_OnlineAsync, "ReturnsBoolean_Online", true);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsByte_OnlineAsync, "ReturnsByte_Online", (byte)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsSByte_OnlineAsync, "ReturnsSByte_Online", (sbyte)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsInt16_OnlineAsync, "ReturnsInt16_Online", (short)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsUInt16_OnlineAsync, "ReturnsUInt16_Online", (ushort)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsInt32_OnlineAsync, "ReturnsInt32_Online", 123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsUInt32_OnlineAsync, "ReturnsUInt32_Online", (uint)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsInt64_OnlineAsync, "ReturnsInt64_Online", 123L);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsUInt64_OnlineAsync, "ReturnsUInt64_Online", 123UL);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDouble_OnlineAsync, "ReturnsDouble_Online", 123.123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsSingle_OnlineAsync, "ReturnsSingle_Online", (float)123.123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsTimeSpan_OnlineAsync, "ReturnsTimeSpan_Online", TimeSpan.FromSeconds(123));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsStrings_OnlineAsync, "ReturnsStrings_Online", (IEnumerable<string>)new[] { "hello", "world" });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDateTimes_OnlineAsync, "ReturnsDateTimes_Online", new[] { new DateTime(2009, 1, 1, 0, 0, 0, DateTimeKind.Utc), new DateTime(2009, 1, 6, 0, 5, 0, DateTimeKind.Utc) });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDateTimeOffsets_OnlineAsync, "ReturnsDateTimeOffsets_Online", new[] { new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)), new DateTimeOffset(new DateTime(2009, 1, 6, 0, 5, 0), new TimeSpan(-6, 10, 0)) });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsTimeSpans_OnlineAsync, "ReturnsTimeSpans_Online", (IEnumerable<TimeSpan>)new[] { TimeSpan.FromSeconds(123), TimeSpan.FromMinutes(3) });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsUri_OnlineAsync, "ReturnsUri_Online", new Uri("http://localhost"));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)0);
+            await VerifyOnlineMethodReturn<bool>(provider, provider.ReturnsBoolean_OnlineAsync, "ReturnsBoolean_Online", true);
+            await VerifyOnlineMethodReturn<byte>(provider, provider.ReturnsByte_OnlineAsync, "ReturnsByte_Online", 123);
+            await VerifyOnlineMethodReturn<sbyte>(provider, provider.ReturnsSByte_OnlineAsync, "ReturnsSByte_Online", 123);
+            await VerifyOnlineMethodReturn<short>(provider, provider.ReturnsInt16_OnlineAsync, "ReturnsInt16_Online", 123);
+            await VerifyOnlineMethodReturn<ushort>(provider, provider.ReturnsUInt16_OnlineAsync, "ReturnsUInt16_Online", 123);
+            await VerifyOnlineMethodReturn<int>(provider, provider.ReturnsInt32_OnlineAsync, "ReturnsInt32_Online", 123);
+            await VerifyOnlineMethodReturn<uint>(provider, provider.ReturnsUInt32_OnlineAsync, "ReturnsUInt32_Online", 123);
+            await VerifyOnlineMethodReturn<long>(provider, provider.ReturnsInt64_OnlineAsync, "ReturnsInt64_Online", 123L);
+            await VerifyOnlineMethodReturn<ulong>(provider, provider.ReturnsUInt64_OnlineAsync, "ReturnsUInt64_Online", 123UL);
+            await VerifyOnlineMethodReturn<double>(provider, provider.ReturnsDouble_OnlineAsync, "ReturnsDouble_Online", 123.123);
+            await VerifyOnlineMethodReturn<float>(provider, provider.ReturnsSingle_OnlineAsync, "ReturnsSingle_Online", 123.123f);
+            await VerifyOnlineMethodReturn<char>(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)123);
+            await VerifyOnlineMethodReturn<TimeSpan>(provider, provider.ReturnsTimeSpan_OnlineAsync, "ReturnsTimeSpan_Online", TimeSpan.FromSeconds(123));
+            await VerifyOnlineMethodReturn<IEnumerable<string>>(provider, provider.ReturnsStrings_OnlineAsync, "ReturnsStrings_Online", ["hello", "world"]);
+            await VerifyOnlineMethodReturn<DateTime[]>(provider, provider.ReturnsDateTimes_OnlineAsync, "ReturnsDateTimes_Online", new[] { new DateTime(2009, 1, 1, 0, 0, 0, DateTimeKind.Utc), new DateTime(2009, 1, 6, 0, 5, 0, DateTimeKind.Utc) });
+            await VerifyOnlineMethodReturn<DateTimeOffset[]>(provider, provider.ReturnsDateTimeOffsets_OnlineAsync, "ReturnsDateTimeOffsets_Online", new[] { new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)), new DateTimeOffset(new DateTime(2009, 1, 6, 0, 5, 0), new TimeSpan(-6, 10, 0)) });
+            await VerifyOnlineMethodReturn<IEnumerable<TimeSpan>>(provider, provider.ReturnsTimeSpans_OnlineAsync, "ReturnsTimeSpans_Online", new[] { TimeSpan.FromSeconds(123), TimeSpan.FromMinutes(3) });
+            await VerifyOnlineMethodReturn<Uri>(provider, provider.ReturnsUri_OnlineAsync, "ReturnsUri_Online", new Uri("http://localhost"));
+            await VerifyOnlineMethodReturn<char>(provider, provider.ReturnsChar_OnlineAsync, "ReturnsChar_Online", (char)0);
         }
 
         [TestMethod]
@@ -337,7 +337,7 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", new string('x', 10000));
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", new string('x', 10000));
         }
 
         [TestMethod]
@@ -347,15 +347,15 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "Hello There!");
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDecimal_OnlineAsync, "ReturnsDecimal_Online", 123m);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsGuid_OnlineAsync, "ReturnsGuid_Online", new Guid("12345678-1234-1234-1234-123456789012"));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDateTime_OnlineAsync, "ReturnsDateTime_Online", new DateTime(2009, 9, 10));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsDateTimeOffset_OnlineAsync, "ReturnsDateTimeOffset_Online", new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(-3, 0, 0)));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsByteArray_OnlineAsync, "ReturnsByteArray_Online", new byte[] { 111, 222 });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsBinary_OnlineAsync, "ReturnsBinary_Online", new byte[] { 111, 222 });
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1 | TestEnum.Value2);
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "Hello There!");
+            await VerifyOnlineMethodReturn<decimal>(provider, provider.ReturnsDecimal_OnlineAsync, "ReturnsDecimal_Online", 123m);
+            await VerifyOnlineMethodReturn<Guid>(provider, provider.ReturnsGuid_OnlineAsync, "ReturnsGuid_Online", new Guid("12345678-1234-1234-1234-123456789012"));
+            await VerifyOnlineMethodReturn<DateTime>(provider, provider.ReturnsDateTime_OnlineAsync, "ReturnsDateTime_Online", new DateTime(2009, 9, 10));
+            await VerifyOnlineMethodReturn<DateTimeOffset>(provider, provider.ReturnsDateTimeOffset_OnlineAsync, "ReturnsDateTimeOffset_Online", new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(-3, 0, 0)));
+            await VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsByteArray_OnlineAsync, "ReturnsByteArray_Online", new byte[] { 111, 222 });
+            await VerifyOnlineMethodReturn<byte[]>(provider, provider.ReturnsBinary_OnlineAsync, "ReturnsBinary_Online", new byte[] { 111, 222 });
+            await VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1);
+            await VerifyOnlineMethodReturn<TestEnum>(provider, provider.ReturnsEnum_OnlineAsync, "ReturnsEnum_Online", TestEnum.Value1 | TestEnum.Value2);
         }
 
         [TestMethod]
@@ -365,24 +365,24 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", (bool?)true);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", (byte?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", (sbyte?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", (short?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", (ushort?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", (int?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", (uint?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", (long?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", (ulong?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", (double?)123.123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", (float?)123.123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", (char?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", (decimal?)123);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", (Guid?)new Guid("12345678-1234-1234-1234-123456789012"));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", (DateTime?)new DateTime(2009, 9, 10));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", (DateTimeOffset?)new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)));
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", (TestEnum?)TestEnum.Value1);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", (TestEnum?)(TestEnum.Value1 | TestEnum.Value2));
+            await VerifyOnlineMethodReturn<bool?>(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", true);
+            await VerifyOnlineMethodReturn<byte?>(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", 123);
+            await VerifyOnlineMethodReturn<sbyte?>(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", 123);
+            await VerifyOnlineMethodReturn<short?>(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", 123);
+            await VerifyOnlineMethodReturn<ushort?>(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", 123);
+            await VerifyOnlineMethodReturn<int?>(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", 123);
+            await VerifyOnlineMethodReturn<uint?>(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", 123);
+            await VerifyOnlineMethodReturn<long?>(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", 123L);
+            await VerifyOnlineMethodReturn<ulong?>(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", 123UL);
+            await VerifyOnlineMethodReturn<double?>(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", 123.123);
+            await VerifyOnlineMethodReturn<float?>(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", 123.123f);
+            await VerifyOnlineMethodReturn<char?>(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", (char)123);
+            await VerifyOnlineMethodReturn<decimal?>(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", 123m);
+            await VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", new Guid("12345678-1234-1234-1234-123456789012"));
+            await VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", new DateTime(2009, 9, 10));
+            await VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", new DateTimeOffset(new DateTime(2009, 1, 1), new TimeSpan(3, 0, 0)));
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", TestEnum.Value1);
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", TestEnum.Value1 | TestEnum.Value2);
         }
 
         [TestMethod]
@@ -390,23 +390,23 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", (bool?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", (byte?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", (sbyte?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", (short?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", (ushort?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", (int?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", (uint?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", (long?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", (ulong?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", (double?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", (float?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", (char?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", (decimal?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", (Guid?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", (DateTime?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", (DateTimeOffset?)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", (TestEnum?)null);
+            await VerifyOnlineMethodReturn<bool?>(provider, provider.ReturnsNullableBoolean_OnlineAsync, "ReturnsNullableBoolean_Online", null);
+            await VerifyOnlineMethodReturn<byte?>(provider, provider.ReturnsNullableByte_OnlineAsync, "ReturnsNullableByte_Online", null);
+            await VerifyOnlineMethodReturn<sbyte?>(provider, provider.ReturnsNullableSByte_OnlineAsync, "ReturnsNullableSByte_Online", null);
+            await VerifyOnlineMethodReturn<short?>(provider, provider.ReturnsNullableInt16_OnlineAsync, "ReturnsNullableInt16_Online", null);
+            await VerifyOnlineMethodReturn<ushort?>(provider, provider.ReturnsNullableUInt16_OnlineAsync, "ReturnsNullableUInt16_Online", null);
+            await VerifyOnlineMethodReturn<int?>(provider, provider.ReturnsNullableInt32_OnlineAsync, "ReturnsNullableInt32_Online", null);
+            await VerifyOnlineMethodReturn<uint?>(provider, provider.ReturnsNullableUInt32_OnlineAsync, "ReturnsNullableUInt32_Online", null);
+            await VerifyOnlineMethodReturn<long?>(provider, provider.ReturnsNullableInt64_OnlineAsync, "ReturnsNullableInt64_Online", null);
+            await VerifyOnlineMethodReturn<ulong?>(provider, provider.ReturnsNullableUInt64_OnlineAsync, "ReturnsNullableUInt64_Online", null);
+            await VerifyOnlineMethodReturn<double?>(provider, provider.ReturnsNullableDouble_OnlineAsync, "ReturnsNullableDouble_Online", null);
+            await VerifyOnlineMethodReturn<float?>(provider, provider.ReturnsNullableSingle_OnlineAsync, "ReturnsNullableSingle_Online", null);
+            await VerifyOnlineMethodReturn<char?>(provider, provider.ReturnsNullableChar_OnlineAsync, "ReturnsNullableChar_Online", null);
+            await VerifyOnlineMethodReturn<decimal?>(provider, provider.ReturnsNullableDecimal_OnlineAsync, "ReturnsNullableDecimal_Online", null);
+            await VerifyOnlineMethodReturn<Guid?>(provider, provider.ReturnsNullableGuid_OnlineAsync, "ReturnsNullableGuid_Online", null);
+            await VerifyOnlineMethodReturn<DateTime?>(provider, provider.ReturnsNullableDateTime_OnlineAsync, "ReturnsNullableDateTime_Online", null);
+            await VerifyOnlineMethodReturn<DateTimeOffset?>(provider, provider.ReturnsNullableDateTimeOffset_OnlineAsync, "ReturnsNullableDateTimeOffset_Online", null);
+            await VerifyOnlineMethodReturn<TestEnum?>(provider, provider.ReturnsNullableEnum_OnlineAsync, "ReturnsNullableEnum_Online", null);
         }
 
         [TestMethod]
@@ -414,11 +414,11 @@ namespace OpenRiaServices.Client.Test
         {
             var provider = new TestProvider_Scenarios(TestURIs.TestProvider_Scenarios);
 
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", (string)null);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", string.Empty);
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "null");
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "$null");
-            await VerifyOnlineMethodReturn(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "%escape me, %22 test & good 2520");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", null);
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", string.Empty);
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "null");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "$null");
+            await VerifyOnlineMethodReturn<string>(provider, provider.ReturnsString_OnlineAsync, "ReturnsString_Online", "%escape me, %22 test & good 2520");
         }
 
         [TestMethod]
