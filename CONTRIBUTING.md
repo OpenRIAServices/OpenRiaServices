@@ -46,6 +46,57 @@ Run `NuGet\Pack-All.ps1 -Configuration Release` to pack the solution and the rem
 Client.Core bundles both client assemblies from the OpenRiaServices.Client.DomainClients.Http project
 T4 bundles the tools assembly.
 
+## Publishing to NuGet.org
+
+The **Publish NuGet packages** GitHub Actions workflow (`.github/workflows/publish-nuget.yml`)
+publishes existing packages from the official Azure pipeline (definition **1**), without rebuilding.
+Run the workflow from **main** and enter an existing Git tag, such as `v5.11.0`.
+It finds the latest successful build of `refs/tags/<tag>` and checks that its commit matches the
+current GitHub tag, including annotated tags. Branch builds, PR builds, failed builds and
+expired/missing artifacts cannot be used. There is no fallback to another ref or build.
+
+The `packages` input accepts `All` or comma-separated groups, such as `Client,Server`.
+Selection uses the package ID inside each `.nupkg`:
+
+| Group | Included package IDs |
+| --- | --- |
+| `All` | All `OpenRiaServices.*` packages in the build, including legacy packages and tools |
+| `Client` | `OpenRiaServices.Client` and `OpenRiaServices.Client.*` |
+| `EfCore` | `OpenRiaServices.Server.EntityFrameworkCore` and its subpackages |
+| `Server` | `OpenRiaServices.Server`, `OpenRiaServices.Hosting.AspNetCore` and its subpackages |
+
+`Server` does not include EF Core, legacy hosting or authentication packages; choose `Server,EfCore`
+for both server groups. Every requested group must match at least one package.
+Packages keep the versions from the Azure build; these may differ between package families.
+Matching `.snupkg` files are included when present. Existing versions are skipped so a partially
+completed publication can be retried.
+
+Before the first publication:
+
+1. Create a GitHub environment named **nuget.org**, restrict deployment branches to **main**, and
+   configure required reviewers. Review the preparation job's build link, commit and package/version
+   summary before approving publication.
+2. Set the environment secret **NUGET_USER** to the NuGet.org profile name, not an email address.
+3. Configure a [NuGet.org trusted publishing policy](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing#github-actions)
+   with owner **OpenRIAServices**, repository **OpenRiaServices**, workflow file **publish-nuget.yml**
+   (filename only), and environment **nuget.org**. Grant the policy the package scopes needed for the
+   chosen groups, including permission to create new packages when required.
+
+The publishing job obtains a short-lived API key using GitHub OIDC (`NuGet/login`).
+No Azure PAT or long-lived NuGet API key is needed; the Azure project and artifacts are public.
+Merge the workflow to main before running it; entering a tag does not create the tag or queue an
+Azure build. Wait for the official tag build to succeed first.
+
+The preparation script can also download and inspect packages locally, without publishing:
+
+```shell
+dotnet tool restore
+dotnet cake NuGet/Publish.cake --tag=v5.11.0 --packages=Client,Server --output=./publish-preview
+```
+
+This uses Cake and C#, requires Git and the .NET 11 SDK, and the output directory must be empty.
+Run the focused preparation checks with `dotnet cake NuGet/Publish.cake --target=Test`.
+
 ## Comments
 
 All new public, protected and internal methods should be documented, using standard "{{///}}" comments.
