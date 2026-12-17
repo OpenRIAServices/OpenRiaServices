@@ -1,5 +1,9 @@
 # Unreleased
 
+## Added
+
+* Added a manually triggered NuGet trusted-publishing workflow that downloads official Azure tag-build artifacts and publishes all packages or selected Client, EfCore and Server groups.
+
 ## Changed
 
 * Generated simpler service contracts with a single method per remote call instead of "Begin/End" APM contracts.

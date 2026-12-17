@@ -1,0 +1,92 @@
+name: Publish NuGet packages
+run-name: Publish ${{ inputs.packages }} from ${{ inputs.tag }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag with a successful official Azure build (for example v5.11.0)'
+        required: true
+        type: string
+      packages:
+        description: 'Comma-separated groups: All, Client, EfCore, Server (for example Client,Server)'
+        required: true
+        default: All
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    # Run current publishing code from main, never code from the release tag.
+    if: github.repository == 'OpenRIAServices/OpenRiaServices' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '11.0.x'
+
+    - name: Restore Cake
+      run: dotnet tool restore
+
+    - name: Test package selection and build validation
+      run: dotnet cake NuGet/Publish.cake --target=Test
+
+    - name: Fetch and select official packages
+      env:
+        RELEASE_TAG: ${{ inputs.tag }}
+        PACKAGE_GROUPS: ${{ inputs.packages }}
+        PACKAGE_DIRECTORY: ${{ runner.temp }}/packages
+      run: dotnet cake NuGet/Publish.cake --target=Prepare
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: nuget-packages
+        path: ${{ runner.temp }}/packages/*
+        if-no-files-found: error
+        retention-days: 7
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: nuget.org
+    concurrency:
+      group: nuget-publish
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      id-token: write
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: nuget-packages
+        path: packages
+
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '11.0.x'
+
+    - name: NuGet login
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: Push selected packages
+      env:
+        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      shell: bash
+      run: |
+        for package in "$GITHUB_WORKSPACE"/packages/*.nupkg; do
+          dotnet nuget push "$package" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+        done
