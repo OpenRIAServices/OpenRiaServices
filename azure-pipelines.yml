@@ -120,7 +120,7 @@ steps:
   condition: and(variables['sonarcloud-endpoint'], or(succeeded(), and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))))
 
 - powershell: |
-    .\NuGet\Pack-All.ps1 -Configuration "$(BuildConfiguration)" -NoBuild -OutputDirectory "$(Build.ArtifactStagingDirectory)"
+    .\NuGet\Pack-All.ps1 -Configuration "$(BuildConfiguration)" -NoBuild -Version "$(GitVersion.SemVer)" -OutputDirectory "$(Build.ArtifactStagingDirectory)"
   displayName: 'dotnet pack'
 #  condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
