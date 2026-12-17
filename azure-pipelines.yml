@@ -56,7 +56,7 @@ steps:
       sonar.cs.vstest.reportsPaths=$(TestResultsDirectory)\**\*.trx
 
 - powershell: |
-    dotnet build $(Solution) --no-restore  --configuration $(BuildConfiguration)
+    dotnet build $(Solution) --no-restore --configuration $(BuildConfiguration) -p:GeneratePackageOnBuild=false
   displayName: 'Build solution OpenRiaServices.slnx'
 
 # Load test databases and setup msbuild debug path so it becomes part of artifacts 
@@ -120,7 +120,7 @@ steps:
   condition: and(variables['sonarcloud-endpoint'], or(succeeded(), and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))))
 
 - powershell: |
-    .\NuGet\Pack-All.ps1 -Configuration "$(BuildConfiguration)" -NoBuild -Version "$(GitVersion.NuGetVersionV2)" -OutputDirectory "$(Build.ArtifactStagingDirectory)"
+    .\NuGet\Pack-All.ps1 -Configuration "$(BuildConfiguration)" -NoBuild -OutputDirectory "$(Build.ArtifactStagingDirectory)"
   displayName: 'dotnet pack'
 #  condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 

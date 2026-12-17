@@ -13,7 +13,7 @@ Push-Location $PSScriptRoot
 try {
 	$projectParameters = @("--configuration", $Configuration, "--output", $outputDir)
 	if ($NoBuild) { $projectParameters += "--no-build" }
-	if (-not [string]::IsNullOrEmpty($Version)) { $projectParameters += "-p:PackageVersion=$Version" }
+	if (-not [string]::IsNullOrEmpty($Version)) { $projectParameters += "-p:OpenRiaPackageVersion=$Version" }
 
 	& dotnet pack ..\src\OpenRiaServices.slnx @projectParameters
 	if ($LASTEXITCODE -ne 0) { throw "Project packing failed with exit code $LASTEXITCODE." }

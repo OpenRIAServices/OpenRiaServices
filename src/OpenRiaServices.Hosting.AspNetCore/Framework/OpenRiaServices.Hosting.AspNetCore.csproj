@@ -7,7 +7,8 @@
     <RootNamespace>OpenRiaServices.Hosting</RootNamespace>
     <!-- Ignore documentation varnings while experimental-->
     <NoWarn>$(NoWarn);CS1574;CS1573;CS1591;CS1572</NoWarn>
-    <VersionPrefix>2.0.0</VersionPrefix>
+    <VersionPrefix>$([System.Text.RegularExpressions.Regex]::Replace('$(VersionPrefix)', '^\d+', '2'))</VersionPrefix>
+    <PackageVersion Condition="'$(OpenRiaPackageVersion)' != ''">$([System.Text.RegularExpressions.Regex]::Replace('$(OpenRiaPackageVersion)', '^\d+', '2'))</PackageVersion>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Authors>Daniel-Svensson</Authors>
     <PackageTags>OpenRiaServices AspNetCore Hosting DomainServices AspNet WCF RIA Services Server</PackageTags>
