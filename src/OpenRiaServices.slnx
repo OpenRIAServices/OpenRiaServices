@@ -22,6 +22,7 @@
     <Project Path="OpenRiaServices.Server/Framework/OpenRiaServices.Server.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path="../.github/workflows/build-validation.yml" />
     <File Path="../.github/workflows/codeql.yml" />
     <File Path="../.gitignore" />
     <File Path="../azure-pipelines.yml" />

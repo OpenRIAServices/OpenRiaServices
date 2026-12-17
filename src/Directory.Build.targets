@@ -22,7 +22,7 @@
     Code coverage is *not* collected via the Microsoft.Testing.Extensions.CodeCoverage
     package because it ships its own (older) copy of Mono.Cecil, which conflicts with the
     Mono.Cecil version used by OpenRiaServices.Tools. Instead the "dotnet-coverage" tool is
-    used to collect coverage for the whole test run, see azure-pipelines.yml.
+    used to collect coverage for the whole test run, see .github/workflows/build-validation.yml.
   -->
   <PropertyGroup>
     <IsTestProject Condition="'$(EnableMSTestRunner)' != 'true'">false</IsTestProject>

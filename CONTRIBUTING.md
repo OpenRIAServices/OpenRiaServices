@@ -42,7 +42,7 @@ Keep EF Core dependencies in sync with target so .net10 target ef core 10.0.*.
 
 ## Packaging
 
-Run `NuGet\Pack-All.ps1 -Configuration Release` to pack the solution and the remaining Full Client and CodeGen nuspecs. Use `-NoBuild` after a Release build, and `-Version <version>` to set all package and internal dependency versions. Azure Pipelines supplies `GitVersion.NuGetVersionV2`.
+Run `NuGet\Pack-All.ps1 -Configuration Release` to pack the solution and the remaining Full Client and CodeGen nuspecs. Use `-NoBuild` after a Release build, and `-Version <version>` to set all package and internal dependency versions. CI supplies `GitVersion.SemVer`.
 Client.Core bundles both client assemblies from the OpenRiaServices.Client.DomainClients.Http project
 T4 bundles the tools assembly.
 
@@ -91,6 +91,14 @@ dotnet test --solution OpenRiaServices.slnx --configuration Release
 
 A single test project can be run with `dotnet test --project <path to csproj>`, or by simply starting the built `.exe`/`dll`.
 Useful options are `--filter`, `--list-tests`, `--report-trx` and `--max-parallel-test-modules 1` (to disable running test modules in parallel).
+
+## GitHub Actions build validation
+
+The [Build validation workflow](.github/workflows/build-validation.yml) runs on pull requests and can be started from the Actions tab. It does not run on pushes or on a schedule. Azure Pipelines remains in place during the rollout; once the new check is verified, switch branch protection to **Windows build and test** before retiring Azure Pipelines.
+
+The workflow builds and tests on Windows with SQL LocalDB. Download TRX reports, coverage XML, and any diagnostic files from the `test-results` artifact. The workflow checks NuGet packaging without publishing packages, and manual runs also upload a `nuget-packages` artifact.
+
+To enable SonarCloud, configure the GitHub Actions secret `SONAR_TOKEN` for the existing SonarCloud project and use CI-based analysis in the project's SonarCloud settings. Manual runs and same-repository pull requests submit analysis when the secret is available. Fork pull requests still build, test, and collect coverage without SonarCloud credentials. The SonarCloud quality gate is reported but does not fail build validation.
 
 # Changelog and documentation updates
 
