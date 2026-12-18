@@ -98,7 +98,8 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path $env:TEST_RESULTS_DIRECTORY | Out-Null
           $testCommand = "dotnet test --solution OpenRiaServices.slnx --no-build --configuration $env:BUILD_CONFIGURATION" +
-            " --results-directory `"$env:TEST_RESULTS_DIRECTORY`" --report-trx --crashdump --hangdump --hangdump-timeout 20m"
+            " --results-directory `"$env:TEST_RESULTS_DIRECTORY`" --report-trx --report-gh --report-gh-groups off" +
+            " --crashdump --hangdump --hangdump-timeout 20m"
           dotnet-coverage collect --settings codecoverage.config --output-format xml `
             --output "$env:TEST_RESULTS_DIRECTORY/coverage.xml" $testCommand
 

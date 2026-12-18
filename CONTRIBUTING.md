@@ -96,7 +96,7 @@ Useful options are `--filter`, `--list-tests`, `--report-trx` and `--max-paralle
 
 The [Build validation workflow](.github/workflows/build-validation.yml) runs on pull requests and can be started from the Actions tab. It does not run on pushes or on a schedule. Azure Pipelines remains in place during the rollout; once the new check is verified, switch branch protection to **Windows build and test** before retiring Azure Pipelines.
 
-The workflow builds and tests on Windows with SQL LocalDB. Download TRX reports, coverage XML, and any diagnostic files from the `test-results` artifact. The workflow checks NuGet packaging without publishing packages, and manual runs also upload a `nuget-packages` artifact.
+The workflow builds and tests on Windows with SQL LocalDB. The Microsoft.Testing.Platform `--report-gh` option adds a job summary and annotations for failed and skipped tests. Download TRX reports, coverage XML, and any diagnostic files from the `test-results` artifact. The workflow checks NuGet packaging without publishing packages, and manual runs also upload a `nuget-packages` artifact.
 
 To enable SonarCloud, configure the GitHub Actions secret `SONAR_TOKEN` for the existing SonarCloud project and use CI-based analysis in the project's SonarCloud settings. Manual runs and same-repository pull requests submit analysis when the secret is available. Fork pull requests still build, test, and collect coverage without SonarCloud credentials. The SonarCloud quality gate is reported but does not fail build validation.
 

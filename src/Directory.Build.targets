@@ -16,6 +16,7 @@
       * HangDump          : 'hangdump', dumps when the test run hangs
       * AzureDevOpsReport : reports failing tests as Azure Pipelines errors so they show up in the
                             build summary and are annotated on the corresponding source lines
+      * GitHubActionsReport : 'report-gh', GitHub Actions job summaries and test annotations
     The versions must stay in sync with the Microsoft.Testing.Platform version used by
     the MSTest.TestAdapter version referenced by the test projects.
 
@@ -43,6 +44,7 @@
     <PackageReference Include="Microsoft.Testing.Extensions.CrashDump" Version="$(MicrosoftTestingExtensionsVersion)" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Testing.Extensions.HangDump" Version="$(MicrosoftTestingExtensionsVersion)" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Testing.Extensions.AzureDevOpsReport" Version="$(MicrosoftTestingExtensionsVersion)" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Testing.Extensions.GitHubActionsReport" Version="$(MicrosoftTestingExtensionsVersion)" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>
