@@ -1,0 +1,135 @@
+name: Build validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BUILD_CONFIGURATION: Release
+
+defaults:
+  run:
+    working-directory: src
+
+jobs:
+  build:
+    name: Windows build and test
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0 # GitVersion and SonarCloud need the repository history.
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: src/global.json
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Calculate build version
+        working-directory: .
+        env:
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          dotnet tool install --global GitVersion.Tool --version 5.9.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet-gitversion /output buildserver
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -LiteralPath $env:GITHUB_ENV -Pattern '^GitVersion_SemVer=.+$' -Quiet)) {
+            throw "GitVersion did not export GitVersion_SemVer."
+          }
+
+      - name: Configure diagnostics paths
+        run: |
+          "MSBUILDDEBUGPATH=$env:RUNNER_TEMP/MSBuild" >> $env:GITHUB_ENV
+          "TEST_RESULTS_DIRECTORY=$env:RUNNER_TEMP/TestResults" >> $env:GITHUB_ENV
+
+      - name: Restore
+        run: dotnet restore OpenRiaServices.slnx -p:Configuration=$env:BUILD_CONFIGURATION
+
+      - name: Begin SonarCloud analysis
+        id: sonar
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if (-not $env:SONAR_TOKEN) {
+            Write-Host "SONAR_TOKEN is not configured; skipping SonarCloud analysis."
+            exit 0
+          }
+
+          dotnet tool install --global dotnet-sonarscanner --version 12.2.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          dotnet-sonarscanner begin /k:OpenRIAServices_OpenRiaServices /o:openriaservices `
+            "/v:$env:GitVersion_SemVer" "/d:sonar.token=$env:SONAR_TOKEN" `
+            /d:sonar.host.url=https://sonarcloud.io /d:sonar.qualitygate.wait=true `
+            "/d:sonar.cs.vscoveragexml.reportsPaths=$env:TEST_RESULTS_DIRECTORY/coverage.xml" `
+            "/d:sonar.cs.vstest.reportsPaths=$env:TEST_RESULTS_DIRECTORY/**/*.trx"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "enabled=true" >> $env:GITHUB_OUTPUT
+
+      - name: Build
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:MSBUILDDEBUGPATH | Out-Null
+          dotnet build OpenRiaServices.slnx --no-restore --configuration $env:BUILD_CONFIGURATION -p:GeneratePackageOnBuild=false
+
+      - name: Set up SQL LocalDB
+        shell: powershell
+        working-directory: .
+        run: |
+          sqllocaldb start MSSQLLocalDB
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\Setup-TestDatabases.ps1
+
+      - name: Install coverage collector
+        run: dotnet tool install --global dotnet-coverage --version 18.12.0
+
+      - name: Test with coverage
+        timeout-minutes: 30
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:TEST_RESULTS_DIRECTORY | Out-Null
+          $testCommand = "dotnet test --solution OpenRiaServices.slnx --no-build --configuration $env:BUILD_CONFIGURATION" +
+            " --results-directory `"$env:TEST_RESULTS_DIRECTORY`" --report-trx --report-gh --report-gh-groups off" +
+            " --crashdump --hangdump --hangdump-timeout 20m"
+          dotnet-coverage collect --settings codecoverage.config --output-format xml `
+            --output "$env:TEST_RESULTS_DIRECTORY/coverage.xml" $testCommand
+
+      - name: Upload test results and diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: test-results
+          path: |
+            ${{ env.TEST_RESULTS_DIRECTORY }}/
+            ${{ env.MSBUILDDEBUGPATH }}/
+          if-no-files-found: ignore
+
+      - name: Publish SonarCloud analysis and quality gate
+        if: steps.sonar.outputs.enabled == 'true'
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: dotnet-sonarscanner end "/d:sonar.token=$env:SONAR_TOKEN"
+
+      - name: Pack NuGet packages
+        working-directory: .
+        run: |
+          .\NuGet\Pack-All.ps1 -Configuration $env:BUILD_CONFIGURATION -NoBuild `
+            -Version $env:GitVersion_SemVer -OutputDirectory (Join-Path $env:RUNNER_TEMP packages)
+
+      - name: Upload NuGet packages
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nuget-packages
+          path: ${{ runner.temp }}/packages/
+          if-no-files-found: error

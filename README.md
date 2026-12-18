@@ -10,6 +10,7 @@ Azure Pipelines: [![Build Status](https://dev.azure.com/OpenRiaServices/OpenRiaS
 [![Tests](https://img.shields.io/azure-devops/tests/OpenRiaServices/OpenRiaServices/1/main.svg)](https://dev.azure.com/OpenRiaServices/OpenRiaServices/_build/latest?definitionId=1&branchName=main)
 [![Coverage](https://img.shields.io/azure-devops/coverage/OpenRiaServices/OpenRiaServices/1/main)](https://dev.azure.com/OpenRiaServices/OpenRiaServices/_build/latest?definitionId=1&branchName=main)
 
+GitHub Actions: [Build validation](https://github.com/OpenRIAServices/OpenRiaServices/actions/workflows/build-validation.yml) (pull requests and manual runs).
 
 
 Sonarqube:

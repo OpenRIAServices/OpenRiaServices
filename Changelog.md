@@ -6,6 +6,7 @@
 
 ## Changed
 
+* Added GitHub Actions build validation for pull requests and manual runs, with test summaries and annotations, coverage, and SonarCloud analysis.
 * Generated simpler service contracts with a single method per remote call instead of "Begin/End" APM contracts.
 * Allow PolyType source generation of method shapes. 
 * Generated C# service contracts now request full PolyType shapes for entity-set types that do not appear in contract methods, including composition children.
